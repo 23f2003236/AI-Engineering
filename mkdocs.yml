@@ -162,9 +162,15 @@ nav:
       - garden/index.md
       - garden/updates.md
       - garden/til.md
+      - garden/release-notes.md
       - garden/reading-list.md
       - garden/tools.md
       - garden/history.md
+      - garden/notes/fastapi-annotated-depends.md
+      - garden/notes/mcp-v2-server-migration.md
+      - garden/notes/nim-reasoning-token-budget.md
+      - garden/notes/hybrid-rag-rrf-calibration.md
+      - garden/notes/sse-nginx-proxy-buffering.md
   - Part 01 — Computer Science Foundations:
       - computer-science/index.md
       - computer-science/computer-fundamentals.md

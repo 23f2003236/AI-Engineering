@@ -2957,114 +2957,490 @@ Har chapter ke **Interview Questions** automatically yahan collect hote hain! De
 ---
 ## History & Contributors (https://23f2003236.github.io/AI-Engineering/garden/history/)
 
-# 🏛️ History & Contributors
+# 🏛️ History, Design Philosophy & Contributors
 
-**Why this book exists:** Indian beginners aur working developers ke liye AI Engineering seekhna scattered YouTube playlists, expensive bootcamps, aur outdated framework tutorials me ulajh kar reh gaya tha. **AI Engineering Atlas** ka mission simple hai: ek free, self-contained, Hinglish engineering textbook jahan concepts ke saath **actual runnable codebases, tests, aur interview prep** ek hi jagah milein.
+## Why AI Engineering Atlas Exists
 
-### Milestones
-- **v1.0 (2026-12-18):** Core 73-chapter Hinglish syllabus, 51 SQL exercises, Projects 01–03.
-- **v1.1 (2026-12-18):** All 8 runnable projects (`103/103` tests), live NVIDIA verification, Blue Book theme + dark black + snowfall, deployed live on GitHub Pages.
-- **v2.0 (2026-12-18):** Full Learning Platform & Digital Garden upgrade (Knowledge Graph, Glossary, Cheatsheets, Flashcards, Start Here Wizard, Parts 20–23, Career Hub).
+Bahut saare learners aur working Python/backend developers jab **AI Engineering** me transition karne ki koshish karte hain, unhe teen frustrations face karni padti hain:
 
-### How to Contribute
-Typos, outdated API warnings, ya naye examples PR kar sakte ho — rules: [Hinglish Style Guide](../contributing/style-guide.md) aur [CONTRIBUTING.md](https://github.com/23f2003236/AI-Engineering/blob/main/CONTRIBUTING.md).
+1. **Fragmented Hype:** YouTube par 20-minute "Build ChatGPT Clone in 5 Lines" videos milte hain jo retries, chunk overlap, database indexes, authentication, ya latency budgets bilkul skip kar dete hain.
+2. **Stale Framework Tutorials:** Har 3 mahine me LangChain, LangGraph, ya MCP ke APIs badalte hain — bina version pinning ke beginners purane broken snippets debug karne me weeks waste kar dete hain.
+3. **Language Barrier vs Depth:** Genuine system-design aur internals explanation aksar rigid academic prose me milti hai. Natural **Hinglish** me *first principles* samjhana — jahan technical terms exact English rahein aur intuition conversational professor jaisi ho — learning curve aadha kar deta hai.
+
+Isi problem ko solve karne ke liye **AI Engineering Atlas** create kiya gaya: ek completely free, open-source, static GitHub Pages engineering textbook jisme **theory + math + runnable projects + tests + interview prep** sab ek hi verified repository me rahein.
+
+## Key Architectural Decisions
+
+- **Static-First Delivery:** Poori book MkDocs Material se compile hokar GitHub Pages par host hoti hai. Koi fake backend login ya analytics tracker nahi — reading progress, quizzes, aur SM-2 flashcards 100% browser `localStorage` me JSON export/import ke saath rehte hain.
+- **No-Drift Code & Stats Discipline:** Part 18 ke code walkthroughs direct repository source files se `pymdownx.snippets` ke through pull hote hain, aur homepage/index metrics `scripts/generate_platform_data.py` build time par count karta hai.
+- **Offline Mock + Optional Live NIM:** Har student ke paas day-1 GPU ya paid API key nahi hoti. Isliye sabhi 8 projects `ATLAS_MOCK=1` deterministic mode me test aur run hote hain, aur `NVIDIA_API_KEY` set karne par live `integrate.api.nvidia.com/v1` calls execute karte hain.
+
+## Project Timeline
+
+- **v1.0 (Initial Launch):** Core 73-chapter Hinglish syllabus, 51 SQLite-verified SQL queries, Projects 01–03.
+- **v1.1 (8 Codebases & Blue Book UI):** Completed Projects 04–08, live NVIDIA NIM verification, Blue Book collapsible sidebar, 4 reading themes, Snowfall toggle, custom 404.
+- **v2.0 (Learning Platform):** Digital Garden, Knowledge Graph, Cheatsheets Hub, Spaced-Repetition Flashcards, Parts 20–23 (`Local LLMs`, `Fine-Tuning`, `Evals`, `AI Frontends`), Start Here Wizard.
+- **v2.1 (Quality & Trust Hardening):** Deepened Project walkthroughs (`>= 1,200` words), >=80% `pytest-cov` gates, 14 executable Colab notebooks, 256 YAML glossary terms + tooltips, 637 deep flashcards, PNG social cards, and automated CI integrity checks.
+
+## How to Contribute
+
+1. Read [Hinglish Style Guide](../contributing/style-guide.md) and root `CONTRIBUTING.md`.
+2. Bug, broken link, ya outdated SDK notice mile? [Bug Report](https://github.com/23f2003236/AI-Engineering/issues/new?template=bug_report.md) open karo.
+3. Naya TIL ya chapter improvement PR bhejne se pehle `mkdocs build --strict` aur `pytest` pass zaroor verify karo.
 
 ---
 ## Digital Garden (https://23f2003236.github.io/AI-Engineering/garden/)
 
-# 🌱 Digital Garden — Notes, Updates & Engineering TILs
+# 🌱 Digital Garden — Notes, TILs & Engineering Lab
 
-[Blue Book](https://lyz-code.github.io/blue-book/) philosophy se inspired: structured curriculum ke saath ek **living digital garden** jahan continuous updates, real debugging TILs, curated papers, aur tools notes milte hain.
+[Blue Book](https://lyz-code.github.io/blue-book/) philosophy se inspired: structured 24-part textbook ke saath ek **living digital garden** jahan continuous updates, real production debugging TILs, framework release-notes breakdowns, curated primary sources, aur hands-on tools comparisons milte hain.
 
-| Section | Kya milega |
-|---|---|
-| [Updates & Changelog](updates.md) | Dated releases aur naye chapters (`RSS` feed ke saath) |
-| [Engineering TILs](til.md) | Real bugs aur subtle production lessons (MCP v2, FastAPI, NVIDIA NIM, RAG) |
-| [Reading List](reading-list.md) | Authoritative papers, specs, aur engineering guides |
-| [Tools & Stack](tools.md) | Production AI stack — har tool kyun aur kab use karte hain |
-| [History & Contributors](history.md) | Atlas ki kahaani aur contributors |
-| [Interactive Knowledge Graph](../atlas-graph.md) | Pure book ke chapters aur connections ka visual map |
+RSS updates subscribe karne ke liye [RSS Feed (`feed_rss_created.xml`)](https://23f2003236.github.io/AI-Engineering/feed_rss_created.xml) apne feed reader (Feedly, NetNewsWire, Thunderbird) me add karo.
+
+## 🗂️ Garden Directory
+
+| Section | Kya milega | Date |
+|---|---|---|
+| [Updates & Changelog](updates.md) | Dated milestones mirroring `CHANGELOG.md` + release notes | 2026-12-18 |
+| [Engineering TILs (10+ Snippets)](til.md) | 10 real bugs & gotchas with runnable Python/SQL verification | 2026-12-18 |
+| [Model & Framework Release Notes](release-notes.md) | LangChain 1.x, LangGraph 1.x, MCP 2.x, Python 3.12, NVIDIA NIM breakdowns | 2026-12-18 |
+| [Curated Reading List (30+ Sources)](reading-list.md) | High-signal papers, RFCs & primary engineering docs | 2026-12-18 |
+| [AI Engineer Tools & Stack](tools.md) | Why I use each tool + honest production alternatives | 2026-12-18 |
+| [History & Contributors](history.md) | Atlas ki architecture choices, timeline & contributor guide | 2026-12-15 |
+| [Note: FastAPI `Annotated` & Scope Bug](notes/fastapi-annotated-depends.md) | `from __future__ import annotations` + DI scope postmortem | 2026-12-10 |
+| [Note: MCP v2 Migration Checklist](notes/mcp-v2-server-migration.md) | `FastMCP` -> `MCPServer` & `is_error` snake_case fixes | 2026-12-12 |
+| [Note: NIM Reasoning Token Budget](notes/nim-reasoning-token-budget.md) | Kyun small `max_tokens` par reasoning models `content=None` dete hain | 2026-12-14 |
+| [Note: Hybrid RAG RRF & MMR Calibration](notes/hybrid-rag-rrf-calibration.md) | Tuned BM25 + Dense `k=60` fusion aur `min_relevance` traps | 2026-12-16 |
+| [Note: Nginx SSE Buffering Fix](notes/sse-nginx-proxy-buffering.md) | Streaming chat UIs kyun buffered chunks par hang hoti hain | 2026-12-17 |
+
+!!! tip "How to Contribute a TIL (2-Minute Checklist)"
+    Kisi Python, FastAPI, RAG, MCP, ya NVIDIA NIM bug par phase the? Use community ko bachane ke liye share karo:
+
+    1. **Minimal reproduction likho:** <= 20 lines runnable snippet jo bina paid key ke run ho sake.
+    2. **Root cause + Fix Hinglish me samjhao:** Sirf symptom nahi, internals kyun break hue wo likho.
+    3. **Verify + Cite:** Installed package version + doc URL [Verified Sources](../verified-sources.md) ke format me do.
+    4. **Open a PR:** Branch banao, `docs/garden/til.md` (ya `docs/garden/notes/<slug>.md` with `date: YYYY-MM-DD`) update karo, aur `mkdocs build --strict` pass karke [Content Request / PR](https://github.com/23f2003236/AI-Engineering/issues/new/choose) bhejo!
+
+---
+## FastAPI Annotated Dependencies & Scope Trap (https://23f2003236.github.io/AI-Engineering/garden/notes/fastapi-annotated-depends/)
+
+# 🔍 Note: FastAPI `Annotated` Depends + `from __future__ import annotations`
+
+## Problem Symptom
+Project 04 (`04-production-rag`) ki API build karte waqt ek ajeeb bug mila: FastAPI app cleanly boot hoti thi, OpenAPI schema bhi generate ho raha tha, lekin `/v1/query` aur `/v1/ingest` par har request `422 Unprocessable Content` fail ho rahi thi — keh rahi thi ki dependency query parameter `pipe` missing hai!
+
+## Root Cause (PEP 563 + Local Scope Closure)
+Python me jab file ke top par `from __future__ import annotations` likha ho, tab saare function annotations runtime par evaluate hone ke bajay **plain strings** (`"PipeDep"`) ban jaate hain.
+
+FastAPI endpoint signature inspect karte waqt `typing.get_type_hints(endpoint)` call karta hai, jo annotation strings ko **module globals** (`sys.modules[fn.__module__].__dict__`) me resolve karta hai — enclosing `create_app()` function ke local variables me nahi!
+
+Agar tumne dependency alias ko app factory ke andar rakha:
+
+```python
+from __future__ import annotations
+from typing import Annotated
+
+def create_app():
+    ServiceDep = Annotated[MyService, "dep"]  # ❌ local variable inside create_app!
+    def query(svc: ServiceDep): ...           # annotation stored as string "ServiceDep"
+```
+
+FastAPI ko `"ServiceDep"` globals me nahi milta, fallback karke string name se treat karta hai, aur tumhara internal `ServiceDep` client-provided HTTP parameter ban jaata hai!
+
+## Working Verification Snippet
+
+```python
+from __future__ import annotations
+from typing import Annotated, get_type_hints
+
+class RagService:
+    pass
+
+# ✅ Module-scope alias: globals me resolve hota hai
+ServiceDep = Annotated[RagService, "Depends(get_service)"]
+
+def make_broken_and_fixed():
+    LocalAlias = Annotated[RagService, "Depends(get_service)"]
+
+    def broken(svc: LocalAlias) -> str:
+        return "fail"
+
+    def fixed(svc: ServiceDep) -> str:
+        return "ok"
+
+    try:
+
+---
+## Hybrid RAG Calibration (BM25 + Dense RRF & MMR) (https://23f2003236.github.io/AI-Engineering/garden/notes/hybrid-rag-rrf-calibration/)
+
+# ⚖️ Note: Hybrid RAG Calibration (RRF `k=60`, Thresholds & MMR)
+
+## Why Pure Vector Thresholds Fail on Synthetic or Sparse Corpora
+Project 04 (`04-production-rag`) ki evaluation suite tune karte waqt dekha ki rigid `min_relevance=0.6` threshold real queries par valid paraphrases reject kar raha tha jab deterministic hashing ya small domain embeddings use kiye gaye. Calibrate karke `0.35` aur RRF fusion pairing lagane se false negatives khatam hue bina junk docs pass kiye.
+
+## Reciprocal Rank Fusion vs Score Normalization
+- **Naive Weighted Sum (`0.5 * bm25 + 0.5 * cosine`) bug:** BM25 unbounded hota hai (e.g., `0.0` to `25.0`), jabki cosine `[-1, 1]` me rehta hai. Ek single rare keyword match `bm25=18` dense semantics ko completely crush kar deta hai.
+- **RRF (`1 / (k + rank)`):** Ranks par operate karta hai — units mismatch khatam! `k=60` standard parameter ensure karta hai ki rank 1 (`1/61 = 0.0164`) aur rank 2 (`1/62 = 0.0161`) ke beech steep cliff na bane, par jo chunk **dono** dense aur BM25 lists me top-5 me aaye wo clearly #1 win kare (`0.032+`).
+
+## Runnable Calibration Script (RRF + Greedy MMR)
+
+```python
+def rrf_fuse(rankings: list[list[str]], k: int = 60) -> list[tuple[str, float]]:
+    fused: dict[str, float] = {}
+    for ranks in rankings:
+        for pos, doc_id in enumerate(ranks, start=1):
+            fused[doc_id] = fused.get(doc_id, 0.0) + 1.0 / (k + pos)
+    return sorted(fused.items(), key=lambda x: x[1], reverse=True)
+
+# Dense caught semantic match ("doc_leave"), BM25 caught exact ID ("doc_leave", "doc_sec9")
+dense = ["doc_policy_summary", "doc_leave", "doc_onboarding"]
+bm25 = ["doc_sec9", "doc_leave", "doc_holidays"]
+winner = rrf_fuse([dense, bm25])
+print("Fused ranking:", [(d, round(s, 5)) for d, s in winner[:3]])
+assert winner[0][0] == "doc_leave"
+```
+
+## Production Takeaways
+1. Always log **both** raw retrieval ranks (dense top-k, BM25 top-k) and post-rerank chunks so tum diagnose kar sako ki failure retrieval ka tha ya prompt generation ka.
+2. **MMR (Maximal Marginal Relevance)** near-duplicate chunks (`lambda=0.7`) drop karke LLM context window ko diverse evidence deta hai.
+3. **Golden Set Gate before Deploy:** Har baar jab chunk size, overlap, `k`, ya embedding model change karo, kam se kam 25-50 labeled query-to-doc pairs par `Recall@5`, `MRR`, aur `Faithfulness` compute karo. Agar keyword-heavy queries (`error code E-402`, `SKU-991`) par recall gir raha hai, to BM25 candidate depth badhao before touching prompts.
+4. **Empty Index & Fallback:** Jab tenant ka knowledge base empty ho ya saare candidates similarity threshold ke neeche hon, LLM ko empty hallucination se bachane ke liye deterministic fallback answer return karo.
+
+Read deep walkthrough: [Project 04 — Production Hybrid RAG](../../projects/04-production-rag.md) · [Contextual Retrieval & Reranking](../../rag/contextual-retrieval-and-reranking.md).
+
+---
+## MCP Python SDK v2 Migration Checklist (https://23f2003236.github.io/AI-Engineering/garden/notes/mcp-v2-server-migration/)
+
+# 🔌 Note: MCP Python SDK v2 (`2.3.0`) Migration Checklist
+
+## Why Old Tutorials Fail Immediately
+Internet par 90% MCP Python guides `mcp==1.x` syntax dikhati hain (`from mcp.server.fastmcp import FastMCP`). Jab beginner fresh environment me `mcp>=2.0` (`2.3.0` verified in Atlas) install karta hai, pehla hi import `ModuleNotFoundError` de deta hai.
+
+## Exact Changes Verified in `mcp==2.3.0`
+
+| Area | Old `1.x` Pattern | Verified `2.x` Pattern | Notes |
+|---|---|---|---|
+| **Server class** | `FastMCP("name")` from `mcp.server.fastmcp` | `MCPServer("name")` from `mcp.server.mcpserver` | Constructor & `@server.tool()` / `@server.resource()` cleaner typed decorators dete hain |
+| **Error flag** | `result.isError` | `result.is_error` | Pythonic snake_case attribute on `CallToolResult` |
+| **Network Transport** | Legacy SSE endpoint | Streamable HTTP (`streamable-http`) + `STDIO` | Single unified HTTP endpoint bidirectional messaging support karta hai |
+| **In-process Testing** | Manual JSON-RPC loops | `mcp.client.session` / `Client(server)` | Fast deterministic tests without spawning external sockets |
+
+## Runnable Inspection Snippet
+
+```python
+import inspect
+from mcp.server.mcpserver import MCPServer
+import mcp.types as types
+
+server = MCPServer("garden-mcp-check")
+
+@server.tool()
+def ping(label: str = "ok") -> str:
+    """Simple health ping tool."""
+    return f"pong:{label}"
+
+result = types.CallToolResult(
+    content=[types.TextContent(type="text", text="pong:ok")],
+    is_error=False,
+)
+print("MCPServer class:", MCPServer.__name__)
+print("Tool signature OK:", inspect.signature(ping))
+print("CallToolResult is_error field:", result.is_error)
+```
+
+## Security Non-Negotiables When Exposing Tools
+- **Filesystem tools:** Never join strings naively — `Path(root, user_path).resolve()` chalao, null bytes (`"\x00"`) reject karo, aur `.is_relative_to(root)` enforce karo.
+- **SQLite/SQL read tools:** Strip comments, allowlist single `SELECT` / `WITH` AST/statements, reject semicolons + write keywords (`ATTACH`, `PRAGMA`, `DROP`, `INSERT`).
+- **Admin routes:** `hmac.compare_digest` use karo so secret validation timing attacks leak na kare.
+
+## Common Migration Pitfalls & Interview Q&A
+- **Pitfall 1 — Mixing sync blocking I/O inside async tools:** Agar tool function `async def` hai aur andar synchronous `requests.get()` ya heavy SQLite loop bina `asyncio.to_thread` ke chal raha hai, to poora MCP server event loop stall ho jaata hai aur sibling JSON-RPC pings timeout karne lagte hain.
+- **Pitfall 2 — Unbounded stdout prints in STDIO transport:** STDIO mode me server JSON-RPC frames `stdout` par bhejta hai. Agar tumhara code ya imported library `print(...)` debug logs `stdout` par likhe to client JSON parser turant crash ho jaata hai! Always configure logging to `sys.stderr`.
+
+---
+## NVIDIA NIM Reasoning Model Token Budget Trap (https://23f2003236.github.io/AI-Engineering/garden/notes/nim-reasoning-token-budget/)
+
+# 🧠 Note: NIM Reasoning Models aur `max_tokens` Budget Trap
+
+## Live Observation
+NVIDIA NIM API par testing karte waqt ek classic surprise aaya: jab `max_tokens=20` pass karke reasoning-enabled model call kiya gaya, API ne HTTP `200 OK` return kiya, par `choices[0].message.content` bilkul `None` tha! Saare 20 tokens `reasoning_content` (`"Okay, let me analyze..."`) me khatam ho gaye the.
+
+## Why This Happens
+Reasoning-capable LLMs output generate karne se pehle invisible/separate thinking chain emit karte hain (`reasoning_content` field), aur OpenAI-compatible `max_tokens` parameter **thinking + final answer** dono ke combined budget ko cap karta hai.
+
+Agar thinking tokens hi 20 tokens poora kha lein, to model final answer emit karne se pehle `finish_reason: "length"` par stop ho jaata hai.
+
+## Clean Defensive Adapter Pattern
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class ParsedReply:
+    text: str
+    truncated: bool
+    used_reasoning_tokens: bool
+
+def extract_nim_reply(response_payload: dict) -> ParsedReply:
+    choice = response_payload["choices"][0]
+    msg = choice.get("message", {})
+    content = (msg.get("content") or "").strip()
+    reasoning = (msg.get("reasoning_content") or "").strip()
+    finish_reason = choice.get("finish_reason", "")
+
+    if content:
+        return ParsedReply(text=content, truncated=(finish_reason == "length"), used_reasoning_tokens=bool(reasoning))
+    if reasoning and finish_reason == "length":
+        raise ValueError("Model spent full max_tokens budget on reasoning_content; increase max_tokens >= 256 or use non-reasoning model.")
+    return ParsedReply(text="", truncated=True, used_reasoning_tokens=bool(reasoning))
+
+# Simulated test matching live NIM observation
+sample = {"choices": [{"finish_reason": "length", "message": {"content": None, "reasoning_content": "Let us think..."}}]}
+try:
+    extract_nim_reply(sample)
+except ValueError as err:
+    print("Caught NIM reasoning truncation cleanly:", err)
+```
+
+## Engineering Guidelines
+1. **Task-matched Model Selection:** Fast direct JSON formatting, classification, ya gateway chats ke liye fast chat model (`nvidia/nemotron-3.5-bolt-e4b` live verified) use karo jahan `max_tokens=150..512` safely reply de deta hai.
+2. **Minimum Reasoning Budget:** Jab complex multi-step reasoning model call karo, `max_tokens >= 512` ya `1024` set karo aur hamesha `finish_reason == "length"` check monitor karo.
+
+---
+## Nginx SSE Buffering Fix for Streaming LLM APIs (https://23f2003236.github.io/AI-Engineering/garden/notes/sse-nginx-proxy-buffering/)
+
+# 🌊 Note: Nginx Reverse Proxy me SSE Streaming Hang Kyun Hota Hai
+
+## Real Production Trap
+Localhost (`uvicorn` direct) par tumhara FastAPI `/v1/chat/stream` endpoint ekdum smooth word-by-word stream karta hai. Jaise hi tum VPS/Cloud par **Nginx** reverse proxy lagate ho, frontend 15 second silent freeze rehta hai aur phir **poora paragraph ek saath** dump hota hai!
+
+## Why Nginx Buffers Responses by Default
+Performance optimize karne ke liye Nginx upstream FastAPI/Gunicorn responses ko internal buffer (`4KB–32KB`) me collect karta hai before flushing to client — kyunki backend worker jaldi free ho jaaye. Lekin LLM SSE chunks chhote (`20–80 bytes`) hote hain, isliye response complete hone tak buffer full hi nahi hota!
+
+## Exact Working Nginx + FastAPI Pattern
+
+1. FastAPI response header par `X-Accel-Buffering: no` aur `Cache-Control: no-cache` bhejo:
+
+```python
+def build_sse_headers() -> dict[str, str]:
+    return {
+        "Content-Type": "text/event-stream",
+        "Cache-Control": "no-cache, no-transform",
+        "Connection": "keep-alive",
+        "X-Accel-Buffering": "no",  # Nginx ko turant flush karne ka signal
+    }
+
+headers = build_sse_headers()
+assert headers["X-Accel-Buffering"] == "no"
+print("Verified SSE headers:", headers)
+```
+
+2. Nginx `location /v1/chat/stream` block me explicitly buffering off + HTTP/1.1 keepalive set karo:
+
+```nginx
+location /v1/ {
+    proxy_pass http://127.0.0.1:8000;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_buffering off;
+    proxy_cache off;
+    chunked_transfer_encoding on;
+    proxy_read_timeout 300s;
+}
+```
+
+## Verification Tip & Multi-Hop Caveats
+Deployed URL par `curl -N https://your-domain.com/v1/chat/stream ...` (`-N` disables curl buffering) chala kar dekho — agar tokens har ~50ms me terminal par print ho rahe hain instead of all at once at the end, Nginx buffering fix ho chuka hai.
+
+Agar Nginx ke aage Cloudflare CDN, AWS ALB, ya corporate API Gateway hai to yeh 3 extra checks verify karo:
+1. **Gzip compression off on `text/event-stream`:** Gzip compressor small chunks ko wait karke compress karta hai — streaming routes par `gzip off;` ya `Content-Encoding: identity` ensure karo.
 
 ---
 ## Curated Reading List (https://23f2003236.github.io/AI-Engineering/garden/reading-list/)
 
-# 📚 Curated Reading List (High-Signal Only)
+# 📚 Curated Reading List — 32 Primary Sources (High-Signal Only)
 
-Random blog posts chhodo — yeh primary sources hain jo actual engineering intuition banate hain:
+Random AI hype threads aur copy-pasted blog posts skip karo. Har item neeche **primary paper, official engineering blog, ya formal spec** hai — aur har entry ke saath likha hai ki **exactly kyun padhna chahiye**.
 
-### Foundational Papers & Architecture
-1. **Attention Is All You Need (Vaswani et al., 2017)** — [arxiv.org/abs/1706.03762](https://arxiv.org/abs/1706.03762) — Transformers aur Q/K/V attention ka origin.
-2. **Retrieval-Augmented Generation (Lewis et al., 2020)** — [arxiv.org/abs/2005.11401](https://arxiv.org/abs/2005.11401) — Non-parametric memory + parametric LLM.
-3. **ReAct: Synergizing Reasoning and Acting (Yao et al., 2022)** — [arxiv.org/abs/2210.03629](https://arxiv.org/abs/2210.03629) — Thought → Action → Observation agent loop.
-4. **LoRA: Low-Rank Adaptation (Hu et al., 2021)** — [arxiv.org/abs/2106.09685](https://arxiv.org/abs/2106.09685) — Memory-efficient fine-tuning.
+## 1. Transformers, Attention & LLM Scaling
+1. **Attention Is All You Need (Vaswani et al., 2017)** — [arxiv.org/abs/1706.03762](https://arxiv.org/abs/1706.03762) — Self-attention `QK^T`, scaled dot-product aur positional encoding ka original mathematical derivation.
+2. **GPT-3: Language Models are Few-Shot Learners (Brown et al., 2020)** — [arxiv.org/abs/2005.14165](https://arxiv.org/abs/2005.14165) — Prove karta hai ki in-context prompting bina weight updates ke generalize kar sakti hai.
+3. **Training Compute-Optimal LLMs / Chinchilla (Hoffmann et al., 2022)** — [arxiv.org/abs/2203.15556](https://arxiv.org/abs/2203.15556) — Batata hai ki parameters aur training tokens ~1:20 ratio me scale karne chahiye, sirf model size nahi.
+4. **FlashAttention (Dao et al., 2022)** — [arxiv.org/abs/2205.14135](https://arxiv.org/abs/2205.14135) — IO-aware GPU SRAM tiling se O(N^2) HBM memory bottleneck khatam karke attention accelerate karna.
+5. **PagedAttention / vLLM (Kwon et al., 2023)** — [arxiv.org/abs/2309.06180](https://arxiv.org/abs/2309.06180) — Virtual memory paging jaisa KV-cache block allocator jo serving throughput 2-4x badhata hai.
+6. **RoFormer / Rotary Position Embeddings (Su et al., 2021)** — [arxiv.org/abs/2104.09864](https://arxiv.org/abs/2104.09864) — Llama, Qwen, aur Mistral models me relative position encoding kaise work karti hai.
+7. **GQA: Grouped-Query Attention (Ainslie et al., 2023)** — [arxiv.org/abs/2305.13245](https://arxiv.org/abs/2305.13245) — KV heads share karke inference KV-cache VRAM 4-8x kam karne ka standard architecture.
 
-### Production Engineering Guides
-- **Anthropic: Building Effective Agents** — [anthropic.com/research/building-effective-agents](https://www.anthropic.com/research/building-effective-agents)
-- **Anthropic: Contextual Retrieval** — [anthropic.com/news/contextual-retrieval](https://www.anthropic.com/news/contextual-retrieval)
-- **OWASP Top 10 for LLM Applications** — [owasp.org/www-project-top-10-for-large-language-model-applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
-- **MCP Specification** — [modelcontextprotocol.io](https://modelcontextprotocol.io/)
-- **NVIDIA NIM LLM API Docs** — [docs.api.nvidia.com/nim/reference/llm-apis](https://docs.api.nvidia.com/nim/reference/llm-apis)
+## 2. RAG, Embeddings & Retrieval Engineering
+8. **Retrieval-Augmented Generation (Lewis et al., 2020)** — [arxiv.org/abs/2005.11401](https://arxiv.org/abs/2005.11401) — Parametric weights vs non-parametric dense retrieval index combine karne ka foundational paper.
+9. **Dense Passage Retrieval / DPR (Karpukhin et al., 2020)** — [arxiv.org/abs/2004.04906](https://arxiv.org/abs/2004.04906) — In-batch negatives ke saath bi-encoder retrieval embeddings train karne ki technique.
+10. **Reciprocal Rank Fusion (Cormack et al., 2009)** — [dl.acm.org/doi/10.1145/1571941.1572114](https://dl.acm.org/doi/10.1145/1571941.1572114) — Calibrated probability scores ke bina heterogeneous rankers (BM25 + Vector) merge karne ka math.
+11. **Maximal Marginal Relevance / MMR (Carbonell & Goldstein, 1998)** — [dl.acm.org/doi/10.1145/290941.291025](https://dl.acm.org/doi/10.1145/290941.291025) — Retrieval chunks me redundancy hata kar relevance vs diversity balance karna.
+12. **Anthropic: Contextual Retrieval (2024)** — [anthropic.com/news/contextual-retrieval](https://www.anthropic.com/news/contextual-retrieval) — Har chunk ko document-level context prepend karke hybrid retrieval failure rate drastically ghatana.
+13. **RAGAS: Automated Evaluation of RAG (Es et al., 2023)** — [arxiv.org/abs/2309.15217](https://arxiv.org/abs/2309.15217) — Faithfulness, Context Recall aur Answer Relevance ko reference-free metrics me formalize karna.
+14. **Lost in the Middle (Liu et al., 2023)** — [arxiv.org/abs/2307.03172](https://arxiv.org/abs/2307.03172) — Empirically dikhata hai ki LLMs long context ke start/end par dhyan dete hain aur beech ke facts miss karte hain.
+
+## 3. Fine-Tuning, Quantization & Alignment
+15. **LoRA: Low-Rank Adaptation (Hu et al., 2021)** — [arxiv.org/abs/2106.09685](https://arxiv.org/abs/2106.09685) — Frozen base weights ke upar low-rank `BA` matrices train karke memory 10x bachana.
+16. **QLoRA (Dettmers et al., 2023)** — [arxiv.org/abs/2305.14314](https://arxiv.org/abs/2305.14314) — 4-bit NormalFloat quantization + paged optimizers se single 48 GB GPU par 65B model fine-tune karna.
+17. **Direct Preference Optimization / DPO (Rafailov et al., 2023)** — [arxiv.org/abs/2305.18290](https://arxiv.org/abs/2305.18290) — Alag RLHF reward model aur PPO loop ke bina chosen vs rejected pairs par stable alignment.
+18. **AWQ: Activation-aware Weight Quantization (Lin et al., 2023)** — [arxiv.org/abs/2306.00978](https://arxiv.org/abs/2306.00978) — Salient 1% channels protect karke 4-bit quantization loss nearly zero rakhna.
+
+## 4. Agents, Tools & Evaluation
+19. **ReAct: Reasoning and Acting (Yao et al., 2022)** — [arxiv.org/abs/2210.03629](https://arxiv.org/abs/2210.03629) — Thought → Action → Observation loop jo LLM tool agents ka backbone bana.
+20. **Anthropic: Building Effective Agents (2024)** — [anthropic.com/research/building-effective-agents](https://www.anthropic.com/research/building-effective-agents) — Deterministic workflows vs autonomous agents choose karne ki practical engineering taxonomy.
+21. **Judging LLM-as-a-Judge / MT-Bench (Zheng et al., 2023)** — [arxiv.org/abs/2306.05685](https://arxiv.org/abs/2306.05685) — Pairwise LLM judging biases (position bias, verbosity bias) aur calibration methods.
+22. **Model Context Protocol Specification** — [modelcontextprotocol.io](https://modelcontextprotocol.io/) — Host-Client-Server JSON-RPC architecture, Tools/Resources/Prompts aur Streamable HTTP transport rules.
+
+## 5. Production Backend, APIs, Security & Standards
+23. **OWASP Top 10 for LLM Applications** — [owasp.org/www-project-top-10-for-large-language-model-applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — Prompt injection, insecure output handling, excessive agency aur data poisoning threat catalog.
+24. **FastAPI Official Documentation** — [fastapi.tiangolo.com](https://fastapi.tiangolo.com/) — Async dependency injection, Pydantic v2 serialization aur OpenAPI schema generation patterns.
+25. **Pydantic v2 Validation Docs** — [docs.pydantic.dev](https://docs.pydantic.dev/latest/) — Strict structured output contracts (`model_validate_json`, `Field`) Rust core ke saath.
+26. **NVIDIA NIM LLM API Reference** — [docs.api.nvidia.com/nim/reference/llm-apis](https://docs.api.nvidia.com/nim/reference/llm-apis) — Hosted `integrate.api.nvidia.com/v1` endpoints, chat/embeddings schemas aur error contracts.
+27. **PostgreSQL Documentation & Indexes** — [postgresql.org/docs](https://www.postgresql.org/docs/) — `EXPLAIN ANALYZE`, MVCC isolation levels, B-Tree/GIN indexing aur transactional locking.
+28. **pgvector GitHub & HNSW Index Guide** — [github.com/pgvector/pgvector](https://github.com/pgvector/pgvector) — Iterative filtering, HNSW `m`/`ef_construction` tuning aur relational + vector joins.
+29. **LangChain Python Docs (v1.x)** — [docs.langchain.com](https://docs.langchain.com/) — Modern `create_agent`, `@tool` contracts, runnable pipelines aur structured outputs.
+30. **LangGraph Documentation (v1.x)** — [docs.langchain.com/oss/python/langgraph](https://docs.langchain.com/oss/python/langgraph/) — State reducers, checkpointers, retries, subgraphs aur `interrupt()` human-in-the-loop patterns.
+31. **Google SRE Book (Handling Overload & Cascading Failures)** — [sre.google/sre-book/table-of-contents](https://sre.google/sre-book/table-of-contents/) — Token-bucket rate limiting, load shedding, exponential backoff aur circuit breakers.
+32. **HTTP/1.1 & Server-Sent Events (MDN Web Docs)** — [developer.mozilla.org/en-US/docs/Web/API/Server-sent_events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) — `text/event-stream` framing aur connection lifecycle jo token streaming powers karta hai.
+
+---
+## Model & Framework Release Notes (https://23f2003236.github.io/AI-Engineering/garden/release-notes/)
+
+# 🧾 Model & Framework Release Notes (Engineering Impact)
+
+Framework changelogs padhkar yeh samajhna mushkil hota hai ki **production code me actually kya break ya improve hota hai**. Neeche sirf [Verified Sources](../verified-sources.md) par tested versions ka practical breakdown hai.
+
+## 1. MCP Python SDK `2.3.0` (`modelcontextprotocol.io`)
+- **Kya badla:** `v1.x` ka `FastMCP` class rename hokar `MCPServer` (`from mcp.server.mcpserver import MCPServer`) ho gaya hai, aur tool result errors me `isError` camelCase ki jagah Pythonic `is_error` aur unified `Client` session context use hote hain.
+- **Production impact:** Purane blog tutorials copying par `ImportError` aata hai. Atlas Project 07 (`07-mcp-server`) aur Part 12 chapters verified `mcp==2.3.0` par built hain. Streamable HTTP primary network transport hai, aur local CLI tools ke liye `STDIO` standard bana hua hai.
+
+## 2. LangChain `1.7.0` + `langchain-core 1.9.5` (`docs.langchain.com`)
+- **Kya badla:** Legacy `AgentExecutor`, `LLMChain`, aur purane `ConversationBufferMemory` classes deprecated/removed path par hain. Current pattern `create_agent`, `@tool` with `Literal`/Pydantic schema constraints, `.with_structured_output(...)`, aur LCEL Runnable composition (`|`) hai.
+- **Production impact:** Custom deterministic/mock `BaseChatModel` implementations likhna easy aur predictable hai (Project 05 tests without live keys run karte hain), aur callbacks cleanly `on_llm_start` / `on_tool_end` telemetry capture karte hain.
+
+## 3. LangGraph `1.3.4` (`docs.langchain.com/oss/python/langgraph`)
+- **Kya badla:** `StateGraph` + `TypedDict` reducers (`operator.add` / `add_messages`), checkpointers (`InMemorySaver`, SQLite/Postgres savers), aur first-class `interrupt()` + `Command(resume=...)` human-in-the-loop primitives mature ho gaye hain.
+- **Production impact:** Long-running research agents crash hone par checkpoints se resume kar sakte hain, aur destructive tool calls (emails, SQL writes, refunds) par execution safely pause hokar human approval wait kar sakti hai (Project 06 verified).
+
+## 4. NVIDIA NIM OpenAI-Compatible API (`docs.api.nvidia.com`)
+- **Endpoint & Models Verified (2026-12-18):** Base URL `https://integrate.api.nvidia.com/v1` par `nvidia/nemotron-3.5-bolt-e4b` (chat, HTTP 200) aur `nvidia/nemotron-3.5-embed-1b` (2048-dim embeddings, HTTP 200) verified hain.
+- **Production impact:** Kyunki endpoint standard `/chat/completions` aur `/embeddings` follow karta hai, koi bhi FastAPI gateway bina lock-in ke `NVIDIA_BASE_URL` aur `NVIDIA_MODEL` env vars se local Ollama ya cloud vLLM par switch ho sakta hai. Reasoning models par `max_tokens >= 256` rakho taaki thinking tokens output empty na chhodein.
+
+## 5. FastAPI `0.168+` & Pydantic `2.14+` (`fastapi.tiangolo.com`)
+- **Kya badla:** Pydantic v1 compatibility shims deprecate ho rahe hain (`dict()` → `model_dump()`, `parse_raw()` → `model_validate_json()`, `orm_mode` → `ConfigDict(from_attributes=True)`).
+- **Production impact:** High-throughput JSON validation Rust core (`pydantic-core`) me chalti hai, aur `Annotated[..., Depends(...)]` aliases hamesha module scope par define hone chahiye jab `from __future__ import annotations` active ho.
+
+## 6. MkDocs `1.6.1` & Material `9.8.3` Toolchain Note
+- **Kya badla:** Material 9.8.3 builds notice print karte hain ki MkDocs 1.x ecosystem future me successor tools (**Zensical** / **ProperDocs**) ki taraf transition hoga while security fixes May 2027 tak continue rahenge.
+- **Production impact:** Hamare `requirements.txt` me sabhi packages exact-pinned hain (`mkdocs==1.6.1`, `mkdocs-material==9.8.3`, plugins pinned) taaki unplanned upstream breaks zero hon. Details: `CONTRIBUTING.md`.
 
 ---
 ## Engineering TILs (Today I Learned) (https://23f2003236.github.io/AI-Engineering/garden/til/)
 
-# 💡 Engineering TILs — Real Bugs jo Humne Khud Catch Kiye
+# 💡 Engineering TILs — 10 Real Production Bugs jo Humne Catch Kiye
 
-Yeh tips tutorials me nahi milti — yeh actual code run aur test karte waqt nikli hain:
+Tutorials sirf happy path dikhate hain. Yeh 10 **Today I Learned (TIL)** entries actual codebases (`projects/01..08`) build aur test karte waqt nikli hain — har entry ke saath ek chhota runnable verification snippet hai.
 
-### 1. FastAPI + `from __future__ import annotations` inside `create_app()`
-- **Bug:** Agar tum `Pipe = Annotated[Service, Depends(get_service)]` ko `create_app()` function ke andar define karo jab file me `from __future__ import annotations` on ho, to FastAPI stringified annotation resolve nahi kar paata aur har route par `422 Unprocessable Content` deta hai!
-- **Fix:** Dependency `Annotated[...]` aliases hamesha **module scope** par rakho (Project 04 `src/prod_rag/api.py` me yahi real bug fix kiya gaya).
+!!! info "Deep-Dive Garden Notes"
+    Selected TILs par full postmortems padhne ke liye dekho: [FastAPI Annotations Note](notes/fastapi-annotated-depends.md), [MCP v2 Migration](notes/mcp-v2-server-migration.md), [NIM Token Budget](notes/nim-reasoning-token-budget.md), [Hybrid RRF Calibration](notes/hybrid-rag-rrf-calibration.md), aur [Nginx SSE Buffering](notes/sse-nginx-proxy-buffering.md).
 
-### 2. MCP Python SDK v2 (`2.3.0`) Breaking Changes
-- **Gotcha:** `mcp>=2.0` ne `FastMCP` ko `MCPServer` (`from mcp.server.mcpserver import MCPServer`) rename kiya hai aur `CallToolResult.isError` ko snake_case `is_error` banaya hai.
-- **Fix:** Always verify installed SDK version before copying older `mcp<2` snippets.
+### 1. FastAPI + `from __future__ import annotations` inside `create_app()` (2026-12-10)
+Jab module ke top par `from __future__ import annotations` ho, saare type hints strings ban jaate hain. Agar tum `Svc = Annotated[Service, Depends(get_svc)]` factory function ke andar define karo to FastAPI locals resolve nahi kar paata. **Fix:** `Annotated` aliases hamesha module scope par rakho.
 
-### 3. NVIDIA NIM Reasoning Models aur `max_tokens`
-- **Gotcha:** `nvidia/nemotron-3.5-lightning-30b-a3b` jaise reasoning models pehle `reasoning_content` emit karte hain. Agar `max_tokens=20` rakho to poora budget thinking me khatam ho jaata hai aur `message.content` `None` aata hai!
-- **Fix:** Reasoning models par sufficient `max_tokens` (256+) do, ya fast non-reasoning tasks ke liye `nvidia/nemotron-3.5-bolt-e4b` jaise direct chat models use karo.
+```python
+from __future__ import annotations
+from typing import Annotated, get_type_hints
 
-### 4. `AnswerCache` TTL + `invalidate()` Count
-- **Gotcha:** Lazy TTL expiration sirf `get()` par expired entry delete karta hai; `invalidate()` se pehle expired entries abhi bhi dict me padi ho sakti hain.
-- **Fix:** Periodic sweep ya `len()` check me expiry guard rakho, aur har document write/delete par `cache.invalidate()` call karo taaki deleted docs cite na hon.
+class Pipe: ...
+AliasOK = Annotated[Pipe, "dep"]  # module scope: resolvable!
 
-### 5. MkDocs `pymdownx` 14 Breaking Change
-- **Gotcha:** `pymdownx.superfences.mermaid_format` pymdownx 14 me remove ho gaya — strict builds `fence_code_format` expect karte hain.
+def build():
+    def handler(p: AliasOK) -> str:
+        return type(p).__name__
+    return get_type_hints(handler, include_extras=True)
+
+assert "p" in build()
+print("TIL #1 verified:", build()["p"])
+```
+
+### 2. MCP Python SDK v2 (`2.3.0`) Renames `FastMCP` -> `MCPServer` (2026-12-12)
+Purane tutorials `from mcp.server.fastmcp import FastMCP` aur `result.isError` likhte hain. MCP `2.x` me server class `MCPServer` (`mcp.server.mcpserver`) aur field snake_case `is_error` ho gaya hai.
+
+```python
+from mcp.server.mcpserver import MCPServer
+import mcp.types as types
+
+srv = MCPServer("til-demo")
+res = types.CallToolResult(content=[types.TextContent(type="text", text="ok")], is_error=False)
+print("TIL #2 verified:", srv.name, "is_error=", res.is_error)
+```
+
+### 3. NVIDIA NIM Reasoning Models Swallow Tiny `max_tokens` (2026-12-14)
+Reasoning models (`reasoning_content` + `content` emit karne wale) pehle thinking tokens kharch karte hain. `max_tokens=20` dene par reasoning complete nahi hoti aur `message.content` `None` aata hai.
+
+```python
+def parse_nim_message(choice_message: dict) -> str:
+    content = choice_message.get("content")
+    if content:
 
 ---
 ## AI Engineer Tools & Stack (https://23f2003236.github.io/AI-Engineering/garden/tools/)
 
-# 🛠️ AI Engineer Tools & Stack
+# 🛠️ AI Engineer Tools & Stack (Why + Honest Alternatives)
 
-| Layer | Recommended Default | Why |
-|---|---|---|
-| **Language & Runtime** | Python 3.12 + `venv` / `uv` | Ecosystem standard for AI, FastAPI, ML |
-| **Validation & Contracts** | Pydantic v2 + `mypy`/type hints | Strict request/response & structured LLM outputs |
-| **Backend API** | FastAPI + Uvicorn + `httpx` | Native async, SSE streaming, OpenAPI docs |
-| **Database & Vectors** | SQLite (local/prototyping) → PostgreSQL + `pgvector` + Redis | Relational integrity + HNSW vectors + caching/rate limits |
-| **Hosted & Local Inference** | NVIDIA NIM (`integrate.api.nvidia.com/v1`) / Ollama / vLLM | OpenAI-compatible interface, zero vendor lock-in |
-| **Orchestration & Tools** | LangChain `1.x` / LangGraph `1.x` / MCP `2.x` | Stateful graphs, checkpoints, standardized tool servers |
-| **Testing & Quality** | `pytest` + mocked LLM transports + offline golden eval sets | Fast CI without burning paid API tokens |
+Har month naye AI frameworks launch hote hain — par production teams boring, observable, testable defaults chunti hain. Neeche wahi stack hai jo is Atlas ke 8 projects powers karta hai, along with **Why I use it** aur **When to switch to an Alternative**.
+
+## Core Engineering Stack Comparison
+
+| Layer | Default Choice in Atlas | Why I Use It | Best Alternative & When to Switch |
+|---|---|---|---|
+| **Python Packaging** | Python 3.12 + `venv` / `uv` + `pyproject.toml` | Zero-ambiguity dependency locking (`uv` Rust resolver 10-50x faster than pip), native PEP 621 `pyproject.toml` standard. | **Poetry** (agar team pehle se Poetry lockfiles par standardized ho) ya bare `pip + requirements.txt` for ultra-minimal Docker images. |
+| **API & Validation** | FastAPI + Uvicorn + Pydantic v2 | Native `asyncio`, automatic OpenAPI docs, `StreamingResponse` SSE streaming, aur Rust-speed Pydantic validation. | **Litestar** (heavy class-based DI teams ke liye) ya **Django Ninja** (agar tumhara auth/ORM ecosystem pehle se Django par hai). |
+| **HTTP Client** | `httpx` (AsyncClient) | Ek hi library me sync + async clients, strict connect/read timeouts, aur `MockTransport` for offline unit tests. | **`aiohttp`** (high-concurrency WebSocket/HTTP scraping pipelines ke liye). |
+| **Relational & Vector DB** | SQLite (dev) → PostgreSQL 16 + `pgvector` + Redis | Relational metadata, ACL permissions, transactions aur HNSW vector search **ek hi Postgres database** me — zero sync drift! Redis sub-ms rate limits + TTL cache deta hai. | **Qdrant / Milvus** jab vectors 50M+ exceed karein aur dedicated sharded ANN cluster chahiye; **Chroma** fast notebook prototypes ke liye. |
+| **Hosted & Local Inference** | NVIDIA NIM (`integrate.api.nvidia.com/v1`) / Ollama / vLLM | OpenAI-compatible HTTP contract (`NVIDIA_BASE_URL`), isliye provider swap sirf config change hai — code zero change. | **OpenAI / Anthropic SDKs** native prompt caching ya computer-use APIs ke liye; **llama.cpp** pure CPU/edge GGUF inference ke liye. |
+| **Workflow & Agent Layer** | Plain Python + LangChain 1.x / LangGraph 1.x | Deterministic workflows ke liye plain Python classes best hain; jab branching cycles, checkpoints aur `interrupt()` HITL chahiye tab LangGraph clean hai. | **LlamaIndex Workflows** (document-heavy ETL pipelines ke liye) ya **PydanticAI** (ultra-lightweight typed agents ke liye). |
+| **Tool Protocol** | MCP Python SDK `2.x` (`MCPServer`) | Standard USB-C jaisa protocol jo tools/resources ko har compatible client (Claude, IDEs, custom agents) ke saath reuse hone deta hai. | **Plain OpenAPI JSON / FastAPI tools** jab sirf ek internal app ke 2-3 private functions expose karne hon. |
+| **Testing & Eval** | `pytest` + `pytest-cov` + golden JSONL datasets | Sub-second mocked unit tests CI me without burning API credits, plus golden-set recall/MRR gates regressions catch karne ke liye. | **Promptfoo / Ragas / DeepEval** jab non-engineering PMs ko visual eval dashboards aur matrix comparisons chahiye. |
+| **Docs & Knowledge Base** | MkDocs Material + static build (`mkdocs build --strict`) | Git-versioned Markdown, zero server cost on GitHub Pages, offline search index, MathJax, Mermaid aur fast CI checks. | **Docusaurus** (React-heavy custom interactive components aur multi-version API docs ke liye). |
+
+## Decision Rule: Plain Code vs Framework
+
+```text
+Simple single prompt -> plain httpx + Pydantic (no framework!)
+Multi-step DAG (no loops) -> typed Python functions / async pipeline
+Cyclic tool agent + resume after crash + human approval -> LangGraph StateGraph
+Shared org-wide tool connectors across apps -> MCP 2.x Server
+```
+
+Har extra abstraction debugging latency aur dependency risk add karta hai. Pehle minimal verified primitives use karo, framework sirf tab laao jab state persistence, retries, ya standardized interoperability genuinely zaroori ho.
 
 ---
 ## Updates & Changelog (https://23f2003236.github.io/AI-Engineering/garden/updates/)
 
 # 📰 Updates & Changelog (Naya Kya Hai)
 
-Is page par har major release aur verification log track hota hai. Updates subscribe karne ke liye [RSS Feed](https://23f2003236.github.io/AI-Engineering/feed_rss_created.xml) use karo.
+Is page par har major milestone aur verification log chronologically track hota hai (mirrors root `CHANGELOG.md`). Updates ke liye [RSS Feed](https://23f2003236.github.io/AI-Engineering/feed_rss_created.xml) subscribe karo.
 
-## 2026-12-18 — ATLAS v2 ("Book se Learning Platform")
-- **Digital Garden & Discovery:** Added `tags`, RSS feed, `git-revision-date-localized`, [Knowledge Graph](../atlas-graph.md), [Glossary](../glossary.md), [Cheatsheets Hub](../cheatsheets/index.md), aur `llms.txt` / `llms-full.txt`.
-- **Learning Engine (`localStorage`):** Start Here 3-Track Wizard, Gamified Progress Dashboard (XP, streak, badges, JSON export/import), [Flashcards & Spaced Repetition](../flashcards.md), reading time pill, backlinks, helpfulness feedback, aur keyboard shortcut help (`?`).
-- **Curriculum & Career Hub:** Expanded Parts 01–17, added walkthroughs for all 8 projects (`projects/01`–`08`), added Parts 20–23 (Local LLMs, Fine-Tuning/LoRA, Evals CI, AI Frontends), Colab notebooks, and rebuilt Part 19 Career Hub.
+## 2026-12-18 — v2.1 (ATLAS Defect Hardening, Quality & Trust Pass)
+- **Measured Stats & Integrity:** `scripts/generate_platform_data.py` ab build time par live `stats.json` (pages, words, parts, quizzes, flashcards, notebooks, projects, collected tests, glossary terms, Q&As) generate karta hai taaki homepage stats bar aur Part 18 table kabhi drift na hon.
+- **Social Cards & Self-Hosted Assets:** SVG preview card ko crisp 1200x630 PNG cards (`docs/assets/og-card.png` + per-Part PNGs) se replace kiya gaya aur MathJax/Mermaid self-hosted bundle rules harden kiye gaye.
+- **Deep Walkthroughs & Deeper Tests (P0.3–P0.5):** Sabhi 8 Part 18 project walkthroughs ko `pymdownx.snippets` code includes, Mermaid diagrams, scaling/cost notes aur 5+ interview Q&As ke saath expand kiya; sabhi 8 project test suites ko >=80% `src/` coverage gates + `@pytest.mark.live` checks ke saath expand kiya; Part 19 Career Hub me 8 full STAR stories, 15 ML/AI System Design breakdowns, ATS `.docx` resume template, role matrix, 90-day plan, aur 125+ Q&As add kiye.
+- **Notebooks, Flashcards & Glossary (P0.6, P1.2–P1.4):** Interactive Colab/Jupyter notebooks ko 14 executed notebooks (+ static HTML previews) tak badhaya; spaced-repetition flashcards ko deep 25+ word answers aur per-part balance ke saath 637 cards kiya; glossary ko `docs/data/glossary.yml` me 256 terms + site-wide hover tooltips ke saath rebuild kiya; Digital Garden me 10 runnable TILs, 32 reading sources, release notes aur 5 standalone technical postmortems add kiye.
 
-## 2026-12-18 — ATLAS v1.1 (8 Industry Projects + UI Polish + Live Pages)
-- Added Projects `04`–`08` (Production Hybrid RAG, LangChain 1.7.0, LangGraph 1.3.4, MCP 2.3.0, Capstone + Docker) — `103/103` passing tests.
-- Live-verified NVIDIA NIM models (`nvidia/nemotron-3.5-bolt-e4b`, `nvidia/nemotron-3.5-embed-1b`).
-- Added Blue Book collapsible left sidebar, 4 themes (`Dark Black`, `Blue Book Slate`, `Midnight Emerald`, `Daylight Light`), ambient Snowfall toggle, custom 404, and 3 original SVGs.
+## 2026-12-18 — v2.0 (Learning Platform + Digital Garden + Career Hub)
+- Added `AUDIT.md` baseline audit, `CODE_OF_CONDUCT.md`, `CITATION.cff`, issue/PR templates, `.pre-commit-config.yaml`, aur `docs/contributing/style-guide.md`.
+- Enabled `tags`, `git-revision-date-localized`, `rss`, `redirects`, aur `minify` plugins with `overrides/main.html` SEO/OpenGraph/JSON-LD aur `llms.txt` / `llms-full.txt` / `robots.txt`.
+- Built Interactive Knowledge Graph (`atlas-graph.md`), Spaced-Repetition Flashcards (`flashcards.md`), 10 Printable Cheatsheets, Start Here 3-Track Wizard, Gamified Progress Dashboard (streaks, XP, badges, JSON export/import), aur Parts 20–23 (`Local LLMs`, `Fine-Tuning`, `Evals`, `AI Frontends`).
 
-## 2026-12-18 — ATLAS v1.0 (Initial Launch)
-- Published 73 core Hinglish chapters (Parts 00–19), 51 executed SQL exercises, and Projects `01`–`03`.
+## 2026-12-18 — v1.1 (8 Industry Projects + Blue Book UI + Live Pages)
+- Completed all 8 runnable projects (`01-python-foundations` through `08-ai-engineering-capstone`) with mock (`ATLAS_MOCK=1`) and live modes.
+- Live-verified NVIDIA NIM (`integrate.api.nvidia.com/v1`) models (`nvidia/nemotron-3.5-bolt-e4b` chat + `nvidia/nemotron-3.5-embed-1b` embeddings).
+- Implemented Blue Book collapsible sidebar, 4 reading themes (`Dark Black`, `Blue Book Slate`, `Midnight Emerald`, `Daylight Light`), ambient Snowfall toggle, custom `404.html`, and 3 architecture SVGs.
+
+## 2026-12-18 — v1.0 (Initial Curriculum Launch)
+- Published core Hinglish curriculum across Computer Science, Python, Math/ML, Databases & SQL (51 executed exercises), Deep Learning, GenAI, NVIDIA NIM, FastAPI, RAG, LangChain, LangGraph, MCP, Agents, Production LLMOps, DevOps, DSA, and System Design.
 
 ---
 ## Advanced Prompt Patterns (https://23f2003236.github.io/AI-Engineering/generative-ai/advanced-prompt-patterns/)

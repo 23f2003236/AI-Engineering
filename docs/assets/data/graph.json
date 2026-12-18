@@ -1,5 +1,5 @@
 {
-  "generated_pages": 177,
+  "generated_pages": 183,
   "nodes": [
     {
       "url": "agentic-ai/agent-design-patterns/",
@@ -956,8 +956,8 @@
       "path": "garden/history.md",
       "title": "History & Contributors",
       "part": "garden",
-      "words": 145,
-      "reading_min": 1,
+      "words": 450,
+      "reading_min": 2,
       "tags": [
         "garden",
         "contributing"
@@ -970,10 +970,85 @@
       "path": "garden/index.md",
       "title": "Digital Garden",
       "part": "garden",
-      "words": 130,
-      "reading_min": 1,
+      "words": 380,
+      "reading_min": 2,
       "tags": [
         "garden"
+      ],
+      "difficulty": "",
+      "status": ""
+    },
+    {
+      "url": "garden/notes/fastapi-annotated-depends/",
+      "path": "garden/notes/fastapi-annotated-depends.md",
+      "title": "FastAPI Annotated Dependencies & Scope Trap",
+      "part": "garden",
+      "words": 420,
+      "reading_min": 2,
+      "tags": [
+        "garden",
+        "fastapi",
+        "debugging"
+      ],
+      "difficulty": "",
+      "status": ""
+    },
+    {
+      "url": "garden/notes/hybrid-rag-rrf-calibration/",
+      "path": "garden/notes/hybrid-rag-rrf-calibration.md",
+      "title": "Hybrid RAG Calibration (BM25 + Dense RRF & MMR)",
+      "part": "garden",
+      "words": 418,
+      "reading_min": 2,
+      "tags": [
+        "garden",
+        "rag",
+        "engineering"
+      ],
+      "difficulty": "",
+      "status": ""
+    },
+    {
+      "url": "garden/notes/mcp-v2-server-migration/",
+      "path": "garden/notes/mcp-v2-server-migration.md",
+      "title": "MCP Python SDK v2 Migration Checklist",
+      "part": "garden",
+      "words": 406,
+      "reading_min": 2,
+      "tags": [
+        "garden",
+        "mcp",
+        "release-notes"
+      ],
+      "difficulty": "",
+      "status": ""
+    },
+    {
+      "url": "garden/notes/nim-reasoning-token-budget/",
+      "path": "garden/notes/nim-reasoning-token-budget.md",
+      "title": "NVIDIA NIM Reasoning Model Token Budget Trap",
+      "part": "garden",
+      "words": 393,
+      "reading_min": 2,
+      "tags": [
+        "garden",
+        "nvidia-nim",
+        "debugging"
+      ],
+      "difficulty": "",
+      "status": ""
+    },
+    {
+      "url": "garden/notes/sse-nginx-proxy-buffering/",
+      "path": "garden/notes/sse-nginx-proxy-buffering.md",
+      "title": "Nginx SSE Buffering Fix for Streaming LLM APIs",
+      "part": "garden",
+      "words": 380,
+      "reading_min": 2,
+      "tags": [
+        "garden",
+        "devops",
+        "fastapi"
       ],
       "difficulty": "",
       "status": ""
@@ -983,10 +1058,25 @@
       "path": "garden/reading-list.md",
       "title": "Curated Reading List",
       "part": "garden",
-      "words": 133,
-      "reading_min": 1,
+      "words": 808,
+      "reading_min": 4,
       "tags": [
         "garden",
+        "reference"
+      ],
+      "difficulty": "",
+      "status": ""
+    },
+    {
+      "url": "garden/release-notes/",
+      "path": "garden/release-notes.md",
+      "title": "Model & Framework Release Notes",
+      "part": "garden",
+      "words": 458,
+      "reading_min": 3,
+      "tags": [
+        "garden",
+        "release-notes",
         "reference"
       ],
       "difficulty": "",
@@ -997,8 +1087,8 @@
       "path": "garden/til.md",
       "title": "Engineering TILs (Today I Learned)",
       "part": "garden",
-      "words": 281,
-      "reading_min": 2,
+      "words": 878,
+      "reading_min": 5,
       "tags": [
         "garden",
         "debugging"
@@ -1011,8 +1101,8 @@
       "path": "garden/tools.md",
       "title": "AI Engineer Tools & Stack",
       "part": "garden",
-      "words": 158,
-      "reading_min": 1,
+      "words": 604,
+      "reading_min": 3,
       "tags": [
         "garden",
         "tools"
@@ -1025,8 +1115,8 @@
       "path": "garden/updates.md",
       "title": "Updates & Changelog",
       "part": "garden",
-      "words": 211,
-      "reading_min": 1,
+      "words": 434,
+      "reading_min": 2,
       "tags": [
         "garden",
         "changelog"
@@ -3247,6 +3337,10 @@
     },
     {
       "source": "garden/",
+      "target": "garden/release-notes/"
+    },
+    {
+      "source": "garden/",
       "target": "garden/reading-list/"
     },
     {
@@ -3259,23 +3353,95 @@
     },
     {
       "source": "garden/",
-      "target": "atlas-graph/"
+      "target": "garden/notes/fastapi-annotated-depends/"
     },
     {
-      "source": "garden/updates/",
-      "target": "atlas-graph/"
+      "source": "garden/",
+      "target": "garden/notes/mcp-v2-server-migration/"
     },
     {
-      "source": "garden/updates/",
-      "target": "glossary/"
+      "source": "garden/",
+      "target": "garden/notes/nim-reasoning-token-budget/"
     },
     {
-      "source": "garden/updates/",
-      "target": "cheatsheets/"
+      "source": "garden/",
+      "target": "garden/notes/hybrid-rag-rrf-calibration/"
     },
     {
-      "source": "garden/updates/",
-      "target": "flashcards/"
+      "source": "garden/",
+      "target": "garden/notes/sse-nginx-proxy-buffering/"
+    },
+    {
+      "source": "garden/",
+      "target": "verified-sources/"
+    },
+    {
+      "source": "garden/notes/fastapi-annotated-depends/",
+      "target": "fastapi/fastapi-foundations/"
+    },
+    {
+      "source": "garden/notes/fastapi-annotated-depends/",
+      "target": "projects/04-production-rag/"
+    },
+    {
+      "source": "garden/notes/hybrid-rag-rrf-calibration/",
+      "target": "projects/04-production-rag/"
+    },
+    {
+      "source": "garden/notes/hybrid-rag-rrf-calibration/",
+      "target": "rag/contextual-retrieval-and-reranking/"
+    },
+    {
+      "source": "garden/notes/mcp-v2-server-migration/",
+      "target": "projects/07-mcp-server/"
+    },
+    {
+      "source": "garden/notes/mcp-v2-server-migration/",
+      "target": "mcp/mcp-security-and-oauth/"
+    },
+    {
+      "source": "garden/notes/nim-reasoning-token-budget/",
+      "target": "nvidia-nim/nvidia-setup/"
+    },
+    {
+      "source": "garden/notes/nim-reasoning-token-budget/",
+      "target": "deep-learning/inference-optimization/"
+    },
+    {
+      "source": "garden/notes/sse-nginx-proxy-buffering/",
+      "target": "devops/nginx-monitoring-and-secrets/"
+    },
+    {
+      "source": "garden/notes/sse-nginx-proxy-buffering/",
+      "target": "ai-frontends/streaming-chat-ui-js/"
+    },
+    {
+      "source": "garden/release-notes/",
+      "target": "verified-sources/"
+    },
+    {
+      "source": "garden/til/",
+      "target": "garden/notes/fastapi-annotated-depends/"
+    },
+    {
+      "source": "garden/til/",
+      "target": "garden/notes/mcp-v2-server-migration/"
+    },
+    {
+      "source": "garden/til/",
+      "target": "garden/notes/nim-reasoning-token-budget/"
+    },
+    {
+      "source": "garden/til/",
+      "target": "garden/notes/hybrid-rag-rrf-calibration/"
+    },
+    {
+      "source": "garden/til/",
+      "target": "garden/notes/sse-nginx-proxy-buffering/"
+    },
+    {
+      "source": "garden/til/",
+      "target": "garden/"
     },
     {
       "source": "generative-ai/advanced-prompt-patterns/",
@@ -6518,6 +6684,10 @@
         "title": "Engineering TILs (Today I Learned)"
       },
       {
+        "url": "garden/release-notes/",
+        "title": "Model & Framework Release Notes"
+      },
+      {
         "url": "garden/reading-list/",
         "title": "Curated Reading List"
       },
@@ -6530,31 +6700,115 @@
         "title": "History & Contributors"
       },
       {
-        "url": "atlas-graph/",
-        "title": "Interactive Knowledge Graph"
+        "url": "garden/notes/fastapi-annotated-depends/",
+        "title": "FastAPI Annotated Dependencies & Scope Trap"
+      },
+      {
+        "url": "garden/notes/mcp-v2-server-migration/",
+        "title": "MCP Python SDK v2 Migration Checklist"
+      },
+      {
+        "url": "garden/notes/nim-reasoning-token-budget/",
+        "title": "NVIDIA NIM Reasoning Model Token Budget Trap"
+      },
+      {
+        "url": "garden/notes/hybrid-rag-rrf-calibration/",
+        "title": "Hybrid RAG Calibration (BM25 + Dense RRF & MMR)"
+      },
+      {
+        "url": "garden/notes/sse-nginx-proxy-buffering/",
+        "title": "Nginx SSE Buffering Fix for Streaming LLM APIs"
+      },
+      {
+        "url": "verified-sources/",
+        "title": "Verified Sources & Versions"
+      }
+    ],
+    "garden/notes/fastapi-annotated-depends/": [
+      {
+        "url": "fastapi/fastapi-foundations/",
+        "title": "FastAPI Foundations"
+      },
+      {
+        "url": "projects/04-production-rag/",
+        "title": "Project 04 \u2014 Production-Ready Hybrid RAG"
+      }
+    ],
+    "garden/notes/hybrid-rag-rrf-calibration/": [
+      {
+        "url": "projects/04-production-rag/",
+        "title": "Project 04 \u2014 Production-Ready Hybrid RAG"
+      },
+      {
+        "url": "rag/contextual-retrieval-and-reranking/",
+        "title": "Contextual Retrieval & Reranking Deep Dive"
+      }
+    ],
+    "garden/notes/mcp-v2-server-migration/": [
+      {
+        "url": "projects/07-mcp-server/",
+        "title": "Project 07 \u2014 Secure MCP 2.x Server"
+      },
+      {
+        "url": "mcp/mcp-security-and-oauth/",
+        "title": "MCP Security, Permissions & OAuth"
+      }
+    ],
+    "garden/notes/nim-reasoning-token-budget/": [
+      {
+        "url": "nvidia-nim/nvidia-setup/",
+        "title": "NVIDIA Setup & First Call"
+      },
+      {
+        "url": "deep-learning/inference-optimization/",
+        "title": "LLM Inference Optimization"
+      }
+    ],
+    "garden/notes/sse-nginx-proxy-buffering/": [
+      {
+        "url": "devops/nginx-monitoring-and-secrets/",
+        "title": "Nginx Reverse Proxy, SSE Buffering, Monitoring & Secrets"
+      },
+      {
+        "url": "ai-frontends/streaming-chat-ui-js/",
+        "title": "Streaming Chat UI in Vanilla JavaScript (SSE)"
       }
     ],
     "garden/reading-list/": [],
-    "garden/til/": [],
-    "garden/tools/": [],
-    "garden/updates/": [
+    "garden/release-notes/": [
       {
-        "url": "atlas-graph/",
-        "title": "Interactive Knowledge Graph"
-      },
-      {
-        "url": "glossary/",
-        "title": "A-Z Glossary"
-      },
-      {
-        "url": "cheatsheets/",
-        "title": "Cheatsheets Hub"
-      },
-      {
-        "url": "flashcards/",
-        "title": "Flashcards & Interview Trainer"
+        "url": "verified-sources/",
+        "title": "Verified Sources & Versions"
       }
     ],
+    "garden/til/": [
+      {
+        "url": "garden/notes/fastapi-annotated-depends/",
+        "title": "FastAPI Annotated Dependencies & Scope Trap"
+      },
+      {
+        "url": "garden/notes/mcp-v2-server-migration/",
+        "title": "MCP Python SDK v2 Migration Checklist"
+      },
+      {
+        "url": "garden/notes/nim-reasoning-token-budget/",
+        "title": "NVIDIA NIM Reasoning Model Token Budget Trap"
+      },
+      {
+        "url": "garden/notes/hybrid-rag-rrf-calibration/",
+        "title": "Hybrid RAG Calibration (BM25 + Dense RRF & MMR)"
+      },
+      {
+        "url": "garden/notes/sse-nginx-proxy-buffering/",
+        "title": "Nginx SSE Buffering Fix for Streaming LLM APIs"
+      },
+      {
+        "url": "garden/",
+        "title": "Digital Garden"
+      }
+    ],
+    "garden/tools/": [],
+    "garden/updates/": [],
     "generative-ai/advanced-prompt-patterns/": [
       {
         "url": "generative-ai/prompt-engineering/",
@@ -9132,6 +9386,14 @@
         "title": "Agent Framework Comparison (2026 Landscape)"
       },
       {
+        "url": "garden/",
+        "title": "Digital Garden"
+      },
+      {
+        "url": "garden/release-notes/",
+        "title": "Model & Framework Release Notes"
+      },
+      {
         "url": "",
         "title": "AI Engineering Atlas"
       }
@@ -9750,6 +10012,10 @@
       {
         "url": "ai-frontends/",
         "title": "Part 23 \u2014 AI Frontends & Interactive Demos"
+      },
+      {
+        "url": "garden/notes/sse-nginx-proxy-buffering/",
+        "title": "Nginx SSE Buffering Fix for Streaming LLM APIs"
       }
     ],
     "ai-frontends/gradio-streamlit-hf-spaces/": [
@@ -10038,6 +10304,10 @@
       {
         "url": "computer-science/terminal-basics/",
         "title": "Terminal Basics"
+      },
+      {
+        "url": "garden/notes/nim-reasoning-token-budget/",
+        "title": "NVIDIA NIM Reasoning Model Token Budget Trap"
       },
       {
         "url": "generative-ai/llm-api-fundamentals/",
@@ -10350,6 +10620,10 @@
       {
         "url": "fastapi/",
         "title": "Part 08 \u2014 FastAPI & Backend Engineering"
+      },
+      {
+        "url": "garden/notes/fastapi-annotated-depends/",
+        "title": "FastAPI Annotated Dependencies & Scope Trap"
       },
       {
         "url": "glossary/",
@@ -11246,6 +11520,10 @@
         "title": "Scaling, Mixture-of-Experts (MoE) & Reasoning Models"
       },
       {
+        "url": "garden/notes/nim-reasoning-token-budget/",
+        "title": "NVIDIA NIM Reasoning Model Token Budget Trap"
+      },
+      {
         "url": "glossary/",
         "title": "A-Z Glossary"
       },
@@ -11298,6 +11576,10 @@
       {
         "url": "devops/cloud-deployment-hands-on/",
         "title": "Cloud Deployment Hands-On (VMs, Containers & PaaS)"
+      },
+      {
+        "url": "garden/notes/sse-nginx-proxy-buffering/",
+        "title": "Nginx SSE Buffering Fix for Streaming LLM APIs"
       },
       {
         "url": "glossary/",
@@ -11458,6 +11740,14 @@
       {
         "url": "evals/",
         "title": "Part 22 \u2014 LLM Evaluation & Testing"
+      },
+      {
+        "url": "garden/notes/fastapi-annotated-depends/",
+        "title": "FastAPI Annotated Dependencies & Scope Trap"
+      },
+      {
+        "url": "garden/notes/hybrid-rag-rrf-calibration/",
+        "title": "Hybrid RAG Calibration (BM25 + Dense RRF & MMR)"
       },
       {
         "url": "interview-preparation/resume-portfolio-templates/",
@@ -11656,6 +11946,12 @@
         "title": "Digital Garden"
       }
     ],
+    "garden/release-notes/": [
+      {
+        "url": "garden/",
+        "title": "Digital Garden"
+      }
+    ],
     "garden/reading-list/": [
       {
         "url": "garden/",
@@ -11674,56 +11970,126 @@
         "title": "Digital Garden"
       }
     ],
-    "atlas-graph/": [
+    "garden/notes/fastapi-annotated-depends/": [
       {
         "url": "garden/",
         "title": "Digital Garden"
       },
       {
-        "url": "garden/updates/",
-        "title": "Updates & Changelog"
-      },
-      {
-        "url": "",
-        "title": "AI Engineering Atlas"
+        "url": "garden/til/",
+        "title": "Engineering TILs (Today I Learned)"
       }
     ],
-    "glossary/": [
+    "garden/notes/mcp-v2-server-migration/": [
       {
-        "url": "garden/updates/",
-        "title": "Updates & Changelog"
+        "url": "garden/",
+        "title": "Digital Garden"
       },
       {
-        "url": "",
-        "title": "AI Engineering Atlas"
+        "url": "garden/til/",
+        "title": "Engineering TILs (Today I Learned)"
       }
     ],
-    "cheatsheets/": [
+    "garden/notes/nim-reasoning-token-budget/": [
       {
-        "url": "garden/updates/",
-        "title": "Updates & Changelog"
+        "url": "garden/",
+        "title": "Digital Garden"
       },
       {
-        "url": "",
-        "title": "AI Engineering Atlas"
+        "url": "garden/til/",
+        "title": "Engineering TILs (Today I Learned)"
       }
     ],
-    "flashcards/": [
+    "garden/notes/hybrid-rag-rrf-calibration/": [
       {
-        "url": "garden/updates/",
-        "title": "Updates & Changelog"
+        "url": "garden/",
+        "title": "Digital Garden"
+      },
+      {
+        "url": "garden/til/",
+        "title": "Engineering TILs (Today I Learned)"
+      }
+    ],
+    "garden/notes/sse-nginx-proxy-buffering/": [
+      {
+        "url": "garden/",
+        "title": "Digital Garden"
+      },
+      {
+        "url": "garden/til/",
+        "title": "Engineering TILs (Today I Learned)"
+      }
+    ],
+    "rag/contextual-retrieval-and-reranking/": [
+      {
+        "url": "garden/notes/hybrid-rag-rrf-calibration/",
+        "title": "Hybrid RAG Calibration (BM25 + Dense RRF & MMR)"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "projects/07-mcp-server/": [
+      {
+        "url": "garden/notes/mcp-v2-server-migration/",
+        "title": "MCP Python SDK v2 Migration Checklist"
+      },
+      {
+        "url": "interview-preparation/resume-portfolio-templates/",
+        "title": "Resume & Portfolio Templates"
+      },
+      {
+        "url": "mcp/building-mcp-servers/",
+        "title": "Building Production MCP Servers (SDK 2.x)"
+      },
+      {
+        "url": "mcp/mcp-security-and-oauth/",
+        "title": "MCP Security, Permissions & OAuth"
+      },
+      {
+        "url": "mcp/mcp-testing-and-ecosystem/",
+        "title": "MCP Testing, Debugging & Ecosystem"
+      },
+      {
+        "url": "projects/",
+        "title": "Part 18 \u2014 Industry Projects"
+      },
+      {
+        "url": "rag/multimodal-and-sql-rag/",
+        "title": "Multimodal & Text-to-SQL RAG"
+      }
+    ],
+    "mcp/mcp-security-and-oauth/": [
+      {
+        "url": "garden/notes/mcp-v2-server-migration/",
+        "title": "MCP Python SDK v2 Migration Checklist"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
+        "url": "mcp/building-mcp-servers/",
+        "title": "Building Production MCP Servers (SDK 2.x)"
+      },
+      {
+        "url": "mcp/mcp-testing-and-ecosystem/",
+        "title": "MCP Testing, Debugging & Ecosystem"
+      },
+      {
+        "url": "projects/07-mcp-server/",
+        "title": "Project 07 \u2014 Secure MCP 2.x Server"
+      }
+    ],
+    "garden/": [
+      {
+        "url": "garden/til/",
+        "title": "Engineering TILs (Today I Learned)"
       },
       {
         "url": "",
         "title": "AI Engineering Atlas"
-      },
-      {
-        "url": "interview-preparation/question-bank-llm-rag-agents/",
-        "title": "Question Bank \u2014 LLM, RAG & Agents (65 Q&As)"
-      },
-      {
-        "url": "interview-preparation/question-bank-python-sql-ml/",
-        "title": "Question Bank \u2014 Python, SQL, FastAPI & ML (60 Q&As)"
       }
     ],
     "production-ai/cost-latency-optimization/": [
@@ -11818,24 +12184,6 @@
         "title": "A-Z Glossary"
       }
     ],
-    "mcp/mcp-security-and-oauth/": [
-      {
-        "url": "glossary/",
-        "title": "A-Z Glossary"
-      },
-      {
-        "url": "mcp/building-mcp-servers/",
-        "title": "Building Production MCP Servers (SDK 2.x)"
-      },
-      {
-        "url": "mcp/mcp-testing-and-ecosystem/",
-        "title": "MCP Testing, Debugging & Ecosystem"
-      },
-      {
-        "url": "projects/07-mcp-server/",
-        "title": "Project 07 \u2014 Secure MCP 2.x Server"
-      }
-    ],
     "generative-ai/structured-outputs-and-function-calling/": [
       {
         "url": "glossary/",
@@ -11858,12 +12206,6 @@
       {
         "url": "production-ai/cost-latency-optimization/",
         "title": "Cost & Latency Optimization in Production AI"
-      }
-    ],
-    "rag/contextual-retrieval-and-reranking/": [
-      {
-        "url": "glossary/",
-        "title": "A-Z Glossary"
       }
     ],
     "local-llms/ollama-vllm-llamacpp/": [
@@ -12032,7 +12374,33 @@
         "title": "How to Use This Book"
       }
     ],
-    "garden/": [
+    "cheatsheets/": [
+      {
+        "url": "",
+        "title": "AI Engineering Atlas"
+      }
+    ],
+    "flashcards/": [
+      {
+        "url": "",
+        "title": "AI Engineering Atlas"
+      },
+      {
+        "url": "interview-preparation/question-bank-llm-rag-agents/",
+        "title": "Question Bank \u2014 LLM, RAG & Agents (65 Q&As)"
+      },
+      {
+        "url": "interview-preparation/question-bank-python-sql-ml/",
+        "title": "Question Bank \u2014 Python, SQL, FastAPI & ML (60 Q&As)"
+      }
+    ],
+    "atlas-graph/": [
+      {
+        "url": "",
+        "title": "AI Engineering Atlas"
+      }
+    ],
+    "glossary/": [
       {
         "url": "",
         "title": "AI Engineering Atlas"
@@ -12290,32 +12658,6 @@
       {
         "url": "projects/",
         "title": "Part 18 \u2014 Industry Projects"
-      }
-    ],
-    "projects/07-mcp-server/": [
-      {
-        "url": "interview-preparation/resume-portfolio-templates/",
-        "title": "Resume & Portfolio Templates"
-      },
-      {
-        "url": "mcp/building-mcp-servers/",
-        "title": "Building Production MCP Servers (SDK 2.x)"
-      },
-      {
-        "url": "mcp/mcp-security-and-oauth/",
-        "title": "MCP Security, Permissions & OAuth"
-      },
-      {
-        "url": "mcp/mcp-testing-and-ecosystem/",
-        "title": "MCP Testing, Debugging & Ecosystem"
-      },
-      {
-        "url": "projects/",
-        "title": "Part 18 \u2014 Industry Projects"
-      },
-      {
-        "url": "rag/multimodal-and-sql-rag/",
-        "title": "Multimodal & Text-to-SQL RAG"
       }
     ],
     "databases/": [
