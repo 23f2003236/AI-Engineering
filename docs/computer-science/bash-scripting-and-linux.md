@@ -54,7 +54,7 @@ flowchart LR
 *Answer:* `-e` kisi command fail par script rokta hai, `-u` unset variables par fail karta hai, aur `-o pipefail` pipe chain me kisi bhi command ka non-zero exit code propagate karta hai.
 
 **Q2. `SIGTERM` vs `SIGKILL` me kya difference hai?**
-*Answer:* `SIGTERM` (15) app ko cleanup (DB connections/in-flight requests finish) ka mauka deta hai; `SIGKILL` (9) OS turant process terminate karta hai bina cleanup ke.
+*Answer:* `SIGTERM` (15) app ko cleanup (DB connections/in-flight requests finish) ka mauka deta hai; `SIGKILL` (9) OS turant process terminate karta hai bina cleanup ke. Production deploy rollouts hamesha pehle `SIGTERM` plus grace period bhejte hain taaki active SSE streams aur SQLite commits clean finish hon; deadline exceed par hi `SIGKILL` lagta hai.
 
 ## 6. Interactive Quiz
 

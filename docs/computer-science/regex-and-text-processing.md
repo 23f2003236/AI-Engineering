@@ -63,10 +63,10 @@ if __name__ == "__main__":
 ## 5. Interview Q&A
 
 **Q1. Python me `re.match` aur `re.search` me kya difference hai?**
-*Answer:* `re.match` sirf string ke start (index 0) par check karta hai; `re.search` poori string me pehla match dhoondhta hai.
+*Answer:* `re.match` sirf string ke start (index 0) par check karta hai; `re.search` poori string me pehla match dhoondhta hai. Aksar beginners `re.match` ko substring search samajh kar false negatives laate hain; clear intent ke liye anchored `^` ke saath `re.search` zyada readable hota hai.
 
 **Q2. ReDoS (Regular Expression Denial of Service) kya hota hai aur kaise bachte hain?**
-*Answer:* Evil/nested quantifiers `(a+)+` par backtracking exponential time leti hai. Avoid nested quantifiers, cap input length before regex, ya linear-time `re2` use karo.
+*Answer:* Evil/nested quantifiers `(a+)+` par backtracking exponential time leti hai. Avoid nested quantifiers, cap input length before regex, ya linear-time `re2` use karo. Untrusted user prompts par slow catastrophic regex poora FastAPI asyncio event loop freeze kar sakti hai, isliye short timeouts aur linear patterns non-negotiable hain.
 
 ## 6. Interactive Quiz
 

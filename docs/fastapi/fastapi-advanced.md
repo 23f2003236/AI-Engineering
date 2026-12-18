@@ -291,21 +291,21 @@ Postgres config prod me. 4 — `X-Request-Id` response header + log lines me sam
 **Q1. JWT kaise kaam karta hai? Stateless auth ka fayda?**
 *Answer:* Signed token (header.payload.signature) — server signature verify karta hai,
 session store nahi chahiye (horizontal scaling friendly). Tradeoff: revocation hard
-(short TTL + refresh/blacklist pattern).
+(short TTL + refresh/blacklist pattern). Kabhi sensitive secrets unencrypted JWT payload me mat rakho kyunki base64 easily decode ho jaata hai — payload sirf signed hai, encrypted nahi.
 
 **Q2. Password storage ka correct approach?**
 *Answer:* Adaptive hashing: bcrypt/argon2 (salt built-in, slow by design). Kabhi
-plaintext/MD5/SHA-256 alone nahi. Verify constant-time comparison (passlib handles).
+plaintext/MD5/SHA-256 alone nahi. Verify constant-time comparison (passlib handles). Work factor / memory cost hardware ke hisaab se tune karo (`~100–250ms` per hash) taaki brute-force infeasible ho par login endpoint bottleneck na bane.
 
 **Q3. Layered architecture kyun?**
 *Answer:* Separation of concerns — routers thin (HTTP mapping), services (business
 rules), repositories (data). Testability per layer, swap-ability (Postgres→other),
-onboarding clarity.
+onboarding clarity. Trade-off yeh hai ki trivial CRUD endpoints par thoda boilerplate badhta hai, par AI gateways me mock vs live LLM adapters swap karne me yeh priceless hai.
 
 **Q4. Alembic migrations production me kaise safely?**
 *Answer:* Versioned + reviewed migrations, additive-first strategy, backup before
 destructive, `alembic upgrade head` in deploy pipeline, rollback plan (downgrade script
-tested).
+tested). Zero-downtime rule: pehle nullable new column add karo, code deploy karo jo dono schemas handle kare, phir backfill karke purana column later migration me drop karo.
 
 ## 17. Quick Revision
 

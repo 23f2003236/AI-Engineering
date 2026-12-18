@@ -44,7 +44,7 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. Multi-agent debugging me sabse important observability primitive kya hai?**
-*Answer:* Distributed trace tree (`trace_id` + `parent_span_id`) jo har agent handoff, tool call, token cost, aur state snapshot link kare.
+*Answer:* Distributed trace tree (`trace_id` + `parent_span_id`) jo har agent handoff, tool call, token cost, aur state snapshot link kare. Iske saath step latency, token spend, aur retry reason log karne se exact failure node isolate hota hai instead of guessing poori conversation me.
 
 ## 5. Interactive Quiz
 

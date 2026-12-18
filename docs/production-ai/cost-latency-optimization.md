@@ -44,7 +44,7 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. Output tokens input tokens se 3–5× zyada mehenge kyun hote hain?**
-*Answer:* Prefill (input) parallel matrix multiplication hai, jabki decode (output) step-by-step memory-bandwidth bound sequential generation hai jo GPU slot aur KV-cache lamba time hold karta hai.
+*Answer:* Prefill (input) parallel matrix multiplication hai, jabki decode (output) step-by-step memory-bandwidth bound sequential generation hai jo GPU slot aur KV-cache lamba time hold karta hai. Prompt caching se input token cost aur kam hoti hai, isliye structured concise output schemas aur bounded `max_tokens` total API bill ghatane ka fastest tareeka hai.
 
 ## 5. Interactive Quiz
 
@@ -65,3 +65,29 @@ if __name__ == "__main__":
 </div>
 
 **Related:** [Context Engineering](../generative-ai/context-engineering-and-cost-optimization.md) · [Reliability & Observability](reliability-observability.md)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q2. Semantic caching (`cosine >= 0.95`) exact-hash caching se powerful hone ke saath kya hidden danger laata hai?**
+*Answer:* Cosine similarity numeric/negation flips ('Q1 2025 revenue' vs 'Q2 2025 revenue' ya 'enable' vs 'disable') ko near-identical score de sakti hai; strict entity/metadata key guard ke bina semantic cache wrong answers serve kar sakta hai. `[tags: production, caching]`
+
+**Q3. Streaming responses actual total compute time kam na karne par bhi user satisfaction kyun badhate hain?**
+*Answer:* Humans reading speed (~5 tokens/sec) par pehle token (`TTFT < 500ms`) milte hi progress dikhti hai, jabki 6-second blank spinner par wait timeout ya drop-off feel deta hai — streaming perceived latency drastically kam karta hai. `[tags: production, streaming]`
+
+**Q4. Batch API / offline async queues synchronous user traffic ke muqable cost 50% tak kaise ghatati hain?**
+*Answer:* Bulk document summarization, nightly evals, aur embedding backfills off-peak SLA tolerances (hours) par batch endpoints ya low-priority queues me run karke peak GPU provisioning cost avoid karti hain. `[tags: production, cost]`
+
+**Q5. Prompt compression aur concise few-shot pruning accuracy todne ke bina tokens kaise bachate hain?**
+*Answer:* Verbose pleasantries, duplicate chunk headers, aur dead system boilerplate hatane se prefill latency + input spend girta hai, jise golden eval suite se validate karte hain ki reasoning drop nahi hui. `[tags: production, optimization]`
+
+**Q6. Small vs Large model cascading (e.g. 8B draft -> 70B escalation) pareto frontier kaise improve karta hai?**
+*Answer:* 80% structured classification aur simple FAQ 8B model fractions of a cent me solve karta hai; sirf low-confidence, schema-fail, ya multi-hop queries heavy frontier model par escalate hoti hain. `[tags: production, routing]`
+
+**Q7. Context truncation naive tail-chopping se better priority packing kaise hoti hai?**
+*Answer:* System instructions, current question, aur top-2 reranked chunks protected slots me rakho aur sirf lowest-score tail evidence ya oldest chat turns drop karo taaki critical constraints kabhi na katein. `[tags: production, architecture]`
+
+**Q8. Connection pooling aur HTTP/2 keep-alive cross-region LLM gateway latency kaise kam karte hain?**
+*Answer:* Repeated cold HTTPS handshakes har call par `50–150ms` RTT jodne ke saath socket exhaustion laate hain; shared app-lifespan `httpx.AsyncClient` pool persistent TLS sessions reuse karta hai. `[tags: production, networking]`
+
+**Q9. Token budget alerts aur per-tenant hard caps runaway agent loops ko billing disaster banne se kaise rokte hain?**
+*Answer:* Soft alerts 70% quota par ops warn karte hain aur atomic Redis hard token limits `429 Quota Exceeded` return karke ek buggy infinite client loop ko poora monthly AWS/NIM budget drain karne se bachati hain. `[tags: production, cost]`

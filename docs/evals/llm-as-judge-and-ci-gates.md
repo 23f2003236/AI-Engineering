@@ -49,7 +49,7 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. LLM-as-Judge par trust karne se pehle kya verify karte ho?**
-*Answer:* Human-annotated 50–100 samples ke saath **human-judge agreement** (Cohen's kappa / accuracy) measure karte hain taaki judge rubric calibrated ho.
+*Answer:* Human-annotated 50–100 samples ke saath **human-judge agreement** (Cohen's kappa / accuracy) measure karte hain taaki judge rubric calibrated ho. Iske alawa pairwise swaps `(A,B)` + `(B,A)` run karke position bias aur length-preference bias eliminate karte hain before enabling CI merge gates.
 
 ## 5. Interactive Quiz
 
@@ -70,3 +70,23 @@ if __name__ == "__main__":
 </div>
 
 **Related:** [Evals Driven Development](../production-ai/evals-driven-development.md) · [Golden Datasets](golden-datasets-and-metrics.md)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q2. Single-point Likert scoring (`1–5`) vs Pairwise (`A vs B`) LLM-as-judge kab kaunsa better signal deta hai?**
+*Answer:* Pairwise comparisons absolute numeric calibration drift eliminate karke subtle prompt/model upgrades compare karne me zyada reliable hain, jabki anchored 1–5 rubrics regression tracking aur SLO threshold alerts ke liye natural hain. `[tags: evals, judge]`
+
+**Q3. LLM judge prompt me binary Pass/Fail criteria 1–10 vague ratings se aksar better agreement kyun deta hai?**
+*Answer:* Vague 'rate quality 1–10' run-to-run drift (`7` vs `8`) deta hai; clear atomic checklists ('Every factual claim has valid citation ID', 'Refused out-of-scope query') high human-judge agreement deti hain. `[tags: evals, judge]`
+
+**Q4. Chain-of-Thought `'reasoning'` field verdict score se **pehle** JSON schema me rakhne se judge accuracy kyun badhti hai?**
+*Answer:* Autoregressive generation me pehle token `score: 5` emit ho gaya toh model apna score justify karne lagta hai; pehle evidence-checking rationale likhwane se final score grounded aur consistent aata hai. `[tags: evals, prompting]`
+
+**Q5. Position bias aur Verbosity bias judge results me detect aur neutralize kaise karte hain?**
+*Answer:* Pairwise runs ko dono orders `(A, B)` aur `(B, A)` me run karke conflicting picks ko `TIE` mark karo, aur rubric me explicitly punish karo unnecessary repetition / filler words. `[tags: evals, judge]`
+
+**Q6. CI merge gate par flaky probabilistic LLM judge builds developer productivity kaise slow karte hain aur fix kya hai?**
+*Answer:* CI PR gates par deterministic assertions + temperature=0 rubric judge with 2–3% tolerance band rakho, aur borderline cases human review diff report me flag karo instead of random hard red builds. `[tags: evals, ci]`
+
+**Q7. Self-enhancement bias ('GPT judges prefer GPT prose, Llama judges prefer Llama') kaise handle karte hain?**
+*Answer:* Multi-judge calibration ya alag neutral judge model family (calibrated human rubric par Cohen's kappa verified) use karo jab across-model-family vendor comparisons run ho rahe hon. `[tags: evals, judge]`

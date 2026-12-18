@@ -262,7 +262,7 @@ embedding <=> q" — single query, single source of truth.
 
 **Q3. Multi-tenant vector search kaise secure karte ho?**
 *Answer:* Server-side mandatory tenant filter (pre-filter), row-level security policies,
-per-tenant encryption keys option, aur eval me cross-tenant leakage test.
+per-tenant encryption keys option, aur eval me cross-tenant leakage test. Cache layer ko bhi tenant-prefixed key deni chahiye, warna Tenant B semantically similar query par Tenant A ke private answer chunks receive kar sakta hai.
 
 **Q4. Embedding model change karna ho to migration kaise?**
 *Answer:* Dual-write period (naya model bhi index me), shadow index build, eval me compare

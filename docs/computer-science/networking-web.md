@@ -270,11 +270,11 @@ yehi pattern LLM APIs use karti hain rate limiting pe.
 
 **Q1. 401 aur 403 me difference?**
 *Answer:* 401 = authentication failure (identify nahi ho paa rahe). 403 = authenticated ho
-lekin is action ki permission nahi.
+lekin is action ki permission nahi. Security hygiene ke hisaab se kabhi kabhi unauthorized tenant resource ID par `403` ke bajay `404` return karte hain taaki attacker ID existence enumerate na kar sake.
 
 **Q2. PUT vs PATCH?**
 *Answer:* PUT full replace karta hai (idempotent), PATCH partial update. PUT missing fields
-null/default kar sakta hai; PATCH sirf diye gaye fields change karta hai.
+null/default kar sakta hai; PATCH sirf diye gaye fields change karta hai. AI resource updates me partial prompt config change ke liye `PATCH` natural hai, jabki idempotent full document overwrite ke liye `PUT` clean semantics deta hai.
 
 **Q3. HTTP request ka pura lifecycle explain karo (DNS se response tak).**
 *Answer:* DNS resolution → TCP handshake → TLS handshake → HTTP request → server processing
@@ -283,7 +283,7 @@ keep-alive. Streaming responses case me body chunks me aata hai (SSE/chunked).
 
 **Q4. REST API me pagination kaise design karoge?**
 *Answer:* Simple: `?limit=50&offset=100`. Better for scale: cursor-based (`?cursor=eyJpZCI6...
-`) — offset deep pages par slow hota hai aur concurrent inserts pe duplicates de sakta hai.
+`) — offset deep pages par slow hota hai aur concurrent inserts pe duplicates de sakta hai. Cursor pagination `(created_at, id)` composite keyset par O(log N) seek time deti hai, though arbitrary 'Jump to Page 50' UI skip karna padta hai.
 
 ## 17. Quick Revision
 

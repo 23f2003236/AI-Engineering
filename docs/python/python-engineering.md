@@ -372,7 +372,7 @@ covered, ruff exit code 0.
 
 **Q1. Virtual environment kya solve karta hai?**
 *Answer:* Per-project dependency isolation — version conflicts se bachav, reproducible
-builds, clean uninstall. Python interpreter + site-packages ka isolated copy.
+builds, clean uninstall. Python interpreter + site-packages ka isolated copy. Production containers me system Python pollute karne ke bajay explicit pinned `requirements.txt` / lockfile ke saath venv ya single isolated stage use hota hai.
 
 **Q2. Mock kya hai aur kab use karte ho?**
 *Answer:* External dependency ka fake implementation — LLM API, DB, time. Unit tests ko
@@ -386,7 +386,7 @@ key properties).
 
 **Q4. pyproject.toml ka role?**
 *Answer:* Standardized project metadata + build config + tool config (pytest/ruff/mypy) —
-ek file, sab tools. setup.py/setup.cfg ko replace karta hai (modern packaging).
+ek file, sab tools. setup.py/setup.cfg ko replace karta hai (modern packaging). `src/` package layout + `pythonpath = ['src']` rakhne se tests aur packaged wheels dono identical import behavior verify karte hain.
 
 ## 17. Quick Revision
 

@@ -247,7 +247,7 @@ ya divergence; 0.05 pe slow.
 
 **Q1. Backpropagation explain karo.**
 *Answer:* Reverse-mode automatic differentiation — computation graph par loss se backward
-chain rule, har parameter ka gradient ek pass me. Cost ≈ 2–3× forward pass.
+chain rule, har parameter ka gradient ek pass me. Cost ≈ 2–3× forward pass. Training me activations forward pass se memory me rakhni padti hain, isliye large-context fine-tuning par gradient checkpointing compute trade karke VRAM bachata hai.
 
 **Q2. Vanishing/exploding gradients — kya aur kaise mitigate?**
 *Answer:* Deep networks me gradients multiply hote hain chain rule se — chhote derivatives
@@ -256,7 +256,7 @@ batch/layer norm, residual connections (transformers), gradient clipping.
 
 **Q3. Dropout kya karta hai aur kab off hota hai?**
 *Answer:* Training me random neurons zero (regularisation — co-adaptation break). Inference
-me disabled + scaling compensated. Model.eval() / training flag se control.
+me disabled + scaling compensated. Model.eval() / training flag se control. Modern LLMs inference aur post-pretraining me kam dropout (`0–0.05`) aur weight decay prefer karte hain kyunki massive datasets khud overfitting kam kar dete hain.
 
 **Q4. GPU kyun zaroori hai LLMs ke liye?**
 *Answer:* Training/inference = massive dense matmuls — GPU thousands of cores + high

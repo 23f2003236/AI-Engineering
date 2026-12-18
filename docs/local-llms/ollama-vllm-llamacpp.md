@@ -43,7 +43,7 @@ flowchart LR
 ## 4. Interview Q&A
 
 **Q1. Production multi-user backend me Ollama ke bajaye vLLM ya NIM kyun prefer karte hain?**
-*Answer:* vLLM/NIM PagedAttention aur iteration-level continuous batching se high concurrent throughput dete hain jabki Ollama single-node developer convenience ke liye optimized hai.
+*Answer:* vLLM/NIM PagedAttention aur iteration-level continuous batching se high concurrent throughput dete hain jabki Ollama single-node developer convenience ke liye optimized hai. Trade-off yeh hai ki vLLM Linux/datacenter GPUs aur higher setup complexity maangta hai, jabki Ollama laptop prototyping aur local CPU/Mac dev me unbeatable speed deta hai.
 
 ## 5. Interactive Quiz
 

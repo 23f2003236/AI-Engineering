@@ -40,10 +40,10 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. MoE model `30B-A3B` (30B total, 3B active) ka practical tradeoff kya hai?**
-*Answer:* Inference compute/speed ~3B dense model jaisi fast hoti hai, lekin poore 30B weights VRAM me hold karne padte hain.
+*Answer:* Inference compute/speed ~3B dense model jaisi fast hoti hai, lekin poore 30B weights VRAM me hold karne padte hain. Multi-GPU serving me sparse expert routing all-to-all network communication bhi badhata hai, isliye small batches par dense small models kabhi lower latency dete hain.
 
 **Q2. Har product endpoint par reasoning model kyun nahi lagana chahiye?**
-*Answer:* Test-time thinking extra tokens aur latency (seconds) add karta hai; simple classification/extraction fast direct models par aur hard planning reasoning models par route karni chahiye.
+*Answer:* Test-time thinking extra tokens aur latency (seconds) add karta hai; simple classification/extraction fast direct models par aur hard planning reasoning models par route karni chahiye. Cost aur p95 latency dono budget blast ho jaate hain; intent router use karke reasoning sirf complex code/analysis branch par chalao.
 
 ## 5. Interactive Quiz
 

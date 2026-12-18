@@ -167,7 +167,7 @@ Tests verify path traversal & SQL DDL rejection (`SecurityError`), protocol-leve
 *Answer:* Naive substring checks URL-encoded paths, mixed Windows/POSIX separators, ya legitimate filenames (`report..v2.md`) me break hote hain. `Path.resolve()` canonical OS path nikalta hai aur `relative_to(base)` mathematically prove karta hai ki target `base` directory ke andar hi hai.
 
 **Q5. `verify_admin_token()` me `==` ki jagah `hmac.compare_digest()` kyun use kiya gaya?**
-*Answer:* Standard `==` string comparison pehle mismatch character par turant return karta hai, jo high-precision timing attacks leak kar sakta hai. `hmac.compare_digest()` constant-time comparison karta hai.
+*Answer:* Standard `==` string comparison pehle mismatch character par turant return karta hai, jo high-precision timing attacks leak kar sakta hai. `hmac.compare_digest()` constant-time comparison karta hai. Both values ko UTF-8 encode karke pass karna chahiye aur empty/missing tokens ko pehle clean `401` boundary par reject karna best practice hai.
 
 ## 12. Truthful Resume Bullets
 

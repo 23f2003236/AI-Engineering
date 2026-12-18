@@ -273,12 +273,12 @@ memory budget ka main component.
 **Q4. Residual connections kya deti hain?**
 *Answer:* Identity path — gradients directly flow kar sakein (deep networks trainable),
 sub-layer ko "incremental refinement" ka role. Transformers ke bina deep stacks
-training-unstable hote.
+training-unstable hote. Pre-LayerNorm (`x + Sublayer(LN(x))`) ke saath milkar residual highways deep 70B+ layer stacks ko gradient explosions ke bina train hone deti hain.
 
 **Q5. Transformer RNN se better kyun?**
 *Answer:* Full parallelism (training), direct pairwise interactions (long-range
 dependencies fade nahi hoti), scale-friendly — compute + data badhne par performance
-smoothly badha (scaling laws).
+smoothly badha (scaling laws). Trade-off yeh hai ki standard self-attention sequence length ke saath O(N^2) memory/compute leta hai jabki RNN O(1) inference state rakhta hai — KV-cache aur FlashAttention is gap ko bridge karte hain.
 
 ## 17. Quick Revision
 

@@ -222,21 +222,21 @@ quantify). 3 — MiniLM vs default embedding quality difference golden set pe me
 **Q1. Embedding model selection process?**
 *Answer:* Golden set pe candidates evaluate (precision/recall/MRR), language/domain fit,
 dimension/latency/cost tradeoff, licence/self-host option. Model change = full re-embed
-migration plan.
+migration plan. Yaad rakho public MTEB leaderboards domain jargon (legal/code/Hinglish) par misrank kar sakte hain, isliye apne 50+ golden queries par eval run karna decisive hai.
 
 **Q2. Context assembly ke engineering rules?**
 *Answer:* Document-order sorting, token budget guard, dedupe overlap artifacts, citation
-IDs preserve, aur prompt me clear delimiters. Quality > volume.
+IDs preserve, aur prompt me clear delimiters. Quality > volume. Overlapping sibling chunks ko merge/dedupe karne aur top retrieved chunks ko edges par rakhne se lost-in-the-middle degradation kam hota hai.
 
 **Q3. Retrieval latency ko optimize kaise karoge?**
 *Answer:* Measure per-stage (embed/search/rerank). Optimise: query embedding cache,
 ANN index params, batch ops, rerank sirf shortlist pe, streaming generation for
-perceived latency.
+perceived latency. Embedding API calls aksar biggest slice (`50–150ms`) leti hain, isliye normalized query cache aur local fast bi-encoders immediate p95 win dete hain.
 
 **Q4. Chroma vs pgvector decision?**
 *Answer:* Prototype/solo → Chroma (zero infra). Production with Postgres + complex
 metadata/joins/transactions → pgvector (one DB, SQL filters, backups). Scale/GPU ANN →
-FAISS/managed services.
+FAISS/managed services. Dual-DB sync bugs avoid karne ke liye agar app pehle se PostgreSQL par hai toh `pgvector` HNSW SQL transactions + ACL joins ek saath clean rakhta hai.
 
 ## 17. Quick Revision
 

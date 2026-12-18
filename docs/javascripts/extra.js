@@ -969,6 +969,7 @@
         "<select id='fc-part'><option value='all'>All Parts (" + cards.length + " cards)</option>" +
         parts.map(function (p) { return "<option value='" + p + "'>" + p + "</option>"; }).join("") +
         "</select>" +
+        "<button type='button' id='fc-weak' class='atlas-complete' style='margin-top:0'>Weak Cards First</button>" +
         "<button type='button' id='fc-due' class='atlas-complete' style='margin-top:0'>🎯 Daily 10-Card Drill</button>" +
         "<span id='fc-counter'></span>" +
         "</div>" +
@@ -991,9 +992,11 @@
         var c = filtered[idx];
         var boxMap = storageGet(CARDS_KEY, {});
         var box = boxMap[c.id] || 0;
+        var diffBadge = c.difficulty ? " · <span class='atlas-pill atlas-pill--diff'>" + c.difficulty + "</span>" : "";
+        var tagStr = Array.isArray(c.tags) && c.tags.length ? " · <code>" + c.tags.slice(0, 3).join("</code> <code>") + "</code>" : "";
         cnt.textContent = "Card " + (idx + 1) + "/" + filtered.length + " · Leitner Box " + box;
         cardEl.innerHTML =
-          "<p><small>" + c.chapter + "</small></p>" +
+          "<p><small>" + c.chapter + diffBadge + tagStr + "</small></p>" +
           "<h3>" + c.question + "</h3>" +
           (flipped ? "<hr><p><strong>Answer:</strong> " + c.answer + "</p><p><a href='" + relSiteUrlFromCurrent(c.url) + "'>Open chapter →</a></p>" : "<p style='opacity:0.7'>Think of your answer, then click Flip Answer.</p>");
       };
@@ -1002,7 +1005,7 @@
         if (!filtered.length) return;
         var c = filtered[idx];
         var boxMap = storageGet(CARDS_KEY, {});
-        boxMap[c.id] = delta === 0 ? 1 : Math.min(5, (boxMap[c.id] || 0) + delta);
+        boxMap[c.id] = delta === 0 ? 0 : Math.min(5, (boxMap[c.id] || 0) + delta);
         storageSet(CARDS_KEY, boxMap);
         recordStudyDay();
         flipped = false;
@@ -1013,6 +1016,15 @@
       app.querySelector("#fc-part").addEventListener("change", function (e) {
         var val = e.target.value;
         filtered = val === "all" ? cards.slice() : cards.filter(function (c) { return c.part === val; });
+        idx = 0; flipped = false; paint();
+      });
+      app.querySelector("#fc-weak").addEventListener("click", function () {
+        var boxMap = storageGet(CARDS_KEY, {});
+        var partVal = app.querySelector("#fc-part").value;
+        var base = partVal === "all" ? cards.slice() : cards.filter(function (c) { return c.part === partVal; });
+        filtered = base.sort(function (a, b) {
+          return (boxMap[a.id] || 0) - (boxMap[b.id] || 0);
+        });
         idx = 0; flipped = false; paint();
       });
       app.querySelector("#fc-due").addEventListener("click", function () {

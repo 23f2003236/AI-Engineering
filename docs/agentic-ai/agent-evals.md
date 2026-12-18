@@ -60,3 +60,20 @@ if __name__ == "__main__":
 </div>
 
 **Related:** [Evals Driven Development](../production-ai/evals-driven-development.md) · [Project 05](../projects/05-langchain-app.md) · [Project 06](../projects/06-langgraph-agent.md)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q2. Agent evaluation me Final-State Outcome vs Trajectory Match vs Step Efficiency metrics alag kyun rakhte hain?**
+*Answer:* Agent lucky path se wrong 12 tool steps chalakar bhi sahi answer de sakta hai; trajectory efficiency aur valid tool arguments verify karne se latent regressions aur cost bugs release se pehle pakde jaate hain. `[tags: evals, agents]`
+
+**Q3. Non-deterministic tool-calling agents par flaky CI tests stabilize karne ka best engineering pattern kya hai?**
+*Answer:* Unit/CI gates me deterministic recorded mock tool responders + trajectory invariants (required tools called, `steps <= N`, zero forbidden calls) assert karo, aur live model sweeps statistical pass@k rate par track karo. `[tags: evals, testing]`
+
+**Q4. Simulated User harnesses multi-turn conversational agents ko kaise test karte hain?**
+*Answer:* Ek LLM persona script ('impatient billing user who forgets order ID') 4–6 turns chat karke check karta hai ki agent clarifying questions puchta hai, HITL gate trigger karta hai, aur loop me nahi phansta. `[tags: evals, agents]`
+
+**Q5. Pass@k vs Pass^k (Pass-hat-k) metrics enterprise reliability batane me kya alag signal dete hain?**
+*Answer:* `pass@k` batata hai kya agent k attempts me kam se kam ek baar succeed hua (research exploration), jabki `pass^k` check karta hai kya woh har baar consistently k/k runs pass karta hai — production automation ko high `pass^k` chahiye. `[tags: evals, reliability]`
+
+**Q6. Agent failure taxonomy logs me kaunse root categories tag karni chahiye?**
+*Answer:* Planning error, wrong tool picked, malformed tool arguments, retrieval miss, tool upstream error, aur refusal/policy violation alag tag karne se engineering team exact bottleneck fix karti hai instead of random prompt tweaks. `[tags: evals, observability]`

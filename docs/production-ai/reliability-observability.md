@@ -252,7 +252,7 @@ correlated via request_id + traces.
 **Q3. Cost optimisation levers?**
 *Answer:* Model routing (cheap-first), context trimming/summarization, prompt caching,
 response caching for deterministic paths, batching for offline work, token budgets per
-user.
+user. Har optimization apply karne se pehle golden evaluation baseline lock karo taaki sasta model ya aggressive prompt trimming silently accuracy collapse na kare.
 
 **Q4. Regression gate kaise kaam karta hai?**
 *Answer:* Golden dataset + automated eval on every prompt/model/chunk change in CI;

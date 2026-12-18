@@ -270,7 +270,7 @@ eval pipeline me.
 
 **Q4. `finish_reason: length` ka matlab aur handling?**
 *Answer:* Output max_tokens se cut hua. Handling: detect + (a) user ko explicitly batao,
-(b) continuation request, (c) structured outputs me parse-fail → repair/retry.
+(b) continuation request, (c) structured outputs me parse-fail → repair/retry. Production gateways me silent truncation users ko incomplete JSON ya cut-off legal disclaimers dikha sakti hai — metrics me `length_truncation_rate` alert lagao.
 
 ## 17. Quick Revision
 

@@ -49,7 +49,7 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. Browser agents me DOM/Accessibility tree screenshot-only vision agents se kab better hote hain?**
-*Answer:* Jab page standard HTML/ARIA elements use karta ho — DOM snapshots 10× kam tokens lete hain aur exact element refs click bugs kam karte hain.
+*Answer:* Jab page standard HTML/ARIA elements use karta ho — DOM snapshots 10× kam tokens lete hain aur exact element refs click bugs kam karte hain. Trade-off yeh hai ki canvas-heavy UIs ya unlabelled icons par accessibility tree blind padta hai, tab vision screenshot coordinates fallback lagana padta hai.
 
 ## 5. Interactive Quiz
 

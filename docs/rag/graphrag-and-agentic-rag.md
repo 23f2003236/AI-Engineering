@@ -75,3 +75,17 @@ if __name__ == "__main__":
 </div>
 
 **Related:** [Advanced Retrieval](advanced-retrieval.md) · [LangGraph Fundamentals](../langgraph/graph-fundamentals.md) · [Evaluation & Production](evaluation-production.md)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q2. Agentic RAG me multi-step query decomposition kab latency aur cost justify karti hai?**
+*Answer:* Jab user comparative ya multi-hop sawal puche ('Project 04 vs 07 auth differences') jisme ek single vector search dono documents simultaneously na la paaye; simple factual lookups direct hybrid retrieval par faster aur cheaper rehte hain. `[tags: rag, agents]`
+
+**Q3. Self-RAG / Corrective RAG (CRAG) grading loop hallucination kaise rokte hain?**
+*Answer:* Generation se pehle lightweight grader retrieved chunks ko `relevant/ambiguous/irrelevant` score deta hai; irrelevant hone par query rewrite ya web/secondary index fallback trigger hota hai aur totally unsupported claims block hote hain. `[tags: rag, guardrails]`
+
+**Q4. GraphRAG global corpus summaries ('What are top 5 recurring incident themes?') kaise solve karta hai?**
+*Answer:* Standard top-K vector RAG poore corpus ke sirf 5 local snippets dekhta hai aur global themes miss karta hai; GraphRAG entity communities banakar hierarchical community summaries aggregate karta hai, though indexing cost significantly higher hoti hai. `[tags: rag, graphrag]`
+
+**Q5. Knowledge Graph extraction + Vector RAG hybrid pipeline me graph stale hone ka risk kaise control karte hain?**
+*Answer:* Document delete ya update hone par chunk-level provenance edge IDs track karni padti hain warna orphan graph entities deleted policy facts survive kar leti hain — transactional chunk-entity lineage store zaroori hai. `[tags: rag, architecture]`

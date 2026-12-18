@@ -328,19 +328,19 @@ har call apna list banati hai.
 
 **Q1. Python me variables kaise kaam karte hain?**
 *Answer:* Names are references to objects; assignment binds name to object in the current
-namespace. Type belongs to object, not the variable. Mutability is object-level property.
+namespace. Type belongs to object, not the variable. Mutability is object-level property. Mutable lists/dicts function me pass hone par caller object mutate ho sakta hai — graph states ya shared configs me copy/frozen dataclasses use karo.
 
 **Q2. Mutable default argument problem kya hai?**
 *Answer:* Defaults evaluate at function definition time — ek hi mutable object reuse hota hai
-across calls. Fix: `None` sentinel + inside function naya object.
+across calls. Fix: `None` sentinel + inside function naya object. FastAPI multi-request environment me ek shared default list subtle cross-request state corruption create kar sakti hai, isliye dataclasses `field(default_factory=list)` maangti hain.
 
 **Q3. LEGB kya hai?**
 *Answer:* Name lookup order — Local, Enclosing, Global, Built-in. `global`/`nonlocal` keywords
-rebinding allow karte hain, lekin clean design me avoidable hote hain.
+rebinding allow karte hain, lekin clean design me avoidable hote hain. Closures ke andar loop variable late-binding bug (`lambda: i`) aksar aata hai — default arg `lambda i=i: i` se current loop value bind hoti hai.
 
 **Q4. `==` vs `is`?**
 *Answer:* `==` value equality (`__eq__`), `is` identity (`id()` same). `is` sirf None ya
-singletons ke liye idiomatically use hota hai.
+singletons ke liye idiomatically use hota hai. Small integers (`-5..256`) interned hone se `x is 10` galti se True dikh sakta hai par `x is 1000` False hoga — values ke liye hamesha `==` use karo.
 
 ## 17. Quick Revision
 

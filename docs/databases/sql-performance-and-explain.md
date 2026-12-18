@@ -45,7 +45,7 @@ print("After index :", conn.execute("EXPLAIN QUERY PLAN SELECT * FROM logs WHERE
 *Answer:* B-Tree left-to-right sorted hota hai. Equality filter (`tenant_id = ?`) pehle aur range/sort (`created_at > ?`) baad me rakhne se index range scan optimal hota hai.
 
 **Q2. Covering index (`INCLUDE`) kya hota hai?**
-*Answer:* Index ke leaf pages me query ke `SELECT` columns store hone se Postgres heap table read skip (**Index-Only Scan**) kar sakta hai.
+*Answer:* Index ke leaf pages me query ke `SELECT` columns store hone se Postgres heap table read skip (**Index-Only Scan**) kar sakta hai. Trade-off yeh hai ki extra `INCLUDE` columns index size aur write amplification badhate hain, isliye sirf high-frequency read queries ke hot columns hi include karo.
 
 ## 5. Interactive Quiz
 

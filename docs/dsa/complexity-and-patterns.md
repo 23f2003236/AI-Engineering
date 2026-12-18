@@ -215,3 +215,29 @@ shrink me invariant maintain ho — e.g., no-duplicates, sum ≤ k).
 **References** (verified 2026-12-18): Python TimeComplexity wiki —
 [wiki.python.org/moin/TimeComplexity](https://wiki.python.org/moin/TimeComplexity);
 CP-algorithms — [cp-algorithms.com](https://cp-algorithms.com/)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q4. Sliding Window variable vs fixed size pattern subarrays/substrings par O(N^2) ko O(N) kaise banata hai?**
+*Answer:* Right pointer expand aur left pointer shrink sirf valid/invalid monotonic constraint par aage badhte hain; har element poore loop me at most 2 baar visit hota hai isliye amortized complexity strict O(N) rehti hai. `[tags: dsa, sliding-window]`
+
+**Q5. Two Pointers technique kab Hash Map se space O(N) -> O(1) bachati hai aur kya prerequisite hai?**
+*Answer:* Jab array sorted ho ya symmetric palindrome/partition scan chal raha ho toh opposite/fast-slow pointers O(1) auxiliary space me solve karte hain; unsorted index lookup me Hash Map O(N) lagana padta hai. `[tags: dsa, two-pointers]`
+
+**Q6. Binary Search 'Search on Answer Space' pattern ('min capacity in D days') kaise recognize karte hain?**
+*Answer:* Jab direct array index nahi balki koi feasibility predicate `can_finish(mid)` monotonic ho (`False, False, True, True`) tab min valid threshold O(log(Range) * check_cost) me nikal aata hai. `[tags: dsa, binary-search]`
+
+**Q7. Monotonic Stack 'Next Greater Element' ya histogram problems ko O(N) me kaise solve karta hai?**
+*Answer:* Stack elements strict increasing/decreasing order maintain karte hain — har element ek hi baar push aur ek hi baar pop hota hai jab apna boundary answer milta hai, jisse nested scan eliminate ho jaata hai. `[tags: dsa, stack]`
+
+**Q8. Merge Sort vs Quick Sort worst-case time, stability, aur space complexity me kaise compare hote hain?**
+*Answer:* Merge Sort guaranteed O(N log N) aur stable sorting deta hai par O(N) extra buffer leta hai; Quick Sort in-place O(log N) stack par avg fast hai par bad pivot par O(N^2) gir sakta hai unless randomized/Timsort hybrid ho. `[tags: dsa, sorting]`
+
+**Q9. Top-K frequent or Top-K closest RAG chunks ke liye `heapq` vs Full Sort complexity gap kab matter karta hai?**
+*Answer:* N=100,000 chunks me se `K=10` nikalne par full sort `O(N log N)` leta hai jabki min-heap of size K `O(N log K)` time aur `O(K)` extra memory me exact top-K maintain karta hai — streaming data par heap only viable choice hai. `[tags: dsa, heaps]`
+
+**Q10. Amortized O(1) dynamic array (`Python list.append`) aur worst-case O(N) resize spike me kya relation hai?**
+*Answer:* Capacity geometric ratio (~1.125x–2x) se grow hone par N appends me total copy work <= 2N rehta hai (amortized O(1)), though single resize millisecond latency spike kar sakta hai real-time tight loops me. `[tags: dsa, arrays]`
+
+**Q11. Greedy algorithms kab optimal fail hokar Dynamic Programming maangte hain?**
+*Answer:* Greedy sirf tab work karta hai jab greedy-choice property aur optimal substructure hold kare (e.g., interval scheduling); agar current choice future subproblem compatibility bigaade (0/1 Knapsack, Coin Change general) toh DP required hai. `[tags: dsa, dp]`

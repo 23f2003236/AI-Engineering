@@ -51,10 +51,10 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. `==` string comparison ke bajaye `hmac.compare_digest` kyun use karte hain?**
-*Answer:* Normal `==` pehle mismatched byte par turant return karta hai (timing side-channel leak); `compare_digest` constant time leta hai.
+*Answer:* Normal `==` pehle mismatched byte par turant return karta hai (timing side-channel leak); `compare_digest` constant time leta hai. Dono keys ko UTF-8 bytes encode karke `compare_digest` pass karo, aur invalid auth par generic `401` do without revealing key length or prefix hints.
 
 **Q2. Multi-tenant RAG me `tenant_id` JWT/API key se hi kyun lena chahiye, request JSON body se kyun nahi?**
-*Answer:* Request body user-controlled untrusted input hai — attacker apna `tenant_id` spoof karke doosre org ka data retrieve kar sakta hai.
+*Answer:* Request body user-controlled untrusted input hai — attacker apna `tenant_id` spoof karke doosre org ka data retrieve kar sakta hai. Defense in depth ke liye DB queries aur cache keys dono verified auth context se derive honi chahiye, jise cross-tenant isolation unit tests verify karein.
 
 ## 5. Interactive Quiz
 

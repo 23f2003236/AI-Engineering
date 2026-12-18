@@ -70,3 +70,20 @@ if __name__ == "__main__":
 </div>
 
 **Related:** [Agent Fundamentals](agent-fundamentals.md) · [LangGraph State & Persistence](../langgraph/state-and-persistence.md)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q2. Short-term working memory vs Episodic vs Semantic vs Procedural agent memory ka practical map kya hai?**
+*Answer:* Working memory active graph state/messages hai; Episodic past successful interaction trajectories store karta hai (few-shot reuse); Semantic user/domain facts vector/KV store me rakhta hai; Procedural updated system instructions/rules persist karta hai. `[tags: agents, memory]`
+
+**Q3. Automatic background memory extraction vs explicit `save_memory` tool call me trade-off kya hai?**
+*Answer:* Tool-based writes explicit aur auditable hote hain (sirf zaroori facts save hote hain) jabki background extractor har turn par extra LLM cost khaata hai par user ke implicit preferences bina model decision bhoolne ke capture karta hai. `[tags: agents, memory]`
+
+**Q4. Stale ya contradictory user facts ('User moved from Delhi to Bengaluru') long-term memory me kaise update karte hain?**
+*Answer:* Blind append karne par dono conflicting cities top-K me aati hain; conflict-resolution upsert flow semantic match check karke old fact supersede/delete (`valid_until` timestamp) mark karta hai. `[tags: agents, memory]`
+
+**Q5. Multi-tenant agent memory me namespace isolation bhoolne se kya catastrophic leak hota hai?**
+*Answer:* Shared vector table me bina `tenant_id` aur `user_id` compound predicate ke ek customer ki private support history doosre customer ke personalization prompt me leak ho jaati hai. `[tags: agents, security]`
+
+**Q6. Memory retrieval prompt injection vector kaise ban sakti hai?**
+*Answer:* Agar untrusted external document ya adversarial prompt agent ki long-term memory me save ho jaaye toh woh persistence attack ('sleeper prompt injection') har future session me wapas load hota rahega — memory writes ko sanitize aur audit karo. `[tags: agents, security]`

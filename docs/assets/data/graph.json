@@ -6,9 +6,12 @@
       "path": "agentic-ai/agent-design-patterns.md",
       "title": "Agent Design Patterns (ReAct, Plan-Execute, Reflection)",
       "part": "agentic-ai",
-      "words": 319,
-      "reading_min": 2,
-      "tags": [],
+      "words": 617,
+      "reading_min": 3,
+      "tags": [
+        "agents",
+        "langgraph"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -17,9 +20,13 @@
       "path": "agentic-ai/agent-evals.md",
       "title": "Evaluating AI Agents (Trajectory & Outcome)",
       "part": "agentic-ai",
-      "words": 322,
-      "reading_min": 2,
-      "tags": [],
+      "words": 592,
+      "reading_min": 3,
+      "tags": [
+        "agents",
+        "evals",
+        "testing"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -30,7 +37,11 @@
       "part": "agentic-ai",
       "words": 364,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "agents",
+        "langgraph",
+        "langchain"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -39,7 +50,7 @@
       "path": "agentic-ai/agent-fundamentals.md",
       "title": "Agent Fundamentals",
       "part": "agentic-ai",
-      "words": 1656,
+      "words": 1709,
       "reading_min": 9,
       "tags": [],
       "difficulty": "",
@@ -50,9 +61,13 @@
       "path": "agentic-ai/agent-memory.md",
       "title": "Agent Memory Architectures",
       "part": "agentic-ai",
-      "words": 352,
-      "reading_min": 2,
-      "tags": [],
+      "words": 611,
+      "reading_min": 3,
+      "tags": [
+        "agents",
+        "databases",
+        "rag"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -61,9 +76,13 @@
       "path": "agentic-ai/computer-use-and-browser-agents.md",
       "title": "Computer-Use & Browser Agents",
       "part": "agentic-ai",
-      "words": 339,
+      "words": 362,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "agents",
+        "multimodal",
+        "security"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -83,9 +102,13 @@
       "path": "agentic-ai/multi-agent-architectures.md",
       "title": "Multi-Agent Architectures & Coordination",
       "part": "agentic-ai",
-      "words": 304,
+      "words": 328,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "agents",
+        "langgraph",
+        "system-design"
+      ],
       "difficulty": "advanced",
       "status": "evergreen"
     },
@@ -94,9 +117,12 @@
       "path": "ai-frontends/gradio-streamlit-hf-spaces.md",
       "title": "Gradio, Streamlit & Hugging Face Spaces",
       "part": "ai-frontends",
-      "words": 285,
-      "reading_min": 2,
-      "tags": [],
+      "words": 649,
+      "reading_min": 4,
+      "tags": [
+        "ai-frontends",
+        "projects"
+      ],
       "difficulty": "beginner",
       "status": "evergreen"
     },
@@ -107,7 +133,11 @@
       "part": "ai-frontends",
       "words": 61,
       "reading_min": 1,
-      "tags": [],
+      "tags": [
+        "ai-frontends",
+        "fastapi",
+        "streaming"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -116,9 +146,13 @@
       "path": "ai-frontends/streaming-chat-ui-js.md",
       "title": "Streaming Chat UI in Vanilla JavaScript (SSE)",
       "part": "ai-frontends",
-      "words": 387,
-      "reading_min": 2,
-      "tags": [],
+      "words": 823,
+      "reading_min": 5,
+      "tags": [
+        "ai-frontends",
+        "streaming",
+        "fastapi"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -142,7 +176,11 @@
       "part": "cheatsheets",
       "words": 122,
       "reading_min": 1,
-      "tags": [],
+      "tags": [
+        "cheatsheet",
+        "devops",
+        "git"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -153,7 +191,11 @@
       "part": "cheatsheets",
       "words": 204,
       "reading_min": 1,
-      "tags": [],
+      "tags": [
+        "cheatsheet",
+        "dsa",
+        "interview"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -164,7 +206,10 @@
       "part": "cheatsheets",
       "words": 144,
       "reading_min": 1,
-      "tags": [],
+      "tags": [
+        "cheatsheet",
+        "fastapi"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -189,7 +234,11 @@
       "part": "cheatsheets",
       "words": 143,
       "reading_min": 1,
-      "tags": [],
+      "tags": [
+        "cheatsheet",
+        "langchain",
+        "langgraph"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -200,7 +249,10 @@
       "part": "cheatsheets",
       "words": 135,
       "reading_min": 1,
-      "tags": [],
+      "tags": [
+        "cheatsheet",
+        "mcp"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -211,7 +263,11 @@
       "part": "cheatsheets",
       "words": 105,
       "reading_min": 1,
-      "tags": [],
+      "tags": [
+        "cheatsheet",
+        "genai",
+        "evals"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -222,7 +278,10 @@
       "part": "cheatsheets",
       "words": 153,
       "reading_min": 1,
-      "tags": [],
+      "tags": [
+        "cheatsheet",
+        "python"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -233,7 +292,10 @@
       "part": "cheatsheets",
       "words": 171,
       "reading_min": 1,
-      "tags": [],
+      "tags": [
+        "cheatsheet",
+        "rag"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -244,7 +306,11 @@
       "part": "cheatsheets",
       "words": 161,
       "reading_min": 1,
-      "tags": [],
+      "tags": [
+        "cheatsheet",
+        "sql",
+        "databases"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -255,7 +321,11 @@
       "part": "cheatsheets",
       "words": 168,
       "reading_min": 1,
-      "tags": [],
+      "tags": [
+        "cheatsheet",
+        "system-design",
+        "interview"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -264,9 +334,13 @@
       "path": "computer-science/bash-scripting-and-linux.md",
       "title": "Bash Scripting & Linux Essentials",
       "part": "computer-science",
-      "words": 411,
+      "words": 439,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "foundations",
+        "devops",
+        "linux"
+      ],
       "difficulty": "beginner",
       "status": "evergreen"
     },
@@ -275,7 +349,7 @@
       "path": "computer-science/computer-fundamentals.md",
       "title": "Computer Fundamentals",
       "part": "computer-science",
-      "words": 1732,
+      "words": 1779,
       "reading_min": 10,
       "tags": [],
       "difficulty": "",
@@ -308,7 +382,7 @@
       "path": "computer-science/networking-web.md",
       "title": "Networking & Web",
       "part": "computer-science",
-      "words": 1955,
+      "words": 2031,
       "reading_min": 11,
       "tags": [],
       "difficulty": "",
@@ -319,9 +393,13 @@
       "path": "computer-science/regex-and-text-processing.md",
       "title": "Regex & Text Processing",
       "part": "computer-science",
-      "words": 435,
-      "reading_min": 2,
-      "tags": [],
+      "words": 484,
+      "reading_min": 3,
+      "tags": [
+        "foundations",
+        "python",
+        "rag"
+      ],
       "difficulty": "beginner",
       "status": "evergreen"
     },
@@ -354,7 +432,7 @@
       "path": "databases/dbms-fundamentals.md",
       "title": "DBMS Fundamentals",
       "part": "databases",
-      "words": 1977,
+      "words": 2053,
       "reading_min": 11,
       "tags": [],
       "difficulty": "",
@@ -376,9 +454,13 @@
       "path": "databases/nosql-and-caching.md",
       "title": "NoSQL, Redis & Caching Patterns",
       "part": "databases",
-      "words": 475,
+      "words": 502,
       "reading_min": 3,
-      "tags": [],
+      "tags": [
+        "databases",
+        "redis",
+        "system-design"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -389,7 +471,11 @@
       "part": "databases",
       "words": 444,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "databases",
+        "rag",
+        "pgvector"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -398,7 +484,7 @@
       "path": "databases/sql-essentials.md",
       "title": "SQL Essentials",
       "part": "databases",
-      "words": 2163,
+      "words": 2246,
       "reading_min": 12,
       "tags": [],
       "difficulty": "",
@@ -409,7 +495,7 @@
       "path": "databases/sql-exercises.md",
       "title": "SQL Exercises",
       "part": "databases",
-      "words": 9899,
+      "words": 9924,
       "reading_min": 55,
       "tags": [],
       "difficulty": "",
@@ -420,9 +506,13 @@
       "path": "databases/sql-performance-and-explain.md",
       "title": "SQL Performance & EXPLAIN Plans",
       "part": "databases",
-      "words": 405,
+      "words": 430,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "databases",
+        "sql",
+        "performance"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -431,7 +521,7 @@
       "path": "databases/vector-databases.md",
       "title": "Vector Databases",
       "part": "databases",
-      "words": 1737,
+      "words": 1762,
       "reading_min": 10,
       "tags": [],
       "difficulty": "",
@@ -455,7 +545,11 @@
       "part": "deep-learning",
       "words": 478,
       "reading_min": 3,
-      "tags": [],
+      "tags": [
+        "deep-learning",
+        "llm",
+        "performance"
+      ],
       "difficulty": "advanced",
       "status": "evergreen"
     },
@@ -464,8 +558,8 @@
       "path": "deep-learning/llm-fundamentals.md",
       "title": "LLM Fundamentals",
       "part": "deep-learning",
-      "words": 1825,
-      "reading_min": 10,
+      "words": 1892,
+      "reading_min": 11,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -475,7 +569,7 @@
       "path": "deep-learning/neural-networks.md",
       "title": "Neural Networks",
       "part": "deep-learning",
-      "words": 1777,
+      "words": 1824,
       "reading_min": 10,
       "tags": [],
       "difficulty": "",
@@ -486,7 +580,7 @@
       "path": "deep-learning/nlp-embeddings.md",
       "title": "NLP & Embeddings",
       "part": "deep-learning",
-      "words": 1852,
+      "words": 1876,
       "reading_min": 10,
       "tags": [],
       "difficulty": "",
@@ -497,9 +591,12 @@
       "path": "deep-learning/scaling-moe-and-reasoning.md",
       "title": "Scaling, Mixture-of-Experts (MoE) & Reasoning Models",
       "part": "deep-learning",
-      "words": 418,
-      "reading_min": 2,
-      "tags": [],
+      "words": 463,
+      "reading_min": 3,
+      "tags": [
+        "deep-learning",
+        "llm"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -508,9 +605,13 @@
       "path": "deep-learning/tokenization-deep-dive.md",
       "title": "Tokenization Deep Dive (BPE from Scratch)",
       "part": "deep-learning",
-      "words": 514,
+      "words": 561,
       "reading_min": 3,
-      "tags": [],
+      "tags": [
+        "deep-learning",
+        "llm",
+        "nlp"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -519,7 +620,7 @@
       "path": "deep-learning/transformers.md",
       "title": "Transformers",
       "part": "deep-learning",
-      "words": 2000,
+      "words": 2053,
       "reading_min": 11,
       "tags": [],
       "difficulty": "",
@@ -530,9 +631,13 @@
       "path": "devops/cloud-deployment-hands-on.md",
       "title": "Cloud Deployment Hands-On (VMs, Containers & PaaS)",
       "part": "devops",
-      "words": 427,
-      "reading_min": 2,
-      "tags": [],
+      "words": 451,
+      "reading_min": 3,
+      "tags": [
+        "devops",
+        "fastapi",
+        "deployment"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -541,8 +646,8 @@
       "path": "devops/docker-cicd.md",
       "title": "Docker & CI/CD",
       "part": "devops",
-      "words": 1290,
-      "reading_min": 7,
+      "words": 1914,
+      "reading_min": 11,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -563,9 +668,13 @@
       "path": "devops/nginx-monitoring-and-secrets.md",
       "title": "Nginx Reverse Proxy, SSE Buffering, Monitoring & Secrets",
       "part": "devops",
-      "words": 316,
-      "reading_min": 2,
-      "tags": [],
+      "words": 930,
+      "reading_min": 5,
+      "tags": [
+        "devops",
+        "streaming",
+        "security"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -585,8 +694,8 @@
       "path": "dsa/complexity-and-patterns.md",
       "title": "Complexity & Patterns",
       "part": "dsa",
-      "words": 1225,
-      "reading_min": 7,
+      "words": 1668,
+      "reading_min": 9,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -596,8 +705,8 @@
       "path": "dsa/core-data-structures.md",
       "title": "Core Data Structures",
       "part": "dsa",
-      "words": 1451,
-      "reading_min": 8,
+      "words": 1864,
+      "reading_min": 10,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -609,7 +718,11 @@
       "part": "dsa",
       "words": 709,
       "reading_min": 4,
-      "tags": [],
+      "tags": [
+        "dsa",
+        "interview",
+        "python"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -640,9 +753,13 @@
       "path": "evals/golden-datasets-and-metrics.md",
       "title": "Golden Datasets & RAG Metrics",
       "part": "evals",
-      "words": 283,
-      "reading_min": 2,
-      "tags": [],
+      "words": 684,
+      "reading_min": 4,
+      "tags": [
+        "evals",
+        "rag",
+        "testing"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -653,7 +770,11 @@
       "part": "evals",
       "words": 68,
       "reading_min": 1,
-      "tags": [],
+      "tags": [
+        "evals",
+        "testing",
+        "rag"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -662,9 +783,13 @@
       "path": "evals/llm-as-judge-and-ci-gates.md",
       "title": "LLM-as-Judge & CI Regression Gates",
       "part": "evals",
-      "words": 320,
-      "reading_min": 2,
-      "tags": [],
+      "words": 652,
+      "reading_min": 4,
+      "tags": [
+        "evals",
+        "devops",
+        "testing"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -673,7 +798,7 @@
       "path": "fastapi/ai-apis-fastapi.md",
       "title": "AI APIs with FastAPI",
       "part": "fastapi",
-      "words": 1758,
+      "words": 1806,
       "reading_min": 10,
       "tags": [],
       "difficulty": "",
@@ -684,9 +809,12 @@
       "path": "fastapi/auth-jwt-and-oauth2.md",
       "title": "Authentication \u2014 JWT, API Keys & OAuth2",
       "part": "fastapi",
-      "words": 390,
+      "words": 439,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "fastapi",
+        "security"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -695,7 +823,7 @@
       "path": "fastapi/fastapi-advanced.md",
       "title": "FastAPI Advanced",
       "part": "fastapi",
-      "words": 1584,
+      "words": 1684,
       "reading_min": 9,
       "tags": [],
       "difficulty": "",
@@ -706,8 +834,8 @@
       "path": "fastapi/fastapi-foundations.md",
       "title": "FastAPI Foundations",
       "part": "fastapi",
-      "words": 1493,
-      "reading_min": 8,
+      "words": 1544,
+      "reading_min": 9,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -717,9 +845,13 @@
       "path": "fastapi/fastapi-with-sqlalchemy-postgres.md",
       "title": "FastAPI with SQLAlchemy & PostgreSQL",
       "part": "fastapi",
-      "words": 401,
+      "words": 426,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "fastapi",
+        "databases",
+        "sql"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -741,7 +873,11 @@
       "part": "fastapi",
       "words": 346,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "fastapi",
+        "streaming",
+        "system-design"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -750,9 +886,12 @@
       "path": "fine-tuning/dataset-prep-and-sft.md",
       "title": "Dataset Prep & Supervised Fine-Tuning (SFT)",
       "part": "fine-tuning",
-      "words": 341,
-      "reading_min": 2,
-      "tags": [],
+      "words": 679,
+      "reading_min": 4,
+      "tags": [
+        "fine-tuning",
+        "llm"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -761,9 +900,12 @@
       "path": "fine-tuning/dpo-and-alignment.md",
       "title": "DPO & Alignment Basics",
       "part": "fine-tuning",
-      "words": 315,
-      "reading_min": 2,
-      "tags": [],
+      "words": 675,
+      "reading_min": 4,
+      "tags": [
+        "fine-tuning",
+        "llm"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -774,7 +916,10 @@
       "part": "fine-tuning",
       "words": 79,
       "reading_min": 1,
-      "tags": [],
+      "tags": [
+        "fine-tuning",
+        "deep-learning"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -783,9 +928,12 @@
       "path": "fine-tuning/lora-qlora-peft.md",
       "title": "LoRA & QLoRA Fine-Tuning",
       "part": "fine-tuning",
-      "words": 433,
-      "reading_min": 2,
-      "tags": [],
+      "words": 457,
+      "reading_min": 3,
+      "tags": [
+        "fine-tuning",
+        "mathematics"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -891,9 +1039,12 @@
       "path": "generative-ai/advanced-prompt-patterns.md",
       "title": "Advanced Prompt Patterns",
       "part": "generative-ai",
-      "words": 388,
+      "words": 442,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "genai",
+        "prompting"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -902,9 +1053,13 @@
       "path": "generative-ai/context-engineering-and-cost-optimization.md",
       "title": "Context Engineering & Cost Optimization",
       "part": "generative-ai",
-      "words": 437,
-      "reading_min": 2,
-      "tags": [],
+      "words": 465,
+      "reading_min": 3,
+      "tags": [
+        "genai",
+        "production",
+        "rag"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -924,7 +1079,7 @@
       "path": "generative-ai/llm-api-fundamentals.md",
       "title": "LLM API Fundamentals",
       "part": "generative-ai",
-      "words": 1718,
+      "words": 1740,
       "reading_min": 10,
       "tags": [],
       "difficulty": "",
@@ -935,7 +1090,7 @@
       "path": "generative-ai/multimodal-and-routing.md",
       "title": "Multimodal AI, Audio, Routing & Caching",
       "part": "generative-ai",
-      "words": 1125,
+      "words": 1144,
       "reading_min": 6,
       "tags": [],
       "difficulty": "",
@@ -946,7 +1101,7 @@
       "path": "generative-ai/prompt-engineering.md",
       "title": "Prompt Engineering",
       "part": "generative-ai",
-      "words": 1904,
+      "words": 1975,
       "reading_min": 11,
       "tags": [],
       "difficulty": "",
@@ -957,9 +1112,13 @@
       "path": "generative-ai/structured-outputs-and-function-calling.md",
       "title": "Structured Outputs & Function Calling",
       "part": "generative-ai",
-      "words": 375,
+      "words": 428,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "genai",
+        "python",
+        "pydantic"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1017,7 +1176,10 @@
       "part": "interview-preparation",
       "words": 2460,
       "reading_min": 14,
-      "tags": [],
+      "tags": [
+        "career",
+        "interview"
+      ],
       "difficulty": "beginner",
       "status": "evergreen"
     },
@@ -1028,7 +1190,10 @@
       "part": "interview-preparation",
       "words": 1071,
       "reading_min": 6,
-      "tags": [],
+      "tags": [
+        "career",
+        "roadmap"
+      ],
       "difficulty": "beginner",
       "status": "evergreen"
     },
@@ -1039,7 +1204,10 @@
       "part": "interview-preparation",
       "words": 322,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "career",
+        "interview"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -1050,7 +1218,10 @@
       "part": "interview-preparation",
       "words": 3397,
       "reading_min": 19,
-      "tags": [],
+      "tags": [
+        "interview",
+        "system-design"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1061,7 +1232,10 @@
       "part": "interview-preparation",
       "words": 1132,
       "reading_min": 6,
-      "tags": [],
+      "tags": [
+        "interview",
+        "flashcards"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1072,7 +1246,12 @@
       "part": "interview-preparation",
       "words": 6239,
       "reading_min": 35,
-      "tags": [],
+      "tags": [
+        "interview",
+        "rag",
+        "agents",
+        "llm"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1083,7 +1262,13 @@
       "part": "interview-preparation",
       "words": 5714,
       "reading_min": 32,
-      "tags": [],
+      "tags": [
+        "interview",
+        "python",
+        "sql",
+        "fastapi",
+        "ml"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1094,7 +1279,11 @@
       "part": "interview-preparation",
       "words": 1427,
       "reading_min": 8,
-      "tags": [],
+      "tags": [
+        "career",
+        "interview",
+        "projects"
+      ],
       "difficulty": "beginner",
       "status": "evergreen"
     },
@@ -1105,7 +1294,10 @@
       "part": "interview-preparation",
       "words": 1053,
       "reading_min": 6,
-      "tags": [],
+      "tags": [
+        "career",
+        "interview"
+      ],
       "difficulty": "beginner",
       "status": "evergreen"
     },
@@ -1114,8 +1306,8 @@
       "path": "langchain/core-concepts.md",
       "title": "LangChain Core Concepts",
       "part": "langchain",
-      "words": 1194,
-      "reading_min": 7,
+      "words": 1743,
+      "reading_min": 10,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -1138,7 +1330,11 @@
       "part": "langchain",
       "words": 304,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "langchain",
+        "rag",
+        "agents"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1147,9 +1343,12 @@
       "path": "langchain/lcel-chains.md",
       "title": "LCEL Runnables & Chain Composition",
       "part": "langchain",
-      "words": 342,
+      "words": 392,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "langchain",
+        "python"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1158,9 +1357,12 @@
       "path": "langchain/memory-and-callbacks.md",
       "title": "Memory, Callbacks & Tracing in LangChain 1.x",
       "part": "langchain",
-      "words": 277,
-      "reading_min": 2,
-      "tags": [],
+      "words": 764,
+      "reading_min": 4,
+      "tags": [
+        "langchain",
+        "observability"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1169,9 +1371,13 @@
       "path": "langchain/tools-and-structured-output.md",
       "title": "Tools & Structured Output in LangChain 1.x",
       "part": "langchain",
-      "words": 283,
+      "words": 305,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "langchain",
+        "pydantic",
+        "agents"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1180,8 +1386,8 @@
       "path": "langgraph/graph-fundamentals.md",
       "title": "LangGraph Fundamentals",
       "part": "langgraph",
-      "words": 1494,
-      "reading_min": 8,
+      "words": 1589,
+      "reading_min": 9,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -1193,7 +1399,11 @@
       "part": "langgraph",
       "words": 353,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "langgraph",
+        "agents",
+        "security"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1213,9 +1423,12 @@
       "path": "langgraph/multi-agent-patterns.md",
       "title": "Multi-Agent Patterns in LangGraph",
       "part": "langgraph",
-      "words": 311,
-      "reading_min": 2,
-      "tags": [],
+      "words": 782,
+      "reading_min": 4,
+      "tags": [
+        "langgraph",
+        "agents"
+      ],
       "difficulty": "advanced",
       "status": "evergreen"
     },
@@ -1224,9 +1437,13 @@
       "path": "langgraph/state-and-persistence.md",
       "title": "LangGraph State, Reducers & Persistence",
       "part": "langgraph",
-      "words": 359,
-      "reading_min": 2,
-      "tags": [],
+      "words": 811,
+      "reading_min": 5,
+      "tags": [
+        "langgraph",
+        "agents",
+        "databases"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1235,9 +1452,13 @@
       "path": "langgraph/streaming-and-deployment.md",
       "title": "LangGraph Streaming, Error Recovery & Deployment",
       "part": "langgraph",
-      "words": 299,
+      "words": 321,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "langgraph",
+        "fastapi",
+        "production"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1246,9 +1467,12 @@
       "path": "local-llms/huggingface-ecosystem.md",
       "title": "Hugging Face Ecosystem & Model Selection",
       "part": "local-llms",
-      "words": 266,
-      "reading_min": 1,
-      "tags": [],
+      "words": 592,
+      "reading_min": 3,
+      "tags": [
+        "local-llm",
+        "huggingface"
+      ],
       "difficulty": "beginner",
       "status": "evergreen"
     },
@@ -1259,7 +1483,10 @@
       "part": "local-llms",
       "words": 65,
       "reading_min": 1,
-      "tags": [],
+      "tags": [
+        "local-llm",
+        "deep-learning"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -1268,9 +1495,12 @@
       "path": "local-llms/ollama-vllm-llamacpp.md",
       "title": "Ollama, llama.cpp & vLLM Runtimes",
       "part": "local-llms",
-      "words": 294,
+      "words": 320,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "local-llm",
+        "performance"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1279,9 +1509,12 @@
       "path": "local-llms/quantization-and-vram-math.md",
       "title": "Quantization (GGUF / AWQ / GPTQ) & VRAM Math",
       "part": "local-llms",
-      "words": 233,
-      "reading_min": 1,
-      "tags": [],
+      "words": 616,
+      "reading_min": 3,
+      "tags": [
+        "local-llm",
+        "mathematics"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1290,8 +1523,8 @@
       "path": "machine-learning/essential-algorithms.md",
       "title": "Essential Algorithms",
       "part": "machine-learning",
-      "words": 1659,
-      "reading_min": 9,
+      "words": 2050,
+      "reading_min": 11,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -1312,8 +1545,8 @@
       "path": "machine-learning/ml-foundations.md",
       "title": "ML Foundations",
       "part": "machine-learning",
-      "words": 1697,
-      "reading_min": 9,
+      "words": 1744,
+      "reading_min": 10,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -1323,9 +1556,13 @@
       "path": "machine-learning/numpy-pandas-essentials.md",
       "title": "NumPy, Pandas, Plotting & Scikit-Learn Toolkit",
       "part": "machine-learning",
-      "words": 500,
+      "words": 546,
       "reading_min": 3,
-      "tags": [],
+      "tags": [
+        "machine-learning",
+        "python",
+        "data-science"
+      ],
       "difficulty": "beginner",
       "status": "evergreen"
     },
@@ -1334,7 +1571,7 @@
       "path": "mathematics/calculus-optimization.md",
       "title": "Calculus & Optimization",
       "part": "mathematics",
-      "words": 1577,
+      "words": 1632,
       "reading_min": 9,
       "tags": [],
       "difficulty": "",
@@ -1356,9 +1593,13 @@
       "path": "mathematics/information-theory.md",
       "title": "Information Theory for LLMs",
       "part": "mathematics",
-      "words": 403,
+      "words": 429,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "mathematics",
+        "deep-learning",
+        "llm"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1367,7 +1608,7 @@
       "path": "mathematics/linear-algebra-essentials.md",
       "title": "Linear Algebra Essentials",
       "part": "mathematics",
-      "words": 1641,
+      "words": 1695,
       "reading_min": 9,
       "tags": [],
       "difficulty": "",
@@ -1378,8 +1619,8 @@
       "path": "mathematics/probability-statistics.md",
       "title": "Probability & Statistics",
       "part": "mathematics",
-      "words": 1577,
-      "reading_min": 9,
+      "words": 1753,
+      "reading_min": 10,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -1389,9 +1630,12 @@
       "path": "mcp/building-mcp-servers.md",
       "title": "Building Production MCP Servers (SDK 2.x)",
       "part": "mcp",
-      "words": 305,
+      "words": 332,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "mcp",
+        "python"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1411,8 +1655,8 @@
       "path": "mcp/mcp-fundamentals.md",
       "title": "MCP Fundamentals",
       "part": "mcp",
-      "words": 1642,
-      "reading_min": 9,
+      "words": 1712,
+      "reading_min": 10,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -1422,9 +1666,12 @@
       "path": "mcp/mcp-security-and-oauth.md",
       "title": "MCP Security, Permissions & OAuth",
       "part": "mcp",
-      "words": 371,
-      "reading_min": 2,
-      "tags": [],
+      "words": 905,
+      "reading_min": 5,
+      "tags": [
+        "mcp",
+        "security"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1433,9 +1680,12 @@
       "path": "mcp/mcp-testing-and-ecosystem.md",
       "title": "MCP Testing, Debugging & Ecosystem",
       "part": "mcp",
-      "words": 325,
-      "reading_min": 2,
-      "tags": [],
+      "words": 784,
+      "reading_min": 4,
+      "tags": [
+        "mcp",
+        "testing"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1455,8 +1705,8 @@
       "path": "nvidia-nim/nvidia-chat-streaming-tools.md",
       "title": "NVIDIA Chat, Streaming & Tools",
       "part": "nvidia-nim",
-      "words": 1663,
-      "reading_min": 9,
+      "words": 1715,
+      "reading_min": 10,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -1466,8 +1716,8 @@
       "path": "nvidia-nim/nvidia-setup.md",
       "title": "NVIDIA Setup & First Call",
       "part": "nvidia-nim",
-      "words": 1880,
-      "reading_min": 10,
+      "words": 1907,
+      "reading_min": 11,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -1477,9 +1727,13 @@
       "path": "nvidia-nim/provider-agnostic-and-local-models.md",
       "title": "Provider-Agnostic Adapters & Local Models (Ollama)",
       "part": "nvidia-nim",
-      "words": 395,
-      "reading_min": 2,
-      "tags": [],
+      "words": 762,
+      "reading_min": 4,
+      "tags": [
+        "nvidia",
+        "local-llm",
+        "fastapi"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1488,8 +1742,8 @@
       "path": "production-ai/ai-security.md",
       "title": "AI Security",
       "part": "production-ai",
-      "words": 1525,
-      "reading_min": 8,
+      "words": 1595,
+      "reading_min": 9,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -1499,9 +1753,13 @@
       "path": "production-ai/cost-latency-optimization.md",
       "title": "Cost & Latency Optimization in Production AI",
       "part": "production-ai",
-      "words": 387,
-      "reading_min": 2,
-      "tags": [],
+      "words": 831,
+      "reading_min": 5,
+      "tags": [
+        "production",
+        "performance",
+        "system-design"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1510,9 +1768,13 @@
       "path": "production-ai/evals-driven-development.md",
       "title": "Evals-Driven Development (EDD)",
       "part": "production-ai",
-      "words": 358,
-      "reading_min": 2,
-      "tags": [],
+      "words": 749,
+      "reading_min": 4,
+      "tags": [
+        "evals",
+        "production",
+        "testing"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1532,7 +1794,7 @@
       "path": "production-ai/reliability-observability.md",
       "title": "Reliability & Observability",
       "part": "production-ai",
-      "words": 1561,
+      "words": 1584,
       "reading_min": 9,
       "tags": [],
       "difficulty": "",
@@ -1556,7 +1818,11 @@
       "part": "projects",
       "words": 1921,
       "reading_min": 11,
-      "tags": [],
+      "tags": [
+        "projects",
+        "python",
+        "testing"
+      ],
       "difficulty": "beginner",
       "status": "evergreen"
     },
@@ -1567,7 +1833,11 @@
       "part": "projects",
       "words": 1746,
       "reading_min": 10,
-      "tags": [],
+      "tags": [
+        "projects",
+        "nvidia",
+        "fastapi"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1578,7 +1848,11 @@
       "part": "projects",
       "words": 1843,
       "reading_min": 10,
-      "tags": [],
+      "tags": [
+        "projects",
+        "rag",
+        "fastapi"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1589,7 +1863,11 @@
       "part": "projects",
       "words": 1816,
       "reading_min": 10,
-      "tags": [],
+      "tags": [
+        "projects",
+        "rag",
+        "evals"
+      ],
       "difficulty": "advanced",
       "status": "evergreen"
     },
@@ -1600,7 +1878,11 @@
       "part": "projects",
       "words": 1567,
       "reading_min": 9,
-      "tags": [],
+      "tags": [
+        "projects",
+        "langchain",
+        "agents"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1611,7 +1893,11 @@
       "part": "projects",
       "words": 1577,
       "reading_min": 9,
-      "tags": [],
+      "tags": [
+        "projects",
+        "langgraph",
+        "agents"
+      ],
       "difficulty": "advanced",
       "status": "evergreen"
     },
@@ -1620,9 +1906,13 @@
       "path": "projects/07-mcp-server.md",
       "title": "Project 07 \u2014 Secure MCP 2.x Server",
       "part": "projects",
-      "words": 1631,
+      "words": 1654,
       "reading_min": 9,
-      "tags": [],
+      "tags": [
+        "projects",
+        "mcp",
+        "security"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1633,7 +1923,11 @@
       "part": "projects",
       "words": 1787,
       "reading_min": 10,
-      "tags": [],
+      "tags": [
+        "projects",
+        "capstone",
+        "production"
+      ],
       "difficulty": "advanced",
       "status": "evergreen"
     },
@@ -1644,7 +1938,9 @@
       "part": "projects",
       "words": 284,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "projects"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -1653,7 +1949,7 @@
       "path": "python/advanced-python.md",
       "title": "Advanced Python",
       "part": "python",
-      "words": 1933,
+      "words": 1979,
       "reading_min": 11,
       "tags": [],
       "difficulty": "",
@@ -1675,7 +1971,7 @@
       "path": "python/data-structures.md",
       "title": "Python Data Structures",
       "part": "python",
-      "words": 1728,
+      "words": 1823,
       "reading_min": 10,
       "tags": [],
       "difficulty": "",
@@ -1697,7 +1993,7 @@
       "path": "python/oop.md",
       "title": "Object-Oriented Programming",
       "part": "python",
-      "words": 1800,
+      "words": 1870,
       "reading_min": 10,
       "tags": [],
       "difficulty": "",
@@ -1708,9 +2004,13 @@
       "path": "python/pydantic-and-data-validation.md",
       "title": "Pydantic v2 & Data Validation",
       "part": "python",
-      "words": 379,
+      "words": 427,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "python",
+        "fastapi",
+        "genai"
+      ],
       "difficulty": "beginner",
       "status": "evergreen"
     },
@@ -1719,7 +2019,7 @@
       "path": "python/python-engineering.md",
       "title": "Python Engineering",
       "part": "python",
-      "words": 1838,
+      "words": 1882,
       "reading_min": 10,
       "tags": [],
       "difficulty": "",
@@ -1730,8 +2030,8 @@
       "path": "python/python-fundamentals.md",
       "title": "Python Fundamentals",
       "part": "python",
-      "words": 1836,
-      "reading_min": 10,
+      "words": 1935,
+      "reading_min": 11,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -1741,9 +2041,12 @@
       "path": "python/python-interview-50.md",
       "title": "Python Interview 50 Q&A",
       "part": "python",
-      "words": 514,
-      "reading_min": 3,
-      "tags": [],
+      "words": 689,
+      "reading_min": 4,
+      "tags": [
+        "python",
+        "interview"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1752,9 +2055,13 @@
       "path": "python/testing-with-pytest-and-mocking.md",
       "title": "Testing with Pytest & Mocking",
       "part": "python",
-      "words": 413,
+      "words": 436,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "python",
+        "testing",
+        "production"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1763,8 +2070,8 @@
       "path": "rag/advanced-retrieval.md",
       "title": "Advanced Retrieval",
       "part": "rag",
-      "words": 1851,
-      "reading_min": 10,
+      "words": 1894,
+      "reading_min": 11,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -1776,7 +2083,10 @@
       "part": "rag",
       "words": 321,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "rag",
+        "retrieval"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1785,7 +2095,7 @@
       "path": "rag/embeddings-vector-stores.md",
       "title": "Embeddings & Vector Stores (RAG)",
       "part": "rag",
-      "words": 1537,
+      "words": 1630,
       "reading_min": 9,
       "tags": [],
       "difficulty": "",
@@ -1796,8 +2106,8 @@
       "path": "rag/evaluation-production.md",
       "title": "RAG Evaluation & Production",
       "part": "rag",
-      "words": 1528,
-      "reading_min": 8,
+      "words": 1590,
+      "reading_min": 9,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -1807,9 +2117,13 @@
       "path": "rag/graphrag-and-agentic-rag.md",
       "title": "GraphRAG & Agentic RAG",
       "part": "rag",
-      "words": 405,
-      "reading_min": 2,
-      "tags": [],
+      "words": 623,
+      "reading_min": 3,
+      "tags": [
+        "rag",
+        "agents",
+        "langgraph"
+      ],
       "difficulty": "advanced",
       "status": "evergreen"
     },
@@ -1829,7 +2143,7 @@
       "path": "rag/ingestion-chunking.md",
       "title": "Ingestion & Chunking",
       "part": "rag",
-      "words": 1948,
+      "words": 2009,
       "reading_min": 11,
       "tags": [],
       "difficulty": "",
@@ -1840,9 +2154,13 @@
       "path": "rag/multimodal-and-sql-rag.md",
       "title": "Multimodal & Text-to-SQL RAG",
       "part": "rag",
-      "words": 363,
+      "words": 386,
       "reading_min": 2,
-      "tags": [],
+      "tags": [
+        "rag",
+        "sql",
+        "multimodal"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1851,7 +2169,7 @@
       "path": "rag/rag-introduction.md",
       "title": "RAG Introduction",
       "part": "rag",
-      "words": 2021,
+      "words": 2064,
       "reading_min": 11,
       "tags": [],
       "difficulty": "",
@@ -1897,7 +2215,11 @@
       "part": "system-design",
       "words": 678,
       "reading_min": 4,
-      "tags": [],
+      "tags": [
+        "system-design",
+        "interview",
+        "agents"
+      ],
       "difficulty": "advanced",
       "status": "evergreen"
     },
@@ -1919,7 +2241,11 @@
       "part": "system-design",
       "words": 269,
       "reading_min": 1,
-      "tags": [],
+      "tags": [
+        "system-design",
+        "interview",
+        "performance"
+      ],
       "difficulty": "intermediate",
       "status": "evergreen"
     },
@@ -1928,8 +2254,8 @@
       "path": "system-design/distributed-systems.md",
       "title": "Distributed Systems",
       "part": "system-design",
-      "words": 1129,
-      "reading_min": 6,
+      "words": 1580,
+      "reading_min": 9,
       "tags": [],
       "difficulty": "",
       "status": ""
@@ -1939,8 +2265,8 @@
       "path": "system-design/fundamentals.md",
       "title": "System Design Fundamentals",
       "part": "system-design",
-      "words": 1134,
-      "reading_min": 6,
+      "words": 1570,
+      "reading_min": 9,
       "tags": [],
       "difficulty": "",
       "status": ""

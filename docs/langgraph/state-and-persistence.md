@@ -74,3 +74,32 @@ print(out, "| history snapshots:", len(list(app.get_state_history(cfg))))
 </div>
 
 **Related:** [LangGraph Fundamentals](graph-fundamentals.md) · [Project 06 Research Agent](../projects/06-langgraph-agent.md)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q2. LangGraph `TypedDict` state me mutable default `list` ke bajay `Annotated[list, operator.add]` kyun lagate hain?**
+*Answer:* Parallel branches ya sequential steps jab partial state dict `{'logs': ['step1']}` return karti hain toh reducer overwrite ki jagah lists safely merge karta hai aur parallel `InvalidUpdateError` avoid karta hai. `[tags: langgraph, state]`
+
+**Q3. `add_messages` reducer simple `operator.add` se messages state manage karne me kaise smarter hai?**
+*Answer:* `add_messages` har message ID track karta hai — isliye same ID ke saath updated message upsert hota hai aur `RemoveMessage(id=...)` se stale tool outputs cleanly delete/compact kiye jaa sakte hain. `[tags: langgraph, state]`
+
+**Q4. LangGraph `InMemorySaver` vs `PostgresSaver` production deployments me kab switch karna mandatory hai?**
+*Answer:* `InMemorySaver` single-process dev aur unit tests ke liye great hai par pod restart ya horizontal scaling par saare HITL interrupts aur checkpoints gayab ho jaate hain; production me persistent DB saver mandatory hai. `[tags: langgraph, persistence]`
+
+**Q5. `thread_id` aur `checkpoint_ns` multi-tenant isolation aur subgraphs me kya role play karte hain?**
+*Answer:* `thread_id` checkpointer storage key define karta hai; server-side auth se `{tenant_id}:{conversation_id}` prefix enforce karne se ek tenant kisi doosre tenant ke paused workflow state ko replay nahi kar sakta. `[tags: langgraph, security]`
+
+**Q6. LangGraph Time-Travel (`get_state_history` + `update_state`) production bug debugging kaise speed up karta hai?**
+*Answer:* Har super-step ka serialized state snapshot store hone se developer exact failed checkpoint par inspect, state edit, aur fork karke bug reproduce aur test kar sakta hai bina poora chat replay kiye. `[tags: langgraph, debugging]`
+
+**Q7. Graph state me Pydantic model vs `TypedDict` rakhne me validation vs performance trade-off kya hai?**
+*Answer:* `TypedDict` zero runtime overhead deta hai jabki `BaseModel` root state har node transition par strict field types validate karta hai; internal graph speed ke liye `TypedDict` aur boundaries par Pydantic best balance deta hai. `[tags: langgraph, state]`
+
+**Q8. Checkpointer payload bloat (`State` too large) kyun hota hai aur kaise avoid karte hain?**
+*Answer:* Raw 10MB PDFs ya large NumPy arrays directly graph state me rakhne par har super-step snapshot serialize hokar Postgres/Redis choke karta hai — state me sirf artifact IDs/URIs store karo aur blobs object storage me rakho. `[tags: langgraph, performance]`
+
+**Q9. `Store` (cross-thread Long-Term Memory) aur `Checkpointer` (thread-level persistence) me kya difference hai?**
+*Answer:* Checkpointer sirf ek conversation `thread_id` ke steps yaad rakhta hai, jabki LangGraph `BaseStore` namespaces (`user_id`, `memories`) ke across user preferences aur learned facts persist karta hai. `[tags: langgraph, memory]`
+
+**Q10. Node failure ke baad `graph.invoke(None, config)` resume karne par kahan se execution restart hoti hai?**
+*Answer:* Last successful checkpoint ke **next** pending node se execution resume hoti hai, isliye completed retrieval nodes dubara LLM/API cost nahi kharch karte jab tak step khud side-effect boundary na tode. `[tags: langgraph, reliability]`

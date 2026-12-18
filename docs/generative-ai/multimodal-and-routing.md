@@ -145,7 +145,7 @@ if __name__ == "__main__":
 2. **Interview Q: Prefix caching vs Response caching me kya farq hai?**
    *Answer:* Prefix caching LLM provider ke KV-cache me repeated system prompt/few-shot prefix reuse karta hai (har unique user question par bhi fast TTFT); Response caching app-side poora answer cache karta hai exact/near-identical queries ke liye.
 3. **Interview Q: Scanned multi-column PDF ke liye pure text extraction kyun fail hota hai?**
-   *Answer:* Reading order mix ho jaata hai aur charts/tables lost hote hain; layout-aware parser + VLM visual understanding required hoti hai.
+   *Answer:* Reading order mix ho jaata hai aur charts/tables lost hote hain; layout-aware parser + VLM visual understanding required hoti hai. Chhote diagrams/tables ko clean Markdown/captions me convert karke index karna retrieval precision aur faithfulness dono dramatically boost karta hai.
 
 <div class="atlas-quiz" data-title="Quick Knowledge Check — Multimodal & Routing">
   <div class="atlas-quiz-body"></div>

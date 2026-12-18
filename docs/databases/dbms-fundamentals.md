@@ -289,11 +289,11 @@ bade data par indexed lookup milliseconds me vs unindexed full scan measurable s
 **Q1. ACID explain karo example ke saath.**
 *Answer:* Atomicity (all-or-nothing), Consistency (constraints maintained), Isolation
 (concurrent transactions serialized logically), Durability (commit survives crash).
-Example: RAG ingestion transaction — document+chunks+embeddings sab ya kuch nahi.
+Example: RAG ingestion transaction — document+chunks+embeddings sab ya kuch nahi. Trade-off yeh hai ki strict `SERIALIZABLE` isolation contention aur locks badhata hai, isliye real systems aksar `READ COMMITTED` ya WAL mode + optimistic locking chunte hain.
 
 **Q2. Primary key vs foreign key?**
 *Answer:* PK = row identity within table (unique, not-null). FK = reference to another
-table's key, referential integrity enforce karta hai (invalid references impossible).
+table's key, referential integrity enforce karta hai (invalid references impossible). AI pipelines me foreign keys (`chunks.doc_id -> docs.id ON DELETE CASCADE`) orphan chunks roktein hain jabki bulk ETL load me index checks thode slower hote hain.
 
 **Q3. Index kab use hota hai aur kab nahi?**
 *Answer:* High-selectivity filters, joins, range queries, sort keys — index helps. Tiny
@@ -307,7 +307,7 @@ Postgres MVCC implementations.
 
 **Q5. N+1 problem?**
 *Answer:* ORM loop me per-item queries; fix with JOIN/eager loading/batch IN queries.
-Latency multiplier hota hai (n round-trips).
+Latency multiplier hota hai (n round-trips). Retrieval post-processing me jab top-20 chunk IDs ke parent docs loop me fetch kiye jaate hain tab yeh bug latency 20x badha deta hai.
 
 ## 17. Quick Revision
 

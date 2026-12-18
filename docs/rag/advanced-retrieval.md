@@ -254,12 +254,12 @@ cases production me common failure source hain.
 **Q2. Reranker vs retriever ka difference?**
 *Answer:* Retriever = bi-encoder, fast, separately-encoded, recall-oriented (top-50).
 Reranker = cross-encoder, query+doc jointly encoded, slower, precision-oriented (top-5).
-Two-stage design: recall pehle, precision baad me.
+Two-stage design: recall pehle, precision baad me. Cross-encoder top-25 ya top-40 shortlist par chalane se precision dramatically badhti hai, jabki top-200 par chalana TTFT latency budget tod dega.
 
 **Q3. Query transformation kab use karein?**
 *Answer:* Multi-part questions (decomposition), poor phrasings (expansion), recall gaps
 (multi-query). Cost/latency justify karo — routing: simple queries direct, complex
-transformed.
+transformed. Multi-turn chat follow-ups (iska limit kya hai?) ke liye history-aware query rewrite mandatory hai, jabki HyDE optional precision vs latency trade-off hai.
 
 **Q4. Parent-document retrieval ka benefit?**
 *Answer:* Child chunks se precise vector matching, parent chunk se complete LLM context —

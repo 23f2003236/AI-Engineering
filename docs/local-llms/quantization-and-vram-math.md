@@ -42,3 +42,26 @@ Ek 8B parameter model `FP16` (2 bytes/param) me **16 GB** sirf weights ke liye l
 </div>
 
 **Related:** [Inference Optimization](../deep-learning/inference-optimization.md) · [Ollama & vLLM](ollama-vllm-llamacpp.md)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q2. Inference VRAM sizing me model weights ke alawa KV Cache aur activation memory formula kyun calculate karna padta hai?**
+*Answer:* Sirf `params * bytes_per_weight` nikalna trap hai — 32k context aur 16 concurrent requests par KV cache (`2 * layers * kv_heads * head_dim * seq_len * batch * dtype`) weights se zyada VRAM khakar OOM crash kara sakta hai. `[tags: local-llms, vram]`
+
+**Q3. Weight quantization (`AWQ`/`GPTQ` INT4) vs KV-Cache quantization (`FP8` KV) me alag bottlenecks kya hain?**
+*Answer:* 4-bit weight quantization static GPU footprint aur memory-bandwidth decode latency cut karta hai, jabki FP8 KV-cache quantization long-context concurrency double karne deta hai bina quality collapse kiye. `[tags: local-llms, quantization]`
+
+**Q4. `GGUF Q4_K_M` vs `AWQ`/`FP8` format pick karte waqt hardware target kaise decide karta hai?**
+*Answer:* `GGUF` (`llama.cpp` / Ollama) mixed CPU+GPU offloading aur Apple Unified Memory par unmatched flexibility deta hai, jabki `AWQ`/`GPTQ`/`FP8` pure NVIDIA GPU clusters par vLLM Tensor Cores aur Marlin kernels se high throughput dete hain. `[tags: local-llms, formats]`
+
+**Q5. Grouped-Query Attention (GQA) `num_kv_heads` chhota rakh kar local deployment VRAM math kaise badalta hai?**
+*Answer:* Llama-3 8B me 32 query heads ke bajay sirf 8 KV heads hone se KV-cache memory 4x shrink hoti hai, jisse consumer 8–16 GB GPUs par bhi long context comfortably run ho jaata hai. `[tags: local-llms, architecture]`
+
+**Q6. Activation-aware Weight Quantization (AWQ) naive Round-to-Nearest (RTN) 4-bit se better accuracy kyun rakh pata hai?**
+*Answer:* AWQ observe karta hai ki ~0.1–1% salient weights large activation magnitudes par heavily impact daalte hain, isliye un critical channels ko scale protect karke quantization error minimize karta hai. `[tags: local-llms, quantization]`
+
+**Q7. Context window limit `max_model_len` vLLM startup par unnecessarily `128k` set karne se startup OOM ya low concurrency kyun aati hai?**
+*Answer:* Serving engine pre-allocated KV blocks aur worst-case activation buffers `max_model_len` ke hisaab se reserve karta hai; actual workload ke mutabik `8k–16k` rakhne se simultaneous user concurrency dramatically badhti hai. `[tags: local-llms, vllm]`
+
+**Q8. Dual consumer GPUs (`2x RTX 3090 24GB`) par Tensor Parallelism vs Pipeline Parallelism latency aur PCIe trade-off?**
+*Answer:* Tensor Parallelism (TP=2) har layer ko split karke low single-stream latency deta hai par har token par NVLink/PCIe AllReduce sync maangta hai; Pipeline Parallelism kam communication karta hai par pipeline bubbles aur higher latency laata hai. `[tags: local-llms, gpu]`

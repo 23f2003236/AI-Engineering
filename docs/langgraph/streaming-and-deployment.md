@@ -46,7 +46,7 @@ for chunk in app.stream({"msg": "start"}, stream_mode="updates"):
 ## 4. Interview Q&A
 
 **Q1. LangGraph me `stream_mode="updates"` vs `"messages"` UI me kaise use hote hain?**
-*Answer:* `"updates"` node-level progress badges (`Planning -> Retrieving`) dikhata hai; `"messages"` chat bubble me token-by-token typing effect deta hai.
+*Answer:* `"updates"` node-level progress badges (`Planning -> Retrieving`) dikhata hai; `"messages"` chat bubble me token-by-token typing effect deta hai. Dual mode `stream_mode=["updates", "messages"]` combine karke ek hi SSE connection par status spinners aur smooth token streaming dono drive kar sakte hain.
 
 ## 5. Interactive Quiz
 

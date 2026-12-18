@@ -49,7 +49,7 @@ if __name__ == "__main__":
 *Answer:* Training ke baad $W_{\text{merged}} = W_0 + \frac{\alpha}{r} BA$ pre-compute karke base model me merge kiya ja sakta hai — runtime par zero extra adapter multiplication lagti hai!
 
 **Q2. QLoRA me base model 4-bit hone ke baad bhi compute kis precision me chalta hai?**
-*Answer:* Weights 4-bit NF4 me store hote hain, forward/backward me BF16/FP16 me dequantize hote hain, aur LoRA adapters FP16/BF16 me train hote hain.
+*Answer:* Weights 4-bit NF4 me store hote hain, forward/backward me BF16/FP16 me dequantize hote hain, aur LoRA adapters FP16/BF16 me train hote hain. Paged optimizers aur gradient checkpointing add karne par GPU VRAM savings maximum hoti hain, though on-the-fly 4-bit->BF16 dequantization training step time ~20–30% badhati hai.
 
 ## 5. Interactive Quiz
 

@@ -65,3 +65,23 @@ if __name__ == "__main__":
 </div>
 
 **Related:** [LoRA & QLoRA](lora-qlora-peft.md) · [RAG Introduction](../rag/rag-introduction.md)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q2. SFT dataset curation me '1,000 clean, diverse, verified pairs' '100,000 noisy scraped rows' se better kyun perform karte hain?**
+*Answer:* Superficial Alignment Hypothesis (LIMA) aur real tuning dikhati hain ki LLMs knowledge pretraining me seekhte hain; SFT sirf style/format teach karta hai — noisy/contradictory labels model ko hallucinations aur formatting confusion sikha dete hain. `[tags: fine-tuning, data]`
+
+**Q3. Assistant-only loss masking (`label = -100` on user/system prompt tokens) SFT quality kyun improve karta hai?**
+*Answer:* Agar user prompt tokens par bhi cross-entropy loss compute ho toh model instructions aur boilerplate copy karne par capacity waste karta hai; sirf assistant completion tokens par loss lagane se target behavior tezi se converge hota hai. `[tags: fine-tuning, sft]`
+
+**Q4. Sequence packing (chhote examples ek context window me pack karna with attention mask boundary) training speed kaise badhata hai?**
+*Answer:* Padding short examples to `max_seq_len=4096` 70%+ GPU FLOPs `<pad>` tokens par waste karta hai; block-diagonal attention masks ke saath sample packing near-100% compute utilization deta hai without cross-example leakage. `[tags: fine-tuning, optimization]`
+
+**Q5. SFT training + validation split banate waqt near-duplicate template leakage test metrics ko kaise fake karta hai?**
+*Answer:* Agar ek hi user prompt ya synthetic doc ke slightly paraphrased variants train aur eval dono me chale jaayein toh val loss artificially drop dikhta hai — MinHash/embedding deduplication split se pehle mandatory hai. `[tags: fine-tuning, evals]`
+
+**Q6. Evaluation checkpoints aur Catastrophic Forgetting tracking SFT me har epoch par kyun chalate hain?**
+*Answer:* Over-training domain JSON examples par model ki general instruction following, safety boundaries, aur math coding skills degrade kar sakti hai — har N steps par general + task benchmarks compare karke early stop karo. `[tags: fine-tuning, evaluation]`
+
+**Q7. Synthetic SFT distillation ('teacher 70B -> student 8B') me rejection sampling aur verification loop kya role play karta hai?**
+*Answer:* Teacher model bhi ~10–20% subtle errors karta hai; code compiler, Pydantic schema checks, ya unit tests se sirf verified teacher outputs keep karke student ko clean gold targets milte hain. `[tags: fine-tuning, distillation]`

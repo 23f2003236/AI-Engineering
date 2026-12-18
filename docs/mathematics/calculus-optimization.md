@@ -215,7 +215,7 @@ oscillations damp karta hai, typically faster; 4 — p=0.9, y=1 par loss = -log(
 
 **Q1. Gradient descent ka core idea kya hai?**
 *Answer:* Loss function ke negative gradient direction me iterative steps lena:
-w -= η∇L. Gradient = steepest ascent direction, isliye negative me descent.
+w -= η∇L. Gradient = steepest ascent direction, isliye negative me descent. Modern deep learning me plain SGD ke bajay AdamW adaptive per-parameter learning rates + decoupled weight decay aur cosine warmup schedules use kiye jaate hain.
 
 **Q2. Backpropagation kya hai?**
 *Answer:* Chain rule ko reverse-mode autodiff se efficiently apply karke har parameter ka
@@ -224,7 +224,7 @@ pass ke comparable.
 
 **Q3. Learning rate bahut bada ho to kya hota hai?**
 *Answer:* Updates overshoot karte hain — loss oscillate ya diverge. Isliye LR warmup +
-schedules use hote hain; bhi spike detection monitoring me hota hai.
+schedules use hote hain; bhi spike detection monitoring me hota hai. Bahut chhota learning rate training slow karke poor local minima me atka deta hai — LoRA fine-tuning me typically full FT se thoda higher LR (`1e-4–2e-4`) + warmup lagta hai.
 
 **Q4. Mini-batch kyun? Full batch ya single sample kyun nahi?**
 *Answer:* Full batch = gradients accurate but ek step me poori dataset ka compute (expensive,

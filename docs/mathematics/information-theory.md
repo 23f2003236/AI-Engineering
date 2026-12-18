@@ -50,7 +50,7 @@ if __name__ == "__main__":
 *Answer:* Next-token prediction classification over vocabulary hai; cross-entropy predicted probabilities par strong gradient deta hai jab confident wrong prediction ho, jabki MSE softmax ke saath saturate ho jaata hai.
 
 **Q2. RLHF/DPO me KL divergence penalty kyun rakhte hain?**
-*Answer:* Taaki fine-tuned policy reward-hacking karke reference base model ki language coherence aur knowledge se bahut door drift na kare.
+*Answer:* Taaki fine-tuned policy reward-hacking karke reference base model ki language coherence aur knowledge se bahut door drift na kare. Penalty `beta` kam rakhne par model degenerate repetitive phrases se reward hack kar sakta hai; bahut high rakhne par alignment shift seekhna slow ho jaata hai.
 
 ## 5. Interactive Quiz
 

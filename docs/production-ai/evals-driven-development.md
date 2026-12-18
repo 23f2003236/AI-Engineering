@@ -62,3 +62,29 @@ if __name__ == "__main__":
 </div>
 
 **Related:** [RAG Evaluation](../rag/evaluation-production.md) · [Evals Part 22](../evals/index.md) · [Project 04](../projects/04-production-rag.md)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q2. Evals-Driven Development (EDD) prompt engineering aur feature shipping loop ko kaise discipline karta hai?**
+*Answer:* Code/prompt edit se pehle 30–100 failing aur edge-case inputs ka golden dataset lock karo, baseline score record karo, aur sirf tab PR merge karo jab metric threshold improve ho without breaking existing slices. `[tags: evals, engineering]`
+
+**Q3. Synthetic eval data use karte waqt 'benchmark overfitting / circular bias' kaise avoid karte hain?**
+*Answer:* Real anonymized production edge-cases aur human-curated adversarial failures ko synthetic set me blend karo, aur generator model family se alag verifier logic ya human review pass lagao taaki blind spots na chhupein. `[tags: evals, datasets]`
+
+**Q4. Deterministic assertions vs LLM-as-judge evals ka optimal split CI pipeline me kya hota hai?**
+*Answer:* Pydantic schema, regex citation check, `hit@k`, latency, aur forbidden keyword rules 100% deterministic millisecond checks me rakho; sirf open-ended tone, helpfulness, aur nuanced faithfulness par LLM judge lagao. `[tags: evals, ci]`
+
+**Q5. Production traffic se continuous eval flywheel kaise build karte hain?**
+*Answer:* Thumbs-down clicks, high-latency outliers, fallback triggers, aur sampled zero-hit queries weekly triage queue me review hokar curated regression tests me convert hote hain taaki same bug dubara live na aaye. `[tags: evals, operations]`
+
+**Q6. Metric tradeoffs: kab lower faithfulness ya higher refusal rate acceptable hoti hai?**
+*Answer:* Medical/financial/enterprise bots me false answer se safe 'I don't know' refusal hazaaron guna better hai; creative brainstorming bots par thodi flexibility high recall ke saath chalti hai. `[tags: evals, metrics]`
+
+**Q7. Eval suite slow aur costly hone par fast PR feedback vs comprehensive nightly coverage kaise balance karein?**
+*Answer:* Har PR par critical 30–50 smoke cases + deterministic unit mocks (`<60s`), aur merge-to-main ya nightly schedule par full 500-case live eval + judge calibration chalao. `[tags: evals, devops]`
+
+**Q8. Prompt regression report me aggregated average score kab engineers ko misguide karta hai?**
+*Answer:* Average `4.2 -> 4.3` badhne par bhi multilingual ya security-refusal subgroup `4.5 -> 2.1` crash ho sakta hai — slice-by-slice stratified breakdown hamesha alert gate me check karo. `[tags: evals, metrics]`
+
+**Q9. Versioned datasets aur immutable model/prompt hashes reproducibility ke liye kyun zaroori hain?**
+*Answer:* Agar golden file edit ya silent model snapshot alias update ho jaaye toh pichhle week ka benchmark score aaj se compare nahi ho sakta — dataset checksums aur snapshot versions trace me pin karo. `[tags: evals, mlops]`

@@ -41,7 +41,7 @@ if __name__ == "__main__":
 ## 3. Interview Q&A
 
 **Q1. Golden set me unanswerable questions (`expect_refusal: true`) include karna kyun zaroori hai?**
-*Answer:* Agar retrieval threshold bahut loose ho to har out-of-scope query par bhi model hallucinate karega; refusal cases precision aur grounding guardrails ko verify karte hain.
+*Answer:* Agar retrieval threshold bahut loose ho to har out-of-scope query par bhi model hallucinate karega; refusal cases precision aur grounding guardrails ko verify karte hain. Balance track karne ke liye Answerable Recall aur Unanswerable Refusal Rate dono saath dekho, warna aggressive refusal valid user queries bhi block kar sakta hai.
 
 ## 4. Interactive Quiz
 
@@ -62,3 +62,26 @@ if __name__ == "__main__":
 </div>
 
 **Related:** [RAG Evaluation](../rag/evaluation-production.md) · [Project 04](../projects/04-production-rag.md)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q2. Eval dataset minimum size aur stratification kaise decide karte hain naye AI feature launch par?**
+*Answer:* Zero-to-one launch par 50–100 diverse cases (happy path, multi-hop, typos, unanswerable, prompt injection) se start karo aur 95% confidence interval narrow karne ke liye production error slices se 300+ tak grow karo. `[tags: evals, datasets]`
+
+**Q3. `Hit@K`, `MRR`, aur `nDCG@K` ranking metrics me graded relevance (`0/1/2/3`) kab zaroori hota hai?**
+*Answer:* Binary `hit@k` aur `MRR` check karte hain koi ek relevant doc mila ya nahi, par jab primary policy doc (score 3) reference footnote (score 1) se upar aana critical ho tab `nDCG` ranking quality precisely measure karta hai. `[tags: evals, metrics]`
+
+**Q4. Exact-Match / String overlap (`BLEU`/`ROUGE`) open-ended RAG answers evaluate karne me fail kyun hote hain?**
+*Answer:* Lexical metrics valid paraphrases ko zero score aur grammatically identical opposite negation ('use cache' vs 'never use cache') ko high overlap de sakte hain — semantic claims ya deterministic fact checklists use karo. `[tags: evals, metrics]`
+
+**Q5. Retrieval recall fail vs Generation hallucination isolate karne ka exact debugging workflow kya hai?**
+*Answer:* Pehle `context_recall` aur retrieved chunk inspection dekho: agar gold doc top-K me hi nahi hai toh LLM prompt tune karna waste hai (chunking/BM25 fix karo); doc present ho aur answer galat ho toh prompt/model fix karo. `[tags: evals, rag]`
+
+**Q6. Eval set contamination (test questions accidentally RAG corpus ya fine-tune training me aana) kaise prevent karte hain?**
+*Answer:* Held-out evaluation queries strict separate repo/store me versioned rakho, prompt examples me test queries mat copy karo, aur corpus ingest hashes par overlap check chalao. `[tags: evals, hygiene]`
+
+**Q7. Bootstrap confidence intervals small 50-sample eval comparisons par false deployment decisions kaise rokte hain?**
+*Answer:* 50 queries par `+4%` score difference random variance (`+-8%` CI) ke andar ho sakta hai; paired bootstrap / McNemar significance check dikhata hai kya delta actually real improvement hai. `[tags: evals, statistics]`
+
+**Q8. A/B online metrics (`thumbs up`, retention) offline golden evals ko completely replace kyun nahi kar sakte?**
+*Answer:* Online user clicks noisy, delayed, aur prompt-injection ya silent subtle factual errors ko catch nahi kar paate — users confident fluent wrong answers par bhi thumbs-up de dete hain, isliye curated offline evals ground truth anchor hain. `[tags: evals, product]`

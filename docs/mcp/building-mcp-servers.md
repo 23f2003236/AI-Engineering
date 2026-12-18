@@ -57,7 +57,7 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. MCP me STDIO vs Streamable HTTP transport kab choose karte ho?**
-*Answer:* Local developer tools/CLI/IDE plugins ke liye STDIO (subprocess isolation, zero port management); multi-user remote cloud servers ke liye Streamable HTTP (load balancers, TLS, OAuth auth).
+*Answer:* Local developer tools/CLI/IDE plugins ke liye STDIO (subprocess isolation, zero port management); multi-user remote cloud servers ke liye Streamable HTTP (load balancers, TLS, OAuth auth). STDIO servers me `stdout` strictly JSON-RPC frames ke liye reserve hota hai — accidental `print()` debugging protocol corrupt kar deti hai, isliye logs hamesha `stderr` par likho.
 
 ## 5. Interactive Quiz
 

@@ -72,10 +72,10 @@ if __name__ == "__main__":
 ## 5. Interview Q&A
 
 **Q1. Character ya word tokenization ke bajaye subword BPE kyun use karte hain?**
-*Answer:* Fixed bounded vocab + zero OOV (byte fallback) + common words single tokens rehte hain, jisse sequence length aur attention compute balanced rehta hai.
+*Answer:* Fixed bounded vocab + zero OOV (byte fallback) + common words single tokens rehte hain, jisse sequence length aur attention compute balanced rehta hai. Trade-off yeh hai ki non-English scripts aur unusual formatting me BPE zyada subword chunks bana kar token budget aur prefill latency 2x–4x badha sakta hai.
 
 **Q2. LLMs spelling/character-counting ("how many r in strawberry") me kyun struggle karte hain?**
-*Answer:* Model `"straw"` aur `"berry"` integer token IDs dekhta hai, individual characters nahi — character-level reasoning token boundaries ke andar hidden hoti hai.
+*Answer:* Model `"straw"` aur `"berry"` integer token IDs dekhta hai, individual characters nahi — character-level reasoning token boundaries ke andar hidden hoti hai. Solution ke liye exact string inspection, regex, ya code-interpreter tool offload karna chahiye instead of expecting autoregressive subword attention to count characters.
 
 ## 6. Interactive Quiz
 

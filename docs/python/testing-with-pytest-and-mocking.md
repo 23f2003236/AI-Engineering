@@ -68,7 +68,7 @@ def test_echo(text, expected):
 *Answer:* LLM transport ko mock karke business logic, retry/circuit-breaker, RAG retrieval, aur JSON parsers test karte hain; real model quality separate golden-set evaluation suite se measure hoti hai.
 
 **Q2. `monkeypatch` vs dependency injection me kya prefer karte ho?**
-*Answer:* Dependency injection (Protocol + factory) clean architecture aur explicit testability deta hai; `monkeypatch` env vars (`ATLAS_MOCK`) override karne me best hai.
+*Answer:* Dependency injection (Protocol + factory) clean architecture aur explicit testability deta hai; `monkeypatch` env vars (`ATLAS_MOCK`) override karne me best hai. Overusing `monkeypatch` tests ko internal module import paths se tightly couple kar deta hai; DI boundaries refactor-safe aur explicit contracts enforce karti hain.
 
 ## 6. Interactive Quiz
 

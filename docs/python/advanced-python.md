@@ -384,7 +384,7 @@ small config list → list.
 
 **Q2. Decorator internally kya karta hai?**
 *Answer:* `@dec` → `func = dec(func)`. Closures capture; `wraps` metadata preserve karta
-hai. Decorator-with-args ek extra factory layer hai.
+hai. Decorator-with-args ek extra factory layer hai. FastAPI route decorators aur Pydantic validators me `@functools.wraps` bhool jaane par OpenAPI signatures aur function metadata corrupt ho jaate hain.
 
 **Q3. Custom exception hierarchy kyun banate hain?**
 *Answer:* Callers ko specific failure types handle karne deta hai bina string-matching ke;
@@ -393,7 +393,7 @@ preserve karti hai.
 
 **Q4. `with` statement ka guarantee kya hai?**
 *Answer:* `__exit__` always executes on normal completion or exception — resource cleanup
-ka deterministic guarantee (RAII-style). Async resources ke liye `async with`.
+ka deterministic guarantee (RAII-style). Async resources ke liye `async with`. File handles, DB transactions, aur HTTP client pools agar plain `close()` par chhode jaayein toh intermediate exceptions par descriptor leak karke server crash kar sakte hain.
 
 ## 17. Quick Revision
 

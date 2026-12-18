@@ -256,3 +256,38 @@ gradual refactor with tests.
 - LangChain docs — [docs.langchain.com](https://docs.langchain.com/)
 - langchain-core — [python.langchain.com](https://python.langchain.com/api_reference/core/index.html)
 - LangSmith — [docs.smith.langchain.com](https://docs.smith.langchain.com/)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q1. LangChain `1.x` me `create_agent` aur custom `ChatNVIDIA` / `ChatOpenAI` binding kis pattern par kaam karte hain?**
+*Answer:* Modern `langchain` `create_agent` tool-calling agent graph wrap karta hai jahan `@tool` functions aur structured Pydantic response schemas bind hote hain, jabki deterministic linear pipes `ChatPromptTemplate | model | parser` LCEL par chalte hain. `[tags: langchain, agents]`
+
+**Q2. LangChain `RunnableWithFallbacks` vs manual try-except wrapper production pipelines me kaise help karta hai?**
+*Answer:* `with_fallbacks([backup_chain])` `.invoke()`, `.astream()`, aur `.batch()` sabhi LCEL interfaces preserve karte hue primary model 429/timeout par backup runnable seamlessly chalata hai bina downstream pipe code badle. `[tags: langchain, reliability]`
+
+**Q3. `RunnableParallel` independent retrieval branches par latency kaise kam karta hai?**
+*Answer:* Agar RAG prompt me BM25 search, Dense search, aur metadata lookup ek saath chalane hon toh `RunnableParallel` unhe ThreadPool ya `asyncio` tasks me concurrently execute karke total wait ko `max(latencies)` tak laata hai. `[tags: langchain, concurrency]`
+
+**Q4. LangChain `with_structured_output(Schema)` internally native tool calling vs JSON schema kab pick karta hai?**
+*Answer:* Model provider native constrained decoding support kare toh `json_schema` mode strict grammar enforce karta hai, warna tool-calling function schema ya prompt+Pydantic parser bind karta hai — verify karo ki chosen mode validation errors properly raise kare. `[tags: langchain, structured-output]`
+
+**Q5. `RunnablePassthrough.assign()` RAG LCEL pipes me original keys preserve karke naye fields kaise add karta hai?**
+*Answer:* Dict inputs par `.assign(context=retriever | format_docs)` original `question` aur metadata preserve karte hue sirf `context` key compute aur merge karta hai, jisse awkward lambda plumbing kam hoti hai. `[tags: langchain, lcel]`
+
+**Q6. LangChain dependency bloat aur abstraction leaks se bachne ke liye boundaries kahan draw karte hain?**
+*Answer:* Core business domain logic, SQL repositories, aur security checks plain Python modules me rakho aur LangChain ko sirf adapter/orchestration layer par rakhne se SDK upgrades painless aur code debuggable rehta hai. `[tags: langchain, architecture]`
+
+**Q7. `RunnableLambda` me sync function pass karne par async `.ainvoke()` kaise chalta hai?**
+*Answer:* LCEL sync callables ko threadpool (`run_in_executor`) par wrap karke async compatibility deta hai, par high-QPS I/O endpoints ke liye native `async def` coroutine (`RunnableLambda(afunc=...)`) wrap karna thread starvation bachata hai. `[tags: langchain, asyncio]`
+
+**Q8. Document splitters me `RecursiveCharacterTextSplitter` separators order `['\n\n', '\n', ' ', '']` kyun matter karta hai?**
+*Answer:* Pehle paragraph boundaries try hone se semantic coherence preserve hoti hai; sirf jab ek paragraph `chunk_size` cross kare tab line ya space split lagta hai — naive fixed slices mid-word tod deti hain. `[tags: langchain, chunking]`
+
+**Q9. `InMemoryChatMessageHistory` ya `trim_messages` long multi-turn chats me context overflow kaise rokte hain?**
+*Answer:* `trim_messages` token counter ke saath system prompt preserve karte hue purane user/assistant turns FIFO drop karta hai taaki context budget overflow aur sudden `400 context_length_exceeded` errors na aayein. `[tags: langchain, memory]`
+
+**Q10. LangChain fake/mock testing ke liye `FakeListChatModel` ya custom `RunnableLambda` kyun useful hain?**
+*Answer:* CI me zero API billing ke saath chain routing, tool-call parsing, aur fallback recovery deterministically test ho jaate hain, jabki live NIM integration ke liye optional `@pytest.mark.live` parity rakhi jaati hai. `[tags: langchain, testing]`
+
+**Q11. Tool error handling me `handle_tool_error=True` return karne ka UX aur reliability effect kya hai?**
+*Answer:* Tool validation failure par process crash hone ke bajay informative error string LLM ko wapas tool message me jaati hai jisse model khud arguments repair karke second attempt me succeed ho sakta hai. `[tags: langchain, tools]`

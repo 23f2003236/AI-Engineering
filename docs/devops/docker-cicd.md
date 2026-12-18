@@ -246,3 +246,41 @@ env injection; rotation policy; image/logs me kabhi nahi.
 - Compose file reference — [docs.docker.com/compose](https://docs.docker.com/compose/)
 - GitHub Actions — [docs.github.com/actions](https://docs.github.com/en/actions)
 - Caddy (auto-HTTPS) — [caddyserver.com](https://caddyserver.com/)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q1. Docker multi-stage builds Python AI images ka size aur attack surface kaise reduce karte hain?**
+*Answer:* Builder stage `gcc`/build-essential se wheels compile karta hai aur runtime slim stage sirf compiled `.venv` aur `src/` copy karta hai — compilers aur build secrets final image me nahi jaate aur image size 3x–5x ghat jaata hai. `[tags: devops, docker]`
+
+**Q2. Dockerfile me `COPY . .` se pehle `COPY requirements.txt .` aur `pip install` rakhne se CI build fast kaise hoti hai?**
+*Answer:* Docker layer caching unchanged layers reuse karta hai; dependencies file alag pehle copy karne se har minor `.py` code edit par poora `pip install` rebuild nahi hota jab tak dependencies na badlein. `[tags: devops, docker]`
+
+**Q3. Container ko `root` user ke bajay dedicated non-root user (`USER appuser`) par chalana kyun zaroori hai?**
+*Answer:* Agar FastAPI/MCP runtime me koi RCE ya path escape vulnerability exploit ho jaaye toh non-root container host filesystem aur privileged kernel capabilities tak escalation blast radius limit karta hai. `[tags: devops, security]`
+
+**Q4. `.dockerignore` missing hone par production builds me kya silent security aur speed disaster hota hai?**
+*Answer:* `.git/`, `.env`, local SQLite `.db` dumps, aur `.venv/` image context me copy hokar secrets image layers me bake ho sakte hain aur build context upload gigabytes tak slow ho jaata hai. `[tags: devops, docker]`
+
+**Q5. Python container logs me `PYTHONUNBUFFERED=1` aur `PYTHONDONTWRITEBYTECODE=1` kyun set karte hain?**
+*Answer:* Buffered stdout container crash hone par final traceback logs flush kiye bina kho sakta hai (`PYTHONUNBUFFERED=1` instant log stream deta hai), aur `.pyc` bytecode skips read-only container layers me clean rehte hain. `[tags: devops, python]`
+
+**Q6. GitHub Actions CI pipeline me path filters aur pip cache ke bawajood security gates kya hone chahiye?**
+*Answer:* Pinned dependency audit, ruff lint, coverage-gated unit tests (`--cov-fail-under=80`), secret-scanning (gitleaks), aur strict docs/data freshness diff gates PR merge hone se pehle bugs block karte hain. `[tags: devops, ci]`
+
+**Q7. Container healthcheck (`HEALTHCHECK` / K8s liveness vs readiness probes) streaming pods par kaise tune karte hain?**
+*Answer:* Liveness sirf light process check (`/healthz`) rakho taaki slow LLM upstream container kill-loop na start kare, jabki readiness (`/readyz`) DB/index ready na hone tak load-balancer routing hold rakhe. `[tags: devops, kubernetes]`
+
+**Q8. Image digests (`@sha256:...`) ya explicit version tags vs `:latest` deploy rollbacks ko deterministic kaise banate hain?**
+*Answer:* `:latest` mutable tag hai — different nodes alag image versions pull kar sakte hain aur rollback broken rehta hai; immutable Git-SHA tags + image digests bit-exact reproducible deploys dete hain. `[tags: devops, deployment]`
+
+**Q9. Docker Compose me SQLite/vector persistence ke liye named volumes vs bind mounts ka kya tradeoff hai?**
+*Answer:* Bind mounts local dev live-reload ke liye convenient hain par host file permission mismatches laa sakte hain; named volumes Docker-managed persistence aur cleaner backup lifecycle dete hain (single-node scale par). `[tags: devops, docker]`
+
+**Q10. Zero-downtime rolling deploy ke dauran graceful shutdown (`SIGTERM` + `stop_grace_period`) kyun critical hai?**
+*Answer:* Rolling update old pod band karte waqt in-flight SSE token streams aur DB writes 10–30s le sakte hain; readiness flip + adequate grace period abrupt client stream disconnects rokta hai. `[tags: devops, kubernetes]`
+
+**Q11. GitHub Actions `permissions:` least-privilege principle CI supply-chain security kaise improve karta hai?**
+*Answer:* Default broad write tokens avoid karke workflow level par `contents: read` (aur sirf deploy job me `pages: write`) declare karne se compromised third-party Action PR me code push nahi kar sakta. `[tags: devops, security]`
+
+**Q12. Docker container me `uvicorn --workers 4` vs Kubernetes 4 single-worker replicas me memory aur failure isolation kaise alag hai?**
+*Answer:* Multi-worker single container ek OOM par saare 4 workers aur shared host container crash kara sakta hai aur per-process memory caches duplicate karta hai; K8s single-worker pods granular autoscaling aur clean memory cgroups dete hain. `[tags: devops, scaling]`

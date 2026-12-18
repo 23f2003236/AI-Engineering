@@ -215,3 +215,29 @@ consumer-side concurrency caps, bulkhead isolation per dependency, autoscale on 
 **References** (verified 2026-12-18): Designing Data-Intensive Applications (Kleppmann)
 — [dataintensive.net](https://dataintensive.net/); System Design Primer —
 [github.com/donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q5. Distributed Tracing (`traceparent` / W3C Trace Context) multi-hop Gateway -> RAG -> LangGraph -> MCP latency bottlenecks kaise dikhata hai?**
+*Answer:* Ek single incoming `trace_id` child spans me Gateway auth, BM25 query, Embedding API, Reranker, MCP SQL call, aur LLM TTFT ko waterfall chart me dikhata hai taaki exact p99 culprit optimize ho sake. `[tags: system-design, observability]`
+
+**Q6. Outbox Pattern database writes aur message queue events (`document_uploaded`) ke beech dual-write inconsistency kaise fix karta hai?**
+*Answer:* DB commit ke baad broker publish fail hone par orphan state banti hai; same ACID DB transaction me `outbox` table row likh kar background relay reliable at-least-once event delivery guarantee karta hai. `[tags: system-design, distributed]`
+
+**Q7. Leader Election / Distributed Lease locks scheduled ingestion cron jobs me duplicate runs kaise rokte hain?**
+*Answer:* Multiple app replicas ek hi cron schedule chalane par duplicate embedding bills banate hain; Redis/DB lease with fencing token + TTL ensure karta hai ki sirf ek active leader batch run kare. `[tags: system-design, distributed]`
+
+**Q8. Hedged Requests vs Blind Retries P99 tail latency reduce karne me kya farak aur cost constraint rakhte hain?**
+*Answer:* Hedged request sirf tab backup provider par parallel duplicate call bhejta hai jab primary P95 wait cross kar chuka ho — rare tail latency cut hoti hai (~5% extra calls) jabki blind retries sab slow requests double karti hain. `[tags: system-design, latency]`
+
+**Q9. Eventual Consistency search indexing me read-your-own-writes UX bug kaise dikhta hai aur kaise fix karte hain?**
+*Answer:* User PDF upload karte hi turant chat puchta hai jabki async embedding worker ko 3 seconds lagte hain; indexing `status=ready` polling, synchronous small-doc fast path, ya UI progress banner confusion rokta hai. `[tags: system-design, rag]`
+
+**Q10. Rate limiting multi-region APIs me global strict counter vs regional edge quota + async sync trade-off kya hai?**
+*Answer:* Cross-region synchronous Redis check har call me 50–150ms WAN RTT add karta hai; regional local token buckets async periodic quota reconciliation ke saath ultra-fast enforcement dete hain with minor burst tolerance. `[tags: system-design, scaling]`
+
+**Q11. Vector index Blue/Green namespace swap zero-downtime embedding upgrades me kyun zaroori hai?**
+*Answer:* Live table me mixed old aur new vector dimensions/models overwrite karne se search scores garbage ho jaate hain; naya `v2` index shadow backfill aur eval pass hone ke baad atomic pointer flip seamless swap deta hai. `[tags: system-design, vectordb]`
+
+**Q12. PII encryption-at-rest + envelope encryption (DEK/KEK) enterprise BYOK tenants ke liye kaise kaam karta hai?**
+*Answer:* Har tenant ke chunks ek Data Encryption Key (DEK) se encrypt hote hain aur woh DEK customer-controlled KMS Key Encryption Key (KEK) se wrap hota hai — key revoke karte hi tenant data instantly unreadable ho jaata hai. `[tags: system-design, security]`

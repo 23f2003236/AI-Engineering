@@ -244,7 +244,7 @@ knowledge pretraining se, behaviour baaki dono se.
 
 **Q2. Temperature ka internal mechanism?**
 *Answer:* Softmax se pehle logits ÷ T. Low T → sharp distribution (greedy-like); high T →
-flat (diverse). Top-p/top-k sampling set restrict karte hain.
+flat (diverse). Top-p/top-k sampling set restrict karte hain. Structured JSON extraction ya SQL generation me hamesha low temperature (`0.0–0.2`) rakho taaki syntax tokens deterministic rahein aur creative drift na ho.
 
 **Q3. Hallucination kyun hota hai aur engineering-level mitigations?**
 *Answer:* Model distribution se sample karta hai, truth-verification built-in nahi.
@@ -254,11 +254,11 @@ uncertainty UX, low-T for factual paths.
 **Q4. Context window ke practical constraints?**
 *Answer:* Cost (tokens billed), latency (prefill), memory (KV-cache), attention dilution
 (lost-in-middle). Isliye: retrieval quality, trimming, caching, reranking — engineering
-responses.
+responses. Isliye naive 'stuff everything in 128k context' pattern high TTFT latency aur noisy hallucinations laata hai jab tak smart retrieval + pruning na ho.
 
 **Q5. KV-cache kya optimize karta hai?**
 *Answer:* Decode phase me har naya token ke liye purane tokens ka recompute nahi — O(n²)
-→ O(n) per token. Memory tradeoff: cache size context×layers×heads×dim×dtype.
+→ O(n) per token. Memory tradeoff: cache size context×layers×heads×dim×dtype. Serving engines me PagedAttention aur Grouped-Query Attention (GQA) KV-cache blocks efficiently share aur shrink karke zyada concurrent requests fit karte hain.
 
 ## 17. Quick Revision
 

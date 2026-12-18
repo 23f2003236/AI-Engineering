@@ -319,7 +319,7 @@ billing) — fix config first. 5 — SSE lines parse karo ([streaming pattern](n
 
 **Q1. API keys ko code me hardcode kyun nahi karte?**
 *Answer:* Git history me permanently leak hoti hain; environment-specific config nahi ho
-paati; rotation bina redeploy impossible. 12-factor: config environment se aata hai.
+paati; rotation bina redeploy impossible. 12-factor: config environment se aata hai. Accidental commit ho jaane par sirf commit delete kaafi nahi — key immediately revoke/rotate karni padti hai aur test fixtures hamesha fake dummy tokens use karti hain.
 
 **Q2. `.env` file ka security model kya hai?**
 *Answer:* Local secrets container — git-ignored, `.env.example` (values ke bina) commit

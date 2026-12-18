@@ -48,7 +48,7 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. Text-to-SQL system me prompt injection / destructive query se kaise bachte ho?**
-*Answer:* Layered defense: (1) DB connection strictly read-only role (`SELECT` only), (2) AST/regex single-statement `SELECT`/`WITH` validator + forced `LIMIT`, (3) tenant `WHERE` filter enforced server-side.
+*Answer:* Layered defense: (1) DB connection strictly read-only role (`SELECT` only), (2) AST/regex single-statement `SELECT`/`WITH` validator + forced `LIMIT`, (3) tenant `WHERE` filter enforced server-side. Schema RAG me bhi sirf non-PII allowlisted views/tables expose karo taaki SQL injection ke bina bhi valid `SELECT` sensitive columns leak na kare.
 
 ## 5. Interactive Quiz
 

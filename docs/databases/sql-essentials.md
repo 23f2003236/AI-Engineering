@@ -375,15 +375,15 @@ Baaki [SQL Exercises chapter](sql-exercises.md) me detailed solutions hain.
 
 **Q1. WHERE vs HAVING?**
 *Answer:* WHERE rows filter karta hai aggregation se pehle; HAVING groups filter karta
-hai aggregation ke baad. Aggregate condition HAVING me.
+hai aggregation ke baad. Aggregate condition HAVING me. Performance rule: jo filter conditions aggregate function par depend nahi karti unhe hamesha `WHERE` me rakho taaki grouping se pehle hi rows kam ho jaayein.
 
 **Q2. INNER vs LEFT JOIN aur kab LEFT chahiye?**
 *Answer:* INNER = matches only; LEFT = sab left rows + matches (NULL fill). Jab missing
-side bhi important ho — failed docs with 0 chunks.
+side bhi important ho — failed docs with 0 chunks. Warning: `LEFT JOIN` ke right table column par `WHERE right.col = ...` likhne se NULL rows drop hokar woh silently `INNER JOIN` ban jaata hai — condition `ON` me rakho.
 
 **Q3. ROW_NUMBER vs RANK vs DENSE_RANK?**
 *Answer:* ROW_NUMBER unique sequential; RANK ties same rank + gaps; DENSE_RANK ties same
-rank no gaps. Top-N per group me ROW_NUMBER standard.
+rank no gaps. Top-N per group me ROW_NUMBER standard. Tie-handling analytics me agar two runners ka score equal ho aur dono top-3 tier me aane chahiye toh `DENSE_RANK` use karo warna `ROW_NUMBER` ek ko drop kar dega.
 
 **Q4. Slow query ko optimize kaise karoge?**
 *Answer:* EXPLAIN ANALYZE → bottleneck identify (scan/join/sort) → index on filter/join

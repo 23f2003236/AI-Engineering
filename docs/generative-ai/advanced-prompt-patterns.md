@@ -44,10 +44,10 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. Ek mega prompt ke bajaye Prompt Chaining kab better hoti hai?**
-*Answer:* Jab task multi-stage ho — chaining se har step par smaller/cheaper models, deterministic validation gates, aur clear failure attribution milta hai.
+*Answer:* Jab task multi-stage ho — chaining se har step par smaller/cheaper models, deterministic validation gates, aur clear failure attribution milta hai. Trade-off yeh hai ki multiple sequential LLM calls total end-to-end latency aur input token repetition badhate hain, isliye sirf logical stages split karo jahan quality ya audit gain clear ho.
 
 **Q2. Context me chhupi prompt injection ko reduce karne ke liye prompt level par kya karte hain?**
-*Answer:* Explicit XML/tag delimiters, clear instruction-vs-data framing, plus app-side output validation aur tool permission boundaries.
+*Answer:* Explicit XML/tag delimiters, clear instruction-vs-data framing, plus app-side output validation aur tool permission boundaries. Yaad rakho prompt instructions sirf probabilistic friction hain — real security guarantee tool allowlists, least-privilege scopes, aur human approval gates se hi milti hai.
 
 ## 5. Interactive Quiz
 

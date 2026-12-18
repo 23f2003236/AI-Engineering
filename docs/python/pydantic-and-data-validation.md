@@ -63,10 +63,10 @@ if __name__ == "__main__":
 ## 5. Interview Q&A
 
 **Q1. Pydantic v2 v1 se itna fast kyun hai aur kaunse methods change hue?**
-*Answer:* Core validation Rust (`pydantic-core`) me likha hai (5–50× faster). `.dict()` → `.model_dump()`, `.parse_raw()` → `.model_validate_json()`, `class Config` → `ConfigDict`.
+*Answer:* Core validation Rust (`pydantic-core`) me likha hai (5–50× faster). `.dict()` → `.model_dump()`, `.parse_raw()` → `.model_validate_json()`, `class Config` → `ConfigDict`. Extra fields silent ignore vs forbid (`extra='forbid'`) explicitly configure karna chahiye API boundaries aur LLM structured outputs ke hisaab se.
 
 **Q2. FastAPI me Pydantic validation error ka HTTP status code kya hota hai?**
-*Answer:* `422 Unprocessable Entity` (structured field-level error details ke saath).
+*Answer:* `422 Unprocessable Entity` (structured field-level error details ke saath). FastAPI field path (`loc`), error type, aur message JSON array return karta hai; custom exception handlers se sensitive raw input values redact kar sakte hain (`422 Unprocessable Content`).
 
 ## 6. Interactive Quiz
 

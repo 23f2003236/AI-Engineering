@@ -38,7 +38,7 @@ flowchart LR
 ## 4. Interview Q&A
 
 **Q1. Cloud PaaS par uvicorn host `127.0.0.1` ke bajaye `0.0.0.0` par kyun bind karte hain?**
-*Answer:* `127.0.0.1` sirf container ke loopback interface par sunta hai; load balancer/platform proxy bahar se connect karne ke liye `0.0.0.0` (all interfaces) required hota hai.
+*Answer:* `127.0.0.1` sirf container ke loopback interface par sunta hai; load balancer/platform proxy bahar se connect karne ke liye `0.0.0.0` (all interfaces) required hota hai. Security note: direct public VM par firewall/reverse-proxy (Nginx/ALB) ke peeche rakho taaki raw app port direct internet par TLS ke bina exposed na ho.
 
 ## 5. Interactive Quiz
 

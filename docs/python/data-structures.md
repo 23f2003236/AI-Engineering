@@ -312,19 +312,19 @@ def top_k_heap(pairs, k):
 
 **Q1. List aur tuple me difference?**
 *Answer:* List mutable, tuple immutable; tuples hashable (dict keys), fixed shape records
-ke liye; lists dynamic collections. Immutable data ke accidental changes se bhi bachata hai.
+ke liye; lists dynamic collections. Immutable data ke accidental changes se bhi bachata hai. Large read-only loops me tuple slightly kam memory leta hai, aur dictionary/set keys sirf hashable tuples (no nested mutable lists inside) ban sakte hain.
 
 **Q2. Dict internally kaise kaam karta hai?**
 *Answer:* Hash table — key ka hash bucket select karta hai, collision open addressing se
-resolve hota hai; average O(1) get/set; insertion order 3.7+ se guaranteed.
+resolve hota hai; average O(1) get/set; insertion order 3.7+ se guaranteed. Adversarial hash-collision DoS rokne ke liye Python randomized SipHash use karta hai aur compact tables memory overhead ~30% kam rakhte hain.
 
 **Q3. Comprehension vs loop — kab kya?**
 *Answer:* Simple transform/filter → comprehension readable. Complex logic (nested
-conditions, side effects) → loop/function. Performance similar hoti hai; readability rule hai.
+conditions, side effects) → loop/function. Performance similar hoti hai; readability rule hai. Bahut bade datasets par list comprehension poora array RAM me build karta hai jabki generator expression `(x for x in src)` streaming O(1) memory deta hai.
 
 **Q4. Set ka real use case AI system me?**
 *Answer:* Deduplication (document dedupe, seen-URLs in crawlers/agents), fast membership
-(permission checks, processed-ids), and tag overlap analysis (set operations).
+(permission checks, processed-ids), and tag overlap analysis (set operations). Set lookup O(1) average rehta hai versus list `in` O(N) — million chunk deduplication hashes me `set` milliseconds vs minutes ka farak laata hai.
 
 ## 17. Quick Revision
 

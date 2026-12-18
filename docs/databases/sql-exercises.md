@@ -1456,7 +1456,7 @@ exclude ho jaata hai. Zero-count design me yeh critical hai (E3, E47).
 
 **Q3. Self-join ka use case?**
 *Answer:* Hierarchical/relational data within same table: employee-manager, message-reply,
-duplicate detection (pair matching), parent-child latency comparison (E40).
+duplicate detection (pair matching), parent-child latency comparison (E40). Self-joins ki jagah aajkal window functions (`LAG`/`LEAD`) ya recursive CTEs aksar kam scans aur cleaner SQL plan dete hain jab ordered sequences compare karni hon.
 
 **Q4. ROW_NUMBER vs RANK vs DENSE_RANK — kab kaunsa?**
 *Answer:* `ROW_NUMBER` har row ko unique number deta hai (exact N rows chahiye to deterministic

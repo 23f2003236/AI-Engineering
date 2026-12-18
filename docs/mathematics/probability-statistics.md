@@ -279,3 +279,14 @@ ke liye zyada. Power analysis formal tarika hai.
 
 - Python `statistics` module — [docs.python.org/3/library/statistics.html](https://docs.python.org/3/library/statistics.html) (verified 2026-12-18)
 - OpenAI sampling parameters (OpenAI-compatible concept) — [platform.openai.com/docs/api-reference/chat](https://platform.openai.com/docs/api-reference/chat) (verified 2026-12-18)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q5. Bayes' Theorem retrieval reranking ya spam guardrails me practically kaise interpret hota hai?**
+*Answer:* Posterior probability `P(relevant|signal)` prior base rate `P(relevant)` aur likelihood par depend karti hai; agar rare class sirf 1% hai toh 95% accurate classifier par bhi high false-positive rate aata hai — threshold tune karna zaroori hai. `[tags: math, probability]`
+
+**Q6. KL Divergence asymmetric kyun hota hai aur cross-entropy loss se kaise juda hai?**
+*Answer:* `D_KL(P || Q)` `log(P/Q)` weigh karta hai jisse `Q=0` par penalty infinite ho jaati hai (zero-avoiding), jabki `D_KL(Q || P)` mode-seeking behavior deta hai; classification me fixed data entropy ke saath cross-entropy minimize karna KL minimize karne ke barabar hota hai. `[tags: math, information-theory]`
+
+**Q7. Central Limit Theorem aur Law of Large Numbers online A/B testing sample size ko kaise drive karte hain?**
+*Answer:* Mean metric distribution large N par Normal approach karti hai aur variance `sigma^2 / N` se shrink hoti hai; 2x smaller Minimum Detectable Effect detect karne ke liye lagbhag 4x zyada samples lagte hain. `[tags: math, experimentation]`

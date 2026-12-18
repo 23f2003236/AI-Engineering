@@ -226,11 +226,11 @@ zaroori).
 
 **Q2. LLM app me memory leak ka common pattern kya hoga?**
 *Answer:* Unbounded in-memory caching — har request ka response/context store karte rahe,
-eviction policy nahi. Fix: bounded LRU cache ya Redis with TTL.
+eviction policy nahi. Fix: bounded LRU cache ya Redis with TTL. Streaming generators ya unclosed `httpx.AsyncClient` sessions ko request scope ke bahar hold rakhna bhi RAM steadily leak karke OOM kills trigger karta hai.
 
 **Q3. Env vars production me kyun prefer karte hain hardcoded keys ki jagah?**
 *Answer:* Config vs code separation: deployment environment ke hisaab se values badalti hain,
-secrets codebase/history me leak nahi hoti, aur rotation bina redeploy ke possible hai.
+secrets codebase/history me leak nahi hoti, aur rotation bina redeploy ke possible hai. Trade-off yeh hai ki missing/typos env vars startup par silently fail kar sakte hain, isliye Pydantic `Settings` se boot-time validation lagana best practice hai.
 
 ## 17. Quick Revision
 

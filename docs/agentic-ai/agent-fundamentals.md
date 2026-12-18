@@ -237,12 +237,12 @@ subgraphs. Agent for simple tasks = bad engineering.
 **Q2. Agent reliability ke production patterns?**
 *Answer:* Explicit termination (steps/tokens/budget), tool allowlists, approval gates,
 checkpoints/resume, structured final outputs with validation, golden-task evals,
-observability per step.
+observability per step. Trade-off yeh hai ki har guard layer thoda latency overhead add karti hai, par unbounded retry storms aur runaway API bills rokne ke liye yeh mandatory safety belt hoti hai.
 
 **Q3. Agent memory design?**
 *Answer:* Layers: conversation window (trim), working state (graph state), long-term
 (vector store/DB with explicit writes + retrieval). Summarization on overflow. Memory
-writes as explicit tools (predictable).
+writes as explicit tools (predictable). Bina explicit retention limits aur summarization ke conversation memory context window bhar kar token cost badhati hai aur purane instructions bhoolne lagti hai.
 
 **Q4. Multi-agent kab justified?**
 *Answer:* Jab tasks genuinely parallelizable/independent domains me split hote hain,

@@ -269,7 +269,7 @@ hai. BM25 iska refined probabilistic version hai.
 **Q4. RAG me embedding model selection ke criteria?**
 *Answer:* Domain/language fit, dimension (storage/latency), throughput/cost, context
 length, retrieval benchmark scores on YOUR data (golden set), aur licence/self-host
-requirements. Model change = re-embed migration.
+requirements. Model change = re-embed migration. Remember asymmetric vs symmetric retrieval: kuch models (jaise `nv-embedqa`) index par `passage` aur search par `query` `input_type` maangte hain warna recall gir jaata hai.
 
 ## 17. Quick Revision
 

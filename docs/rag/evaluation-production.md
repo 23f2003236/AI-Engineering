@@ -213,15 +213,15 @@ audit). Regression gates in CI; production feedback loop.
 
 **Q2. LLM-as-judge ke limitations?**
 *Answer:* Bias (verbosity, position), variance, self-preference. Mitigations: rubric +
-few-shot calibration, structured verdicts, sampled human review, trend-based decisions.
+few-shot calibration, structured verdicts, sampled human review, trend-based decisions. Cost aur nondeterminism kam karne ke liye schema/citation checks deterministic code me rakho aur judge ko sirf semantic nuance slice par lagao.
 
 **Q3. Document updates production me kaise?**
 *Answer:* Versioned incremental ingestion — new version verify → atomic swap → old
-purge; delete tombstones; status tracking; re-embed migration on model change.
+purge; delete tombstones; status tracking; re-embed migration on model change. Content SHA-256 hash skip unchanged documents ko re-embed karne se bachata hai aur ingestion API cost ~80–95% tak reduce kar sakta hai.
 
 **Q4. RAG system ki production monitoring ke key signals?**
 *Answer:* Retrieval latency p95, zero-result rate, refusal rate, faithfulness sample
-audit, token cost/day, stale-document age. Alerts on thresholds.
+audit, token cost/day, stale-document age. Alerts on thresholds. Sudden refusal-rate spike usually broken ingestion/embedding mismatch dikhata hai, jabki gradual score decay corpus staleness signal karta hai.
 
 ## 17. Quick Revision
 

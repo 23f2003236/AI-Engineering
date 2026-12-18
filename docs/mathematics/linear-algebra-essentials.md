@@ -239,11 +239,11 @@ hard constraint.
 
 **Q3. Matrix multiplication ki shapes rule kya hai?**
 *Answer:* `(a×b) @ (b×c) = (a×c)` — inner dims equal hona mandatory. Deep learning me har
-layer ka shape reasoning isi se hota hai.
+layer ka shape reasoning isi se hota hai. Attention (`Q @ K^T`: `(B,H,T,d) @ (B,H,d,T) -> (B,H,T,T)`) aur LoRA (`W + B@A`) debug karte waqt har tensor shape inline comment likhna bugs turant pakadta hai.
 
 **Q4. Vector search me ANN kyun chahiye?**
 *Answer:* Brute-force cosine search O(n×d) hai — millions of vectors pe latency high.
-ANN (HNSW, IVF) approximate but ~sub-linear search deta hai with recall/latency tradeoff.
+ANN (HNSW, IVF) approximate but ~sub-linear search deta hai with recall/latency tradeoff. Small corpora (<50k chunks) par exact NumPy/SQLite cosine search `<10ms` me 100% recall deti hai — premature HNSW/distributed vector DB complexity avoid karo jab scale chhota ho.
 
 ## 17. Quick Revision
 

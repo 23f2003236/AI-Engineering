@@ -232,17 +232,17 @@ JSON-RPC messages over STDIO (local) ya Streamable HTTP (remote).
 **Q2. Tools vs Resources vs Prompts?**
 *Answer:* Tools = model-invokable actions (approval-worthy). Resources = read-only
 context data (app-driven). Prompts = user-selected reusable templates. Different control
-flows — yahi design intent hai.
+flows — yahi design intent hai. Security rule: destructive ya external-write tools par explicit confirmation aur tight input validation lagao, jabki Resources read-only grounded context supply ke liye rakho.
 
 **Q3. MCP security posture?**
 *Answer:* Least privilege per tool, argument validation (model output untrusted),
 user-approval for sensitive actions, transport auth (remote), tenant scoping, audit
-logging, sandboxing local servers.
+logging, sandboxing local servers. Retrieved resource text me indirect prompt injection aa sakti hai, isliye server-side path containment (`relative_to`), read-only DB roles, aur scope checks non-negotiable hain.
 
 **Q4. Version compatibility kaise handle hota hai?**
 *Answer:* Initialize step me protocol version + capabilities exchange; mismatch pe
 graceful degradation (unsupported features ignore) ya explicit error — spec defines
-negotiation rules.
+negotiation rules. Production hosts ko unknown tool errors graceful message ke roop me handle karke retry loop me phase-safe fallback chalana chahiye instead of crashing session.
 
 ## 17. Quick Revision
 

@@ -68,7 +68,7 @@ if __name__ == "__main__":
 *Answer:* Request start par session create hota hai, handler run hone ke baad `finally` block guaranteed session close (aur error par rollback) karta hai — connection pool leaks nahi hote.
 
 **Q2. Production me `Base.metadata.create_all()` ke bajaye Alembic migrations kyun use karte hain?**
-*Answer:* `create_all()` existing tables me naye columns/indexes alter nahi karta; Alembic versioned, reversible `upgrade`/`downgrade` scripts deta hai.
+*Answer:* `create_all()` existing tables me naye columns/indexes alter nahi karta; Alembic versioned, reversible `upgrade`/`downgrade` scripts deta hai. `create_all()` sirf missing tables banata hai, schema diff ya constraint updates skip karta hai jisse code aur live DB tables silently desync ho jaate hain.
 
 ## 5. Interactive Quiz
 

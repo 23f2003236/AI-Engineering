@@ -53,7 +53,7 @@ if __name__ == "__main__":
 *Answer:* LLMs prompt ke start aur end ki info better attend karte hain vs middle; mitigation = smaller top-k after reranking aur sabse relevant chunks ko edges par rakhna.
 
 **Q2. Provider prefix caching break hone ka sabse common bug kya hai?**
-*Answer:* System prompt ke start me dynamic `current_timestamp` ya per-request UUID daal dena — static prefix start me rakhne par cache hit hota hai.
+*Answer:* System prompt ke start me dynamic `current_timestamp` ya per-request UUID daal dena — static prefix start me rakhne par cache hit hota hai. Dynamic date, user ID, aur retrieved RAG context ko hamesha prompt ke bilkul end me rakho taaki lamba static system instruction + tool definitions block cache hits paayein.
 
 ## 5. Interactive Quiz
 

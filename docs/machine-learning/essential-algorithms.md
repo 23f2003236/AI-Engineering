@@ -223,12 +223,12 @@ means → repeat till convergence. Local optimum, init-sensitive (k-means++), k 
 **Q3. Neural network linear regression se better kyun hai complex data pe?**
 *Answer:* Non-linear activations stack hone se non-linear decision boundaries/functions
 represent hote hain; linear models sirf hyperplanes. Universal approximation theorem bade
-networks ka theoretical backing hai.
+networks ka theoretical backing hai. Trade-off yeh hai ki tabular datasets par shallow/medium tabular data me gradient-boosted trees (XGBoost/LightGBM) neural nets se faster aur interpretable rehte hain.
 
 **Q4. LLM apps me classical ML kahan fit hota hai?**
 *Answer:* Routing/classification, reranking feature models, cost/latency prediction,
 anomaly detection, embeddings clustering for organisation — cheap-fast components around
-expensive LLM calls.
+expensive LLM calls. Ek lightweight TF-IDF + LogisticRegression router `<5ms` me trivial FAQs handle karke LLM spend aur tail latency dono heavily cut kar sakta hai.
 
 ## 17. Quick Revision
 
@@ -263,3 +263,23 @@ expensive LLM calls.
 
 - scikit-learn — [scikit-learn.org/stable/](https://scikit-learn.org/stable/) (verified 2026-12-18)
 - XGBoost docs — [xgboost.readthedocs.io](https://xgboost.readthedocs.io/) (verified 2026-12-18)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q5. Random Forest bagging vs Gradient Boosting (XGBoost/LightGBM) variance aur bias par kaise kaam karte hain?**
+*Answer:* Bagging independent deep trees ko average karke variance kam karta hai aur parallelizable hai, jabki Boosting sequentially pichhle residuals fit karke bias kam karta hai par learning rate aur early stopping na ho toh overfit kar sakta hai. `[tags: ml, trees]`
+
+**Q6. Support Vector Machines aur margin maximization high-dimensional sparse text features par effective kyun hain?**
+*Answer:* SVM sirf decision boundary ke nearest support vectors par hinge loss optimize karta hai aur L2 regularization large feature dims par margin wide rakh kar generalization protect karta hai, though millions rows par kernel training O(N^2) slow ho jaati hai. `[tags: ml, classification]`
+
+**Q7. K-Means clustering embeddings par chalate waqt Euclidean distance vs Cosine similarity issue kya hota hai?**
+*Answer:* K-Means centroid averages aur Euclidean distances minimize karta hai; agar embeddings L2-normalized (`||v||=1`) hon toh squared Euclidean distance monotone relation se cosine distance ke equivalent ho jaata hai aur clusters semantically consistent bante hain. `[tags: ml, clustering]`
+
+**Q8. Principal Component Analysis (PCA) embeddings reduce karne ke liye kab useful hai aur kya trade-off hai?**
+*Answer:* PCA orthogonal linear projections se max variance directions preserve karta hai aur storage/index latency ghatata hai, par linear hone ki wajah se non-linear semantic manifolds distort ho sakte hain — Matryoshka native truncation zyada clean rehta hai. `[tags: ml, embeddings]`
+
+**Q9. Confusion matrix se Precision, Recall aur F1-score business cost ke hisaab se kaise pick karte hain?**
+*Answer:* False positive costly ho (e.g., wrong medical/legal assertion) toh high Precision aur threshold tuning prioritize karo; false negative costly ho (e.g., PII leak / fraud miss) toh Recall ya `F2` maximize karo instead of blind accuracy. `[tags: ml, metrics]`
+
+**Q10. Hyperparameter search me Grid Search ke muqable Random Search / Optuna TPE better kyun hota hai?**
+*Answer:* Grid search unimportant dimensions par wasted evaluations repeat karta hai jabki Random Search aur Bayesian TPE important parameters (jaise learning rate) par dense sampling karke same compute budget me better optima dhoondhte hain. `[tags: ml, tuning]`

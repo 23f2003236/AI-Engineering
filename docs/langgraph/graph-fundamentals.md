@@ -252,20 +252,20 @@ Interrupt + resume ka poora lifecycle bina kisi LLM call ke — graph mechanics 
 **Q1. LangGraph kya solve karta hai jo simple chains nahi karti?**
 *Answer:* Cycles, conditional branching, explicit shared state with reducers,
 checkpointing/durable execution, human-in-the-loop interrupts, multi-agent orchestration
-— complex stateful workflows.
+— complex stateful workflows. Linear DAG chains backward retries ya dynamic multi-step reflection handle nahi kar patin; LangGraph explicit state graph bana kar har transition testable banata hai.
 
 **Q2. Reducer kya hai?**
 *Answer:* Per-field merge function — node updates ko state me kaise apply hote hain
-(append `add_messages` ya overwrite). Predictable concurrent-node update merging.
+(append `add_messages` ya overwrite). Predictable concurrent-node update merging. Agar parallel fan-out branches same scalar field write karein bina reducer ke toh LangGraph conflict error raise karke silent race-condition data loss se bachata hai.
 
 **Q3. Checkpointing + thread_id ka engineering value?**
 *Answer:* Durable execution (crash resume), time-travel debugging, interrupt/resume
-(HITL), per-conversation isolation. Thread id multi-tenant key bhi hai.
+(HITL), per-conversation isolation. Thread id multi-tenant key bhi hai. Development me `InMemorySaver` fast tests deta hai, par multi-worker production restarts aur long HITL pauses ke liye Postgres/Redis checkpointer lagana chahiye.
 
 **Q4. Agent vs deterministic workflow kab?**
 *Answer:* Simple/known steps → deterministic graph (cheap, reliable). Open-ended tasks
 needing model decisions → agent loop. Hybrid common: agent ke andar deterministic
-subgraphs (extraction, formatting).
+subgraphs (extraction, formatting). Zyada predictable latency, kam cost, aur higher reliability hamesha deterministic graphs se aati hai; open loop autonomy sirf wahan lagao jahan dynamic planning essential ho.
 
 ## 17. Quick Revision
 

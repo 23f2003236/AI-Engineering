@@ -275,16 +275,16 @@ Tuning: golden-set metrics se, vibes se nahi.
 **Q2. Overlap kyu aur kitna?**
 *Answer:* Boundary-crossing answers dono chunks me split ho jaate hain; overlap (10–20%)
 se continuity. Cost: duplication storage + potential duplicate retrieval (dedupe in
-context assembly).
+context assembly). Bahut zyada overlap (40%+) chunk count, vector RAM, aur duplicate context waste badhata hai — 10–15% ya parent-child retrieval balanced rehta hai.
 
 **Q3. PDF parsing ke common problems?**
 *Answer:* Multi-column reading order, tables flattened, scanned pages need OCR, rotated
-text, headers/footers noise. Parsing quality directly retrieval quality define karta hai.
+text, headers/footers noise. Parsing quality directly retrieval quality define karta hai. Layout-aware parsers (PyMuPDF blocks, Docling) ya table-to-Markdown serialization ke bina numeric table Q&As RAG me silently wrong answers dete hain.
 
 **Q4. Document update kaise handle karte ho production me?**
 *Answer:* Version-based ingestion: naya version parse/chunk/embed → verify → atomic
 swap of doc pointer → old chunks delete. Status tracking (pending/processing/ready/
-failed) + retryable failures.
+failed) + retryable failures. Crash recovery ke liye indexing jobs idempotent honi chahiye taaki duplicate queue retries duplicate vector rows create na karein.
 
 ## 17. Quick Revision
 

@@ -26,13 +26,42 @@ SITE_URL = "https://23f2003236.github.io/AI-Engineering/"
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#\s]+\.md)(?:#[^)]*)?\)")
 FM_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.S)
 Q_BOLD_RE = re.compile(
-    r"^\*\*Q\d+\.\s*(.+?)\*\*\s*\n+\*Answer:\*\s*(.+?)(?=\n\n(?:\*\*Q|\#\#|\<div)|$)",
+    r"^\*\*Q\d+\.\s*(.+?)\*\*\s*\n+\*Answer:\*\s*(.+?)(?=\n\n(?:\*\*Q|\#{1,6}\s|\<div|---)|\Z)",
     re.M | re.S,
 )
 Q_NUM_RE = re.compile(
-    r"^\d+\.\s+\*\*(.+?\?)\*\*\s*\n+\s*\*Answer:\*\s*(.+?)(?=\n\n|\n\d+\.|\Z)",
+    r"^\d+\.\s+\*\*([^\n]+?\?)\*\*\s*\n+\s*\*Answer:\*\s*(.+?)(?=\n\n|\n\d+\.|\Z)",
     re.M | re.S,
 )
+TAG_SUFFIX_RE = re.compile(r"\s*`?\[tags:\s*([^\]]+)\]`?\s*$", re.I)
+
+PART_DEFAULT_DIFFICULTY = {
+    "computer-science": "beginner",
+    "python": "beginner",
+    "mathematics": "intermediate",
+    "machine-learning": "intermediate",
+    "databases": "intermediate",
+    "deep-learning": "intermediate",
+    "generative-ai": "intermediate",
+    "nvidia-nim": "intermediate",
+    "fastapi": "intermediate",
+    "rag": "intermediate",
+    "langchain": "intermediate",
+    "langgraph": "advanced",
+    "mcp": "advanced",
+    "agentic-ai": "advanced",
+    "production-ai": "advanced",
+    "devops": "intermediate",
+    "dsa": "intermediate",
+    "system-design": "advanced",
+    "projects": "intermediate",
+    "interview-preparation": "intermediate",
+    "local-llms": "intermediate",
+    "fine-tuning": "advanced",
+    "evals": "intermediate",
+    "ai-frontends": "beginner",
+}
+PARTS_HIGH_BAR = {"rag", "langchain", "langgraph", "mcp", "agentic-ai", "production-ai", "devops"}
 
 PROJECT_META = [
     ("01-python-foundations", "01", "Python Engineering Toolkit", "01-python-toolkit/", "OOP, typing, CLI, pytest"),
@@ -65,19 +94,13 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
     m = FM_RE.match(text)
     if not m:
         return {}, text
-    meta: dict = {}
-    current_key = None
-    for line in m.group(1).splitlines():
-        if re.match(r"^\s*-\s+", line) and current_key:
-            meta.setdefault(current_key, []).append(line.split("-", 1)[1].strip())
-        elif ":" in line:
-            k, v = line.split(":", 1)
-            k = k.strip()
-            v = v.strip().strip('"').strip("'")
-            current_key = k
-            if v:
-                meta[k] = v
-    return meta, text[m.end() :]
+    try:
+        loaded = yaml.safe_load(m.group(1))
+        if isinstance(loaded, dict):
+            return loaded, text[m.end() :]
+    except Exception:
+        pass
+    return {}, text[m.end() :]
 
 
 def page_url(rel_md: str) -> str:
@@ -253,22 +276,39 @@ def main() -> None:
         raw_cache[p] = (meta, body, title, url)
         llms_lines.append(f"- [{title}]({SITE_URL}{url}) ({read_min} min read)")
 
-        # Extract flashcards from interview Q&A blocks
-        for pat in (Q_BOLD_RE, Q_NUM_RE):
-            for q_match in pat.finditer(body):
-                q_text = " ".join(q_match.group(1).split())
-                a_text = " ".join(q_match.group(2).split())
-                if len(q_text) > 10 and len(a_text) > 15:
-                    flashcards.append(
-                        {
-                            "id": f"{part}:{len(flashcards)+1}",
-                            "part": part,
-                            "chapter": title,
-                            "url": url,
-                            "question": q_text,
-                            "answer": a_text[:700],
-                        }
-                    )
+        # Extract flashcards from interview Q&A blocks (curriculum Parts 01-23)
+        if part not in ("root", "garden", "cheatsheets"):
+            ch_diff = str(meta.get("difficulty") or PART_DEFAULT_DIFFICULTY.get(part, "intermediate")).lower()
+            base_tags = [str(t).strip().lower() for t in tags if str(t).strip()]
+            for pat in (Q_BOLD_RE, Q_NUM_RE):
+                for q_match in pat.finditer(body):
+                    q_text = " ".join(q_match.group(1).split())
+                    a_raw = " ".join(q_match.group(2).split())
+                    card_tags = list(base_tags)
+                    tm = TAG_SUFFIX_RE.search(a_raw)
+                    if tm:
+                        extra_tags = [t.strip().lower() for t in tm.group(1).split(",") if t.strip()]
+                        for et in extra_tags:
+                            if et not in card_tags:
+                                card_tags.append(et)
+                        a_text = a_raw[: tm.start()].strip()
+                    else:
+                        a_text = a_raw
+                    if part not in card_tags:
+                        card_tags.insert(0, part)
+                    if len(q_text) > 10 and len(a_text) > 15:
+                        flashcards.append(
+                            {
+                                "id": f"{part}:{len(flashcards)+1}",
+                                "part": part,
+                                "chapter": title,
+                                "url": url,
+                                "difficulty": ch_diff,
+                                "tags": card_tags[:6],
+                                "question": q_text,
+                                "answer": a_text[:900],
+                            }
+                        )
 
         # Compact digest for llms-full.txt (first ~45 lines per non-exercise chapter)
         if rel != "databases/sql-exercises.md":
@@ -301,13 +341,40 @@ def main() -> None:
     _write_lf(DATA_DIR / "graph.json", json.dumps(graph_payload, indent=2) + "\n")
 
     # Deduplicate flashcards by question text
-    unique_cards: list[dict[str, str]] = []
+    unique_cards: list[dict] = []
     seen_q: set[str] = set()
     for card in flashcards:
         key = card["question"].lower()
         if key not in seen_q:
             seen_q.add(key)
             unique_cards.append(card)
+
+    # Validate flashcard distribution and answer depth
+    by_part_lens: dict[str, list[int]] = {}
+    for card in unique_cards:
+        by_part_lens.setdefault(card["part"], []).append(len(card["answer"].split()))
+
+    print("\nFlashcard Quality Table:")
+    print(f"  {'Part':24s} | {'Cards':>5s} | {'MinW':>4s} | {'<20w':>4s} | Status")
+    print("  " + "-" * 58)
+    card_failures: list[str] = []
+    for p_name in sorted(by_part_lens):
+        lens = by_part_lens[p_name]
+        cnt = len(lens)
+        min_w = min(lens)
+        under_20 = sum(1 for w in lens if w < 20)
+        target_min = 25 if p_name in PARTS_HIGH_BAR else 15
+        if cnt < 10 or under_20 > 0:
+            status = "FAIL"
+            card_failures.append(f"{p_name}: count={cnt} (min 10), <20w={under_20} (must be 0)")
+        elif cnt < target_min or min_w < 25:
+            status = f"WARN (target>={target_min}, min_w={min_w})"
+        else:
+            status = "PASS"
+        print(f"  {p_name:24s} | {cnt:5d} | {min_w:4d} | {under_20:4d} | {status}")
+
+    if card_failures:
+        raise SystemExit("Flashcard quality check failed:\n  - " + "\n  - ".join(card_failures))
 
     _write_lf(
         DATA_DIR / "flashcards.json",

@@ -262,11 +262,11 @@ aur execution timeouts. Tool result conversation me sahi tool_call_id ke saath w
 **Q3. Embedding calls ko production-grade kaise banate ho?**
 *Answer:* Batching + bounded concurrency, retry/backoff on 429/5xx, deterministic error
 taxonomy, dimension validation (expected dim), cache repeated texts, aur eval —
-retrieval quality per embedding model.
+retrieval quality per embedding model. Asymmetric NIM embedding models par index time `input_type='passage'` aur search time `input_type='query'` explicitly pass karna zaroori hai warna scores distort hote hain.
 
 **Q4. Mock-based testing kyun prefer karte ho CI me?**
 *Answer:* Deterministic, fast, free (no billing), network-independent. Real-API tests
-staging me scheduled/optional — live integration verification ke liye.
+staging me scheduled/optional — live integration verification ke liye. Pure mocks live API schema drift miss kar sakte hain — jaise empty `choices: []` SSE frames — isliye mock unit suites ke saath opt-in `@pytest.mark.live` smoke tests pair karo.
 
 ## 17. Quick Revision
 

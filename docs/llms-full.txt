@@ -289,7 +289,7 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. Browser agents me DOM/Accessibility tree screenshot-only vision agents se kab better hote hain?**
-*Answer:* Jab page standard HTML/ARIA elements use karta ho — DOM snapshots 10× kam tokens lete hain aur exact element refs click bugs kam karte hain.
+*Answer:* Jab page standard HTML/ARIA elements use karta ho — DOM snapshots 10× kam tokens lete hain aur exact element refs click bugs kam karte hain. Trade-off yeh hai ki canvas-heavy UIs ya unlabelled icons par accessibility tree blind padta hai, tab vision screenshot coordinates fallback lagana padta hai.
 
 
 ---
@@ -361,7 +361,7 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. Multi-agent debugging me sabse important observability primitive kya hai?**
-*Answer:* Distributed trace tree (`trace_id` + `parent_span_id`) jo har agent handoff, tool call, token cost, aur state snapshot link kare.
+*Answer:* Distributed trace tree (`trace_id` + `parent_span_id`) jo har agent handoff, tool call, token cost, aur state snapshot link kare. Iske saath step latency, token spend, aur retry reason log karne se exact failure node isolate hota hai instead of guessing poori conversation me.
 
 ## 5. Interactive Quiz
 
@@ -1454,7 +1454,7 @@ print("After index :", conn.execute("EXPLAIN QUERY PLAN SELECT * FROM logs WHERE
 *Answer:* B-Tree left-to-right sorted hota hai. Equality filter (`tenant_id = ?`) pehle aur range/sort (`created_at > ?`) baad me rakhne se index range scan optimal hota hai.
 
 **Q2. Covering index (`INCLUDE`) kya hota hai?**
-*Answer:* Index ke leaf pages me query ke `SELECT` columns store hone se Postgres heap table read skip (**Index-Only Scan**) kar sakta hai.
+*Answer:* Index ke leaf pages me query ke `SELECT` columns store hone se Postgres heap table read skip (**Index-Only Scan**) kar sakta hai. Trade-off yeh hai ki extra `INCLUDE` columns index size aur write amplification badhate hain, isliye sirf high-frequency read queries ke hot columns hi include karo.
 
 ## 5. Interactive Quiz
 
@@ -1783,10 +1783,10 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. MoE model `30B-A3B` (30B total, 3B active) ka practical tradeoff kya hai?**
-*Answer:* Inference compute/speed ~3B dense model jaisi fast hoti hai, lekin poore 30B weights VRAM me hold karne padte hain.
+*Answer:* Inference compute/speed ~3B dense model jaisi fast hoti hai, lekin poore 30B weights VRAM me hold karne padte hain. Multi-GPU serving me sparse expert routing all-to-all network communication bhi badhata hai, isliye small batches par dense small models kabhi lower latency dete hain.
 
 **Q2. Har product endpoint par reasoning model kyun nahi lagana chahiye?**
-*Answer:* Test-time thinking extra tokens aur latency (seconds) add karta hai; simple classification/extraction fast direct models par aur hard planning reasoning models par route karni chahiye.
+*Answer:* Test-time thinking extra tokens aur latency (seconds) add karta hai; simple classification/extraction fast direct models par aur hard planning reasoning models par route karni chahiye. Cost aur p95 latency dono budget blast ho jaate hain; intent router use karke reasoning sirf complex code/analysis branch par chalao.
 
 ## 5. Interactive Quiz
 
@@ -1928,7 +1928,7 @@ flowchart LR
 ## 4. Interview Q&A
 
 **Q1. Cloud PaaS par uvicorn host `127.0.0.1` ke bajaye `0.0.0.0` par kyun bind karte hain?**
-*Answer:* `127.0.0.1` sirf container ke loopback interface par sunta hai; load balancer/platform proxy bahar se connect karne ke liye `0.0.0.0` (all interfaces) required hota hai.
+*Answer:* `127.0.0.1` sirf container ke loopback interface par sunta hai; load balancer/platform proxy bahar se connect karne ke liye `0.0.0.0` (all interfaces) required hota hai. Security note: direct public VM par firewall/reverse-proxy (Nginx/ALB) ke peeche rakho taaki raw app port direct internet par TLS ke bina exposed na ho.
 
 ## 5. Interactive Quiz
 
@@ -2382,7 +2382,7 @@ if __name__ == "__main__":
 ## 3. Interview Q&A
 
 **Q1. Golden set me unanswerable questions (`expect_refusal: true`) include karna kyun zaroori hai?**
-*Answer:* Agar retrieval threshold bahut loose ho to har out-of-scope query par bhi model hallucinate karega; refusal cases precision aur grounding guardrails ko verify karte hain.
+*Answer:* Agar retrieval threshold bahut loose ho to har out-of-scope query par bhi model hallucinate karega; refusal cases precision aur grounding guardrails ko verify karte hain. Balance track karne ke liye Answerable Recall aur Unanswerable Refusal Rate dono saath dekho, warna aggressive refusal valid user queries bhi block kar sakta hai.
 
 ## 4. Interactive Quiz
 
@@ -2450,7 +2450,7 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. LLM-as-Judge par trust karne se pehle kya verify karte ho?**
-*Answer:* Human-annotated 50–100 samples ke saath **human-judge agreement** (Cohen's kappa / accuracy) measure karte hain taaki judge rubric calibrated ho.
+*Answer:* Human-annotated 50–100 samples ke saath **human-judge agreement** (Cohen's kappa / accuracy) measure karte hain taaki judge rubric calibrated ho. Iske alawa pairwise swaps `(A,B)` + `(B,A)` run karke position bias aur length-preference bias eliminate karte hain before enabling CI merge gates.
 
 ## 5. Interactive Quiz
 
@@ -2871,7 +2871,7 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. DPO RLHF (PPO) ke muqable engineering me zyada popular kyun hua?**
-*Answer:* DPO separate reward model training aur unstable online PPO sampling loops ko eliminate karta hai — kam VRAM, simpler code, aur stable convergence deta hai.
+*Answer:* DPO separate reward model training aur unstable online PPO sampling loops ko eliminate karta hai — kam VRAM, simpler code, aur stable convergence deta hai. Trade-off yeh hai ki DPO off-policy static preference pairs par chalta hai, isliye data distribution model outputs se stale hone par iterative online DPO / GRPO better rehta hai.
 
 ## 5. Interactive Quiz
 
@@ -2939,7 +2939,7 @@ if __name__ == "__main__":
 *Answer:* Training ke baad $W_{\text{merged}} = W_0 + \frac{\alpha}{r} BA$ pre-compute karke base model me merge kiya ja sakta hai — runtime par zero extra adapter multiplication lagti hai!
 
 **Q2. QLoRA me base model 4-bit hone ke baad bhi compute kis precision me chalta hai?**
-*Answer:* Weights 4-bit NF4 me store hote hain, forward/backward me BF16/FP16 me dequantize hote hain, aur LoRA adapters FP16/BF16 me train hote hain.
+*Answer:* Weights 4-bit NF4 me store hote hain, forward/backward me BF16/FP16 me dequantize hote hain, aur LoRA adapters FP16/BF16 me train hote hain. Paged optimizers aur gradient checkpointing add karne par GPU VRAM savings maximum hoti hain, though on-the-fly 4-bit->BF16 dequantization training step time ~20–30% badhati hai.
 
 ## 5. Interactive Quiz
 
@@ -3107,10 +3107,10 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. Ek mega prompt ke bajaye Prompt Chaining kab better hoti hai?**
-*Answer:* Jab task multi-stage ho — chaining se har step par smaller/cheaper models, deterministic validation gates, aur clear failure attribution milta hai.
+*Answer:* Jab task multi-stage ho — chaining se har step par smaller/cheaper models, deterministic validation gates, aur clear failure attribution milta hai. Trade-off yeh hai ki multiple sequential LLM calls total end-to-end latency aur input token repetition badhate hain, isliye sirf logical stages split karo jahan quality ya audit gain clear ho.
 
 **Q2. Context me chhupi prompt injection ko reduce karne ke liye prompt level par kya karte hain?**
-*Answer:* Explicit XML/tag delimiters, clear instruction-vs-data framing, plus app-side output validation aur tool permission boundaries.
+*Answer:* Explicit XML/tag delimiters, clear instruction-vs-data framing, plus app-side output validation aur tool permission boundaries. Yaad rakho prompt instructions sirf probabilistic friction hain — real security guarantee tool allowlists, least-privilege scopes, aur human approval gates se hi milti hai.
 
 ## 5. Interactive Quiz
 
@@ -3396,7 +3396,7 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. Structured output mode (`response_format` / constrained decoding) vs plain JSON prompting me kya difference hai?**
-*Answer:* Prompting sirf request karta hai (syntax errors possible); constrained decoding/strict schema logit masking se invalid JSON tokens ko sampling level par hi block karta hai.
+*Answer:* Prompting sirf request karta hai (syntax errors possible); constrained decoding/strict schema logit masking se invalid JSON tokens ko sampling level par hi block karta hai. Trade-off yeh hai ki overly rigid JSON grammar kabhi reasoning steps skip kara deti hai — short optional `reasoning` field schema ke start me rakhne se quality recover hoti hai.
 
 ---
 ## AI Engineering Glossary (A–Z) (https://23f2003236.github.io/AI-Engineering/glossary/)
@@ -4186,10 +4186,10 @@ print(parallel.invoke({"topic": "RAG"}))
 ## 4. Interview Q&A
 
 **Q1. LCEL aur LangGraph me responsibility split kya hai?**
-*Answer:* LCEL simple linear/parallel DAG steps ke liye best hai; loops, conditional retries, durable checkpoints, aur human interrupts ke liye **LangGraph** use karte hain.
+*Answer:* LCEL simple linear/parallel DAG steps ke liye best hai; loops, conditional retries, durable checkpoints, aur human interrupts ke liye **LangGraph** use karte hain. Single-turn prompt-parser-LLM chains ke liye LCEL concise hai, jabki error recovery cycles aur agentic state machines clean banane me LangGraph mandatory ho jaata hai.
 
 **Q2. Production me raw `httpx`/OpenAI SDK kab LangChain se better hota hai?**
-*Answer:* Jab tight p95 overhead chahiye, minimal dependency tree chahiye, ya custom SSE gateway bana rahe ho jahan framework abstractions sirf debugging obscure karein.
+*Answer:* Jab tight p95 overhead chahiye, minimal dependency tree chahiye, ya custom SSE gateway bana rahe ho jahan framework abstractions sirf debugging obscure karein. Framework upgrades aur hidden prompt formatting surprises avoid karne ke liye high-QPS core gateways me slim raw SDK + typed Pydantic adapters prefer kiye jaate hain.
 
 ## 5. Interactive Quiz
 
@@ -4286,7 +4286,7 @@ print(lookup_order.args_schema.model_json_schema())
 ## 4. Interview Q&A
 
 **Q1. `@tool` function me `Literal["brief", "full"]` use karne ka kya fayda hai?**
-*Answer:* JSON schema me strict `enum` generate hota hai — model sirf allowed options dekhta hai aur galat strings execution se pehle Pydantic reject karta hai.
+*Answer:* JSON schema me strict `enum` generate hota hai — model sirf allowed options dekhta hai aur galat strings execution se pehle Pydantic reject karta hai. Clear parameter descriptions aur bounded `Literal` / `Field(ge=..., le=...)` hints small open models me tool-argument hallucination error rate substantially drop karte hain.
 
 ## 5. Interactive Quiz
 
@@ -4447,7 +4447,7 @@ flowchart TB
 ## 4. Interview Q&A
 
 **Q1. Single agent vs Multi-agent architecture kab choose karna chahiye?**
-*Answer:* Hamesha single agent / deterministic workflow se start karo; multi-agent sirf tab justify hota hai jab distinct toolsets/prompts hon aur golden-set eval measurable lift dikhaye.
+*Answer:* Hamesha single agent / deterministic workflow se start karo; multi-agent sirf tab justify hota hai jab distinct toolsets/prompts hon aur golden-set eval measurable lift dikhaye. Har extra sub-agent handoff context-loss ('telephone game') aur token overhead badhata hai — isliye tools/prompt split pehle try karo before spawning separate agents.
 
 ## 5. Interactive Quiz
 
@@ -4560,7 +4560,7 @@ for chunk in app.stream({"msg": "start"}, stream_mode="updates"):
 ## 4. Interview Q&A
 
 **Q1. LangGraph me `stream_mode="updates"` vs `"messages"` UI me kaise use hote hain?**
-*Answer:* `"updates"` node-level progress badges (`Planning -> Retrieving`) dikhata hai; `"messages"` chat bubble me token-by-token typing effect deta hai.
+*Answer:* `"updates"` node-level progress badges (`Planning -> Retrieving`) dikhata hai; `"messages"` chat bubble me token-by-token typing effect deta hai. Dual mode `stream_mode=["updates", "messages"]` combine karke ek hi SSE connection par status spinners aur smooth token streaming dono drive kar sakte hain.
 
 ## 5. Interactive Quiz
 
@@ -4610,6 +4610,10 @@ flowchart LR
 </div>
 
 **Related:** [Ollama & vLLM](ollama-vllm-llamacpp.md) · [Quantization & VRAM](quantization-and-vram-math.md)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q2. Model checkpoints download aur load karte waqt `safetensors` legacy `.bin` (`pickle`) files se safer aur faster kyun hai?**
 
 ---
 ## Part 20 — Open-Source LLMs & Local Inference (https://23f2003236.github.io/AI-Engineering/local-llms/)
@@ -4662,7 +4666,7 @@ flowchart LR
 ## 4. Interview Q&A
 
 **Q1. Production multi-user backend me Ollama ke bajaye vLLM ya NIM kyun prefer karte hain?**
-*Answer:* vLLM/NIM PagedAttention aur iteration-level continuous batching se high concurrent throughput dete hain jabki Ollama single-node developer convenience ke liye optimized hai.
+*Answer:* vLLM/NIM PagedAttention aur iteration-level continuous batching se high concurrent throughput dete hain jabki Ollama single-node developer convenience ke liye optimized hai. Trade-off yeh hai ki vLLM Linux/datacenter GPUs aur higher setup complexity maangta hai, jabki Ollama laptop prototyping aur local CPU/Mac dev me unbeatable speed deta hai.
 
 ## 5. Interactive Quiz
 
@@ -4710,6 +4714,15 @@ Ek 8B parameter model `FP16` (2 bytes/param) me **16 GB** sirf weights ke liye l
 </div>
 
 **Related:** [Inference Optimization](../deep-learning/inference-optimization.md) · [Ollama & vLLM](ollama-vllm-llamacpp.md)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q2. Inference VRAM sizing me model weights ke alawa KV Cache aur activation memory formula kyun calculate karna padta hai?**
+*Answer:* Sirf `params * bytes_per_weight` nikalna trap hai — 32k context aur 16 concurrent requests par KV cache (`2 * layers * kv_heads * head_dim * seq_len * batch * dtype`) weights se zyada VRAM khakar OOM crash kara sakta hai. `[tags: local-llms, vram]`
+
+**Q3. Weight quantization (`AWQ`/`GPTQ` INT4) vs KV-Cache quantization (`FP8` KV) me alag bottlenecks kya hain?**
+*Answer:* 4-bit weight quantization static GPU footprint aur memory-bandwidth decode latency cut karta hai, jabki FP8 KV-cache quantization long-context concurrency double karne deta hai bina quality collapse kiye. `[tags: local-llms, quantization]`
+
 
 ---
 ## Essential Algorithms (https://23f2003236.github.io/AI-Engineering/machine-learning/essential-algorithms/)
@@ -5025,7 +5038,7 @@ if __name__ == "__main__":
 *Answer:* Next-token prediction classification over vocabulary hai; cross-entropy predicted probabilities par strong gradient deta hai jab confident wrong prediction ho, jabki MSE softmax ke saath saturate ho jaata hai.
 
 **Q2. RLHF/DPO me KL divergence penalty kyun rakhte hain?**
-*Answer:* Taaki fine-tuned policy reward-hacking karke reference base model ki language coherence aur knowledge se bahut door drift na kare.
+*Answer:* Taaki fine-tuned policy reward-hacking karke reference base model ki language coherence aur knowledge se bahut door drift na kare. Penalty `beta` kam rakhne par model degenerate repetitive phrases se reward hack kar sakta hai; bahut high rakhne par alignment shift seekhna slow ho jaata hai.
 
 ---
 ## Linear Algebra Essentials (https://23f2003236.github.io/AI-Engineering/mathematics/linear-algebra-essentials/)
@@ -5639,7 +5652,7 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. Output tokens input tokens se 3–5× zyada mehenge kyun hote hain?**
-*Answer:* Prefill (input) parallel matrix multiplication hai, jabki decode (output) step-by-step memory-bandwidth bound sequential generation hai jo GPU slot aur KV-cache lamba time hold karta hai.
+*Answer:* Prefill (input) parallel matrix multiplication hai, jabki decode (output) step-by-step memory-bandwidth bound sequential generation hai jo GPU slot aur KV-cache lamba time hold karta hai. Prompt caching se input token cost aur kam hoti hai, isliye structured concise output schemas aur bounded `max_tokens` total API bill ghatane ka fastest tareeka hai.
 
 ## 5. Interactive Quiz
 
@@ -6657,37 +6670,37 @@ Yeh high-frequency Python questions backend + AI Engineer rounds me baar-baar po
 *Answer:* Default list function definition time par ek baar create hoti hai aur saari calls me share hoti hai. Fix: `x: list | None = None` aur andar `x = [] if x is None else x`.
 
 **Q2. `is` vs `==` me kya difference hai?**
-*Answer:* `==` value equality check karta hai; `is` object identity (memory address) check karta hai — `None` ke liye hamesha `is None` use karo.
+*Answer:* `==` value equality check karta hai; `is` object identity (memory address) check karta hai — `None` ke liye hamesha `is None` use karo. Singleton sentinels (`None`, `_MISSING = object()`) ke liye `is` faster aur exact hota hai jabki custom classes `__eq__` override kar sakti hain.
 
 **Q3. List vs Tuple vs Generator memory difference?**
 *Answer:* List mutable dynamic array (`O(n)` memory); Tuple immutable fixed-size (hashable if elements hashable); Generator lazy iterator (`O(1)` memory, streams one item at a time — SSE streaming me ideal).
 
 **Q4. `@dataclass(frozen=True, slots=True)` kab use karte hain?**
-*Answer:* Immutable value objects (chunks, configs, citations) ke liye — `__slots__` per-instance `__dict__` hata kar memory bachata hai aur `frozen=True` accidental mutation rokta hai.
+*Answer:* Immutable value objects (chunks, configs, citations) ke liye — `__slots__` per-instance `__dict__` hata kar memory bachata hai aur `frozen=True` accidental mutation rokta hai. Note: `frozen=True` sirf shallow field reassignment rokta hai; agar andar mutable `list` ho toh `tuple` use karo taaki deep immutability aur hashability rahe.
 
 **Q5. Python GIL kya hai aur AI apps me kab impact karta hai?**
 *Answer:* CPython Global Interpreter Lock ek process me ek thread ko Python bytecode chalane deta hai. LLM HTTP/DB I/O calls me GIL release hota hai (`asyncio`/threads fast rehte hain); pure Python CPU tokenization/loops me `multiprocessing` chahiye.
 
 **Q6. Deep copy vs Shallow copy?**
-*Answer:* Shallow copy (`list.copy()`) sirf outer container copy karta hai, nested dicts shared rehte hain; `copy.deepcopy()` poora nested object tree clone karta hai.
+*Answer:* Shallow copy (`list.copy()`) sirf outer container copy karta hai, nested dicts shared rehte hain; `copy.deepcopy()` poora nested object tree clone karta hai. LangGraph state reducers ya config overrides me shallow copy nested `messages` list mutate kar sakti hai — immutable appends ya `deepcopy` bugs bachate hain.
 
 **Q7. Context manager (`with`) internally kaise kaam karta hai?**
-*Answer:* `__enter__()` resource acquire aur `__exit__(exc_type, exc_val, tb)` exception aane par bhi guaranteed cleanup (DB connection/file close) karta hai.
+*Answer:* `__enter__()` resource acquire aur `__exit__(exc_type, exc_val, tb)` exception aane par bhi guaranteed cleanup (DB connection/file close) karta hai. Multiple dynamic locks/streams manage karne ke liye `contextlib.ExitStack` / `AsyncExitStack` nested `with` pyramids hata kar clean deterministic cleanup deta hai.
 
 **Q8. Decorators aur `functools.wraps` kyun zaroori hai?**
-*Answer:* `@wraps(fn)` wrapped function ka `__name__` aur docstring preserve karta hai — FastAPI routes aur LangChain `@tool` introspection me critical hai.
+*Answer:* `@wraps(fn)` wrapped function ka `__name__` aur docstring preserve karta hai — FastAPI routes aur LangChain `@tool` introspection me critical hai. `@wraps` `__wrapped__` attribute bhi set karta hai jisse pytest fixtures, `inspect.signature`, aur OpenTelemetry auto-instrumentation sahi parameters read kar paate hain.
 
 **Q9. `asyncio.gather(..., return_exceptions=True)` ka fayda?**
 *Answer:* Batch LLM calls me ek call fail hone par baaki concurrent tasks abort hone se bachta hai aur exception objects list me return karta hai inspect karne ke liye.
 
 **Q10. `Protocol` (structural subtyping) vs `ABC`?**
-*Answer:* `ABC` explicit inheritance require karta hai; `Protocol` duck-typing static check deta hai (`Embedder` / `LLM` interfaces bina inheritance coupling ke mock/swap ho sakte hain).
+*Answer:* `ABC` explicit inheritance require karta hai; `Protocol` duck-typing static check deta hai (`Embedder` / `LLM` interfaces bina inheritance coupling ke mock/swap ho sakte hain). Runtime check ke liye `@runtime_checkable` lagaya jaa sakta hai, par static type checking (`mypy`/`pyright`) zero runtime cost par interfaces verify karta hai.
 
 **Q11. Python `dict` O(1) lookup aur insertion order kaise maintain karta hai?**
-*Answer:* Compact hash table + dense insertion-ordered array (Python 3.7+ guaranteed). Key hash SipHash se randomized hoti hai collision attacks rokne ke liye.
+*Answer:* Compact hash table + dense insertion-ordered array (Python 3.7+ guaranteed). Key hash SipHash se randomized hoti hai collision attacks rokne ke liye. Jab load factor ~2/3 paar hota hai toh table resize O(N) spike kar sakta hai aur keys hashable (`str`, `int`, frozen tuple) hona mandatory hai.
 
 **Q12. `__new__` vs `__init__`?**
-*Answer:* `__new__` instance create/return karta hai (immutable subclassing/singletons me use hota hai); `__init__` already-created instance ko initialize karta hai.
+*Answer:* `__new__` instance create/return karta hai (immutable subclassing/singletons me use hota hai); `__init__` already-created instance ko initialize karta hai. Normal domain classes me sirf `__init__` ya `@classmethod` factories use karo; `__new__` rare metaclasses/immutable subclasses ke liye reserve rakho.
 
 <div class="atlas-quiz" data-title="Python Interview Check">
   <div class="atlas-quiz-body"></div>
@@ -7132,7 +7145,7 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. Text-to-SQL system me prompt injection / destructive query se kaise bachte ho?**
-*Answer:* Layered defense: (1) DB connection strictly read-only role (`SELECT` only), (2) AST/regex single-statement `SELECT`/`WITH` validator + forced `LIMIT`, (3) tenant `WHERE` filter enforced server-side.
+*Answer:* Layered defense: (1) DB connection strictly read-only role (`SELECT` only), (2) AST/regex single-statement `SELECT`/`WITH` validator + forced `LIMIT`, (3) tenant `WHERE` filter enforced server-side. Schema RAG me bhi sirf non-PII allowlisted views/tables expose karo taaki SQL injection ke bina bhi valid `SELECT` sensitive columns leak na kare.
 
 ## 5. Interactive Quiz
 

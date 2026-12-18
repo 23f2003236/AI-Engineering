@@ -51,10 +51,10 @@ if __name__ == "__main__":
 ## 4. Interview Q&A
 
 **Q1. Structured output mode (`response_format` / constrained decoding) vs plain JSON prompting me kya difference hai?**
-*Answer:* Prompting sirf request karta hai (syntax errors possible); constrained decoding/strict schema logit masking se invalid JSON tokens ko sampling level par hi block karta hai.
+*Answer:* Prompting sirf request karta hai (syntax errors possible); constrained decoding/strict schema logit masking se invalid JSON tokens ko sampling level par hi block karta hai. Trade-off yeh hai ki overly rigid JSON grammar kabhi reasoning steps skip kara deti hai — short optional `reasoning` field schema ke start me rakhne se quality recover hoti hai.
 
 **Q2. Tool arguments execute karne se pehle server-side validation kyun zaroori hai?**
-*Answer:* Prompt injection ya hallucination se model galat paths (`../../etc/passwd`) ya out-of-range numbers bhej sakta hai — hamesha Pydantic + allowlist validate karo.
+*Answer:* Prompt injection ya hallucination se model galat paths (`../../etc/passwd`) ya out-of-range numbers bhej sakta hai — hamesha Pydantic + allowlist validate karo. Schema validation ke alawa path containment (`Path.relative_to`), read-only DB connections, aur tenant scope checks enforce karne chahiye kyunki LLM outputs untrusted inputs hain.
 
 ## 5. Interactive Quiz
 

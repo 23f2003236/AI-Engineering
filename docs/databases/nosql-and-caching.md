@@ -69,7 +69,7 @@ if __name__ == "__main__":
 *Answer:* Jab popular key expire hoti hai aur 500 concurrent requests ek saath DB/LLM hit karti hain. Fix: singleflight lock (ek worker recompute kare), probabilistic early refresh, ya jittered TTL.
 
 **Q2. Distributed rate limiting ke liye Redis me Lua script kyun use karte hain?**
-*Answer:* `ZREMRANGEBYSCORE` + `ZCARD` + `ZADD` alag calls me race condition hota hai; Lua script Redis par single-threaded atomically execute hoti hai.
+*Answer:* `ZREMRANGEBYSCORE` + `ZCARD` + `ZADD` alag calls me race condition hota hai; Lua script Redis par single-threaded atomically execute hoti hai. Trade-off yeh hai ki Lua scripts ko Redis cluster hash-tags `{tenant_id}` chahiye aur script slow hone par sabhi clients block ho sakte hain, isliye O(1)/bounded logic rakho.
 
 ## 5. Interactive Quiz
 

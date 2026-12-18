@@ -287,16 +287,16 @@ par explicit error event. 3 — template upar diya hai as reference; test golden
 
 **Q1. Prompt changes ko safely kaise deploy karte ho?**
 *Answer:* Versioned prompts + golden eval set + automated metrics + regression gate +
-canary rollout. Bina eval ke change = blind risk.
+canary rollout. Bina eval ke change = blind risk. Har prompt template ko Git me immutable ID/version do aur trace logs me `prompt_version` emit karo taaki production metric regression par instant rollback possible ho.
 
 **Q2. Few-shot examples kaise choose karte ho?**
 *Answer:* Task diversity cover karo (hard/edge cases included), format consistent rakho,
 2–5 examples (diminishing returns), aur dynamic selection (query ke closest examples)
-advanced option.
+advanced option. Contradictory examples system rules ke saath conflict kar sakte hain, aur 8–10 examples se aage token cost badhti hai par accuracy plateau ho jaati hai.
 
 **Q3. Structured output reliability kaise ensure karte ho?**
 *Answer:* Layered: schema instruction + (agar available) constrained decoding + Pydantic
-validation + repair-retry loop + final explicit failure path. Kabhi bhi blind parse nahi.
+validation + repair-retry loop + final explicit failure path. Kabhi bhi blind parse nahi. Constrained decoding ke saath bhi semantic invariants (e.g., positive quantities, valid doc IDs) server-side Python business validation me verify karne chahiye.
 
 **Q4. Tool calling ka flow explain karo.**
 *Answer:* Tools ka JSON schema request me → model returns tool_calls (name+args) → tum

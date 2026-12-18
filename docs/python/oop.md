@@ -343,11 +343,11 @@ ECHO: atlas
 
 **Q1. `self` kya hai?**
 *Answer:* Instance ka reference jo method call par automatically bind hota hai (bound
-method). Python ise explicit rakhta hai — clarity ke liye.
+method). Python ise explicit rakhta hai — clarity ke liye. Static utilities ke liye `@staticmethod` (`self` nahi) aur alternate constructors ke liye `@classmethod` (`cls` argument) use karne se class API clean rehti hai.
 
 **Q2. MRO kaise kaam karta hai?**
 *Answer:* C3 linearization se classes ka deterministic order banta hai; attribute/method
-lookup us order me hota hai; `super()` MRO ka agla class hai, sirf "parent" nahi.
+lookup us order me hota hai; `super()` MRO ka agla class hai, sirf "parent" nahi. Multiple inheritance mixins me `super()` cooperative calls expect karta hai; shallow composition + `Protocol` interfaces deep diamond hierarchies se zyada maintainable hote hain.
 
 **Q3. Dataclass vs Pydantic model?**
 *Answer:* Dataclass = stdlib, type hints + boilerplate removal; validation nahi. Pydantic =
@@ -357,7 +357,7 @@ API boundaries → Pydantic.
 **Q4. ABC vs Protocol kab use karein?**
 *Answer:* ABC jab tum framework/library design kar rahe ho aur explicit inheritance chahte
 ho; Protocol jab third-party/duck-typed objects ko accept karna hai without forcing
-inheritance.
+inheritance. AI apps me `Protocol` best fit hai kyunki mock testing adapters bina library base classes import ya inherit kiye cleanly type-check ho jaate hain.
 
 ## 17. Quick Revision
 

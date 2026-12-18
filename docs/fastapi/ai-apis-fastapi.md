@@ -317,7 +317,7 @@ sent), aur timeout/idle handling.
 **Q2. Rate limiting kaise design karte ho AI API me?**
 *Answer:* Per-user sliding window/token bucket in Redis (distributed), limits on
 requests + tokens (cost), 429 + Retry-After response, priority tiers. LLM-specific:
-token budget tracking per user/day.
+token budget tracking per user/day. Multi-worker uvicorn/K8s deployments me process-local dict limiter fail hota hai — Redis Lua atomic counters workers ke beech shared enforcement dete hain.
 
 **Q3. Ingestion async kyun? Status kaise track hota hai?**
 *Answer:* Embedding/LLM processing slow hai — sync request timeout + poor UX. Pattern:
@@ -326,7 +326,7 @@ reliability at scale.
 
 **Q4. Upstream LLM errors ko client ko kaise expose karte ho?**
 *Answer:* Map status codes (429→429, auth/config→502), sanitise detail (no keys/stacks),
-retry guidance, correlation request_id, aur fallback response jab ho to.
+retry guidance, correlation request_id, aur fallback response jab ho to. Kabhi upstream provider ka raw exception ya `Authorization` debug dump response body me forward mat karo — client ko safe code + tracing ID kaafi hai.
 
 ## 17. Quick Revision
 

@@ -222,11 +222,11 @@ data lineage tracking.
 **Q3. Overfitting ko diagnose aur fix kaise karein?**
 *Answer:* Diagnose: train vs validation gap. Fix: more data, regularisation (dropout,
 weight decay), simpler model, early stopping, data augmentation. LLM prompts ka equivalent:
-diverse few-shot examples.
+diverse few-shot examples. Kabhi training+validation merge karke global scaler fit mat karo — data leakage fake high CV score dekar production me silent accuracy collapse karata hai.
 
 **Q4. Cross-validation kab skip karna chahiye?**
 *Answer:* Large datasets par (single hold-out statistically sufficient) ya time-series/
-streaming me jahan future-data simulation invalid hota hai — wahan time-aware CV.
+streaming me jahan future-data simulation invalid hota hai — wahan time-aware CV. Grouped user/session data par random KFold leakage kar sakta hai (`GroupKFold` use karo), aur giant pretraining runs par held-out benchmark validation standard hai.
 
 ## 17. Quick Revision
 

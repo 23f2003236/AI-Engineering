@@ -201,3 +201,29 @@ key movement; sticky routing for session affinity.
 
 **References** (verified 2026-12-18): System Design Primer —
 [github.com/donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q4. Vertical vs Horizontal scaling stateless AI gateways aur stateful Vector DBs par kaise alag apply hoti hai?**
+*Answer:* Stateless FastAPI gateways load balancer ke peeche horizontally auto-scale ho jaate hain jab rate-limit/session state Redis me ho, jabki single-node HNSW vector DBs pehle vertical RAM/GPU scaling aur phir sharding maangte hain. `[tags: system-design, scaling]`
+
+**Q5. Consistent Hashing distributed semantic caches ya vector shards me node add/remove par cache miss storm kaise rokta hai?**
+*Answer:* Naive `hash(key) % N` N badalte hi ~90%+ keys remap karke massive cache miss wave bhejta hai; hash ring with virtual nodes sirf `1/N` keys adjacent nodes par shift karta hai. `[tags: system-design, distributed]`
+
+**Q6. CAP theorem ke context me distributed rate limiter / billing ledger me Availability vs Consistency trade-off?**
+*Answer:* Billing ledger aur auth revocation strict Consistency (CP) maangte hain taaki double-spend ya revoked key na chale, jabki edge rate-limiting brief partition me slight local over-admission tolerate karke high Availability (AP) chun sakti hai. `[tags: system-design, distributed]`
+
+**Q7. Write-Through vs Write-Behind (Write-Back) caching RAG metadata aur telemetry analytics me kab choose karein?**
+*Answer:* Write-Through cache aur DB dono synchronously update karke strong consistency deta hai par write latency badhata hai; Write-Behind fast async telemetry buffering ke liye great hai at risk of un-flushed node crash loss. `[tags: system-design, caching]`
+
+**Q8. Message Queue (Kafka/Redis Streams/SQS) + Dead-Letter Queue (DLQ) RAG ingestion pipelines ko resilient kaise banate hain?**
+*Answer:* Heavy PDF OCR aur embedding jobs async decouple hone se HTTP uploads instant `202 Accepted` return karti hain, aur corrupt PDFs retries exhaust karke DLQ me quarantine hokar healthy worker pool block nahi kartin. `[tags: system-design, queues]`
+
+**Q9. Backpressure aur Load Shedding cascading server outages ko overload spikes par kaise prevent karte hain?**
+*Answer:* Jab queue depth ya KV cache utilization threshold cross kare toh bina bounded timeout wait kiye naye low-priority requests `429`/`503` par turant shed karne se active requests healthy SLA me finish ho paati hain. `[tags: system-design, reliability]`
+
+**Q10. Circuit Breaker ke 3 states (`CLOSED`, `OPEN`, `HALF_OPEN`) multi-provider LLM gateways me kaise transition hote hain?**
+*Answer:* Normal calls `CLOSED` rehte hain; consecutive failures/timeouts threshold hit karne par `OPEN` turant primary skip kar secondary provider use karta hai; cooldown ke baad `HALF_OPEN` ek probe call se recovery verify karta hai. `[tags: system-design, resilience]`
+
+**Q11. Idempotency keys (`Idempotency-Key` header) mobile/unstable client retries par duplicate LLM charges ya workflows kaise rokti hain?**
+*Answer:* Client retry par server Redis/DB me saved key check karke duplicate model execution aur duplicate DB side-effect run karne ke bajay cached original result ya in-progress conflict status return karta hai. `[tags: system-design, api]`

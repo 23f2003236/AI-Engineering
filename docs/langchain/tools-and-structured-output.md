@@ -44,7 +44,7 @@ print(lookup_order.args_schema.model_json_schema())
 ## 4. Interview Q&A
 
 **Q1. `@tool` function me `Literal["brief", "full"]` use karne ka kya fayda hai?**
-*Answer:* JSON schema me strict `enum` generate hota hai — model sirf allowed options dekhta hai aur galat strings execution se pehle Pydantic reject karta hai.
+*Answer:* JSON schema me strict `enum` generate hota hai — model sirf allowed options dekhta hai aur galat strings execution se pehle Pydantic reject karta hai. Clear parameter descriptions aur bounded `Literal` / `Field(ge=..., le=...)` hints small open models me tool-argument hallucination error rate substantially drop karte hain.
 
 ## 5. Interactive Quiz
 

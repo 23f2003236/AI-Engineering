@@ -277,3 +277,29 @@ of dictionary size.
 **References** (verified 2026-12-18): heapq —
 [docs.python.org/3/library/heapq.html](https://docs.python.org/3/library/heapq.html);
 CP-algorithms — [cp-algorithms.com](https://cp-algorithms.com/)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q5. LRU Cache `O(1)` get/put internals Hash Map + Doubly Linked List se kaise bante hain?**
+*Answer:* Hash Map `key -> node` O(1) lookup deta hai jabki Doubly Linked List `O(1)` me accessed node ko head par move aur least-recently-used tail node ko evict karne deti hai (`collections.OrderedDict` / `functools.lru_cache`). `[tags: dsa, caching]`
+
+**Q6. Trie (Prefix Tree) vs Hash Set autocomplete aur prompt/guardrail prefix matching me kab jeet-ta hai?**
+*Answer:* Hash Set exact string lookup O(1) deta hai par 'sabhi commands starting with `/rag`' ke liye poora set scan karega; Trie O(L) prefix length time me completions aur shared prefix compression deta hai. `[tags: dsa, trie]`
+
+**Q7. BFS vs DFS graph traversal shortest path aur cycle detection me kab kaunsa pick karein?**
+*Answer:* Unweighted graphs me shortest hops ke liye BFS level-by-level expansion guaranteed minimal path deta hai; exhaustive topological dependencies, backtracking, aur memory-bounded deep paths par DFS compact stack rakhta hai. `[tags: dsa, graphs]`
+
+**Q8. Kahn's Topological Sort DAG execution pipelines aur dependency graphs me cycle kaise pakadta hai?**
+*Answer:* In-degree 0 nodes ko queue se pop karke neighbors ki degree decrement karte jaao; agar processed node count total vertices se kam nikle toh graph me illegal dependency cycle present hai. `[tags: dsa, graphs]`
+
+**Q9. Union-Find (Disjoint Set Union) path compression + union by rank ke saath dynamic connectivity kaise speed up karta hai?**
+*Answer:* Repeatedly BFS chalane ke bajay `find` parent compression aur rank-balanced union near-constant `O(alpha(N))` amortized time me connected components aur Kruskal MST edges merge karta hai. `[tags: dsa, graphs]`
+
+**Q10. Circular Buffer (`collections.deque(maxlen=K)`) vs Python `list.pop(0)` sliding log/rate-limiter window me farak?**
+*Answer:* `list.pop(0)` saare remaining elements left shift karke O(N) leta hai, jabki `deque` doubly-linked blocks par `popleft()` aur bounded append strict O(1) time deta hai — high-QPS rate limiters aur telemetry windows ke liye `deque` standard hai. `[tags: dsa, queues]`
+
+**Q11. Weighted Shortest Path: Dijkstra vs Bellman-Ford negative edge weights par kaise behave karte hain?**
+*Answer:* Dijkstra greedy min-heap `O((V+E) log V)` sirf non-negative weights par valid hai; negative edge weights par relaxed distances toot sakti hain — wahan Bellman-Ford `O(VE)` aur negative-cycle detection lagta hai. `[tags: dsa, graphs]`
+
+**Q12. Bloom Filter probabilistic membership RAG URL crawlers aur cache negative-lookups me space kaise bachata hai?**
+*Answer:* Bit array + K hashes tiny memory me bata deta hai 'definitely NOT seen' (zero false negatives) ya 'probably seen' (tunable false-positive rate), jisse billion-URL crawler disk/DB checks 95%+ skip hote hain. `[tags: dsa, hashing]`

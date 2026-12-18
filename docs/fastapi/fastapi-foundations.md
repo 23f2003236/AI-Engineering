@@ -261,11 +261,11 @@ tests/test_foundation.py::test_path_param_type_check PASSED
 **Q1. FastAPI validation kaise kaam karta hai?**
 *Answer:* Pydantic models + type hints se request data validate/convert hota hai
 (422 errors automatic); response_model serialization + filtering. Errors me field-level
-details aate hain.
+details aate hain. Trade-off yeh hai ki deeply nested dynamic blobs `dict[str, Any]` me pass karne par validation bypass ho jaata hai — explicit tight schemas aur max string lengths lagao.
 
 **Q2. Dependency injection ka fayda?**
 *Answer:* Cross-cutting concerns (config, auth, DB) ko pluggable banata hai; test me
-overrides se fake dependencies; lifecycle management (yield-cleanup) built-in.
+overrides se fake dependencies; lifecycle management (yield-cleanup) built-in. Isse hum `app.dependency_overrides` se bina monkeypatching ke exact mock LLM ya temporary test SQLite store inject karke clean API integration tests chalate hain.
 
 **Q3. Sync vs async endpoint kab?**
 *Answer:* Async libs (httpx, asyncpg) use karo → `async def`. Sync-only libs → plain

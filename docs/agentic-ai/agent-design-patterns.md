@@ -64,3 +64,23 @@ if __name__ == "__main__":
 </div>
 
 **Related:** [Agent Fundamentals](agent-fundamentals.md) · [LangGraph](../langgraph/graph-fundamentals.md) · [Multi-Agent Architectures](multi-agent-architectures.md)
+
+## Flashcard Interview Q&As (Deep Review)
+
+**Q2. Router vs Tool-Use Agent me latency, determinism, aur cost ka fundamental difference kya hai?**
+*Answer:* Router ek single fast classification step me known fixed branch select karta hai (`1 LLM call`), jabki Tool-Use Agent loop observation ke baad dynamically iterative planning karta hai (`2–10x` latency/cost). `[tags: agents, architecture]`
+
+**Q3. Evaluator-Optimizer (Reflection) pattern kab genuinely score badhata hai aur kab sirf cost double karta hai?**
+*Answer:* Code synthesis, SQL checking, ya strict tone compliance jahan deterministic compiler/linter/rubric feedback ho wahan reflection heavily helps; open-ended facts bina new search evidence ke sirf style polish aur extra cost add karta hai. `[tags: agents, patterns]`
+
+**Q4. Orchestrator-Workers pattern static Parallelization se kis case me better hota hai?**
+*Answer:* Static parallelization fixed N subtasks run karta hai (e.g., always summarize 3 sections), jabki Orchestrator dynamically input dekh kar decide karta hai kitne aur kaunse specialized workers launch karne hain before synthesis. `[tags: agents, patterns]`
+
+**Q5. Plan-and-Execute agents long multi-file coding tasks me pure ReAct loop se kyun jeet-te hain?**
+*Answer:* Explicit upfront plan dependencies aur progress trackable banata hai, worker sub-calls chhote fast model par parallel chal sakte hain, aur poori history har planning step par bloat nahi hoti. `[tags: agents, planning]`
+
+**Q6. Circuit breaker + budget guardrails autonomous agents me infinite loops aur billing shocks kaise roktein hain?**
+*Answer:* Hard limits lagao: `max_iterations`, `max_wall_clock_sec`, `max_total_tokens`, aur consecutive identical-tool-call detector jo loop detect hote hi force-terminate karke best partial state aur clear fallback summary user ko return kare. `[tags: agents, reliability]`
+
+**Q7. Read-vs-Write tool segregation agent design ko safer aur testable kaise banata hai?**
+*Answer:* Read tools freely auto-execute hote hain jabki mutating/external tools HITL `interrupt()` ya deterministic policy validator ke peeche jaate hain, jisse evaluation suites bina side-effect mocks ke chal sakein. `[tags: agents, security]`

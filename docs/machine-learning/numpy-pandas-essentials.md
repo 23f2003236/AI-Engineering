@@ -74,10 +74,10 @@ print("CV accuracy:", scores.mean())
 ## 5. Interview Q&A
 
 **Q1. NumPy Python list se itna fast kyun hai?**
-*Answer:* Contiguous typed C arrays + SIMD/BLAS vectorization + koi per-element Python object boxing overhead nahi.
+*Answer:* Contiguous typed C arrays + SIMD/BLAS vectorization + koi per-element Python object boxing overhead nahi. Python lists scattered heap pointers hold karte hain; NumPy contiguous `float32` blocks BLAS/SIMD hardware instructions se batch multiply karta hai (cosine search me essential).
 
 **Q2. `sklearn.pipeline.Pipeline` use karne ka sabse bada engineering reason?**
-*Answer:* Preprocessing (`TfidfVectorizer`, `StandardScaler`) sirf training folds par `.fit()` hoti hai aur validation/test par `.transform()`, jisse data leakage impossible ho jaata hai.
+*Answer:* Preprocessing (`TfidfVectorizer`, `StandardScaler`) sirf training folds par `.fit()` hoti hai aur validation/test par `.transform()`, jisse data leakage impossible ho jaata hai. Isse training aur inference EXACT same preprocessing graph serializable artifact ke roop me share karte hain, jisse training-serving skew eliminate hota hai.
 
 ## 6. Interactive Quiz
 

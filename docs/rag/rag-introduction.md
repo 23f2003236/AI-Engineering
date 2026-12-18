@@ -272,7 +272,7 @@ private data access, hallucination reduction, provenance — bina training ke.
 **Q2. RAG vs fine-tuning — kab kaun?**
 *Answer:* Knowledge (private, changing) → RAG (fast updates, citations). Behaviour
 (style/format/domain tone) → fine-tuning. Common: combo. Fine-tuning se new facts
-reliably inject nahi hote.
+reliably inject nahi hote. Real production systems dono combine kar sakte hain: behavior/tool format fine-tune karke live factual citations RAG index se serve karo.
 
 **Q3. RAG pipeline ke main components?**
 *Answer:* Ingestion (parse → clean → chunk → embed → index) + query (embed → retrieve →
@@ -282,7 +282,7 @@ retrieval/eval metrics se.
 **Q4. Retrieval acha hai kaise confirm karoge?**
 *Answer:* Golden set (questions → relevant chunks) pe precision@k/recall@k/MRR
 ([evaluation chapter](evaluation-production.md)); generation pe faithfulness/answer
-relevance. Both layers measured separately.
+relevance. Both layers measured separately. Agar `hit@5` low hai toh LLM prompt tweak karne se kuch nahi hoga — pehle chunking, BM25 fusion, ya query rewriting fix karo.
 
 ## 17. Quick Revision
 

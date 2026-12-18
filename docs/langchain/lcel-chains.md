@@ -43,10 +43,10 @@ print(parallel.invoke({"topic": "RAG"}))
 ## 4. Interview Q&A
 
 **Q1. LCEL aur LangGraph me responsibility split kya hai?**
-*Answer:* LCEL simple linear/parallel DAG steps ke liye best hai; loops, conditional retries, durable checkpoints, aur human interrupts ke liye **LangGraph** use karte hain.
+*Answer:* LCEL simple linear/parallel DAG steps ke liye best hai; loops, conditional retries, durable checkpoints, aur human interrupts ke liye **LangGraph** use karte hain. Single-turn prompt-parser-LLM chains ke liye LCEL concise hai, jabki error recovery cycles aur agentic state machines clean banane me LangGraph mandatory ho jaata hai.
 
 **Q2. Production me raw `httpx`/OpenAI SDK kab LangChain se better hota hai?**
-*Answer:* Jab tight p95 overhead chahiye, minimal dependency tree chahiye, ya custom SSE gateway bana rahe ho jahan framework abstractions sirf debugging obscure karein.
+*Answer:* Jab tight p95 overhead chahiye, minimal dependency tree chahiye, ya custom SSE gateway bana rahe ho jahan framework abstractions sirf debugging obscure karein. Framework upgrades aur hidden prompt formatting surprises avoid karne ke liye high-QPS core gateways me slim raw SDK + typed Pydantic adapters prefer kiye jaate hain.
 
 ## 5. Interactive Quiz
 
