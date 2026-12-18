@@ -1,7 +1,7 @@
 # PROJECT STATUS
 
 **Last updated:** 2026-12-18 (Continuation Session — Projects 03–08, System Designs III, SVGs, Quizzes, 404 & Strict Build)
-**Live URL:** pending (deployment prep complete; user GitHub push + Pages toggle required)
+**Live URL:** https://23f2003236.github.io/AI-Engineering/ (GitHub Actions Run #2 verified green 2026-12-18)
 
 ## ✅ Completed work
 
