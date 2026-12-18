@@ -27,7 +27,7 @@ Har verified technical source ka record — version, verification date, aur note
 | Chroma | [docs.trychroma.com](https://docs.trychroma.com/) | embedded client pattern | 2026-12-18 | Not executed in sandbox |
 | FAISS | [github.com/facebookresearch/faiss](https://github.com/facebookresearch/faiss) | index types concept | 2026-12-18 | Concept-level only |
 | sentence-transformers | [sbert.net](https://sbert.net/) | MiniLM pattern | 2026-12-18 | Not executed in sandbox |
-| GitHub Actions / Pages | [docs.github.com](https://docs.github.com/en/pages) | actions v4/v5/upload-pages-artifact@v3/deploy-pages@v4 | 2026-12-18 | Workflow = official publish pattern; **live deploy not yet executed** (no remote configured) |
+| GitHub Actions / Pages | [docs.github.com](https://docs.github.com/en/pages) | actions v4/v5/upload-pages-artifact@v3/deploy-pages@v4 | 2026-12-18 | Live deploy verified: workflow run `50257929856` (commit `5711a48`, `Last-Modified: Fri, 18 Dec 2026 08:34:47 GMT`) serving ATLAS v2 (`sitemap.xml`, `llms.txt`, `feed_rss_created.xml`, `atlas-graph/` HTTP 200; 0 `YOUR_GITHUB_USERNAME` matches) |
 | OpenAI API shape | [platform.openai.com/docs/api-reference/chat](https://platform.openai.com/docs/api-reference/chat) | chat/completions + streaming + sampling params | 2026-12-18 | Compatibility reference for provider-agnostic patterns |
 | OWASP LLM Top 10 | [owasp.org LLM project](https://owasp.org/www-project-top-10-for-large-language-model-applications/) | security categories | 2026-12-18 | Security chapter taxonomy |
 | SQLite | [sqlite.org](https://www.sqlite.org/) | 3.x via Python stdlib | 2026-12-18 | SQL chapter solutions **executed and verified** |
@@ -62,7 +62,7 @@ Har verified technical source ka record — version, verification date, aur note
 
 ## Known unverified items (honest list)
 
-- **GitHub Pages live workflow run** — pushing to `https://github.com/23f2003236/AI-Engineering` triggers `.github/workflows/deploy.yml`; enabling repo Settings → Pages → Source = GitHub Actions publishes the live URL.
+- **GitHub Pages live workflow run (verified 2026-12-18)** — workflow run `50257929856` (`5711a48`) succeeded; `https://23f2003236.github.io/AI-Engineering/` serves ATLAS v2 (`Last-Modified: Fri, 18 Dec 2026 08:34:47 GMT`), `/sitemap.xml`, `/llms.txt`, `/feed_rss_created.xml`, and `/atlas-graph/` all return HTTP 200 with zero `YOUR_GITHUB_USERNAME` occurrences.
 - **pgvector/Chroma/FAISS server code & Docker Compose** — syntax verified against docs; Docker Desktop was intentionally not installed by user to save local disk space.
 
 ## ATLAS v2 Verified Additions (2026-12-18)
