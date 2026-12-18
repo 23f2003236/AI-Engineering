@@ -13,8 +13,14 @@ window.MathJax = {
 };
 
 document$.subscribe(() => {
-  if (window.MathJax && window.MathJax.startup && window.MathJax.typesetPromise) {
-    window.MathJax.startup.output.clearCache();
-    window.MathJax.typesetPromise();
+  try {
+    if (window.MathJax && window.MathJax.startup && window.MathJax.typesetPromise) {
+      if (window.MathJax.startup.output && window.MathJax.startup.output.clearCache) {
+        window.MathJax.startup.output.clearCache();
+      }
+      Promise.resolve(window.MathJax.typesetPromise()).catch(() => {});
+    }
+  } catch (_err) {
+    /* Graceful no-op when MathJax vendor bundle is unavailable; raw TeX stays readable */
   }
 });

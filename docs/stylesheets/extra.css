@@ -715,3 +715,14 @@ abbr.atlas-glossary-term:focus {
   color: #38bdf8;
   font-weight: 600;
 }
+
+.mermaid.atlas-mermaid-fallback {
+  display: block;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  border: 1px dashed rgba(148, 163, 184, 0.45);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}

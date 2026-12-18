@@ -177,7 +177,14 @@
   }
 
   function renderMermaid(force) {
-    if (typeof window.mermaid === "undefined") return;
+    if (typeof window.mermaid === "undefined" || typeof window.mermaid.run !== "function") {
+      document.querySelectorAll(".mermaid").forEach(function (el) {
+        if (!el.querySelector("svg")) {
+          el.classList.add("atlas-mermaid-fallback");
+        }
+      });
+      return;
+    }
     var scheme = schemeIsDark();
     if (!force && scheme === _lastScheme) return;
     if (_rendering) { _pendingRerender = true; return; }
@@ -195,31 +202,37 @@
 
     _rendering = true;
     _lastScheme = scheme;
-    window.mermaid.initialize({
-      startOnLoad: false,
-      securityLevel: "loose",
-      theme: scheme ? "dark" : "default",
-      flowchart: { curve: "smooth" }
-    });
-
-    window.mermaid
-      .run({ nodes: nodes })
-      .then(function () {
-        _rendering = false;
-        _retryCount = 0;
-        if (_pendingRerender) {
-          _pendingRerender = false;
-          renderMermaid(true);
-        }
-      })
-      .catch(function (err) {
-        console.error("Mermaid render failed:", err);
-        _rendering = false;
-        if (_retryCount < 3) {
-          _retryCount++;
-          setTimeout(function () { renderMermaid(true); }, 500);
-        }
+    try {
+      window.mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "loose",
+        theme: scheme ? "dark" : "default",
+        flowchart: { curve: "smooth" }
       });
+
+      window.mermaid
+        .run({ nodes: nodes })
+        .then(function () {
+          _rendering = false;
+          _retryCount = 0;
+          if (_pendingRerender) {
+            _pendingRerender = false;
+            renderMermaid(true);
+          }
+        })
+        .catch(function () {
+          _rendering = false;
+          if (_retryCount < 2) {
+            _retryCount++;
+            setTimeout(function () { renderMermaid(true); }, 500);
+          } else {
+            nodes.forEach(function (el) { el.classList.add("atlas-mermaid-fallback"); });
+          }
+        });
+    } catch (_err) {
+      _rendering = false;
+      nodes.forEach(function (el) { el.classList.add("atlas-mermaid-fallback"); });
+    }
   }
 
   document$.subscribe(function () {
