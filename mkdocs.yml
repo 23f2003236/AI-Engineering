@@ -1,0 +1,212 @@
+# AI ENGINEERING ATLAS — MkDocs configuration
+# Theme: Material for MkDocs (verified v9.8.3, 2026-12-18)
+# Layout philosophy: Blue Book-inspired three-column reading experience
+# (left curriculum nav | main reading area | right auto TOC)
+
+site_name: AI Engineering Atlas
+site_description: >
+  A complete beginner-to-advanced, production-ready and interview-focused AI
+  Engineering book. Learn AI Engineering from first principles, build real
+  systems, and understand everything — Hinglish me, bilkul zero se.
+site_author: AI Engineering Atlas
+copyright: AI Engineering Atlas — free and open educational resource
+
+site_url: https://23f2003236.github.io/AI-Engineering/
+repo_url: https://github.com/23f2003236/AI-Engineering
+repo_name: 23f2003236/AI-Engineering
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  features:
+    - content.code.annotate
+    - content.code.copy
+    - content.tabs.link
+    - navigation.footer
+    - navigation.indexes
+    - navigation.instant
+    - navigation.progress
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.suggest
+    - search.share
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: light blue
+      toggle:
+        icon: material/weather-night
+        name: Dark mode pe switch karein
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: light blue
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode pe switch karein
+  # Self-contained book: Google Fonts CDN par dependency nahi lena chahte,
+  # isliye system font stack use karte hain (extra.css me defined).
+  font: false
+  icon:
+    logo: material/compass
+  favicon: assets/logo.svg
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - https://unpkg.com/mermaid@11/dist/mermaid.min.js
+  - javascripts/extra.js
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: "#"
+      toc_depth: 2-3
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify []
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+plugins:
+  - search
+
+# ==========================================================================
+# COMPLETE CURRICULUM NAVIGATION
+# Har planned chapter ki ek hi jagah: yahan. Naya chapter add karne se
+# pehle is nav me entry daalo (strict build missing nav pages par fail hota hai).
+# ==========================================================================
+nav:
+  - Home: index.md
+  - Part 00 — How to Use This Book:
+      - how-to-use-this-book.md
+      - roadmap.md
+      - progress.md
+  - Part 01 — Computer Science Foundations:
+      - computer-science/index.md
+      - computer-science/computer-fundamentals.md
+      - computer-science/terminal-basics.md
+      - computer-science/networking-web.md
+      - computer-science/git-github.md
+  - "Part 02 — Python: Zero to Advanced":
+      - python/index.md
+      - python/python-fundamentals.md
+      - python/data-structures.md
+      - python/oop.md
+      - python/advanced-python.md
+      - python/python-engineering.md
+      - python/async-concurrency.md
+  - Part 03 — Mathematics & ML Foundations:
+      - mathematics/index.md
+      - mathematics/linear-algebra-essentials.md
+      - mathematics/probability-statistics.md
+      - mathematics/calculus-optimization.md
+      - machine-learning/index.md
+      - machine-learning/ml-foundations.md
+      - machine-learning/essential-algorithms.md
+  - Part 04 — Databases, DBMS & SQL:
+      - databases/index.md
+      - databases/dbms-fundamentals.md
+      - databases/sql-essentials.md
+      - databases/sql-exercises.md
+      - databases/vector-databases.md
+  - Part 05 — Deep Learning & LLM Foundations:
+      - deep-learning/index.md
+      - deep-learning/neural-networks.md
+      - deep-learning/nlp-embeddings.md
+      - deep-learning/transformers.md
+      - deep-learning/llm-fundamentals.md
+  - Part 06 — Generative AI Engineering:
+      - generative-ai/index.md
+      - generative-ai/llm-api-fundamentals.md
+      - generative-ai/prompt-engineering.md
+      - generative-ai/multimodal-and-routing.md
+  - Part 07 — NVIDIA API & NIM Engineering:
+      - nvidia-nim/index.md
+      - nvidia-nim/nvidia-setup.md
+      - nvidia-nim/nvidia-chat-streaming-tools.md
+  - Part 08 — FastAPI & Backend Engineering:
+      - fastapi/index.md
+      - fastapi/fastapi-foundations.md
+      - fastapi/fastapi-advanced.md
+      - fastapi/ai-apis-fastapi.md
+  - Part 09 — Retrieval Augmented Generation:
+      - rag/index.md
+      - rag/rag-introduction.md
+      - rag/ingestion-chunking.md
+      - rag/embeddings-vector-stores.md
+      - rag/advanced-retrieval.md
+      - rag/evaluation-production.md
+  - Part 10 — LangChain:
+      - langchain/index.md
+      - langchain/core-concepts.md
+  - Part 11 — LangGraph:
+      - langgraph/index.md
+      - langgraph/graph-fundamentals.md
+  - Part 12 — Model Context Protocol:
+      - mcp/index.md
+      - mcp/mcp-fundamentals.md
+  - Part 13 — Agentic AI Engineering:
+      - agentic-ai/index.md
+      - agentic-ai/agent-fundamentals.md
+  - Part 14 — Production AI & LLMOps:
+      - production-ai/index.md
+      - production-ai/reliability-observability.md
+      - production-ai/ai-security.md
+  - Part 15 — DevOps & Deployment:
+      - devops/index.md
+      - devops/docker-cicd.md
+  - Part 16 — DSA for AI Interviews:
+      - dsa/index.md
+      - dsa/complexity-and-patterns.md
+      - dsa/core-data-structures.md
+      - dsa/advanced-patterns.md
+      - dsa/practice-problems.md
+  - Part 17 — AI System Design:
+      - system-design/index.md
+      - system-design/fundamentals.md
+      - system-design/distributed-systems.md
+      - system-design/ai-system-designs.md
+      - system-design/ai-system-designs-2.md
+      - system-design/ai-system-designs-3.md
+  - Part 18 — Industry Projects:
+      - projects/index.md
+  - Part 19 — Interview Preparation:
+      - interview-preparation/index.md
+      - interview-preparation/ai-engineer-interview-guide.md

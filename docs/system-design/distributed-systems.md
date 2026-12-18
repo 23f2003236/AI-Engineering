@@ -1,0 +1,185 @@
+---
+title: Distributed Systems
+---
+
+# Distributed Systems — Replication, Consistency, Queues aur Backpressure
+
+## 1. Introduction
+
+Ek machine se aage badhte hi distributed problems shuru: network fail hota hai, data
+do machines pe hai — kaunsa sach? Yeh chapter core distributed concepts cover karta hai
+— interview me "distributed systems round" ka aur production debugging ka base.
+
+## 2. Why does this exist?
+
+Scale + availability = multiple machines. Multiple machines = partial failures, network
+partitions, concurrent writes. In concepts ko samajh ke hi: databases ki behaviour
+(replication lag), queues ki guarantees (at-least-once), aur APIs ki semantics
+(idempotency) properly design hoti hain.
+
+## 3. Learning objectives
+
+- Replication (leader-follower, multi-leader, leaderless) + sharding/partitioning
+- Consistency models + CAP theorem + eventual consistency
+- Transactions across services, idempotency, retries
+- Distributed locking, message delivery semantics, backpressure
+- Circuit breakers at system level
+
+## 4. Prerequisites
+
+[System Design Fundamentals](fundamentals.md) + [DBMS](../databases/dbms-fundamentals.md).
+
+## 5. Conceptual explanation
+
+### Replication patterns
+
+- **Single-leader (standard):** writes → leader; replicas async/sync follow.
+  Read scaling + HA; tradeoff = **replication lag** (replica stale reads).
+- **Multi-leader:** writes multiple places — conflict resolution complexity; offline-
+  capable systems me.
+- **Leaderless (Dynamo-style):** quorum reads/writes (W+R>N) — tunable consistency.
+
+### Sharding / partitioning
+
+Data ko nodes me baanto (key range ya **consistent hashing**). Shard key selection
+critical: user_id = tenant-local queries efficient; hot-key risk (celebrity user) —
+salting. Cross-shard transactions expensive — design me avoid karo (co-locate related
+data).
+
+### Consistency + CAP
+
+- **CAP:** partition (network split) hone par consistency **ya** availability — choose
+  one. Normal times (no partition) dono possible — CAP ko "partition ke waqt tradeoff"
+  samjho.
+- **Consistency models:** strong/linearizable (har read latest write) → sequential →
+  causal → **eventual** (replica lag window). Practical: reads-corrected-reads
+  ("read your own writes" — user ka apna data leader se), monotonic reads.
+
+### Idempotency — the distributed glue
+
+Retries (at-least-once queues, flaky networks) duplicates banate hain:
+```text
+POST /v1/ingest  with Idempotency-Key: <uuid>
+Server: pehli baar process + result cache (key → result, TTL 24h)
+Retry same key → cached result (no duplicate work)
+```
+Har write API + har queue consumer ko idempotent design karo
+([reliability](../production-ai/reliability-observability.md)).
+
+### Distributed locking
+
+Cross-instance mutual exclusion: Redis `SET key value NX EX ttl` (fast) ya
+ZooKeeper/etcd (stronger). **Fencing tokens** (monotonic version) — stale lock holder
+ka stale write block. Leases with TTL — crashed holder ki lock eventually release.
+
+### Message delivery semantics
+
+| Semantics | Matlab | Consumer duty |
+|---|---|---|
+| At-most-once | loss possible | accept loss |
+| **At-least-once** (common) | duplicates possible | **idempotent processing** |
+| Exactly-once | marketing-ish | end-to-end de-dup + transactional sinks |
+
+DLQ (dead-letter queue) — repeatedly failing messages ko isolate + alert.
+
+### Backpressure
+
+Consumer fast na ho to: (1) bounded queues (reject/drop policy explicit); (2) rate
+limiting upstream; (3) bulkheads (per-dependency isolation); (4) scale consumers.
+Bina backpressure ke: memory explosion → cascade failure
+([reliability](../production-ai/reliability-observability.md)).
+
+## 6. Visual explanation
+
+```mermaid
+flowchart LR
+    P["Producer"] --> Q[("Queue<br/>at-least-once + DLQ")]
+    Q --> W1["Worker 1<br/>(idempotent)"]
+    Q --> W2["Worker 2"]
+    W1 & W2 --> DB[("Postgres<br/>leader + replicas")]
+    DB -.->|"replication lag"| R["Replica reads<br/>(stale-ok paths)"]
+```
+
+**Diagram kya batata hai:** queue decouples producer/consumer (backpressure buffer);
+consumers idempotent; DB replication ka lag-aware read design.
+
+## 7. Code demonstration — idempotent consumer pattern
+
+```python
+# idempotent_consumer_demo.py — at-least-once queue + dedupe store (in-memory)
+import time
+
+class IdempotencyStore:
+    def __init__(self, ttl_s: float = 300.0):
+        self.ttl, self.seen = ttl_s, {}
+    def check_and_record(self, key: str) -> bool:
+        """True = pehli baar (process karo); False = duplicate (skip)."""
+        now = time.time()
+        self.seen = {k: t for k, t in self.seen.items() if now - t < self.ttl}
+        if key in self.seen:
+            return False
+        self.seen[key] = now
+        return True
+
+def process_message(store: IdempotencyStore, msg_id: str, payload: dict) -> str:
+    if not store.check_and_record(msg_id):
+        return f"SKIP duplicate {msg_id}"
+    # real work: DB write / LLM call (yahan mock)
+    return f"PROCESSED {msg_id}: {payload.get('text', '')[:30]}"
+
+if __name__ == "__main__":
+    store = IdempotencyStore()
+    for attempt in range(3):                       # queue ne 3 baar deliver kiya (retries)
+        print(process_message(store, "msg-42", {"text": "index this doc"}))
+```
+
+Expected: `PROCESSED msg-42...` → `SKIP duplicate msg-42` → `SKIP duplicate msg-42`.
+Production: Redis `SETNX + EXPIRE` ya DB unique constraint (transactional).
+
+## 8. Common mistakes
+
+- **Exactly-once expectation** — end-to-end exactly-once expensive/mostly illusion;
+  idempotency + de-dup karo.
+- **Replica reads for write-then-read flows** — stale read; own-writes leader se.
+- **Shard key random** — cross-shard joins everywhere; co-location socho.
+- **Unbounded queues** — memory death; bounded + policy.
+- **Locks without TTL/fencing** — crashed holder = deadlock.
+
+## 9. Exercises (condensed)
+
+1. Redis-based distributed lock implement karo (SET NX EX + token + Lua release).
+2. Rate limiter (fixed window) — race condition analysis karo (INCR atomic kyun safe).
+3. Fan-out fan-in job pipeline design: 10k docs → parallel embed → done-callback.
+
+**Answers:** 2 — INCR atomic hai (single command) — read-then-write naive pattern race
+karta hai; 3 — queue + worker pool + aggregation state + idempotent completion.
+
+## 10. Interview Questions (condensed)
+
+**Q1. CAP theorem practical meaning?** — Partition par choose karo: CP (banking,
+metadata stores) ya AP (feeds, caches). Most systems per-operation tuning karte hain.
+
+**Q2. Idempotency keys kaise design?** — Client-generated UUID per logical operation;
+server stores key→result with TTL; concurrent same-key requests → one wins, other 409/
+cached response.
+
+**Q3. Replication lag handle?** — Own-writes → leader; monotonic session reads;
+version vectors for conflict-aware reads; UX me eventual consistency accept.
+
+**Q4. Backpressure kaise implement?** — Bounded queues + admission control (429/503),
+consumer-side concurrency caps, bulkhead isolation per dependency, autoscale on lag.
+
+## 11. Quick Revision
+
+- Replication: leader-follower standard; lag-aware reads.
+- Sharding: consistent hash + shard-key design.
+- Idempotency keys + at-least-once consumers = correctness combo.
+- Backpressure: bounded queues + bulkheads + admission control.
+
+## 12. Related Chapters & References
+
+- [AI System Designs](ai-system-designs.md) — distributed patterns ka application
+
+**References** (verified 2026-12-18): Designing Data-Intensive Applications (Kleppmann)
+— [dataintensive.net](https://dataintensive.net/); System Design Primer —
+[github.com/donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer)

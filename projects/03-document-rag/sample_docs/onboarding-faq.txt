@@ -1,0 +1,16 @@
+Atlas Demo Corp — Onboarding FAQ (for new joiners)
+
+Q: What is the first thing I should do on day one?
+A: Collect your laptop from IT desk on floor 3 and complete the identity verification in the HR portal.
+
+Q: How do I get access to the code repositories?
+A: Raise an access request in the IT helpdesk portal. Your manager must approve it. Access is granted within 1 working day.
+
+Q: What is the expense reimbursement process?
+A: Submit receipts in the expense portal within 30 days of spending. Meals are reimbursed up to 1500 INR per day during business travel. Flights must be booked in economy class at least 7 days in advance.
+
+Q: Which tools does the engineering team use?
+A: GitHub for source control, GitHub Actions for CI/CD, PostgreSQL for transactional data, Redis for caching and queues, and FastAPI for backend services.
+
+Q: Who do I contact if my laptop stops working?
+A: Create a high-priority ticket in the IT helpdesk portal or call extension 4040.

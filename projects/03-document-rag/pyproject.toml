@@ -1,0 +1,35 @@
+[project]
+name = "atlas-document-rag"
+version = "0.1.0"
+description = "Document RAG Assistant: ingest documents, embed them into SQLite, retrieve with citations and answer with a swappable LLM (mock or NVIDIA hosted)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AI Engineering Atlas Contributors" }]
+
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "pydantic>=2.7,<3.0",
+    "httpx>=0.27,<1.0",
+    "uvicorn[standard]>=0.30,<1.0",
+    "python-dotenv>=1.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+doc-rag = "doc_rag.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

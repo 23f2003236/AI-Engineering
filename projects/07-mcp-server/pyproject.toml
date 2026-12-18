@@ -1,0 +1,32 @@
+[project]
+name = "atlas-mcp-server"
+version = "0.1.0"
+description = "Model Context Protocol (MCP 2.x) server, client, security guards (path sandboxing, read-only SQL, admin token scope), and tool-calling assistant demo."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AI Engineering Atlas Contributors" }]
+
+dependencies = [
+    "mcp>=2.0,<3.0",
+    "pydantic>=2.7,<3.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+atlas-mcp = "atlas_mcp.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

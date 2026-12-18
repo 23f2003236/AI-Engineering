@@ -1,0 +1,66 @@
+# SOURCE_REGISTER
+
+Har verified technical source ka record — version, verification date, aur notes ke saath.
+**Rule:** version-sensitive claim bina entry ke book me nahi jaata. Verification date
+`2026-12-18` hai jahan tak alag na likha ho.
+
+| Topic | Source | Version / Detail | Verified | Notes |
+|---|---|---|---|---|
+| MkDocs | [mkdocs.org](https://www.mkdocs.org/) | 1.6.1 (installed, pinned) | 2026-12-18 | Build-tested this repo |
+| Material for MkDocs | [squidfunk.github.io/mkdocs-material](https://squidfunk.github.io/mkdocs-material/) | 9.8.3 (installed, pinned) | 2026-12-18 | **EOL notice: 2027-05-05; successor = Zensical** — migration evaluated after 1.0 stable |
+| pymdown-extensions | [facelessuser.github.io/pymdown-extensions](https://facelessuser.github.io/pymdown-extensions/) | 14.0 (installed, pinned) | 2026-12-18 | `mermaid_format` helper REMOVED — use `fence_code_format`; tabbed slugify = `!!python/object/apply:pymdownx.slugs.slugify []` |
+| Mermaid.js | [mermaid.js.org](https://mermaid.js.org/intro/) | v11 via unpkg CDN | 2026-12-18 | Theme-sync via extra.js (race-safe guarded renderer); browser-verified |
+| MathJax | [mathjax.org](https://www.mathjax.org/) | v3 via unpkg CDN (`tex-mml-chtml`) | 2026-12-18 | Official Material pattern |
+| Blue Book (reference site) | [lyz-code.github.io/blue-book](https://lyz-code.github.io/blue-book/) | layout/design inspiration only | 2026-12-18 | mkdocs.yml inspected; design philosophy replicated, content original |
+| NVIDIA hosted API | [docs.api.nvidia.com/nim/reference/llm-apis](https://docs.api.nvidia.com/nim/reference/llm-apis) | base URL `https://integrate.api.nvidia.com/v1` | 2026-12-18 | OpenAI-compatible; Bearer `nvapi-...`; streaming SSE |
+| NVIDIA API Catalog | [build.nvidia.com](https://build.nvidia.com/) | live-verified `nvidia/nemotron-3.5-bolt-e4b` (chat), `nvidia/nemotron-3.5-lightning-30b-a3b` (reasoning), `nvidia/nemotron-3.5-embed-1b` (2048-dim embed) | 2026-12-18 | Some `/v1/models` entries return 404 without account function enablement; always test + keep `NVIDIA_MODEL` configurable via env |
+| NVIDIA docs hub | [docs.nvidia.com](https://docs.nvidia.com/) | — | 2026-12-18 | NGC personal key ≠ hosted API key (separate key types) |
+| Python | [docs.python.org/3](https://docs.python.org/3/) | 3.12.16 (sandbox runtime) | 2026-12-18 | All stdlib demos executed on this version |
+| httpx | [python-httpx.org](https://www.python-httpx.org/) | installed (project 02 dep) | 2026-12-18 | Used in RealTransport + docs examples |
+| FastAPI | [fastapi.tiangolo.com](https://fastapi.tiangolo.com/) | >=0.115 (project 02 dep) | 2026-12-18 | StreamingResponse SSE pattern verified via tests |
+| Pydantic | [docs.pydantic.dev](https://docs.pydantic.dev/) | v2 API (`model_validate_json` examples) | 2026-12-18 | v1/v2 difference noted in chapters |
+| pytest | [docs.pytest.org](https://docs.pytest.org/) | 9.0.2 (sandbox) | 2026-12-18 | Projects 01/02 suites executed |
+| LangChain | [docs.langchain.com](https://docs.langchain.com/) | 1.7.0 (`langchain-core 1.9.5`, installed) | 2026-12-18 | `create_agent`, `@tool` Literal args, `BaseChatModel`, `with_structured_output`, `BaseCallbackHandler` verified + executed in Project 05 |
+| LangGraph | [docs.langchain.com/oss/python/langgraph](https://docs.langchain.com/oss/python/langgraph/) | 1.3.4 (`langgraph-checkpoint 4.4.1`, installed) | 2026-12-18 | `StateGraph`, `InMemorySaver`, `interrupt()`, `Command(resume=...)` verified + executed in Project 06 & 08 |
+| MCP | [modelcontextprotocol.io](https://modelcontextprotocol.io/) + [py.sdk.modelcontextprotocol.io](https://py.sdk.modelcontextprotocol.io/) | 2.3.0 (`MCPServer` + `Client`, installed) | 2026-12-18 | **v2 rename verified:** `FastMCP` -> `MCPServer` (`mcp.server.mcpserver`), `CallToolResult.is_error`, Streamable HTTP + STDIO; executed in Project 07 & 08 |
+| pgvector | [github.com/pgvector/pgvector](https://github.com/pgvector/pgvector) | HNSW + cosine ops syntax | 2026-12-18 | SQL syntax verified against repo docs; not executed (needs PG server) |
+| Chroma | [docs.trychroma.com](https://docs.trychroma.com/) | embedded client pattern | 2026-12-18 | Not executed in sandbox |
+| FAISS | [github.com/facebookresearch/faiss](https://github.com/facebookresearch/faiss) | index types concept | 2026-12-18 | Concept-level only |
+| sentence-transformers | [sbert.net](https://sbert.net/) | MiniLM pattern | 2026-12-18 | Not executed in sandbox |
+| GitHub Actions / Pages | [docs.github.com](https://docs.github.com/en/pages) | actions v4/v5/upload-pages-artifact@v3/deploy-pages@v4 | 2026-12-18 | Workflow = official publish pattern; **live deploy not yet executed** (no remote configured) |
+| OpenAI API shape | [platform.openai.com/docs/api-reference/chat](https://platform.openai.com/docs/api-reference/chat) | chat/completions + streaming + sampling params | 2026-12-18 | Compatibility reference for provider-agnostic patterns |
+| OWASP LLM Top 10 | [owasp.org LLM project](https://owasp.org/www-project-top-10-for-large-language-model-applications/) | security categories | 2026-12-18 | Security chapter taxonomy |
+| SQLite | [sqlite.org](https://www.sqlite.org/) | 3.x via Python stdlib | 2026-12-18 | SQL chapter solutions **executed and verified** |
+
+## Deprecated / removed APIs noted in the book
+
+| API | Status | Replacement |
+|---|---|---|
+| `pymdownx.superfences.mermaid_format` | Removed in pymdownx 14 | `fence_code_format` |
+| MCP HTTP+SSE transport | Deprecated (spec) | Streamable HTTP |
+| `mcp.server.fastmcp.FastMCP` | Renamed in `mcp>=2.0` | `mcp.server.mcpserver.MCPServer` + `mcp.Client` |
+| LangChain `LLMChain` / `AgentExecutor` / `initialize_agent` | Deprecated | `create_agent` + LangGraph |
+| Pydantic v1 `.dict()` / `class Config` | Legacy | v2 `model_dump()` / `ConfigDict` |
+
+## Execution evidence log (2026-12-18)
+
+| What | How verified | Result |
+|---|---|---|
+| Site build | `mkdocs build --strict` | 0 warnings (77 Markdown pages + custom 404 + 3 original SVGs) |
+| Live NVIDIA NIM calls | `https://integrate.api.nvidia.com/v1` (`ATLAS_MOCK=0`, env-only key) | Chat (`nemotron-3.5-bolt-e4b`) 200 OK, Embed (`nvidia/nemotron-3.5-embed-1b`) 200 OK, Project 02 & 08 live calls 200 OK |
+| Interactive features | localStorage completion + progress dashboard + 19 chapter quizzes + themes + snowfall | wired & active |
+| Project 01 (`atlas_textkit`) | `pytest` | 19 passed |
+| Project 02 (`fastapi-nvidia-llm`) | `pytest` + uvicorn mock demo | 9 passed |
+| Project 03 (`doc_rag`) | `pytest` | 51 passed |
+| Project 04 (`prod_rag`) | `pytest` (incl. golden eval + FastAPI TestClient) | 8 passed |
+| Project 05 (`atlas_langchain`) | `pytest` (LangChain 1.7.0 `create_agent`, `@tool`, callbacks) | 6 passed |
+| Project 06 (`atlas_langgraph`) | `pytest` (LangGraph 1.3.4 `StateGraph`, retries, `interrupt()`) | 4 passed |
+| Project 07 (`atlas_mcp`) | `pytest` (MCP 2.3.0 `MCPServer` + `Client` + security guards) | 3 passed |
+| Project 08 (`atlas_capstone`) | `pytest` (Auth, rate-limit, tenant RAG, LangGraph+MCP, eval) | 3 passed |
+| Chapter Python demos | automated extraction + execution script | 26 passed / 0 failed / 4 skipped (external deps) |
+| SQL chapter solutions | SQLite in-memory execution script | all 51 exercises execute |
+
+## Known unverified items (honest list)
+
+- **GitHub Pages live workflow run** — pushing to `https://github.com/23f2003236/AI-Engineering` triggers `.github/workflows/deploy.yml`; enabling repo Settings → Pages → Source = GitHub Actions publishes the live URL.
+- **pgvector/Chroma/FAISS server code & Docker Compose** — syntax verified against docs; Docker Desktop was intentionally not installed by user to save local disk space.

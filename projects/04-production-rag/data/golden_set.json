@@ -1,0 +1,55 @@
+[
+  {
+    "question": "Which queue do ingestion workers consume from?",
+    "expected_sources": ["ingestion.md"],
+    "expected_terms": ["ingest-jobs"]
+  },
+  {
+    "question": "When does the gateway circuit breaker open?",
+    "expected_sources": ["gateway.md"],
+    "expected_terms": ["5 consecutive", "60"]
+  },
+  {
+    "question": "What is the RRF constant used for hybrid fusion?",
+    "expected_sources": ["retrieval.md"],
+    "expected_terms": ["60"]
+  },
+  {
+    "question": "What is the response SLA for the Model Gateway during a P1 incident?",
+    "expected_sources": ["oncall.md"],
+    "expected_terms": ["4"]
+  },
+  {
+    "question": "How often are API keys rotated?",
+    "expected_sources": ["security.md"],
+    "expected_terms": ["90 days"]
+  },
+  {
+    "question": "What is the monthly budget for each tenant?",
+    "expected_sources": ["cost.md"],
+    "expected_terms": ["500 USD"]
+  },
+  {
+    "question": "How many times are failed ingestion jobs retried before moving to the dead-letter queue?",
+    "expected_sources": ["ingestion.md"],
+    "expected_terms": ["3"]
+  },
+  {
+    "question": "Which lambda value is used for MMR diversity?",
+    "expected_sources": ["retrieval.md"],
+    "expected_terms": ["0.7"]
+  },
+  {
+    "question": "Which provider is used as the fallback?",
+    "expected_sources": ["gateway.md"],
+    "expected_terms": ["atlas-fallback"]
+  },
+  {
+    "question": "What is the holiday schedule for the Berlin office?",
+    "expect_refusal": true
+  },
+  {
+    "question": "Who won the 1998 football world cup?",
+    "expect_refusal": true
+  }
+]

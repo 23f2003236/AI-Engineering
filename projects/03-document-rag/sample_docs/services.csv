@@ -1,0 +1,5 @@
+service,owner,contact,sla_hours,severity_notes
+Model Gateway,Platform Team,platform@atlas-demo.example,4,P1 outage - page on-call immediately
+Document Ingestion,Knowledge Team,knowledge@atlas-demo.example,8,P2 degraded - fix within business hours
+Vector Search,Knowledge Team,knowledge@atlas-demo.example,8,P2 slow retrieval - check index health
+Web Frontend,Product Team,product@atlas-demo.example,24,P3 cosmetic issue - next sprint

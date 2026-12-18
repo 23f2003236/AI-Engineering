@@ -1,0 +1,18 @@
+{% extends "main.html" %}
+
+{% block content %}
+  <h1>404 — Page Nahi Mila 🧭</h1>
+  <p>
+    Lagta hai yeh link purana hai ya URL me typo hai. Koi tension nahi — neeche se
+    seedha sahi jagah jao ya upar <strong>Search (<code>/</code> ya <code>Ctrl+K</code>)</strong>
+    use karo.
+  </p>
+
+  <ul>
+    <li><a href="{{ config.site_url or '/' }}">🏠 Home — AI Engineering Atlas</a></li>
+    <li><a href="{{ 'roadmap/' | url }}">🗺️ Complete Learning Roadmap</a></li>
+    <li><a href="{{ 'rag/' | url }}">📚 RAG Module</a></li>
+    <li><a href="{{ 'projects/' | url }}">🛠️ Industry Projects (01–08)</a></li>
+    <li><a href="{{ 'progress/' | url }}">📊 My Progress Dashboard</a></li>
+  </ul>
+{% endblock %}
