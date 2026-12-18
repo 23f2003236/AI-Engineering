@@ -1060,22 +1060,107 @@
     var mockBox = document.getElementById("atlas-mock-interview");
     if (mockBox && !mockBox.dataset.ready) {
       mockBox.dataset.ready = "1";
+      var WEAK_KEY = "atlas-mock-weak-topics";
+      var readWeak = function () {
+        try {
+          var raw = JSON.parse(localStorage.getItem(WEAK_KEY) || "{}");
+          return raw && typeof raw === "object" ? raw : {};
+        } catch (e) {
+          return {};
+        }
+      };
+      var writeWeak = function (obj) {
+        try {
+          localStorage.setItem(WEAK_KEY, JSON.stringify(obj));
+        } catch (e) {}
+      };
+      var escHtml = function (s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      };
       loadFlashcardsData().then(function (data) {
-        if (!data || !data.cards) return;
+        if (!data || !data.cards || !data.cards.length) return;
         var pool = data.cards;
+        var parts = Array.from(new Set(pool.map(function (c) { return c.part || "general"; }))).sort();
         var current = null;
+        var revealed = false;
         var secs = 120;
         var timer = null;
+        var sessionPts = 0;
+        var sessionAnswered = 0;
+        var partOpts = '<option value="__all__">All Parts (' + pool.length + ' cards)</option>' +
+          parts.map(function (p) { return '<option value="' + escHtml(p) + '">' + escHtml(p) + '</option>'; }).join("");
         mockBox.innerHTML =
           "<div class='atlas-flashcard__controls'>" +
-          "<button type='button' id='mi-next' class='atlas-complete' style='margin-top:0'>🎤 Start / Next Random Question</button>" +
+          "<label for='mi-part' class='atlas-sr-only'>Filter Part</label><select id='mi-part'>" + partOpts + "</select>" +
+          "<label for='mi-mode' class='atlas-sr-only'>Order</label><select id='mi-mode'><option value='random'>Random from Deck</option><option value='weak'>Weak Topics First</option></select>" +
+          "<button type='button' id='mi-next' class='atlas-complete' style='margin-top:0'>Start / Next Question</button>" +
           "<span id='mi-timer' style='font-weight:700'>02:00</span>" +
-          "</div><div class='atlas-flashcard' id='mi-card'><p>Click Start to draw a timed interview question.</p></div>" +
-          "<button type='button' id='mi-reveal' class='atlas-complete' style='margin-top:0'>Reveal Model Answer</button>";
+          "</div><div class='atlas-flashcard' id='mi-card'><p>Select a Part (or All Parts) and click Start to draw a timed question from the full " + pool.length + "-card deck.</p></div>" +
+          "<div class='atlas-flashcard__controls'>" +
+          "<button type='button' id='mi-reveal' class='atlas-complete' style='margin-top:0'>Reveal Model Answer</button>" +
+          "<button type='button' id='mi-nailed' class='atlas-complete' style='margin-top:0;display:none'>Nailed (2)</button>" +
+          "<button type='button' id='mi-partial' class='atlas-complete' style='margin-top:0;display:none'>Partial (1)</button>" +
+          "<button type='button' id='mi-missed' class='atlas-complete' style='margin-top:0;display:none'>Missed (0)</button>" +
+          "</div><div id='mi-summary' class='atlas-callout'></div>";
+
+        var renderSummary = function () {
+          var weak = readWeak();
+          var rows = Object.keys(weak).map(function (k) {
+            var item = weak[k];
+            var weight = (item.missed || 0) * 2 + (item.partial || 0) - Math.floor((item.nailed || 0) / 2);
+            return { topic: k, weight: weight, missed: item.missed || 0, partial: item.partial || 0, nailed: item.nailed || 0 };
+          }).filter(function (r) { return r.missed > 0 || r.partial > 0; }).sort(function (a, b) { return b.weight - a.weight; });
+          var weakHtml = rows.length
+            ? "<strong>Weak Topics to Revise:</strong> " + rows.slice(0, 6).map(function (r) {
+                return escHtml(r.topic) + " (missed:" + r.missed + ", partial:" + r.partial + ")";
+              }).join(" · ")
+            : "No weak topics logged yet. Reveal an answer and score yourself!";
+          var scoreLine = sessionAnswered ? " | <strong>Session Score:</strong> " + sessionPts + "/" + (sessionAnswered * 2) : "";
+          mockBox.querySelector("#mi-summary").innerHTML =
+            "<div>" + weakHtml + scoreLine + "</div>" +
+            (Object.keys(weak).length ? "<div style='margin-top:0.5rem'><button type='button' id='mi-reset-weak' class='atlas-complete' style='margin-top:0;font-size:0.78rem'>Reset Weak Topics</button></div>" : "");
+          var rst = mockBox.querySelector("#mi-reset-weak");
+          if (rst) {
+            rst.addEventListener("click", function () {
+              try { localStorage.removeItem(WEAK_KEY); } catch (e) {}
+              renderSummary();
+            });
+          }
+        };
+
+        var setRateVisible = function (show) {
+          ["#mi-nailed", "#mi-partial", "#mi-missed"].forEach(function (sel) {
+            mockBox.querySelector(sel).style.display = show ? "inline-block" : "none";
+          });
+        };
+
         var drawQ = function () {
-          current = pool[Math.floor(Math.random() * pool.length)];
+          var partVal = mockBox.querySelector("#mi-part").value;
+          var modeVal = mockBox.querySelector("#mi-mode").value;
+          var candidates = partVal === "__all__" ? pool : pool.filter(function (c) { return (c.part || "general") === partVal; });
+          if (!candidates.length) candidates = pool;
+          if (modeVal === "weak") {
+            var weak = readWeak();
+            var weighted = [];
+            candidates.forEach(function (c) {
+              var key = c.part || c.chapter || "general";
+              var wObj = weak[key] || {};
+              var weight = 1 + (wObj.missed || 0) * 3 + (wObj.partial || 0);
+              for (var i = 0; i < Math.min(weight, 8); i++) weighted.push(c);
+            });
+            current = weighted[Math.floor(Math.random() * weighted.length)];
+          } else {
+            current = candidates[Math.floor(Math.random() * candidates.length)];
+          }
+          revealed = false;
+          setRateVisible(false);
           secs = 120;
           if (timer) clearInterval(timer);
+          mockBox.querySelector("#mi-timer").textContent = "02:00";
           timer = setInterval(function () {
             secs = Math.max(0, secs - 1);
             var m = String(Math.floor(secs / 60)).padStart(2, "0");
@@ -1083,13 +1168,36 @@
             mockBox.querySelector("#mi-timer").textContent = m + ":" + s;
             if (secs === 0) clearInterval(timer);
           }, 1000);
-          mockBox.querySelector("#mi-card").innerHTML = "<p><small>" + current.chapter + "</small></p><h3>" + current.question + "</h3>";
+          mockBox.querySelector("#mi-card").innerHTML =
+            "<p><small>" + escHtml(current.part || "") + " · " + escHtml(current.chapter) + "</small></p><h3>" + escHtml(current.question) + "</h3>";
         };
+
+        var recordScore = function (bucket, pts) {
+          if (!current || !revealed) return;
+          var weak = readWeak();
+          var key = current.part || current.chapter || "general";
+          if (!weak[key]) weak[key] = { nailed: 0, partial: 0, missed: 0 };
+          weak[key][bucket] = (weak[key][bucket] || 0) + 1;
+          writeWeak(weak);
+          sessionPts += pts;
+          sessionAnswered += 1;
+          renderSummary();
+          drawQ();
+        };
+
         mockBox.querySelector("#mi-next").addEventListener("click", drawQ);
         mockBox.querySelector("#mi-reveal").addEventListener("click", function () {
           if (!current) return;
-          mockBox.querySelector("#mi-card").innerHTML = "<p><small>" + current.chapter + "</small></p><h3>" + current.question + "</h3><hr><p>" + current.answer + "</p>";
+          revealed = true;
+          if (timer) clearInterval(timer);
+          setRateVisible(true);
+          mockBox.querySelector("#mi-card").innerHTML =
+            "<p><small>" + escHtml(current.part || "") + " · " + escHtml(current.chapter) + "</small></p><h3>" + escHtml(current.question) + "</h3><hr><p>" + escHtml(current.answer) + "</p>";
         });
+        mockBox.querySelector("#mi-nailed").addEventListener("click", function () { recordScore("nailed", 2); });
+        mockBox.querySelector("#mi-partial").addEventListener("click", function () { recordScore("partial", 1); });
+        mockBox.querySelector("#mi-missed").addEventListener("click", function () { recordScore("missed", 0); });
+        renderSummary();
       });
     }
   }

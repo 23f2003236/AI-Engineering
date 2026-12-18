@@ -3597,235 +3597,422 @@ sections isi ka source material hain.
 ---
 ## Behavioral & STAR Answers (Hinglish) (https://23f2003236.github.io/AI-Engineering/interview-preparation/behavioral-star-answers-hinglish/)
 
-# 🗣️ Behavioral Round — STAR Stories for AI Engineers
+# Behavioral Round — 8 Deep STAR Stories for AI Engineers
 
-**Formula:** **S**ituation (2 lines) → **T**ask (1 line) → **A**ction (specific engineering steps YOU took) → **R**esult (measurable outcome, no fake metrics!).
+Technical rounds filter *can you build?*; behavioral rounds decide *will our team enjoy debugging a Friday outage with you?*. AI Engineering behavioral interviews specifically probe how you handle non-deterministic LLM failures, silent retrieval degradation, API cost spikes, and honest ownership without bluffing.
 
-### Story 1 — Debugging a Subtle Production Bug (Real Example from Project 04)
-- **S/T:** FastAPI RAG endpoint TestClient par `422 Unprocessable Content` de raha tha aur eval refusal accuracy `0.5` thi.
-- **A:** `from __future__ import annotations` ke saath local-scope `Annotated` dependency alias module scope par move kiya, aur golden set par relevance threshold calibrate (`0.20 → 0.35`) karke regression tests add kiye.
-- **R:** Sab endpoints `200 OK` pass hue aur golden-set `refusal_accuracy` `1.0` pahunch gayi.
+**Golden Formula (STAR):**
+- **S — Situation (2 lines):** Exact context + system constraints.
+- **T — Task (1 line):** Aapki individual responsibility ("we" nahi, **"I"** bolo).
+- **A — Action (3–4 lines):** Concrete engineering steps, metrics, code/eval choices, aur trade-offs.
+- **R — Result (1–2 lines):** Measurable before/after impact (sirf real verified numbers, kabhi fake stats mat banao).
 
-### Story 2 — Saying "I Don't Know" Without Losing Confidence
-- **Bad:** Confidently bluff karna (senior interviewers turant pakad lete hain).
-- **Pro:** *"Mujhe exact syntax yaad nahi, par architectural principle yeh hoga... Main production me docs/tests se verify karunga."* — honest + reasoned > bluff!
+---
 
-**Related:** [AI Engineer Interview Guide](ai-engineer-interview-guide.md) · [Resume & Portfolio](resume-portfolio-templates.md)
+## Story 1 — Production Outage (Streaming SSE Crash Under Live Traffic)
+
+**Prompt:** *"Tell me about a time a system broke in production or staging and how you fixed it."*
+
+- **Situation:** Mere NVIDIA NIM FastAPI streaming gateway (Project 02 design pattern) par load testing aur early staging demo ke dauran intermittent `500` errors aa rahe the jab response completely stream hokar end hota tha. Normal unit tests fake static JSON pass kar rahe the, isliye bug local mock suite me catch nahi hua.
+- **Task:** Mujhe root cause identify karke zero-regression fix ship karna tha bina streaming TTFT (Time To First Token) latency badhaye.
+- **Action:**
+  1. Maine `X-Request-ID` logs ko upstream SSE frames ke saath correlate kiya aur dekha ki final `usage` SSE event me OpenAI-compatible NIM endpoint `"choices": []` (empty list) bhejta hai jabki code blindly `choices[0]["delta"]` access kar raha tha (`IndexError`).
+  2. Maine transport parser me defensive guard add kiya (`if not choices: continue`), Pydantic fallback schema tight kiya, aur circuit-breaker/timeout boundaries inspect ki.
+  3. Sabse important: maine ek **captured live SSE transcript fixture** unit test me add kiya plus ek `@pytest.mark.live` smoke test mark kiya taaki protocol drift dubara silently break na kare.
+- **Result:** Gateway ne consecutive streaming runs zero `IndexError` crashes ke saath pass kiye aur regression suite permanently empty-choice trailing frames ko cover karne laga.
+
+| Weak Answer | Strong Answer |
+|---|---|
+| *"Server crash ho raha tha SSE pe, toh maine try-except lagake `IndexError` ignore kar diya aur sab chal gaya."* | *"Final usage chunk empty `choices: []` bhej raha tha. Maine root parser fix kiya, contract boundary clarify ki, aur captured SSE fixture test add kiya taaki regression na aaye."* |
+
+**30s Follow-up Defense:** *"Try-except swallow kyun nahi kiya?"* → Silent `except Exception` real schema breaks ko hide karta hai; explicit guard sirf known empty `choices` frame handle karta hai aur unexpected payload par structured error log karta hai.
+
+---
+
+## Story 2 — Bad Retrieval Quality (Silent RAG Misses on Exact Terms)
+
+**Prompt:** *"Describe a time your AI feature gave plausible-looking but wrong answers. How did you fix it?"*
+
+- **Situation:** Humare Document RAG prototype me conversational questions par answers theek the, lekin jab users exact API flags, error codes (`ERR_TIMEOUT_429`), ya short acronyms puchte the, top-3 chunks irrelevant conceptual paragraphs laate the aur LLM confidently wrong steps generate karta tha.
+- **Task:** Retrieval recall ko systematically measure aur improve karna bina answer generation latency ko multi-second banane ke.
+- **Action:**
+  1. Sabse pehle guessing band ki aur 25–40 real failure queries + unanswerable queries ka ek chhota **golden eval set** banaya (`expected_doc_ids` + `unanswerable` labels).
+  2. Pure cosine embedding search baseline run karke confirm kiya ki exact-keyword queries par `hit@3` significantly drop ho raha hai.
+  3. Maine **Okapi BM25 lexical index + dense embedding cosine search** ko **Reciprocal Rank Fusion (`RRF, k=60`)** se combine kiya, upar se **MMR** diversity filter aur minimum score threshold add kiya jisse low-relevance queries par system hallucinate karne ki jagah explicitly refuse kare.
+- **Result:** Golden eval harness CI me gated regression check ban gaya, exact-code retrieval queries top-3 me aane lagi, aur unanswerable prompts par refusal consistency 100% deterministic ho gayi.
+
+| Weak Answer | Strong Answer |
 
 ---
 ## 90-Day India Job Plan & Cold Outreach Templates (https://23f2003236.github.io/AI-Engineering/interview-preparation/fresher-90-day-job-plan/)
 
-# 🚀 90-Day AI Engineer Job Plan (India Focused)
+# 90-Day AI Engineer Job Plan (Week-by-Week Execution)
 
-## Phase-Wise Execution
-- **Days 1–30 (Core Foundations + APIs):** Python Engineering + Async + SQL 51 Exercises + FastAPI + Project 02 (`NVIDIA NIM Gateway`).
-- **Days 31–60 (RAG + Agents + Flagship Portfolio):** Hybrid RAG + Evals + LangGraph + MCP + ship Projects `04`, `06`, `07`, `08` with tests + live HF Spaces demo!
-- **Days 61–90 (DSA + System Design + Outreach):** Top 50 DSA patterns (`Practice Problems`) + 6 AI System Designs + daily 10 targeted applications/referrals + [Mock Interview](mock-interview.md).
+*Note on Market Data:* Is guide me koi unverified viral salary figure ya placement claim nahi diya gaya hai; roles aur compensation bands company tier aur city ke hisaab se vary karte hain — target roles directly official career pages aur verified job descriptions se track karo.
 
-## Cold Referral DM Template (Respectful, High-Signal)
-```text
-Hi [Name], I noticed your team works on [RAG / LLM platform] at [Company].
-I'm a [final-year / Python backend] engineer and recently built an open-source multi-tenant Hybrid RAG + LangGraph Capstone with automated golden-set evals & pytest suites: [GitHub Link] (runs offline in mock mode or on NVIDIA NIM).
-If there's a relevant opening for [Role ID], could I share my 1-page resume for a referral? Totally understand if you're busy — thanks!
-```
+Yeh 13-week (90-day) plan **~18–22 hours/week** (weekdays ~2 hrs/day + weekends ~4–5 hrs/day) ke realistic pace par designed hai. Rule simple hai: **har week ek verifiable artifact produce karo**, sirf videos ya notes mat jama karo.
 
-## Your First 30 / 60 / 90 Days as a Junior AI Engineer
-- **30 Days:** Read codebase + CI + logs, fix 3 small bugs, learn how prod prompts/evals run.
-- **60 Days:** Own a feature end-to-end with unit tests, golden eval cases, and latency metrics.
-- **90 Days:** Propose a cost/latency/eval improvement backed by production data.
+---
 
-**Related:** [Role Map](role-map.md) · [Resume Templates](resume-portfolio-templates.md)
+## Month 1 — Engineering Foundations, SQL, FastAPI & First Deployed Gateway (Weeks 1–4)
+
+| Week | Weekly Focus & Modules | Hours | Concrete Weekly Deliverables |
+|---|---|---:|---|
+| **Week 1** | Python typing, dataclasses, error handling, pytest ([Part 02](../python/index.md)) | 18h | Finish **Project 01** (`python-foundations`) with all tests green; write 15 pytest cases from scratch |
+| **Week 2** | `asyncio`, `httpx`, SQL indexing & window functions ([Async](../python/async-concurrency.md), [SQL](../databases/sql-exercises.md)) | 20h | Solve first **30 SQL exercises**; build an async semaphore-bounded URL fetcher script |
+| **Week 3** | FastAPI, Pydantic v2, SSE streaming, auth & rate limiting ([Part 08](../fastapi/index.md)) | 20h | Finish **Project 02** (`fastapi-nvidia-llm`) with mock + live NIM verification & remaining **21 SQL exercises** |
+| **Week 4** | LLM tokens, attention intuition, structured outputs ([Part 05](../deep-learning/index.md), [Part 06](../generative-ai/index.md)) | 20h | Record short architecture demo GIF/notes for Project 02; complete **25 DSA array/hash/sliding-window problems** ([Part 16](../dsa/index.md)) |
+
+**Month 1 Checkpoint:** Tumhare paas tested Python CLI + streaming FastAPI service with `X-Request-ID` & auth + 51 solved SQL queries ready honi chahiye.
+
+---
+
+## Month 2 — Production RAG, Evals, LangGraph & MCP Systems (Weeks 5–8)
+
+| Week | Weekly Focus & Modules | Hours | Concrete Weekly Deliverables |
+|---|---|---:|---|
+| **Week 5** | Embeddings, chunking tradeoffs, cosine math, document RAG ([Part 09](../rag/index.md)) | 20h | Complete **Project 03** (`document-rag`) end-to-end; test empty index, bad chunk size, and citation formatting |
+| **Week 6** | Hybrid BM25 + Dense RRF, MMR, caching & RAG golden evals ([Advanced Retrieval](../rag/advanced-retrieval.md), [Part 22](../evals/index.md)) | 22h | Complete **Project 04** (`production-rag`) + write a 20-query mini golden set with `hit@k`, `MRR`, and refusal rate |
+| **Week 7** | LangChain LCEL & stateful LangGraph workflows, HITL `interrupt()` ([Part 10](../langchain/index.md), [Part 11](../langgraph/index.md)) | 20h | Complete **Project 05** & **Project 06** (`langgraph-agent`); trace checkpoint resume + retry exhaustion locally |
+| **Week 8** | MCP `2.x` servers, path/SQL security & Capstone start ([Part 12](../mcp/index.md), [Part 13](../agentic-ai/index.md)) | 22h | Complete **Project 07** (`mcp-server`) with path traversal & SQL injection tests + start **Project 08** (`capstone`) |
+
+**Month 2 Checkpoint:** 2 flagship repos polish hokar GitHub par pinned hone chahiye (`Production RAG` + `Capstone` or `LangGraph+MCP`), dono me Mermaid diagram, CI badge, aur zero-key mock mode ho.
+
+---
+
+## Month 3 — Hardening, System Design, Mock Rounds & Targeted Outreach (Weeks 9–13)
+
+| Week | Weekly Focus & Modules | Hours | Concrete Weekly Deliverables |
+|---|---|---:|---|
+| **Week 9** | Complete Capstone (`Project 08`), Dockerfiles, CI gates, guardrails ([Part 14](../production-ai/index.md), [Part 15](../devops/index.md)) | 22h | **Project 08** green with `>=80%` test coverage, tenant-isolation tests, and clean [ATS Resume](resume-portfolio-templates.md) |
+| **Week 10** | AI System Design drills + Capacity math ([Part 17](../system-design/index.md), [SD Guide](ml-system-design-questions.md)) | 20h | Practice drawing **6 full architectures** from memory (`Enterprise RAG`, `Streaming Gateway`, `MCP Platform`, etc.) on blank page in 30 mins each |
+| **Week 11** | Question Banks + Flashcards + Behavioral STAR stories ([STAR](behavioral-star-answers-hinglish.md), [Q&A Bank](question-bank-llm-rag-agents.md)) | 18h | Draft all **8 STAR stories** from real debugging work; run **5 timed Mock Rounds** via [Mock Simulator](mock-interview.md) |
+| **Week 12** | Targeted Applications + Proof-of-Work Cold Outreach (India startups & product teams) | 18h | Send **20 tailored applications + 15 proof-of-work outreach messages** (not spam!); contribute 1 real test/doc PR to an AI repo |
+| **Week 13** | Interview Loop Execution, Post-Interview Retrospective & Weak-Topic Patching | 18h | Log every missed interview question in Weak Topics tracker, patch gaps in code, iterate resume bullets from feedback |
+
+---
 
 ---
 ## Part 19 — Career & Interview Hub (https://23f2003236.github.io/AI-Engineering/interview-preparation/)
 
-# 🎯 Part 19 — Career & Interview Preparation Hub
+# Part 19 — Career & Interview Preparation Hub
 
-Sirf padhna kaafi nahi hai — resume shortlist hona, coding + design rounds crack karna, aur behavioral interviews me authentic confidence dikhana bhi zaroori hai.
+Sirf padhna kaafi nahi hai — resume shortlist hona, coding + design rounds crack karna, aur behavioral interviews me authentic confidence dikhana bhi zaroori hai. Niche diye saare guides ek complete AI Engineering career pipeline cover karte hain:
 
 | Guide | Purpose |
 |---|---|
-| [AI Engineer Interview Guide](ai-engineer-interview-guide.md) | Master 5-round strategy & 1-week revision sprint |
-| [AI Career Role Map](role-map.md) | AI Engineer vs MLE vs Data Scientist vs MLOps |
-| [Question Bank: LLM, RAG & Agents](question-bank-llm-rag-agents.md) | High-frequency GenAI/RAG/LangGraph/MCP/Agent Q&A |
-| [Question Bank: Python, SQL & ML](question-bank-python-sql-ml.md) | Backend, async, SQL windows, ML & infra Q&A |
-| [ML & AI System Design Guide](ml-system-design-questions.md) | 45-min design script & practice prompts |
-| [Behavioral STAR Answers (Hinglish)](behavioral-star-answers-hinglish.md) | Real debugging stories & honest "I don't know" framing |
-| [ATS Resume & Portfolio Templates](resume-portfolio-templates.md) | Copyable resume layout & truthful project bullets |
-| [90-Day India Job Plan & Cold DMs](fresher-90-day-job-plan.md) | Day-wise sprint + referral outreach templates |
-| [Interactive Mock Interview](mock-interview.md) | ⏱️ Timed random interview simulator |
-| [Flashcards Trainer](../flashcards.md) | 🃏 Spaced-repetition revision across all chapters |
+| [AI Career Role Map](role-map.md) | 5-role skills matrix (AI Eng / LLM App Dev / MLE / DS / MLOps) aur interview loops |
+| [AI Engineer Interview Guide](ai-engineer-interview-guide.md) | Round-by-round prep strategy, coding script, aur 1-week intensive sprint |
+| [Question Bank — LLM, RAG & Agents](question-bank-llm-rag-agents.md) | 65 deep Q&As + follow-ups (LLM internals, RAG, RRF, LangGraph, MCP, Production AI) |
+| [Question Bank — Python, SQL, FastAPI & ML](question-bank-python-sql-ml.md) | 60 deep Q&As + follow-ups (AsyncIO, Pydantic, SQL windows, FastAPI, ML metrics) |
+| [ML & AI System Design Round (15 Cases)](ml-system-design-questions.md) | 15 worked architecture problems with Mermaid diagrams, trade-offs, and scoring rubrics |
+| [Behavioral & STAR Answers (8 Stories)](behavioral-star-answers-hinglish.md) | 8 AI-specific STAR stories (outage, retrieval, cost, mistake, MCP) + personal worksheet |
+| [Resume & Portfolio Templates + .docx](resume-portfolio-templates.md) | Single-column ATS template (+ downloadable `.docx`), 10 bullet rewrites, GitHub profile README |
+| [90-Day Job Plan & Outreach](fresher-90-day-job-plan.md) | Week-by-week 13-week roadmap with weekly hours, deliverables, aur cold DM templates |
+| [Mock Interview Simulator](mock-interview.md) | Timed 2-min simulator drawing from full Flashcard deck + Weak Topics tracker + no-JS fallback |
 
 ---
-## ML & AI System Design Round Guide (https://23f2003236.github.io/AI-Engineering/interview-preparation/ml-system-design-questions/)
 
-# 🏛️ ML & AI System Design Round — Delivery Script
+## Recommended Preparation Order
 
-1. **Clarify Scope (5m):** Functional flows, latency SLA (TTFT vs total), scale (DAU/QPS), data privacy/multi-tenancy.
-2. **Back-of-the-Envelope Math (5m):** QPS, TPM token rate, vector RAM ([Capacity Drills](../system-design/capacity-estimation-drills.md)).
-3. **High-Level Diagram (10m):** Client → Gateway → Cache → Retrieval/Agent → LLM → Async Usage/Evals.
-4. **Deep Dives (15m):** Chunking + hybrid RRF, streaming backpressure, tenant isolation, fallback & eval gates.
-5. **Failure Modes & Tradeoffs (10m):** What breaks at 10× scale? How do you monitor quality drift?
+1. **Clarity First:** [Role Map](role-map.md) se apna primary target role lock karo taaki scattered prep na ho.
+2. **Proof of Work:** [Part 18 Projects](../projects/index.md) build karke [Resume & Portfolio Guide](resume-portfolio-templates.md) se `.docx` resume polish karo.
+3. **Daily Recall:** [Question Bank — LLM/RAG/Agents](question-bank-llm-rag-agents.md) aur [Question Bank — Python/SQL/ML](question-bank-python-sql-ml.md) roz [Mock Interview Simulator](mock-interview.md) me 15 minutes practice karo.
+4. **System Design & Behavioral:** [15 Worked System Designs](ml-system-design-questions.md) aur [8 STAR Stories](behavioral-star-answers-hinglish.md) whiteboard par practice karo.
 
-## Top Deep Dive Prompts to Practice
-- [Design 1 & 2: ChatGPT Streaming + Enterprise RAG](../system-design/ai-system-designs.md)
-- [Designs 3–6: Gateway, Ingestion, Research Agent, Multi-Agent](../system-design/ai-system-designs-2.md)
-- [Designs 7–12: MCP, Router, Eval Platform, Search, Multi-Tenant SaaS](../system-design/ai-system-designs-3.md)
-- [Designs 13–17: Voice AI, Image Pipeline, Alerts, Code Search, Agent Platform](../system-design/ai-system-designs-4.md)
+---
+## ML & AI System Design Round Guide (15 Worked Problems) (https://23f2003236.github.io/AI-Engineering/interview-preparation/ml-system-design-questions/)
+
+# ML & AI System Design Round — 15 Worked Questions & Rubrics
+
+45-minute AI System Design interview me interviewer ek vague prompt deta hai (*"Design an Enterprise RAG Copilot"*). Panic karne ki jagah hamesha is **6-step delivery script** par raho:
+
+1. **Clarify Scope (5m):** Users, modality, latency SLA (**TTFT** vs total completion), strictness of citations/ACL, privacy/residency.
+2. **Back-of-the-Envelope Math (5m):** QPS, tokens/sec, prompt cost, embedding storage, KV cache VRAM ([Capacity Drills](../system-design/capacity-estimation-drills.md)).
+3. **High-Level Diagram (10m):** Client -> Gateway -> Cache -> Retrieval / Orchestrator -> Model -> Guardrails -> Telemetry.
+4. **Data & Failure Deep Dive (15m):** Ingestion lag, index staleness, 429 cascades, prompt injection, multi-tenant ACL filtering.
+5. **Evaluation & Rollout (5m):** Offline golden set, shadow/canary deploys, hallucination alerts.
+6. **Trade-offs Summary (5m):** Latency vs recall, accuracy vs GPU/API cost.
+
+> *Note:* Har question me diye scale numbers typical interview scenarios ke **worked assumptions** hain, kisi real deployment ke unverified claims nahi.
+
+---
+
+## SD1. Enterprise Multi-Tenant RAG Assistant with Strict Document ACLs
+
+**Deep Dive:** [Part 17 — Scalable Enterprise RAG System](../system-design/ai-system-designs.md)
+
+**Clarifying Questions:** Kya permissions user/group level par real-time enforce honge? PDF/tables ka layout complex hai? Citation click karne par exact page snippet chahiye? Stale docs tolerate ho sakte hain ya near-real-time webhook sync chahiye?
+
+**Requirements:**
+- **Functional:** Multi-tenant doc ingest, per-user ACL filtering, cited answers, explicit refusal when evidence missing.
+- **Non-Functional (Assumptions):** TTFT `< 1.2s`, ACL leak = 0 tolerance (hard pre-filter before/inside search), P99 availability `99.9%`.
+
+```mermaid
+flowchart LR
+  U[User + JWT] --> GW[API Gateway + Tenant Auth]
+  GW --> AC[ACL / Group Resolver]
+  GW --> SC[Tenant-Prefixed Cache]
+  SC -->|miss| RET[Hybrid Search BM25 + Dense + ACL Pre-Filter]
+  RET --> RR[Cross-Encoder / RRF Rerank]
+  RR --> GR{Score >= Threshold?}
+  GR -->|no| REF[Safe Refusal Response]
+  GR -->|yes| LLM[LLM Synthesis + Citations]
+```
+
+**Trade-offs:**
+- **Pre-filtering ACLs vs Post-filtering:** Post-filtering fast dikhta hai par top-K saare forbidden docs aane par empty results dega; pre-filtering with metadata bitmap safe hai.
+- **Single shared index with `tenant_id` vs per-tenant index:** Per-tenant collections isolation simplify karte hain par operational overhead 1000+ tenants par badhta hai; pooled index + mandatory filter + partition key balanced hota hai.
+- **Large chunks vs Parent-Child:** Small child chunks improve search precision; returning parent window improves answer coherence.
+
+**Scoring Rubric:**
+- *Needs Work:* Sirf "embed docs -> vector DB -> LLM" bolta hai; ACLs aur refusal bhool jaata hai.
+- *Solid:* Hybrid search + RRF, tenant metadata pre-filter, threshold refusal, offline golden eval mention karta hai.
 
 ---
 ## Interactive Mock Interview Simulator (https://23f2003236.github.io/AI-Engineering/interview-preparation/mock-interview/)
 
-# 🎤 Interactive Mock Interview Simulator
+# Interactive Mock Interview Simulator
 
-Real interview pressure simulate karne ke liye **Start / Next Random Question** click karo — `2:00` timer chalega; loud explain karo (definition → mechanism → tradeoff), phir **Reveal Model Answer** se compare karo!
+Real interview pressure simulate karne ke liye **Start / Next Question** click karo — `02:00` countdown timer chalega. Pehle bina answer dekhe loud explain karo (**1-line definition → mechanism → concrete trade-off**), phir **Reveal Model Answer** dabakar neeche diye rubric se khud ko score karo. Tumhare **Weak Topics** browser `localStorage` (`atlas-mock-weak-topics`) me locally save hote hain taaki agle session me weak chapters pehle aayein!
 
-<div id="atlas-mock-interview" class="atlas-card-box">
-  <p>Loading mock interview simulator...</p>
-</div>
+<div id="atlas-mock-interview"></div>
 
 ---
-## Question Bank — LLM, RAG & Agents (50+ Q&A) (https://23f2003236.github.io/AI-Engineering/interview-preparation/question-bank-llm-rag-agents/)
 
-# 🧠 Interview Question Bank — LLMs, RAG, LangGraph, MCP & Agents
+## Self-Scoring Rubric (0 / 1 / 2)
 
-Har Q&A auto-sync hokar [Flashcards Trainer](../flashcards.md) me jaata hai!
-
-**Q1. RAG vs Fine-Tuning — kab kaunsa choose karoge?**
-*Answer:* Private/mutable knowledge aur verifiable citations ke liye **RAG**; consistent output style/domain tone/structured format distillation ke liye **Fine-Tuning**. Follow-up: *"Agar fine-tune ke baad bhi facts fresh chahiye to?"* → Hybrid: fine-tuned style + RAG retrieval!
-
-**Q2. Hybrid Search me RRF (Reciprocal Rank Fusion) raw score addition se better kyun hai?**
-*Answer:* BM25 unbounded scores aur cosine `[-1, 1]` alag scales par hote hain; RRF `1 / (k + rank)` sirf ranks use karta hai isliye zero tuning me stable fusion deta hai.
-
-**Q3. Bi-encoder retriever vs Cross-encoder reranker me architecture difference?**
-*Answer:* Bi-encoder query aur doc ko alag embed karta hai (fast ANN recall over millions); Cross-encoder query+doc ko jointly attend karta hai (high precision reranking on top-50 shortlist).
-
-**Q4. Multi-tenant RAG me selective `tenant_id` filter ke saath HNSW recall kyun gir sakta hai?**
-*Answer:* Post-filtering top-k global candidates me target tenant ke rare rows miss ho sakte hain. Fix: filtered HNSW iterative scan ya per-tenant partitioning.
-
-**Q5. RAG system me hallucination kam karne ke 4 concrete engineering controls?**
-*Answer:* (1) `min_relevance` refusal gate, (2) strict `[1]` citation prompting, (3) Pydantic output validation, (4) offline golden set with unanswerable refusal tests.
-
-**Q6. Transformer Self-Attention me `sqrt(d_k)` scaling kyun zaroori hai?**
-*Answer:* Large `d_k` par dot products ka variance badhta hai jisse softmax saturate hokar near-zero gradients deta hai; `sqrt(d_k)` variance ~1 stabilize karta hai.
-
-**Q7. KV-Cache kya hai aur decode phase memory-bandwidth bound kyun hota hai?**
-*Answer:* KV-cache past tokens ke Key/Value tensors store karta hai taaki new token generation O(n) rahe; har decode step par poore weights + KV cache GPU HBM se load karne padte hain.
-
-**Q8. Prefill aur Decode latency metrics kya hain?**
-*Answer:* Prefill determines **TTFT** (Time To First Token, compute-bound); Decode determines **TPOT / tokens-per-sec** (memory-bandwidth bound).
-
-**Q9. Continuous Batching + PagedAttention (vLLM) throughput kaise badhate hain?**
-*Answer:* PagedAttention KV-cache fragmentation khatam karta hai aur continuous batching completed sequences ko turant evict karke naye requests slot karta hai.
-
-**Q10. Indirect Prompt Injection kya hai aur kaise defend karte ho?**
-*Answer:* Retrieved docs/webpages me chhupi instructions jo model ko tool misuse par force karein. Defense: XML data isolation, least-privilege read-only tools, schema validation, aur HITL approval gates.
-
-**Q11. LangGraph `interrupt()` aur checkpointer milkar HITL kaise enable karte hain?**
-*Answer:* Checkpointer har super-step state persist karta hai; `interrupt()` par graph thread pause hota hai aur `Command(resume=...)` par wahin se resume hota hai.
-
-**Q12. MCP Tools vs Resources vs Prompts me control ka difference?**
-*Answer:* Tools model-invoked actions hain (writes need approval); Resources app/user-driven read-only context hain; Prompts user-selected templates hain.
-
-**Q13. MCP SDK 2.x me security boundaries kaise enforce karte ho?**
-*Answer:* Path sandboxing (`resolve().relative_to()`), read-only SQL checks (`SELECT` only), caller-scoped OAuth/token verification, aur audit logging.
-
-**Q14. Agent kab banana chahiye aur deterministic workflow kab better hai?**
-*Answer:* Fixed predictable steps → deterministic workflow (cheap, reliable, low latency). Dynamic open-ended branching/tool selection → agent with step & cost caps.
+| Rating | Score | Signal & Action |
+|---|---:|---|
+| **Missed** | `0` | Definition ya core mechanism galat/blank raha — **same week dobara revise karo** (Weak Topics weight `+2`). |
+| **Partial** | `1` | High-level concept sahi tha par formula, edge case, ya trade-off miss hua (`+1` weight in Weak Topics). |
+| **Nailed** | `2` | Crisp definition, real mechanism, aur exact trade-off `< 90 seconds` me explain kiya (`-1` weak weight). |
 
 ---
-## Question Bank — Python, SQL, FastAPI, ML & System Design (https://23f2003236.github.io/AI-Engineering/interview-preparation/question-bank-python-sql-ml/)
 
-# 💻 Interview Question Bank — Python, SQL, FastAPI, ML & System Design
+## Static No-JS Practice Round (20 High-Frequency Questions)
 
-**Q1. Python me `async def` vs `def` FastAPI routes kab use karte hain?**
-*Answer:* Non-blocking async clients (`httpx.AsyncClient`, `asyncpg`) ke liye `async def`; blocking sync libraries (`sqlite3`, `requests`) ke liye plain `def` taaki FastAPI threadpool use kare aur event loop freeze na ho.
+Agar JavaScript disabled ho ya quick printable revision chahiye, toh neeche 20 essential questions ka offline fallback round diya hai (answers reveal karne ke liye har item expand karo):
 
-**Q2. Python GIL LLM backend concurrency ko kaise affect karta hai?**
-*Answer:* Network/DB waits ke dauran GIL release hota hai isliye `asyncio` aur threads high concurrency dete hain; pure Python CPU work ke liye `ProcessPoolExecutor` chahiye.
+1. **AsyncIO vs Sync in FastAPI:** FastAPI route me `async def` ke andar synchronous `requests.get()` chalane se kya toot-ta hai?
+   <details><summary>Reveal Model Answer</summary><p>Blocking I/O call poora event loop thread freeze kar deti hai jisse concurrent requests ruk jaati hain; non-blocking async routes ke liye <code>httpx.AsyncClient</code> use karo aur sync I/O ko plain <code>def</code> routes me rakho taaki FastAPI worker threadpool use kare.</p></details>
 
-**Q3. FastAPI me `from __future__ import annotations` ke saath nested `Annotated[T, Depends(...)]` bug kya hai?**
-*Answer:* Function ke andar local type alias stringified annotation resolve karte waqt module globals me nahi milta aur `422` de deta hai — `Annotated` dependency aliases hamesha module scope par rakho.
+2. **KV Cache & VRAM:** LLM inference me KV cache compute kaise bachata hai aur bottleneck kahan shift hota hai?
+   <details><summary>Reveal Model Answer</summary><p>Past tokens ke Keys/Values VRAM me reuse hone se per-step attention O(N^2) se O(N) ho jaata hai, par long contexts aur high concurrency par KV cache tens of GB memory consume karke OOM risk banata hai (mitigated by GQA aur PagedAttention).</p></details>
 
-**Q4. SQL query logical execution order kya hai?**
-*Answer:* `FROM` → `JOIN` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `DISTINCT` → `ORDER BY` → `LIMIT`.
+3. **RAG vs Fine-Tuning:** Naye company docs aur ACL citations add karne ke liye fine-tuning galat choice kyun hai?
+   <details><summary>Reveal Model Answer</summary><p>Weights update slow/expensive hote hain aur per-user ACL enforcement ya exact page citations nahi dete; dynamic factual memory ke liye Hybrid RAG use karo aur tone/syntax behavior ke liye fine-tuning.</p></details>
 
-**Q5. `ROW_NUMBER()` vs `RANK()` vs `DENSE_RANK()` me difference?**
-*Answer:* Tie scores `[10, 10, 8]` par `ROW_NUMBER` `1,2,3`, `RANK` `1,1,3` (skips 2), aur `DENSE_RANK` `1,1,2` (no gap) deta hai.
+4. **Okapi BM25 + Dense RRF:** Pure vector search ke upar BM25 + RRF (`k=60`) kyun lagate hain?
+   <details><summary>Reveal Model Answer</summary><p>Dense embeddings semantic meaning pakadte hain par exact error codes (`ERR_429`) aur rare identifiers miss karte hain; RRF <code>1/(60+rank)</code> dono incompatible scores ko bina calibration merge karke recall improve karta hai.</p></details>
 
-**Q6. Composite index `(tenant_id, created_at)` vs `(created_at, tenant_id)` me difference?**
-*Answer:* Equality predicate (`tenant_id = ?`) pehle aur range/sort (`created_at >= ?`) baad me rakhne se B-Tree tight range scan karta hai.
+5. **MMR Diversity:** Top-K chunks direct LLM ko bhejne ke bajay MMR reranking kyun helpful hai?
+   <details><summary>Reveal Model Answer</summary><p>MMR query relevance aur selected-set dissimilarity balance karke redundant overlapping paragraphs drop karta hai, jisse same context window me zyada diverse evidence fit hota hai.</p></details>
 
-**Q7. Imbalanced dataset (99% negative, 1% positive) par Precision, Recall, F1 kyun dekhte hain?**
-*Answer:* Dummy all-negative model bhi 99% accuracy paa lega; Precision (false alarm cost) aur Recall (missed positives cost) real utility batate hain.
+6. **ACL Pre-Filter vs Post-Filter:** Enterprise RAG me permission check search ke baad lagane ka kya bug hota hai?
+   <details><summary>Reveal Model Answer</summary><p>Post-filtering agar top-K me saare forbidden docs laaye toh authorized user ko zero results milte hain; security ACL bitmask metadata pre-filter retrieval ke andar lagna chahiye.</p></details>
 
-**Q8. ML pipelines me data leakage ka ek real example aur fix?**
-*Answer:* Full dataset par `StandardScaler().fit()` karke phir train/test split karna. Fix: split pehle, preprocessing `sklearn.pipeline.Pipeline` ke andar sirf train fold par fit!
+7. **Tenant Cache Key Bug:** Shared RAG cache me sirf query string hash key rakhne ka security hazard kya hai?
+   <details><summary>Reveal Model Answer</summary><p>Tenant B same query bhej kar Tenant A ka private cached answer aur citations pa sakta hai; cache key hamesha <code>{tenant_id}:{acl_scope}:{query_hash}</code> hona chahiye.</p></details>
 
-**Q9. LLM API gateway me Nginx `proxy_buffering off` kyun lagate hain?**
-*Answer:* Default proxy response buffer karta hai jisse SSE tokens real-time stream hone ke bajaye chunks me delay ho jaate hain.
+8. **RAG Retrieval vs Generation Evals:** `hit@k` aur `MRR` metrics LLM-as-judge faithfulness se kaise alag signal dete hain?
+   <details><summary>Reveal Model Answer</summary><p><code>hit@k</code> aur <code>MRR</code> isolate karte hain ki retriever sahi chunks la bhi raha hai ya nahi, jabki faithfulness verify karta hai ki generator context se bahar hallucinate toh nahi kar raha.</p></details>
 
-**Q10. Distributed sliding-window rate limiter Redis me atomic kaise banate hain?**
-*Answer:* `ZSET` timestamps par `ZREMRANGEBYSCORE` + `ZCARD` + `ZADD` ko single Lua script me execute karke race conditions avoid karte hain.
+---
+## Question Bank — LLM, RAG & Agents (65 Q&As) (https://23f2003236.github.io/AI-Engineering/interview-preparation/question-bank-llm-rag-agents/)
 
-**Q11. Cache invalidation RAG me stale citations kaise rokta hai?**
-*Answer:* Har `ingest`, `sync`, ya `delete` par tenant cache namespace invalidate ya index revision bump karte hain.
+# Interview Question Bank — LLMs, RAG, LangGraph, MCP & Agents (65 Q&As)
 
-**Q12. Idempotency key distributed queues aur tool calls me kyun zaroori hai?**
-*Answer:* Network timeout par retry aane se same write/charge duplicate na ho — server `idempotency_key` dekh kar stored outcome wapas deta hai.
+Har Q&A auto-sync hokar [Flashcards Trainer](../flashcards.md) aur [Mock Interview Simulator](mock-interview.md) me jaata hai! Har answer **3–4 sentences + trade-off + likely follow-up** pattern follow karta hai.
 
-**Q13. HTTP `401` vs `403` vs `429` vs `503` handling difference?**
-*Answer:* `401/403` auth failures fail fast (never retry); `429` respects `Retry-After` backoff; `503` retries with jittered exponential backoff + circuit breaker.
+---
 
-**Q14. Docker multi-stage build aur non-root `USER` kyun use karte hain?**
-*Answer:* Build compilers final image se hat kar image size aur CVE surface kam hoti hai; non-root user container breakout blast radius restrict karta hai.
+## 1. LLM Internals, Attention & Fine-Tuning (Q1–Q15)
 
-**Q15. System design capacity check: 10M vectors × 768 dims (`fp16`) RAM kitni hogi?**
+**Q1. Self-Attention me Query, Key aur Value ka intuitive role kya hota hai aur $\sqrt{d_k}$ se divide kyun karte hain?**
+*Answer:* Query current token ki search request hoti hai, Key har context token ka index label hota hai, aur Value actual semantic payload carry karta hai; softmax(QK^T / sqrt(d_k)) weighted values blend karta hai. Agar sqrt(d_k) scaling hata dein toh high dimensions me dot products bade hokar softmax ko saturate kar dete hain aur gradients vanish ho jaate hain. **Follow-up:** Causal mask kahan lagta hai? Softmax se pehle upper triangle ko minus infinity set karke. `[tags: llm, transformers]`
+
+**Q2. KV Cache inference ko fast kaise banata hai aur memory bottleneck kab banta hai?**
+*Answer:* Autoregressive decoding me pichhle tokens ke Keys aur Values repeat compute karne ke bajay VRAM me cache kar liye jaate hain, jisse per-token cost O(N^2) se O(N) ho jaati hai. Trade-off yeh hai ki long contexts aur high concurrency par KV cache tens of gigabytes VRAM consume karke OOM trigger kar sakta hai. **Follow-up:** KV cache size kaise ghatate hain? GQA/MQA, FP8 KV quantization, aur PagedAttention block sharing se. `[tags: llm, inference]`
+
+**Q3. Multi-Head Attention (MHA), Multi-Query Attention (MQA) aur Grouped-Query Attention (GQA) me kya farak hai?**
+*Answer:* MHA me har query head ka apna K aur V head hota hai (max quality, max KV VRAM), MQA me saare query heads ek single K/V share karte hain (min VRAM, slight quality dip), aur GQA beech ka balance hai jahan query heads ke groups K/V share karte hain. Modern open models isi GQA pattern se fast decoding aur high quality dono rakhte hain. **Follow-up:** Tensor parallelism par GQA kaise shard hota hai? K/V heads GPU count ke multiple rakh kar. `[tags: llm, inference]`
+
+**Q4. Temperature aur Top-p (nucleus sampling) decoding behavior ko kaise control karte hain?**
+*Answer:* Temperature softmax se pehle logits ko divide karta hai: kam temperature (<0.2) high-probability tokens ko sharpen karke deterministic output deta hai, jabki high temperature diversity badhata hai. Top-p cumulative probability mass ke threshold tak chhota candidate set select karke long-tail gibberish tokens cut kar deta hai. **Follow-up:** JSON extraction ke liye kya set karoge? Low temperature (0–0.2) plus grammar/schema decoding. `[tags: llm, decoding]`
+
+**Q5. BPE tokenization non-English aur code/numbers me cost aur latency kaise impact karta hai?**
+*Answer:* Byte-Pair Encoding frequent subwords ko merge karta hai, isliye English prose ~4 chars/token leta hai par Hinglish, Devanagari, ya rare symbols kam merges hone par 2x–4x zyada tokens banate hain. Token count seedha context window fill hone ki speed, TTFT prefill cost, aur API billing multiply karta hai. **Follow-up:** Tokenization digits math ko kyun todta hai? Arbitrarily chunked digit groups (`1234` -> `12` + `34`) numerical alignment bigaadte hain. `[tags: llm, tokenization]`
+
+**Q6. Rotary Position Embeddings (RoPE) absolute embeddings se better kyun maane jaate hain?**
+*Answer:* RoPE query aur key vectors ko position angle ke hisaab se rotate karta hai jisse attention score dono tokens ki relative distance par depend karta hai na ki fixed absolute index par. Isse training length se lambi context extension (YaRN / NTK scaling) karna possible hota hai, jabki trade-off yeh hai ki bina rescaling ke extrapolated angles attention blur kar dete hain. **Follow-up:** Context window 8k se 128k extend karne ke side-effects? RoPE base frequency (`theta`) badha kar short-range precision retain karni padti hai. `[tags: llm, transformers]`
+
+**Q7. "Lost in the Middle" / Context Rot kya hota hai aur RAG me kaise solve karte hain?**
+*Answer:* Long prompts me LLMs shuruat (system instructions) aur bilkul end (recent user query) par high attention dete hain par beech ke context chunks skip kar dete hain. Iska fix hai reranker se best chunks edges par place karna, redundancy MMR se hatana, aur blindly 20 chunks dump karne ki jagah tight top-4 to top-6 context budget rakhna. **Follow-up:** Kya 1M context window RAG ko obsolete bana deti hai? Nahi, kyunki latency, token cost, aur attention dilution large corpora par RAG ko fast aur auditable rakhte hain. `[tags: llm, rag]`
+
+**Q8. Structured Output (JSON Schema / Grammar Constrained Decoding) vs prompt-only JSON me kya trade-off hai?**
+*Answer:* Prompt-only JSON ("please output valid JSON") production me trailing commas, markdown fences, aur missing fields se break hota hai, jabki constrained decoding token mask se invalid JSON tokens ko zero probability dekar 100% parseable schema guarantee karta hai. Trade-off yeh hai ki overly rigid grammar reasoning quality thoda kam kar sakti hai, isliye short chain-of-thought field ya two-step generate-then-extract use hota hai. **Follow-up:** Pydantic validation fail ho toh kya karte hain? Explicit schema error ke saath bounded 1–2 repair retries. `[tags: llm, prompting]`
+
+**Q9. Prompt Caching (prefix caching) kab effective hota hai aur cache invalidation ka dhyan kaise rakhein?**
+*Answer:* Agar saare requests ek lamba static system prompt, tool definitions, ya fixed policy document prefix share karte hain toh KV cache states reuse hokar prefill latency aur input cost dramatically ghat jaate hain. Dynamic timestamps ya per-user values ko prompt ke **bilkul end** me rakhna zaroori hai warna prefix match shuru me hi toot jaata hai. **Follow-up:** Multi-tenant privacy risk? Tenant-private docs ko shared global prefix cache me kabhi mix mat karo. `[tags: llm, optimization]`
+
+**Q10. Speculative Decoding latency kam karne ke liye losslessly kaise kaam karta hai?**
+*Answer:* Ek chhota fast draft model aage ke K tokens generate karta hai aur bada target model ek hi parallel forward pass me un K tokens ko verify karta hai, mismatch point se aage reject karke. Output distribution mathematically exact target model jaisi rehti hai, par trade-off extra draft model VRAM aur predictable text par hi speedup milna hai. **Follow-up:** Code completion par speedup zyada kyun hota hai? Boilerplate syntax highly predictable hota hai isliye draft acceptance rate high rehti hai. `[tags: llm, inference]`
+
+**Q11. Mixture-of-Experts (MoE) architecture dense models se kis sense me alag trade-off deta hai?**
+*Answer:* MoE har layer me ek learned router ke zariye sirf top-K (e.g., 2 out of 8) expert FFNs activate karta hai, jisse total parameters zyada hone ke baad bhi per-token FLOPs kam rehte hain. Catch yeh hai ki saare experts GPU memory me load hone chahiye (high VRAM footprint) aur distributed batching me all-to-all communication latency add hoti hai. **Follow-up:** Expert collapse kya hota hai? Router sab tokens ek hi expert ko bhej de — iske liye auxiliary load-balancing loss lagta hai. `[tags: llm, architecture]`
+
+**Q12. LoRA aur QLoRA fine-tuning full fine-tuning se VRAM aur deployment me kaise better hain?**
+*Answer:* LoRA base weights ko freeze karke chhote low-rank matrices (`A * B`) train karta hai jisse optimizer states ke liye VRAM 10x tak ghat jaata hai aur ek base model par multiple tenant adapters swap ho sakte hain. QLoRA base weights ko 4-bit NF4 me rakh kar 16-bit adapters train karta hai, though dequantization compute ki wajah se training thodi slower hoti hai. **Follow-up:** Rank `r` bada rakhne ka risk? High `r` overfitting badhata hai aur adapter size badha kar serving switch cost badhata hai. `[tags: fine-tuning, llm]`
+
+**Q13. SFT (Supervised Fine-Tuning) ke baad DPO (Direct Preference Optimization) kab zaroori hota hai?**
+
+---
+## Question Bank — Python, SQL, FastAPI & ML (60 Q&As) (https://23f2003236.github.io/AI-Engineering/interview-preparation/question-bank-python-sql-ml/)
+
+# Interview Question Bank — Python, SQL, FastAPI, ML & System Design (60 Q&As)
+
+Yeh bank backend, data, aur core ML rounds cover karta hai — aur har Q&A seedha [Flashcards Trainer](../flashcards.md) aur [Mock Interview Simulator](mock-interview.md) me sync hota hai!
+
+---
+
+## 1. Python, Concurrency & Testing (Q1–Q18)
+
+**Q1. FastAPI routes me `async def` vs plain `def` kab use karte hain aur event loop block kaise hota hai?**
+*Answer:* Non-blocking async libraries (`httpx.AsyncClient`, `asyncpg`, `asyncio.sleep`) ke liye `async def` use karo taaki ek event loop hazaaron concurrent I/O waits handle kare; agar uske andar synchronous `requests.get()` ya heavy CPU loop chala doge toh poora worker thread freeze ho jaayega. Blocking sync I/O (`sqlite3`, blocking SDKs) ko plain `def` me rakho taaki FastAPI usse AnyIO worker threadpool par offload kare. **Follow-up:** Async route me heavy CPU parsing run karni pade toh? `asyncio.to_thread` ya dedicated worker process pool use karo. `[tags: python, fastapi]`
+
+**Q2. Python GIL (Global Interpreter Lock) `threading`, `asyncio` aur `multiprocessing` ko kaise affect karta hai?**
+*Answer:* Standard CPython me GIL ek waqt par ek hi thread ko Python bytecode execute karne deta hai, isliye multi-threading CPU-bound loops ko speed up nahi karta par network/disk I/O wait ke dauran GIL release hone se I/O concurrency deta hai. `asyncio` single-threaded cooperative scheduling se thousands of sockets cleanly manage karta hai, jabki true CPU parallelism ke liye `multiprocessing` alag processes spawn karta hai. **Follow-up:** PyTorch / NumPy GIL ke bawajood fast kaise chalte hain? Unke C/CUDA kernels C-level compute ke dauran GIL release kar dete hain. `[tags: python, concurrency]`
+
+**Q3. `asyncio.gather` vs `asyncio.TaskGroup` (Python 3.11+) error handling me kya difference hai?**
+*Answer:* `asyncio.gather(*tasks)` default par pehli exception aane ke baad bhi baaki background tasks cancel nahi karta jisse dangling connections leak ho sakte hain unless manual cleanup likha jaaye. Python 3.11+ ka `async with asyncio.TaskGroup()` structured concurrency deta hai: kisi ek task ke fail hote hi baaki sibling tasks cleanly cancel hote hain aur saare errors `ExceptionGroup` me milte hain. **Follow-up:** Partial results rakhne hon toh? `gather(..., return_exceptions=True)` ya explicit per-task exception capture use karo. `[tags: python, asyncio]`
+
+**Q4. High-concurrency LLM batch calls me `asyncio.Semaphore` backpressure kyun lagate hain?**
+*Answer:* Agar 500 documents ek saath `asyncio.gather` se embed ya summarize karoge toh turant connection pool exhaust aur upstream `429 Too Many Requests` cascade ho jaata hai. `async with asyncio.Semaphore(max_in_flight):` active coroutines ko bounded rakhta hai, memory control me rehti hai, aur retry budgets waste nahi hote. **Follow-up:** Sirf concurrency limit kaafi hai agar per-minute rate limit strict ho? Nahi — concurrency ke saath token-bucket pacing ya `Retry-After` backoff lagana padta hai. `[tags: python, asyncio]`
+
+**Q5. Python Generators (`yield`) vs List comprehensions RAG ingestion me memory kaise bachate hain?**
+*Answer:* List comprehension poore parsed dataset ya million chunk strings ko ek saath RAM me allocate karta hai, jo bade document dumps par OOM crash kara deta hai. Generator (`yield`) lazy evaluation use karke ek waqt par ek hi item memory me laata hai, isliye file streaming, SSE line iteration, aur batched database cursors O(1) memory footprint me chalte hain. **Follow-up:** Generator dubara iterate kyun nahi hota? Exhaust hone ke baad state finish ho jaati hai — function ko factory ki tarah re-call karna padta hai. `[tags: python, memory]`
+
+**Q6. Mutable default arguments (`def f(items=[])`) Python me silent production bugs kaise create karte hain?**
+*Answer:* Python default parameter expressions function definition time par sirf **ek baar** evaluate karta hai, har call par nahi; isliye function body me `items.append(...)` karne par saare future callers aur tenants ek hi shared list mutate karne lagte hain. Safe pattern hamesha `items: list[str] | None = None` lekar inside `if items is None: items = []` (ya dataclass `field(default_factory=list)`) banana hai. **Follow-up:** Pydantic models me kya hota hai? Pydantic `default_factory=list` safe copy deta hai. `[tags: python, pitfalls]`
+
+**Q7. Pydantic v2 API boundary validation aur `BaseModel` vs `@dataclass(frozen=True)` choice kaise karte hain?**
+*Answer:* Untrusted external JSON (FastAPI request bodies, LLM structured outputs, env configs) par Pydantic v2 Rust-backed coercion, strict validators, aur clean `422` error schemas deta hai. Internal domain objects jo already validated data carry karte hain (e.g., chunk records, settings snapshots) unke liye zero-overhead `dataclass(frozen=True, slots=True)` fast aur hashable rehta hai. **Follow-up:** Pydantic `model_validate_json` vs `json.loads` + `model_validate`? `model_validate_json` seedha Rust me parse+validate karke redundant Python dicts skip karta hai. `[tags: python, pydantic]`
+
+**Q8. API secrets aur signatures compare karne me `==` ki jagah `hmac.compare_digest` kyun zaroori hai?**
+*Answer:* Normal string `a == b` pehle mismatching character milte hi turant return ho jaata hai, jisse statistical timing side-channel measurements ke through attacker secret key byte-by-byte guess kar sakta hai. `hmac.compare_digest(a, b)` fixed-time comparison run karke character position leakage eliminate karta hai; HMAC auth aur API keys ke liye yeh mandatory practice hai. **Follow-up:** Lengths different hon toh? Dono inputs ko pehle hash ya UTF-8 encode karke `compare_digest` pass karo taaki safe constant-time check rahe. `[tags: python, security]`
+
+**Q9. `httpx.AsyncClient` har request me create karne ke bajay app lifespan me reuse kyun karte hain?**
+*Answer:* Har LLM request ke andar naya `AsyncClient` kholne se har call par fresh TCP + TLS handshake overhead (~50–150ms) lagta hai aur ephemeral sockets `TIME_WAIT` exhaust kar sakte hain. FastAPI `lifespan` me shared `AsyncClient` rakhne se HTTP/1.1 keep-alive ya HTTP/2 connection pool reuse hota hai aur graceful shutdown par connections cleanly close hote hain. **Follow-up:** `httpx.Timeout` default par kya set karna chahiye? Explicit `connect`, `read` (streaming ke liye safe upper bound), `write`, aur `pool` timeouts. `[tags: python, fastapi]`
+
+**Q10. `functools.lru_cache` ke 3 hidden traps kya hain async aur multi-tenant Python code me?**
+*Answer:* Pehla: `lru_cache` `async def` coroutine object cache kar leta hai jisse second await par `RuntimeError: cannot reuse already awaited coroutine` aata hai. Doosra: global unbounded/shared cache bina tenant key ke cross-tenant data leak karta hai, aur teesra: instance methods par lagane se `self` reference retain hokar objects garbage collect nahi ho paate. **Follow-up:** Instance par safe cache kaise rakhein? `self` ke bahar explicit TTL dict ya weakref-safe module helper use karo. `[tags: python, caching]`
+
+**Q11. Structural Subtyping (`typing.Protocol`) inheritance (`abc.ABC`) se cleaner mock testing kaise deta hai?**
+*Answer:* `Protocol` duck typing ko static type checkers (`mypy`/`pyright`) ke saath formalize karta hai — kisi mock class ya third-party adapter ko base class inherit karne ki zaroorat nahi hoti, bas matching method signature kaafi hota hai. Isse production `NvidiaEmbeddings` aur test `HashEmbeddings` tightly coupled hierarchy ke bina cleanly swap ho jaate hain. **Follow-up:** Runtime par `isinstance` check karna ho toh? `@runtime_checkable` decorator lagao (with method-presence caveat). `[tags: python, typing]`
+
+**Q12. Python `contextvars.ContextVar` async apps me `X-Request-ID` tracing safely kaise carry karta hai?**
+*Answer:* Traditional `threading.local()` multiple concurrent async coroutines ek hi OS thread par switch hone ki wajah se request IDs mix kar deta hai. `ContextVar` har `asyncio` task ke logical execution context se bound rehta hai, isliye middleware se set kiya `request_id` aur `tenant_id` automatically deep async log records aur downstream headers me leak-free propagate hota hai. **Follow-up:** Logging formatter me kaise inject karein? Custom `logging.Filter` ya `structlog` processor `ctx.get()` read karke har log JSON me chipka deta hai. `[tags: python, observability]`
+
+**Q13. Context Managers (`with` / `contextlib.asynccontextmanager`) resource leaks kaise prevent karte hain?**
 
 ---
 ## Resume & Portfolio Templates (https://23f2003236.github.io/AI-Engineering/interview-preparation/resume-portfolio-templates/)
 
-# 📄 ATS-Friendly AI Engineer Resume & Portfolio Guide
+# ATS-Friendly AI Engineer Resume & Portfolio Guide
 
-## 1. Truthful Bullet Formula
-`[Strong Action Verb] + [What You Built & Tech] + [Measured Test/Behavior Outcome]`
-- **Weak:** *"Worked on RAG chatbot using LangChain."*
-- **Strong:** *"Built a multi-tenant Hybrid RAG service (FastAPI, SQLite/Okapi BM25 + dense RRF, lexical reranker) with TTL/LRU cache invalidation and an automated golden-set evaluation suite (`pytest` verified)."*
+Recruiters initial screen me sirf **6–10 seconds** lagate hain, aur usse pehle ATS parser formatting decode karta hai. Fancy two-column Canva PDFs, progress-bar skill ratings (`Python ████░ 80%`), aur buzzword-stuffed summaries parsing break karte hain aur senior reviewers ko turant fake lagte hain.
 
-## 2. Clean 1-Page ATS Structure
-```text
-NAME | City, India | GitHub (23f2003236) | LinkedIn | Email
-SUMMARY: 2 lines — Python/FastAPI backend + RAG/Agent systems builder.
-SKILLS: Python, FastAPI, Pydantic v2, PostgreSQL/pgvector, Redis, Docker, LangGraph, MCP, pytest.
-PROJECTS (Pick best 3 from Atlas Projects 02, 04, 06, 07, 08 — with live demo & test badges!)
-EXPERIENCE / INTERNSHIPS / HACKATHONS
-EDUCATION & CERTIFICATIONS
+**Downloadable Template:** [Download ATS-Friendly Resume Template (.docx)](../assets/downloads/ai-engineer-ats-resume-template.docx) — single-column, zero text boxes, standard headings taaki har ATS (`Greenhouse`, `Lever`, `Workday`, `Ashby`) 100% text parse kare.
+
+---
+
+## 1. Copy-Paste ATS Resume Template (Markdown / 1-Page)
+
+```markdown
+# YOUR FULL NAME
+City, India | +91-XXXXXXXXXX | email@domain.com | github.com/handle | linkedin.com/in/handle
+
+## SUMMARY
+AI / Backend Engineer building tested Python, FastAPI, Hybrid RAG, LangGraph, and MCP systems.
+Focused on retrieval evaluation harnesses, multi-tenant API security, and reproducible deployments.
+
+## TECHNICAL SKILLS
+- Languages & Backend: Python 3.12, SQL (SQLite/PostgreSQL), FastAPI, Pydantic v2, AsyncIO, httpx, Pytest
+- AI, RAG & Orchestration: Hybrid BM25 + Dense RRF, MMR, LangChain 1.x, LangGraph 1.x, MCP 2.x, NVIDIA NIM
+- Infra & Reliability: Docker, GitHub Actions CI, Pytest Coverage Gates, Structured JSON Logging, Rate Limiting
+
+## PROJECTS
+### Multi-Tenant AI Knowledge Assistant (FastAPI, Hybrid RAG, LangGraph, MCP 2.x) | GitHub
+- Implemented constant-time X-API-Key authentication, per-tenant sliding-window 429 rate limiting, and X-Request-ID latency logging.
+- Built tenant-isolated SQLite Hybrid RAG (Okapi BM25 + dense vectors + RRF k=60) with tenant-prefixed cache invalidation.
+- Orchestrated retrieval, embedded MCP tool execution, and low-relevance refusal gates in LangGraph with offline /v1/eval checks.
+
+### Production Hybrid RAG & Evaluation Harness (Python, FastAPI, SQLite) | GitHub
+- Engineered SHA-256 incremental snapshot sync to skip re-embedding unchanged documents during re-ingestion.
+- Combined Okapi BM25, dense cosine retrieval, RRF fusion, lexical reranking, and MMR diversity behind FastAPI REST routes.
+- Built a deterministic golden-set eval suite tracking hit@k, MRR, nDCG, term coverage, and unanswerable refusal consistency.
+
+### Stateful LangGraph Research Agent & Hardened MCP Server (Python, LangGraph, MCP 2.x) | GitHub
+- Designed cyclic agent workflows with InMemorySaver checkpoints, retry-exhaustion fallback routing, and interrupt() HITL approvals.
+- Hardened an MCP server with Path.resolve().relative_to() workspace sandboxing, read-only SQL guards, and hmac.compare_digest scopes.
+
+## EXPERIENCE / OPEN SOURCE / INTERNSHIPS
+### Software / AI Engineering Intern — Company Name | Month YYYY – Month YYYY
+- [Action Verb] + [Specific System / API / Eval You Built] + [Truthful Measured / Verified Outcome]
+
+## EDUCATION
+B.Tech / B.E. in Computer Science (or Degree) — University Name | YYYY – YYYY | CGPA: X.X/10
 ```
-
-## 3. GitHub Repo Checklist (Before Sending to Recruiters)
-1. Clean `README.md` with **Mermaid architecture diagram**, quick-start commands (Windows + Linux), and `pytest` output screenshot/log.
-2. Zero committed `.env` secrets (always `.env.example` + offline `ATLAS_MOCK=1` mode so recruiters can test in 30s without API keys!).
-3. Live clickable demo link (GitHub Pages or HF Spaces).
-
-**Related:** [90-Day Job Plan](fresher-90-day-job-plan.md) · [Part 18 Projects](../projects/index.md)
 
 ---
 ## AI Career Role Map (https://23f2003236.github.io/AI-Engineering/interview-preparation/role-map/)
 
-# 🗺️ AI Career Role Map — Kaunsa Role Kya Maangta Hai?
+# AI Career Role Map — Kaunsa Role Kya Maangta Hai?
 
-Beginners aksar *Data Scientist*, *ML Engineer*, aur *AI Engineer* ko ek hi role samajh lete hain aur galat portfolio bana kar reject hote hain. Yeh clear map roles ka actual daily work aur interview focus dikhata hai:
+Beginners aksar *Data Scientist*, *ML Engineer*, *LLM Application Developer*, aur *AI Engineer* ko ek hi job samajh lete hain aur galat portfolio banakar reject hote hain. Yeh role map har role ka daily work, interview rubric, aur is Atlas ke exact preparation path ko clear karta hai.
 
-| Role | Primary Daily Output | Core Stack | Interview Focus |
+## 1. Role Summary Snapshot
+
+| Role | Primary Focus | Daily Stack | Portfolio Proof That Wins |
 |---|---|---|---|
-| **AI / LLM Application Engineer** | Production RAG, Agents, FastAPI gateways, Evals, MCP tools | Python, FastAPI, SQL/pgvector, LLM APIs, LangGraph, Evals | System design (RAG/streaming), APIs, prompt/eval engineering, Python DSA |
-| **Machine Learning Engineer (MLE)** | Training, feature pipelines, classical ML + PyTorch, serving | PyTorch, scikit-learn, Spark/Airflow, Docker, Triton/vLLM | ML theory, loss functions, training debugging, coding + ML system design |
-| **Data Scientist** | Product metrics, experimentation, forecasting, A/B testing | SQL, Pandas, Stats, causal/hypothesis testing, visualization | Probability/stats, SQL windows, case studies, business metrics |
-| **MLOps / LLMOps Engineer** | GPU infra, CI/CD, inference clusters, observability, cost/SLAs | Kubernetes, Docker, Terraform, Prometheus, vLLM/NIM | Infra scaling, networking, reliability, security, container debugging |
+| **AI Engineer** | End-to-end LLM/RAG/Agent apps, guardrails, evals, APIs | Python, FastAPI, Hybrid RAG, LangGraph, MCP, Eval harnesses | Production-shaped RAG + Agent/MCP apps with tests, auth, evals |
+| **LLM Application Developer** | Rapid product workflows, prompting, structured UIs, connectors | Python/TS, LangChain/LangGraph, OpenAI/NIM APIs, React/Streamlit | Reliable tool-calling apps, streaming UX, clean prompt versioning |
+| **ML Engineer (MLE)** | Classical & DL modeling, feature pipelines, inference optimization | PyTorch, scikit-learn, XGBoost, ONNX/vLLM, feature stores | Reproducible training + offline/online eval parity + latency benchmarks |
+| **Data Scientist (DS)** | Business hypotheses, experimentation, causal/A-B testing, modeling | SQL, Pandas/Polars, stats, LightGBM, notebooks + dashboards | Crisp A/B experiment design, cohort/funnel insights, revenue impact |
+| **MLOps Engineer** | GPU clusters, model registries, CI/CD/CT, observability, serving | Docker, Kubernetes, vLLM, Prometheus/Grafana, Terraform, CI/CD | Automated deploy pipelines, GPU utilization math, canary rollbacks |
 
-*Honesty note: Market compensation aur hiring volumes company, city, aur experience par depend karte hain — yeh guide sirf verified skill alignment par focus karta hai, unverified salary numbers par nahi.*
+---
 
-**Related:** [Resume & Portfolio](resume-portfolio-templates.md) · [90-Day Job Plan](fresher-90-day-job-plan.md)
+## 2. Skills Matrix (0 = Nice-to-know, 3 = Deep Must-Have)
+
+| Skill Axis | AI Engineer | LLM App Dev | ML Engineer | Data Scientist | MLOps Engineer | Atlas Reference |
+|---|:---:|:---:|:---:|:---:|:---:|---|
+| **Python & Async (`asyncio`, typing)** | 3 | 2 | 3 | 2 | 3 | [Part 02](../python/index.md) |
+| **SQL & Data Modeling** | 2 | 1 | 2 | 3 | 2 | [Part 03](../databases/index.md) |
+| **FastAPI, REST, SSE & Auth** | 3 | 3 | 2 | 1 | 3 | [Part 08](../fastapi/index.md) |
+| **Statistics, A/B & Experimentation** | 1 | 1 | 2 | 3 | 1 | [Part 01](../mathematics/index.md) |
+| **Classical ML & Feature Eng.** | 1 | 1 | 3 | 3 | 1 | [Part 04](../machine-learning/index.md) |
+| **PyTorch, Transformers & Fine-Tuning** | 2 | 1 | 3 | 1 | 2 | [Part 05](../deep-learning/index.md), [Part 21](../fine-tuning/index.md) |
+| **Hybrid RAG, Chunking & Vector DBs** | 3 | 3 | 2 | 1 | 2 | [Part 09](../rag/index.md) |
+| **LangChain / LangGraph / MCP / Agents** | 3 | 3 | 1 | 0 | 1 | [Parts 10–13](../agentic-ai/index.md) |
+| **LLM Evals, Guardrails & Security** | 3 | 3 | 2 | 1 | 2 | [Part 14](../production-ai/index.md), [Part 22](../evals/index.md) |
+| **Local LLMs, vLLM & Quantization** | 2 | 1 | 2 | 0 | 3 | [Part 20](../local-llms/index.md) |
+| **Docker, CI/CD, Observability & K8s** | 2 | 1 | 2 | 0 | 3 | [Part 15](../devops/index.md) |
+| **DSA + System Design** | 3 | 2 | 3 | 2 | 3 | [Part 16](../dsa/index.md), [Part 17](../system-design/index.md) |
+
+---
+
+## 3. What Each Interview Actually Tests
+
+### A. AI Engineer Interview Loop
+1. **Screening / Coding (45m):** Python data manipulation, `asyncio` concurrency, rate-limiter / log parser / JSON retry loop, LeetCode Easy-Medium patterns.
+2. **Applied LLM & RAG Deep Dive (60m):** Chunking tradeoffs, BM25 vs dense vs RRF, context rot, structured output reliability, prompt injection layers, RAG eval metrics (`hit@k`, MRR, faithfulness).
+3. **Architecture & Agent Round (45–60m):** Design multi-tenant RAG or streaming gateway ([Part 17](../system-design/index.md)), state persistence in LangGraph, tool sandboxing in MCP.
+4. **Portfolio / Behavioral (45m):** Deep inspection of 1–2 repos — *"Why did you pick SQLite/pgvector here?", "Show me how you tested 429 retries or cross-tenant isolation."*
+
+### B. LLM Application Developer Interview Loop
+1. **Practical Build / Pair-Programming (60–90m):** Build a mini tool-calling assistant or streaming FastAPI + clean frontend endpoint live with fallback handling.
 
 ---
 ## LangChain Core Concepts (https://23f2003236.github.io/AI-Engineering/langchain/core-concepts/)
@@ -5649,286 +5836,414 @@ Yeh page tumhari **chapter completion tracking** dikhata hai. Har chapter ke end
 
 # 🛠️ Project 01 Walkthrough — `atlas_textkit` Python Toolkit
 
-**Folder:** `projects/01-python-foundations/` · **Tests:** `19 passed`
+**Folder:** [`projects/01-python-foundations/`](https://github.com/23f2003236/AI-Engineering/tree/main/projects/01-python-foundations) · **Companion Notebook:** [Open in Colab](https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/02_python_async.ipynb) ([Source](https://github.com/23f2003236/AI-Engineering/blob/main/notebooks/02_python_async.ipynb))
 
-## Architecture & File Tour
+## 1. Problem & Business Value
+
+Har RAG pipeline, prompt builder, aur evaluation harness ko teen foundational text operations ki zaroorat hoti hai:
+1. Long documents ko clean, overlapping chunks me todna bina beech sentence kaate.
+2. Prompt context window overflow aur unnecessary token billing rokne ke liye token budget calculate aur trim karna.
+3. LLM ke output se `[doc_id:chunk_id]` citations reliably extract aur deduplicate karna.
+
+Beginners aksar yeh logic har script me ad-hoc copy-paste kar dete hain (`text[:500]`), jisse silent context truncation, mid-word breaks, aur duplicate citations production me leak ho jaate hain. `atlas_textkit` in teen utilities ko **zero-dependency, strictly typed, unit-tested Python package + CLI** me bundle karta hai — taaki baaki sab projects is clean foundation par khade hon. Business value clear hai: **zero external vendor lock-in, sub-millisecond local execution, aur deterministic behavior** jo prompt-injection ya malformed input par crash nahi karta.
+
+## 2. Architecture Diagram
 
 ```mermaid
 flowchart LR
-    CLI["cli (__main__.py)"] --> Tok["tokens.py (estimate_tokens, trim_to_budget)"]
-    CLI --> Chk["chunking.py (split_sentences, chunk_text)"]
-    CLI --> Cit["citations.py (parse_citations, merge_citations)"]
+    Input["Raw Text / Chunks / LLM Output"] --> CLI["__main__.py (argparse CLI)"]
+    CLI --> Chk["chunking.py<br/>split_sentences() + chunk_text()"]
+    CLI --> Tok["tokens.py<br/>estimate_tokens() + context_budget() + trim_to_budget()"]
+    CLI --> Cit["citations.py<br/>format_citation() + parse_citations() + merge_citations()"]
+    Chk --> Out["Bounded Overlapping Chunks"]
+    Tok --> Out2["Budget Report + Headroom"]
+    Cit --> Out3["Unique Ordered (doc_id, chunk_id) Pairs"]
 ```
 
-- `src/atlas_textkit/chunking.py` — sentence-aware overlapping text splitter.
-- `src/atlas_textkit/tokens.py` — heuristic token estimator + context budget trimmer.
-- `src/atlas_textkit/citations.py` — regex `[n]` citation parser & formatter.
-- `tests/` — 19 parameterized pytest unit tests covering boundaries and edge cases.
+Yeh architecture strict single-responsibility follow karti hai: teeno core modules (`chunking.py`, `tokens.py`, `citations.py`) pure functions hain jo koi disk I/O ya global state mutate nahi karte. `__main__.py` sirf thin CLI adapter hai jo user arguments ko in functions par route karta hai.
 
-## Run Locally
+## 3. Tech Choices & Why
 
-=== "Windows PowerShell"
-    ```powershell
-    cd projects\01-python-foundations
-    py -3 -m venv .venv; .\.venv\Scripts\Activate.ps1
-    pip install -e ".[dev]"
-    pytest -v
-    ```
+| Decision | Choice Made | Why Not Alternatives? |
+|---|---|---|
+| **Dependencies** | Python 3.10+ stdlib only (`re`, `argparse`) | Zero wheel size, zero supply-chain CVEs, aur air-gapped environments me instant install. `tiktoken` ya `spacy` heavier apps (Projects 03/04) ke liye optional rakhe gaye hain. |
+| **Packaging** | `src/` layout + `pyproject.toml` (`setuptools`) | `src/` layout accidental import of uninstalled local directory ko rokta hai aur `pytest` ko installed package test karne par force karta hai. |
+| **Splitting Heuristic** | Regex sentence boundary `(?<=[.!?])\s+` | `split(".")` abbreviations aur trailing spaces me fail hota hai; regex lookbehind punctuation keep karta hai bina NLTK download ke. |
+| **Token Estimation** | `(len(text) + 3) // 4` heuristic | Budgeting aur UI headroom display ke liye fast O(1) estimate; billing ke liye docstring explicitly provider usage use karne ko kehta hai. |
 
-=== "Linux / Bash"
-    ```bash
-    cd projects/01-python-foundations
-    python3 -m venv .venv && source .venv/bin/activate
-    pip install -e ".[dev]"
-    pytest -v
-    ```
+## 4. Folder Tour
 
-## Copyable Resume Bullet (Truthful Template)
-- *Built `atlas_textkit`, a typed modular Python CLI and library for sentence-aware overlapping text chunking, token-budget trimming, and citation parsing with 19 parameterized `pytest` unit tests.*
-
-## Interview Q&A
-**Q1. Chunking me overlap kyun rakhte hain aur boundary split kaise handle karte ho?**
-*Answer:* Overlap sentence boundaries par katne wale context ko preserve karta hai taaki adjacent chunks me shared anchors rahein; `split_sentences` whole sentences ke around break prefer karta hai.
-
-**Related:** [Projects Catalog](index.md) · [Python Engineering](../python/python-engineering.md)
+- [`pyproject.toml`](https://github.com/23f2003236/AI-Engineering/blob/main/projects/01-python-foundations/pyproject.toml) — PEP 621 metadata, `src/` package discovery, `pytest` and `ruff` configuration.
+- `src/atlas_textkit/__init__.py` — clean public API surface exporting all 8 functions.
+- `src/atlas_textkit/chunking.py` — sentence boundary splitter and overlapping chunk packer.
+- `src/atlas_textkit/tokens.py` — character-to-token heuristic, prompt budget breakdown, and prefix trimmer.
+- `src/atlas_textkit/citations.py` — strict `[doc_id:chunk_id]` formatter, parser, and multi-answer merger.
+- `src/atlas_textkit/__main__.py` — `python -m atlas_textkit chunk|budget` CLI entry point.
 
 ---
 ## Project 02 — NVIDIA LLM API Gateway (https://23f2003236.github.io/AI-Engineering/projects/02-nvidia-gateway/)
 
 # 🛠️ Project 02 Walkthrough — FastAPI NVIDIA LLM Gateway
 
-**Folder:** `projects/02-fastapi-nvidia-llm/` · **Tests:** `9 passed` (+ live NVIDIA verified 2026-12-18)
+**Folder:** [`projects/02-fastapi-nvidia-llm/`](https://github.com/23f2003236/AI-Engineering/tree/main/projects/02-fastapi-nvidia-llm) · **Companion Notebook:** [Open in Colab](https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/08_fastapi_client_calls.ipynb) ([Source](https://github.com/23f2003236/AI-Engineering/blob/main/notebooks/08_fastapi_client_calls.ipynb))
 
-## Architecture & File Tour
+## 1. Problem & Business Value
+
+Direct frontend ya microservice code se har jagah raw LLM APIs call karna teen major problems laata hai:
+1. **Tight provider lock-in & zero offline testability:** Agar tests real NVIDIA/OpenAI endpoints hit karein to CI flaky, slow, aur mehenga ho jaata hai.
+2. **Naive error retries:** `401 Invalid API Key` par retry karne se latency aur badhti hai aur account lock ho sakta hai, jabki transient `429` / `503` par bina jitter retry kiye request crash ho jaati hai.
+3. **Buffered streaming delays:** Nginx ya reverse proxies default response buffer karti hain, jisse SSE chat stream ek saath dump hoti hai instead of word-by-word token delivery.
+
+Project 02 ek centralized **FastAPI LLM Gateway** banata hai (`/health`, `/v1/chat`, `/v1/chat/stream`) jo `ChatTransport` protocol ke peeche `RealTransport` (NVIDIA NIM) aur `MockTransport` (CI-safe offline) swap karta hai, strict Pydantic bounds enforce karta hai, transient failures retry karta hai, aur upstream raw secrets/errors client ko kabhi leak nahi karta.
+
+## 2. Architecture Diagram
 
 ```mermaid
 flowchart LR
-    Client["Client / Curl"] --> API["main.py (/v1/chat, /v1/chat/stream SSE)"]
-    API --> Res["resilience.py (retry + exponential backoff)"]
+    Client["Client / Curl / UI"] --> Rate["_check_rate (20 req / 60s)"]
+    Rate -->|"429 local"| Err429["HTTP 429"]
+    Rate --> API["FastAPI Routes (/v1/chat, /v1/chat/stream)"]
+    API --> Res["chat_with_retry()<br/>Exponential Backoff + Jitter"]
+    Res -->|"401/403"| FailFast["502 Sanitized Auth Error (no retry)"]
+    Res -->|"429/5xx"| Retry["Retry up to max_retries"]
     Res --> Port{"ATLAS_MOCK?"}
-    Port -->|"1"| Mock["MockTransport"]
-    Port -->|"0"| Real["RealTransport (NVIDIA NIM)"]
+    Port -->|"1"| Mock["MockTransport<br/>(deterministic, 0 network)"]
+    Port -->|"0"| Real["RealTransport (httpx.Client)<br/>integrate.api.nvidia.com/v1"]
+    API -->|"X-Accel-Buffering: no"| SSE["text/event-stream deltas + [done]"]
 ```
 
-- `src/app/config.py` — strict env loading (`NVIDIA_API_KEY`, `NVIDIA_BASE_URL`, `NVIDIA_MODEL`).
-- `src/app/transport.py` — swappable `MockTransport` and `httpx` NVIDIA NIM client.
-- `src/app/resilience.py` — retries `429`/`5xx`/timeouts; fails fast on `401`/`403`.
+## 3. Tech Choices & Why
 
-## Run Locally
+| Decision | Choice Made | Why Not Alternatives? |
+|---|---|---|
+| **Web Framework** | FastAPI + Pydantic v2 | Automatic OpenAPI docs, `StreamingResponse` SSE support, aur request validation (`min_length=1, max_length=8000`) declarative schema me milta hai. |
+| **HTTP Client** | `httpx.Client` (OpenAI-compatible REST) | Vendor SDK wrapper ke bajaye direct `httpx` explicit connect/read timeouts (`connect=10.0, read=60.0`), response status inspection (`Retry-After`), aur clean SSE line buffering deta hai. |
+| **Dependency Inversion** | `ChatTransport` `Protocol` | Concrete class inheritance ki jagah structural typing se `MockTransport` aur `RealTransport` 100% decoupled rehte hain. |
+| **Config Strategy** | `GatewayConfig.from_env()` fail-fast | `ATLAS_MOCK=0` par agar `NVIDIA_API_KEY` ya `NVIDIA_MODEL` missing ho to startup par hi clear Hinglish error deta hai — runtime par blank 401 nahi. |
 
-=== "Windows PowerShell"
-    ```powershell
-    cd projects\02-fastapi-nvidia-llm
-    pytest -v
-    $env:ATLAS_MOCK="1"; $env:PYTHONPATH="src"
-    uvicorn app.main:create_app --factory --port 8000
-    ```
+## 4. Folder Tour
 
-=== "Linux / Bash"
-    ```bash
-    cd projects/02-fastapi-nvidia-llm
-    pytest -v
-    PYTHONPATH=src ATLAS_MOCK=1 uvicorn app.main:create_app --factory --port 8000
-    ```
-
-## Copyable Resume Bullet
-- *Engineered a FastAPI LLM gateway supporting OpenAI-compatible NVIDIA NIM chat and SSE token streaming, typed error taxonomy (`401` fail-fast vs `429`/`5xx` exponential backoff), and deterministic CI-safe `MockTransport` tests.*
-
-## Interview Q&A
-**Q1. `401` aur `429` status codes par retry logic alag kyun honi chahiye?**
-*Answer:* `401` invalid key/auth hai jo retry karne par hamesha fail hoga; `429` transient rate limit hai jahan `Retry-After` + jittered backoff recover karta hai.
-
-**Related:** [Projects Catalog](index.md) · [AI APIs with FastAPI](../fastapi/ai-apis-fastapi.md)
+- [`pyproject.toml`](https://github.com/23f2003236/AI-Engineering/blob/main/projects/02-fastapi-nvidia-llm/pyproject.toml) — `fastapi`, `httpx`, `pydantic`, `uvicorn` dependencies.
+- [`.env.example`](https://github.com/23f2003236/AI-Engineering/blob/main/projects/02-fastapi-nvidia-llm/.env.example) — template for `NVIDIA_API_KEY`, `NVIDIA_BASE_URL`, `NVIDIA_MODEL`, `ATLAS_MOCK`.
+- `src/app/config.py` — strict environment loader preventing hardcoded credentials.
+- `src/app/transport.py` — typed exceptions (`LLMAuthError`, `LLMRateLimitError`, `LLMServerError`), `RealTransport`, and `MockTransport`.
+- `src/app/resilience.py` — `chat_with_retry()` handling transient vs permanent errors.
 
 ---
 ## Project 03 — Document RAG Assistant (https://23f2003236.github.io/AI-Engineering/projects/03-document-rag/)
 
-# 🛠️ Project 03 Walkthrough — Document RAG Assistant (+ HF Spaces Demo)
+# 🛠️ Project 03 Walkthrough — Document RAG Assistant
 
-**Folder:** `projects/03-document-rag/` · **Tests:** `51 passed`
+**Folder:** [`projects/03-document-rag/`](https://github.com/23f2003236/AI-Engineering/tree/main/projects/03-document-rag) · **Companion Notebook:** [Open in Colab](https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/09_chunking_strategies.ipynb) ([Source](https://github.com/23f2003236/AI-Engineering/blob/main/notebooks/09_chunking_strategies.ipynb))
 
-## Architecture & File Tour
+## 1. Problem & Business Value
+
+Companies ke paas policies, runbooks, onboarding FAQs, aur CSV service catalogs scattered rehte hain. Generic LLM se company leave policy poochne par model ya to hallucinate karta hai ya outdated training knowledge bol deta hai. **Document RAG Assistant (`doc_rag`)** ek complete question-answering system hai jo:
+1. Multi-format files (`.md`, `.txt`, `.csv`, `.json`, `.html`, optional `.pdf`) ingest karke SHA-256 content-hash check se duplicate re-embedding cost zero rakhta hai.
+2. Vector math, SQLite persistence, aur citation grounding ko zero paid infrastructure par runnable banata hai (`HashingEmbedder` + `MockLLM`), aur `ATLAS_MOCK=0` karte hi NVIDIA NIM embedding/chat APIs par seamlessly switch hota hai.
+3. `X-Tenant-Id` header ke through per-tenant metadata isolation aur inline `[1]`, `[2]` verifiable citations deta hai.
+
+## 2. Architecture Diagram
 
 ```mermaid
 flowchart LR
-    Upload["Files (MD/TXT/CSV/JSON/PDF)"] --> Ingest["ingest.py + chunking.py"]
-    Ingest --> Emb["embeddings.py (Hashing / NVIDIA)"]
-    Emb --> Store[("store.py (SQLite + tenant filter)")]
-    Q["Question + X-Tenant-Id"] --> Pipe["pipeline.py"] --> Ans["Answer + [1] Citations"]
+    subgraph Ingest["Write Path (Ingest)"]
+        Files["Files / Multipart Upload / JSON"] --> Parse["ingest.py<br/>parse + clean + SHA-256 hash"]
+        Parse --> Chunk["chunking.py<br/>_split_recursive + overlap"]
+        Chunk --> Emb["embeddings.py<br/>HashingEmbedder | NvidiaEmbedder"]
+        Emb --> Store[("SQLiteVectorStore<br/>documents + float32 BLOBs")]
+    end
+    subgraph Query["Read Path (Ask)"]
+        Q["Question + X-Tenant-Id"] --> QE["embed_query()"]
+        QE --> Search["Cosine Top-K + Tenant Filter"]
+        Store --> Search
+        Search --> Prompt["build_messages() [1]..[k]"]
+        Prompt --> LLM["MockLLM | NvidiaChatLLM"]
+        LLM --> Ans["Answer + Audit Citations[]"]
+    end
 ```
 
-- `src/doc_rag/store.py` — SQLite BLOB float32 vector store + `X-Tenant-Id` filtering + content-hash deduplication.
-- `src/doc_rag/llm.py` — grounded citation prompting + extractive `MockLLM` fallback.
+## 3. Tech Choices & Why
 
-## Deploying Interactive UI on Hugging Face Spaces (Gradio Wrapper)
-Portfolio me live clickable demo share karne ke liye project ke upar ek thin Gradio wrapper bana sakte ho:
+| Decision | Choice Made | Why Not Alternatives? |
+|---|---|---|
+| **Storage** | SQLite `documents` + `chunks` (`array('f')` float32 BLOBs) | Zero-ops embedded ACID database (`ON DELETE CASCADE`, `threading.RLock()`). External vector DBs (Qdrant/pgvector) 100K+ scale ke liye aate hain, jabki SQLite local prototyping + single-node apps me zero ops deta hai. |
+| **Offline Embedder** | `HashingEmbedder` (`blake2b` signed 3-grams, 384 dims) | Pure stdlib deterministic vectors — tests bina HuggingFace weights download kiye 0.6s me chal jaate hain, jabki `Embedder` `Protocol` `NvidiaEmbedder` se 1:1 swappable hai. |
+| **Offline LLM** | Extractive `MockLLM` with stemmer | Sirf dummy `"hello"` string dene ke bajaye retrieved context sentences score karke `[n]` citation emit karta hai — taaki citation parsing aur refusal paths truly test hon! |
+| **Chunking** | Recursive separator ladder (`\n\n` → `\n` → `. ` → ` ` → `""`) | Paragraphs intact rehte hain aur hard char split sirf oversized unbroken tokens par fallback hota hai. |
 
-```python
-# space_app.py (for HF Spaces with Gradio SDK)
-import gradio as gr
-from doc_rag.config import Settings
-from doc_rag.pipeline import build_pipeline
+## 4. Folder Tour
 
-pipe = build_pipeline(Settings(mock=True, db_path=":memory:"))
-pipe.ingest_directory("sample_docs")
-
-def answer_q(q: str) -> str:
-    res = pipe.ask(q)
-    cites = "\n".join(f"[{c.index}] {c.source}" for c in res.citations)
-    return f"{res.answer}\n\nSources:\n{cites}"
-
-demo = gr.Interface(fn=answer_q, inputs="text", outputs="text", title="Atlas Document RAG Demo")
-if __name__ == "__main__":
-    demo.launch()
-```
-
-## Copyable Resume Bullet
-- *Built a multi-tenant Document RAG service (`doc_rag`) with content-hash deduplication, overlapping chunking, SQLite float32 vector search, and grounded `[n]` citation enforcement, verified by 51 automated `pytest` tests.*
-
-## Interview Q&A
-**Q1. Document re-ingest karne par unchanged files dubara embed kyun nahi karte?**
-*Answer:* SHA-256 content hash compare karke unchanged files skip kar dete hain, jisse embedding API cost aur latency zero lagti hai.
+- [`pyproject.toml`](https://github.com/23f2003236/AI-Engineering/blob/main/projects/03-document-rag/pyproject.toml) — `fastapi`, `httpx`, `pydantic`, optional `[pdf]` (`pypdf`).
+- `sample_docs/` — `leave-policy.md`, `onboarding-faq.txt`, `services.csv`.
+- `src/doc_rag/ingest.py` — multi-format parser, SHA-256 content hash, 5 MB upload safety cap.
 
 ---
 ## Project 04 — Production-Ready Hybrid RAG (https://23f2003236.github.io/AI-Engineering/projects/04-production-rag/)
 
 # 🛠️ Project 04 Walkthrough — Production Hybrid RAG + Eval Harness
 
-**Folder:** `projects/04-production-rag/` · **Tests:** `8 passed`
+**Folder:** [`projects/04-production-rag/`](https://github.com/23f2003236/AI-Engineering/tree/main/projects/04-production-rag) · **Companion Notebook:** [Open in Colab](https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/09_hybrid_rag_lab.ipynb) ([Source](https://github.com/23f2003236/AI-Engineering/blob/main/notebooks/09_hybrid_rag_lab.ipynb))
 
-## Architecture & File Tour
+## 1. Problem & Business Value
+
+Simple dense vector RAG production me chaar tarah se fail hota hai:
+1. **Exact identifiers miss hona:** Error codes (`ERR-429`), queue names (`ingest-jobs`), aur SKUs semantic embeddings me blur ho jaate hain.
+2. **Duplicate chunks filling top-k:** Same section ke 3 overlapping chunks saare context slots kha lete hain.
+3. **Stale cached answers:** Document delete ya update hone ke baad bhi cache purana answer serve karta rehta hai.
+4. **Blind prompt/threshold edits:** Golden evaluation suite na hone par `min_relevance` tweak karne se kab hallucination badh gaya pata nahi chalta.
+
+Project 04 (`prod_rag`) ek production-grade **Hybrid RAG engine** build karta hai: pure-Python **Okapi BM25** + **Dense Vectors** combined via **Reciprocal Rank Fusion (`k=60`)** → **LexicalReranker** → **MMR (`lambda=0.7`)** → **Relevance Refusal Gate** → **LRU/TTL `AnswerCache`** (auto-invalidated on writes) + **Offline Golden Evaluation Harness** (`hit@k`, `MRR`, `nDCG`, `term_coverage`, `refusal_accuracy`).
+
+## 2. Architecture Diagram
 
 ```mermaid
 flowchart LR
-    Docs["Sync Snapshot"] --> Store[("SQLiteStore")]
-    Docs -->|"invalidate"| Cache["AnswerCache (LRU+TTL)"]
-    Q["Query"] --> Hyb["retrieval.py (BM25 + Dense -> RRF k=60)"]
+    Docs["Sync Snapshot / Upload"] --> Ingest["parse + hash diff"]
+    Ingest --> Store[("SQLiteStore\ndocs + chunks + revision")]
+    Ingest -->|"invalidate()"| Cache["AnswerCache\nLRU + TTL"]
+    Q["Query /v1/ask"] --> Cache
+    Cache -->|"hit"| Resp["Cached Answer"]
+    Cache -->|"miss"| Hyb["HybridRetriever\nBM25 + Dense -> RRF k=60"]
+    Store --> Hyb
     Hyb --> Rerank["LexicalReranker + MMR"]
-    Rerank --> Gate{"min_relevance >= 0.35?"}
-    Gate -->|"Yes"| LLM["Grounded Answer"]
-    Gate -->|"No"| Ref["Safe Refusal"]
+    Rerank -->|"top_relevance < min_relevance"| Refuse["Safe Refusal"]
+    Rerank -->|"confident"| LLM["MockLLM / NvidiaChatLLM"]
+    LLM --> Cache
+    LLM --> Resp
+    Golden["golden_set.json"] --> Eval["POST /v1/eval (use_cache=False)"]
 ```
 
-- `src/prod_rag/bm25.py` — pure-Python Okapi BM25 inverted index.
-- `src/prod_rag/retrieval.py` — RRF fusion (`k=60`), lexical reranker, MMR diversity selection (`lambda=0.7`).
-- `src/prod_rag/eval.py` — offline golden-set evaluation (`hit@k`, `MRR`, `nDCG`, `term_coverage`, `refusal_accuracy`).
+## 3. Tech Choices & Why
 
-## Copyable Resume Bullet
-- *Implemented a hybrid RAG engine combining Okapi BM25 and dense retrieval via Reciprocal Rank Fusion (`k=60`), MMR diversity selection, thread-safe TTL/LRU caching with write invalidation, and an automated golden-set evaluation harness (`hit@4`, `MRR`, `nDCG`, refusal accuracy).*
+| Decision | Choice Made | Why Not Alternatives? |
+|---|---|---|
+| **Rank Fusion** | Reciprocal Rank Fusion `1 / (rrf_k + rank)` (`rrf_k=60`) | BM25 scores `[0, ∞)` aur cosine `[-1, 1]` incompatible scales par hote hain; weighted sum weights corpus badalte hi toot jaate hain, jabki rank-based RRF zero calibration me robust hai. |
+| **Diversity Selection** | MMR (`lambda=0.7`) | Top-k pure relevance me near-duplicate chunks repeat hote hain; MMR `λ*sim(q,d) - (1-λ)*max sim(d,selected)` diversity balance karta hai. |
+| **Cache Invalidation** | Store revision + `cache.invalidate()` on every write/delete/sync | TTL expiry akeli stale deleted-doc citations nahi rok sakti; write-path invalidation instant consistency deta hai. |
+| **Evaluation Bypass** | `run_evaluation()` calls `ask(..., use_cache=False)` | Eval agar cache hit return kare to retrieval/prompt regressions silently mask ho jayenge! |
 
-## Interview Q&A
-**Q1. Project 04 me `min_relevance=0.35` calibrate kyun kiya gaya?**
-*Answer:* Golden set verification ne dikhaya ki unanswerable queries accidental 1-word overlap par `0.25` score la rahi thi; threshold `0.35` par shift karne se `refusal_accuracy` `0.5` se `1.0` ho gayi bina valid hits miss kiye.
+## 4. Folder Tour
 
-**Related:** [Projects Catalog](index.md) · [Advanced Retrieval](../rag/advanced-retrieval.md) · [Evals Driven Dev](../production-ai/evals-driven-development.md)
+- [`pyproject.toml`](https://github.com/23f2003236/AI-Engineering/blob/main/projects/04-production-rag/pyproject.toml) — package config & `prod-rag` CLI script.
 
 ---
 ## Project 05 — LangChain 1.x Application (https://23f2003236.github.io/AI-Engineering/projects/05-langchain-app/)
 
 # 🛠️ Project 05 Walkthrough — LangChain 1.x Support Agent
 
-**Folder:** `projects/05-langchain-application/` · **Tests:** `6 passed` (verified on `langchain 1.7.0`)
+**Folder:** [`projects/05-langchain-application/`](https://github.com/23f2003236/AI-Engineering/tree/main/projects/05-langchain-application) · **Companion Notebook:** [Open in Colab](https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/10_langchain_lcel.ipynb) ([Source](https://github.com/23f2003236/AI-Engineering/blob/main/notebooks/10_langchain_lcel.ipynb))
 
-## Architecture & File Tour
-- `src/atlas_langchain/mock_model.py` — custom `DeterministicAtlasChatModel(BaseChatModel)` implementing `bind_tools`, `_stream`, and `with_structured_output`.
-- `src/atlas_langchain/tools.py` — `@tool` functions with strict `Literal` enum validation (`lookup_order`, `search_policy`, `create_support_ticket`).
-- `src/atlas_langchain/agent.py` — built with current `langchain.agents.create_agent` (zero deprecated `AgentExecutor` / `LLMChain`).
-- `src/atlas_langchain/callbacks.py` — `AtlasTraceCallback` capturing LLM and tool event telemetry.
+## 1. Problem & Business Value
 
-## Copyable Resume Bullet
-- *Developed a LangChain 1.x support assistant using `create_agent`, `Literal`-validated `@tool` schemas, Pydantic structured ticket triage, and custom `BaseCallbackHandler` tracing with a deterministic `BaseChatModel` test harness.*
+Online tutorials me 90% LangChain code deprecated APIs (`LLMChain`, `AgentExecutor`, `initialize_agent`) use karta hai jo LangChain `1.x` me legacy ya broken ho chuke hain. Saath hi, developer tool agents test karne ke liye har baar live LLM tokens phoonkte hain aur malformed tool parameters (`priority="urgent_pls"`) runtime crash laate hain.
 
-## Interview Q&A
-**Q1. `AgentExecutor` ke bajaye `create_agent` kyun use kiya?**
-*Answer:* LangChain 1.x me `AgentExecutor` legacy hai; `create_agent` internally compiled LangGraph state machine return karta hai jo streaming aur state handling natively support karta hai.
+Project 05 (`atlas_langchain`) **LangChain `1.7.0` (`langchain-core 1.9.5`)** par built ek support operations assistant hai jo:
+1. Current **`langchain.agents.create_agent`** API use karta hai (compiled LangGraph state machine under the hood).
+2. Tool arguments par Pydantic **`Literal[...]`** enum validation enforce karta hai taaki invalid choices tool execute hone se pehle hi block hon.
+3. Custom **`DeterministicAtlasChatModel(BaseChatModel)`** implement karta hai (`bind_tools`, `_stream`, `with_structured_output`) taaki complete agent loops aur callbacks 100% offline test hon.
 
-**Related:** [Projects Catalog](index.md) · [LangChain Core](../langchain/core-concepts.md)
+## 2. Architecture Diagram
+
+```mermaid
+flowchart LR
+    CLI["CLI (ask | triage | stream | summarize)"] --> Mode{"ATLAS_MOCK?"}
+    Mode -->|"1 (offline)"| Mock["DeterministicAtlasChatModel<br/>(BaseChatModel + bind_tools + _stream)"]
+    Mode -->|"0 (real)"| NVIDIA["ChatOpenAI<br/>(NVIDIA integrate.api.nvidia.com/v1)"]
+    Mock --> Agent["create_agent (LangChain 1.x)"]
+    NVIDIA --> Agent
+    Agent <--> Tools["@tool Contracts<br/>lookup_order | search_policy | create_support_ticket"]
+    Agent --> CB["AtlasTraceCallback<br/>(llm_calls, tool_calls, events)"]
+    Mock --> Chains["LCEL Chain + TicketTriage<br/>(with_structured_output)"]
+```
+
+## 3. Tech Choices & Why
+
+| Decision | Choice Made | Why Not Alternatives? |
+|---|---|---|
+| **Agent Factory** | `langchain.agents.create_agent` | `AgentExecutor` LangChain 1.x me deprecated hai; `create_agent` natively streaming, reducers, aur LangGraph execution graphs support karta hai. |
+| **Tool Validation** | `@tool` with `Literal[...]` args | Free-form `str` parameters LLM typos (`"high"` vs `"HIGH!"`) allow karte hain; `Literal` JSON Schema `enum` generate karke Pydantic validation fail-fast deta hai. |
+| **Offline Test Harness** | Custom `BaseChatModel` subclass (`DeterministicAtlasChatModel`) | Plain `unittest.mock` `bind_tools()`, `stream()`, aur `with_structured_output()` ke LangChain internal contracts bypass kar deta hai; real `BaseChatModel` subclass exact runtime interface exercise karta hai. |
+| **Telemetry** | `BaseCallbackHandler` (`AtlasTraceCallback`) | Business logic me print statements bharne ke bajaye callbacks cleanly LLM/tool events aur latency/errors capture karte hain. |
+
+## 4. Folder Tour
+
+- [`pyproject.toml`](https://github.com/23f2003236/AI-Engineering/blob/main/projects/05-langchain-application/pyproject.toml) — `langchain>=1.0`, `langchain-core>=1.0`, `langchain-openai>=1.0`, `pydantic>=2.7`.
+- `src/atlas_langchain/config.py` — `Settings` + `build_chat_model()` (`DeterministicAtlasChatModel` vs `ChatOpenAI`).
+- `src/atlas_langchain/tools.py` — 3 `@tool` functions with `Literal` enums (`lookup_order`, `search_policy`, `create_support_ticket`).
+- `src/atlas_langchain/mock_model.py` — offline `BaseChatModel` implementing `bind_tools`, `_generate`, `_stream`, and `with_structured_output`.
+- `src/atlas_langchain/chains.py` — LCEL `ChatPromptTemplate | model | StrOutputParser` and `TicketTriage` structured extraction.
+- `src/atlas_langchain/callbacks.py` — `AtlasTraceCallback` collecting `llm_start/end`, `tool_start/end`, and `tool_error`.
+- `src/atlas_langchain/agent.py` & `cli.py` — `build_support_agent()`, `run_support_query()`, `stream_support_query()`, and CLI.
 
 ---
 ## Project 06 — LangGraph Research Agent (https://23f2003236.github.io/AI-Engineering/projects/06-langgraph-agent/)
 
 # 🛠️ Project 06 Walkthrough — Stateful LangGraph Research Agent
 
-**Folder:** `projects/06-langgraph-agent/` · **Tests:** `4 passed` (verified on `langgraph 1.3.4`)
+**Folder:** [`projects/06-langgraph-agent/`](https://github.com/23f2003236/AI-Engineering/tree/main/projects/06-langgraph-agent) · **Companion Notebook:** [Open in Colab](https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/11_langgraph_state_hitl.ipynb) ([Source](https://github.com/23f2003236/AI-Engineering/blob/main/notebooks/11_langgraph_state_hitl.ipynb))
 
-## Architecture & File Tour
-- `src/atlas_langgraph/state.py` — `ResearchState` using `add_messages` and `operator.add` reducers + `ResearchReport` Pydantic schema.
-- `src/atlas_langgraph/graph.py` — `StateGraph` with `plan -> research (loop + retry) -> draft/fallback_draft -> human_approval (interrupt()) -> finalize`.
-- `src/atlas_langgraph/tools.py` — `LocalResearchToolbox` with fault-injection (`fail_first_n_calls`) to verify retry & fallback paths deterministically!
+## 1. Problem & Business Value
 
-## Copyable Resume Bullet
-- *Architected a stateful LangGraph research agent featuring `InMemorySaver` checkpointing, fault-tolerant retry/fallback routing, `interrupt()` / `Command(resume=...)` human-in-the-loop approval & revision loops, and structured `ResearchReport` synthesis.*
+Simple linear LLM chains teen production realities me toot jaati hain:
+1. **Transient tool failures:** Search API ya database glitch aane par poora research run crash ho jaata hai aur shuru se restart karna padta hai.
+2. **Irreversible actions without human oversight:** Agent bina review ke external report publish ya ticket mutate kar deta hai.
+3. **Lost intermediate state:** Revision mangne par poora research dobara run hota hai kyunki collected findings persist nahi hote.
 
-## Interview Q&A
-**Q1. Retry budget exhaust hone par graph crash kyun nahi hota?**
-*Answer:* Conditional edge `route_after_research` `attempts > max_retries` check karke `fallback_draft` node par route karti hai, jo available evidence se degraded low-confidence report banata hai.
+Project 06 (`atlas_langgraph`) **LangGraph `1.3.4`** par ek durable **Research Agent** banata hai jisme multi-step sub-query looping, bounded retry with `fallback_draft` degradation, `InMemorySaver` checkpoint persistence, **`interrupt()` / `Command(resume=...)`** Human-in-the-Loop (HITL) approve/revise/reject cycle, aur validated `ResearchReport` synthesis shaamil hain.
 
-**Related:** [Projects Catalog](index.md) · [Human-in-the-Loop](../langgraph/human-in-the-loop.md)
+## 2. Architecture Diagram
+
+```mermaid
+flowchart TD
+    START((START)) --> Plan["plan_node<br/>(generate sub_queries)"]
+    Plan --> Research["research_node<br/>(search_corpus + retry counter)"]
+    Research --> Route{"route_after_research"}
+    Route -->|"transient error & retries left"| Research
+    Route -->|"attempts > max_retries"| Fallback["fallback_draft_node<br/>(degraded report)"]
+    Route -->|"next sub-query"| Research
+    Route -->|"all queries done"| Draft["draft_node<br/>(ResearchReport)"]
+    Draft --> Gate{"human_approval_node<br/>interrupt() HITL Pause"}
+    Fallback --> Gate
+    Gate -->|"action='revise'"| Draft
+    Gate -->|"approve / reject"| Finalize["finalize_node<br/>(final_report)"]
+    Finalize --> END((END))
+```
+
+## 3. Tech Choices & Why
+
+| Decision | Choice Made | Why Not Alternatives? |
+|---|---|---|
+| **Orchestration** | LangGraph `StateGraph` (`1.3.4`) | Cycles (retry loop + revision loop) aur durable thread pause/resume plain linear LCEL pipes me cleanly represent nahi hote. |
+| **State Reducers** | `add_messages` + `Annotated[list[str], operator.add]` | Parallel/looping nodes me normal list overwrite pichle findings mita deti hai; `operator.add` reducer append semantics enforce karta hai. |
+| **HITL Mechanism** | Native `interrupt()` + `Command(resume=...)` | Custom polling tables likhne ke bajaye LangGraph checkpointer exact super-step state serialize karke thread pause aur resume karta hai. |
+| **Fault Simulation** | `LocalResearchToolbox(fail_first_n_calls=...)` | Production retry aur fallback branches randomly reproduce nahi hoti; deterministic fault injection CI me dono paths verify karta hai. |
+
+## 4. Folder Tour
+
+- [`pyproject.toml`](https://github.com/23f2003236/AI-Engineering/blob/main/projects/06-langgraph-agent/pyproject.toml) — `langgraph>=1.0`, `langchain-core>=1.0`, `pydantic>=2.7`.
+- `src/atlas_langgraph/state.py` — `ResearchState` TypedDict with reducers + `ResearchReport` Pydantic schema.
+- `src/atlas_langgraph/tools.py` — `LocalResearchToolbox` with `TransientSearchError` fault injection.
 
 ---
 ## Project 07 — Secure MCP 2.x Server (https://23f2003236.github.io/AI-Engineering/projects/07-mcp-server/)
 
-# 🛠️ Project 07 Walkthrough — MCP 2.x Server & Client
+# 🛠️ Project 07 Walkthrough — MCP 2.x Server & Security Boundaries
 
-**Folder:** `projects/07-mcp-server/` · **Tests:** `3 passed` (verified on `mcp 2.3.0`)
+**Folder:** [`projects/07-mcp-server/`](https://github.com/23f2003236/AI-Engineering/tree/main/projects/07-mcp-server) · **Companion Notebook:** [Open in Colab](https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/12_mcp_client.ipynb) ([Source](https://github.com/23f2003236/AI-Engineering/blob/main/notebooks/12_mcp_client.ipynb))
 
-## Architecture & File Tour
-- `src/atlas_mcp/server.py` — `MCPServer` exposing `read_workspace_file`, `search_workspace`, `query_metrics_db`, `set_service_fallback`, plus `atlas://docs/*` resources and `incident_triage` prompt.
-- `src/atlas_mcp/security.py` — `resolve_safe_path()` (blocks traversal & null bytes), `validate_readonly_sql()` (blocks DDL/DML/multi-statement), and `verify_admin_token()` (`hmac.compare_digest`).
-- `src/atlas_mcp/client.py` — in-memory `mcp.Client(server)` assistant loop.
+## 1. Problem & Business Value
 
-## Copyable Resume Bullet
-- *Built an MCP Python SDK 2.x (`MCPServer` + `Client`) tool server supporting STDIO and Streamable HTTP transports, enforcing workspace path sandboxing, read-only SQL validation, and constant-time admin token scopes.*
+Jab har AI app (Claude Desktop, IDE agents, custom FastAPI assistants) apne local files, metrics databases, aur internal runbooks read karna chahta hai, to har client × tool pair (`N × M`) custom glue code likhna unmaintainable ho jaata hai. **Model Context Protocol (MCP)** ek open `N + M` JSON-RPC standard deta hai — lekin bina strict security guards ke tool servers catastrophic bugs khol dete hain:
+1. Path traversal (`../../etc/passwd` ya null bytes `\x00`) host secrets leak kar deta hai.
+2. Unvalidated SQL tool (`DELETE FROM services;`) agent prompt injection par production tables drop kar deta hai.
+3. Privileged state-mutating tools bina scope verification ke open rehte hain.
 
-## Interview Q&A
-**Q1. MCP server me read-only database tool ke liye double defense kaise lagayi gayi hai?**
-*Answer:* First layer regex/syntax validator (`validate_readonly_sql`) non-SELECT aur multi-statements reject karta hai; second layer SQLite ko URI `?mode=ro` read-only flag se open karta hai.
+Project 07 (`atlas_mcp`) **MCP Python SDK `2.3.0`** (`MCPServer` + `Client`) par built ek hardened MCP server hai jo tools, read-only resources, aur reusable prompts expose karta hai — double-layered sandboxing aur full audit trail ke saath.
 
-**Related:** [Projects Catalog](index.md) · [MCP Security](../mcp/mcp-security-and-oauth.md)
+## 2. Architecture Diagram
+
+```mermaid
+flowchart LR
+    C["mcp.Client / Host Assistant"] <-->|"In-Memory | STDIO | Streamable HTTP"| S["MCPServer<br/>(atlas-mcp-server)"]
+    S --> T1["read_workspace_file<br/>resolve_safe_path()"]
+    S --> T2["search_workspace<br/>extension allowlist"]
+    S --> T3["query_metrics_db<br/>validate_readonly_sql() + ?mode=ro"]
+    S --> T4["set_service_fallback<br/>verify_admin_token()"]
+    S --> R["Resources: atlas://docs/*"]
+    S --> P["Prompt: incident_triage"]
+```
+
+## 3. Tech Choices & Why
+
+| Decision | Choice Made | Why Not Alternatives? |
+|---|---|---|
+| **MCP SDK Version** | `mcp>=2.0` (`2.3.0`: `MCPServer` + `Client`) | `FastMCP` SDK v2 me rename hokar `mcp.server.mcpserver.MCPServer` bana aur `CallToolResult.is_error` snake_case ho gaya; v1 tutorials v2 me import error dete hain. |
+| **SQL Defense-in-Depth** | Syntax validator (`validate_readonly_sql`) + SQLite URI `?mode=ro` | Sirf regex check bypass ho sakta hai ya sirf file permissions clear error message nahi deti; double defense dono levels par block karta hai. |
+| **Token Comparison** | `hmac.compare_digest(provided, expected)` | Plain `==` string compare timing side-channel leaks deta hai; `hmac.compare_digest` constant-time verify karta hai. |
+| **Transport Support** | In-memory (`Client(server)`), STDIO, Streamable HTTP | In-memory transport deterministic zero-port tests deta hai, STDIO desktop hosts ke liye, aur Streamable HTTP remote servers ke liye (legacy HTTP+SSE deprecated hai). |
+
+## 4. Folder Tour
+
+- [`pyproject.toml`](https://github.com/23f2003236/AI-Engineering/blob/main/projects/07-mcp-server/pyproject.toml) — `mcp>=2.0,<3.0`, `pydantic>=2.7`, `atlas-mcp` CLI script.
+- `src/atlas_mcp/security.py` — `resolve_safe_path()`, `validate_readonly_sql()`, `verify_admin_token()`, `SecurityError`, `PermissionDeniedError`.
+- `src/atlas_mcp/workspace.py` — sandboxed notes (`architecture.md`, `runbook.md`) and `metrics.db` SQLite bootstrapper.
+- `src/atlas_mcp/server.py` — `create_mcp_server()` registering 4 tools, 2 resources, and 1 prompt with `AtlasMCPContext.audit_log`.
+- `src/atlas_mcp/client.py` — `run_protocol_smoke_test()` and `run_assistant_with_mcp()`.
+- `src/atlas_mcp/cli.py` — `demo`, `ask`, and `serve --transport stdio|streamable-http` commands.
+- `tests/` — `test_mcp_server.py`.
+
 
 ---
 ## Project 08 — AI Engineering Capstone (https://23f2003236.github.io/AI-Engineering/projects/08-ai-capstone/)
 
 # 🛠️ Project 08 Walkthrough — Multi-Tenant AI Engineering Capstone
 
-**Folder:** `projects/08-ai-engineering-capstone/` · **Tests:** `3 passed` (+ live NVIDIA NIM verified 2026-12-18)
+**Folder:** [`projects/08-ai-engineering-capstone/`](https://github.com/23f2003236/AI-Engineering/tree/main/projects/08-ai-engineering-capstone) · **Companion Notebook:** [Open in Colab](https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/09_rag_evaluation.ipynb) ([Source](https://github.com/23f2003236/AI-Engineering/blob/main/notebooks/09_rag_evaluation.ipynb))
 
-## Architecture & File Tour
-- `src/atlas_capstone/security.py` — constant-time `ApiKeyAuthenticator`, `SlidingWindowRateLimiter` (`429`), `ServiceMetrics`.
-- `src/atlas_capstone/rag.py` — tenant-isolated SQLite Hybrid RAG (`BM25` + dense hashing + RRF) + per-tenant answer cache.
-- `src/atlas_capstone/mcp_tools.py` + `workflow.py` — LangGraph `StateGraph` calling `MCPServer` tools (`lookup_runbook`, `kb_stats`) when needed!
-- `src/atlas_capstone/api.py` — FastAPI gateway (`/healthz`, `/v1/ingest`, `/v1/ask`, `/v1/eval`, `/v1/metrics`, `X-Request-ID` middleware).
-- `Dockerfile` & `docker-compose.yml` — containerized API + PostgreSQL + Redis production blueprint.
+## 1. Problem & Business Value
 
-## Hugging Face Spaces / Cloud Demo Wrapper
-Local `ATLAS_MOCK=1` mode ke saath Gradio UI mount karke HF Spaces par interactive multi-tenant demo run kar sakte ho (`uvicorn` ya `gr.mount_gradio_app(app, demo, path="/ui")`).
+Alag-alag tutorials me FastAPI, RAG, LangGraph, aur MCP alag pieces me dikhte hain — lekin real AI Engineer job me tumhe **ek unified multi-tenant service** ship karni hoti hai jahan authentication, rate limiting, tenant data isolation, hybrid search, tool orchestration, observability metrics, evaluation gates, aur containerization saath kaam karein.
 
-## Copyable Resume Bullet
-- *Engineered a multi-tenant AI Knowledge Assistant integrating FastAPI, API-key auth, sliding-window rate limiting (`429`), tenant-isolated Hybrid RAG (BM25 + dense RRF), LangGraph orchestration with embedded MCP 2.x tools, and automated `/v1/eval` regression checks.*
+Project 08 (`atlas_capstone`) poori **AI Engineering Atlas** curriculum ko ek cohesive production-shaped codebase me jodta hai:
+1. **Security First:** Constant-time `X-API-Key` → `tenant_id` mapping (client kabhi khud `tenant_id` spoof nahi kar sakta) + per-tenant sliding-window `429` rate limiting.
+2. **Tenant-Isolated Hybrid RAG:** Per-tenant SQLite BM25 + dense hashing vectors + RRF fusion + `tenant_id:` prefixed LRU/TTL cache.
+3. **LangGraph + MCP 2.x Tooling:** `StateGraph` retrieval relevance check karta hai, runbook/stats queries par embedded `MCPServer` tools call karta hai, aur weak relevance par safely refuse karta hai.
 
-## Interview Q&A
-**Q1. Tenant A ka cached answer Tenant B ko leak na ho iske liye Capstone me kya guard hai?**
-*Answer:* Cache keys mandatory `tenant_id:` prefix use karti hain, SQL queries verified API key ke `tenant_id` par filter hoti hain, aur document ingest usi tenant ka cache invalidate karta hai.
+## 2. Architecture Diagram
 
-**Related:** [Projects Catalog](index.md) · [AI System Designs III](../system-design/ai-system-designs-3.md) · [Cloud Deployment](../devops/cloud-deployment-hands-on.md)
+```mermaid
+flowchart LR
+    Client["Client + X-API-Key"] --> MW["HTTP Middleware<br/>(X-Request-ID + Latency)"]
+    MW --> Auth["ApiKeyAuthenticator<br/>(401) + RateLimiter (429)"]
+    Auth --> Cache["Tenant Answer Cache<br/>(tenant_id:question)"]
+    Cache -->|"hit"| Out["Cached JSON Response"]
+    Cache -->|"miss"| Graph["LangGraph CapstoneState"]
+    Graph --> Ret["retrieve_node<br/>TenantRAGStore (BM25 + Dense RRF)"]
+    Ret -->|"runbook / stats"| MCP["mcp_node<br/>MCPServer (lookup_runbook, kb_stats)"]
+    Ret -->|"low_relevance"| Refuse["refuse_node (grounded=false)"]
+    Ret -->|"confident"| Gen["generate_node"]
+    MCP --> Gen
+    Gen --> LLM["MockLLM | NvidiaChatLLM"]
+    LLM --> Cache
+    LLM --> Out
+```
+
+## 3. Tech Choices & Why
+
+| Decision | Choice Made | Why Not Alternatives? |
+|---|---|---|
+| **Tenant Identity** | Derived strictly from `ApiKeyAuthenticator` (`X-API-Key`) | Request JSON body me `tenant_id` accept karna IDOR vulnerability khol deta hai; server-side API key mapping unspoofable hai. |
+| **Workflow Control** | LangGraph `StateGraph` calling embedded `MCPServer` | Fixed retrieve → optional MCP tool → generate/refuse routing clear graph audit trail (`steps[]`) aur deterministic refusal deta hai. |
+| **Rate Limiter** | `SlidingWindowRateLimiter` (`collections.deque` + `threading.Lock`) | Fixed-window counters boundary burst (2× limit) allow karte hain; sliding window true per-minute SLA enforce karta hai (Redis ZSET equivalent). |
+| **Deployment Ready** | Multi-stage `Dockerfile` + `docker-compose.yml` (`postgres`, `redis`) | Local SQLite/mock run seconds me hota hai, jabki Compose blueprint multi-worker Postgres/Redis path dikhata hai. |
+
+## 4. Folder Tour
+
+- [`pyproject.toml`](https://github.com/23f2003236/AI-Engineering/blob/main/projects/08-ai-engineering-capstone/pyproject.toml), [`Dockerfile`](https://github.com/23f2003236/AI-Engineering/blob/main/projects/08-ai-engineering-capstone/Dockerfile), [`docker-compose.yml`](https://github.com/23f2003236/AI-Engineering/blob/main/projects/08-ai-engineering-capstone/docker-compose.yml).
+- `src/atlas_capstone/config.py` — env-driven `Settings` (`ATLAS_API_KEYS`, `ATLAS_RATE_LIMIT_PER_MIN`, `ATLAS_MIN_RELEVANCE`, NVIDIA config).
 
 ---
 ## Part 18 — Industry Projects (https://23f2003236.github.io/AI-Engineering/projects/)
 
 # 🛠️ Part 18 — Industry-Level Projects (01–08)
 
-Book ke **aatho (01–08) projects** `projects/` directory me runnable codebases ke roop me implemented hain — har project ka apna `README.md`, Mermaid architecture diagram, `.env.example`, offline mock mode (`ATLAS_MOCK=1`), aur `pytest` suite hai (**total 103 passing tests**).
+Book ke **aatho (01–08) projects** `projects/` directory me runnable codebases ke roop me implemented hain — har project ka apna `README.md`, Mermaid architecture diagram, `.env.example`, offline mock mode (`ATLAS_MOCK=1`), `>= 80%` `pytest-cov` coverage gate, aur `@pytest.mark.live` NVIDIA NIM smoke test hai.
+
+<div id="atlas-projects-table" markdown="1">
 
 | # | Project & Walkthrough | Core Stack | Tests |
 |---|---|---|---|
-| 01 | [Python Engineering Toolkit](01-python-toolkit.md) (`projects/01-python-foundations`) | OOP, typing, CLI, pytest | ✅ 19 passed |
-| 02 | [NVIDIA LLM API Gateway](02-nvidia-gateway.md) (`projects/02-fastapi-nvidia-llm`) | FastAPI, NVIDIA NIM, SSE, retries | ✅ 9 passed |
-| 03 | [Document RAG Assistant](03-document-rag.md) (`projects/03-document-rag`) | Chunking, embeddings, SQLite vectors, HF Spaces | ✅ 51 passed |
-| 04 | [Production Hybrid RAG](04-production-rag.md) (`projects/04-production-rag`) | BM25 + Dense RRF, MMR, cache, golden eval | ✅ 8 passed |
-| 05 | [LangChain 1.x App](05-langchain-app.md) (`projects/05-langchain-application`) | `create_agent`, `@tool` Literal, callbacks | ✅ 6 passed |
-| 06 | [LangGraph Research Agent](06-langgraph-agent.md) (`projects/06-langgraph-agent`) | `StateGraph`, checkpoints, retry/fallback, `interrupt()` | ✅ 4 passed |
-| 07 | [MCP 2.x Server & Client](07-mcp-server.md) (`projects/07-mcp-server`) | `MCPServer`, `Client`, path/SQL/token guards | ✅ 3 passed |
-| 08 | [AI Engineering Capstone](08-ai-capstone.md) (`projects/08-ai-engineering-capstone`) | Auth, 429 rate-limit, Hybrid RAG, LangGraph+MCP, Docker | ✅ 3 passed |
+| 01 | [Python Engineering Toolkit](01-python-toolkit.md) (`projects/01-python-foundations`) | OOP, typing, CLI, pytest | ✅ 23 passed (99% cov) |
+| 02 | [NVIDIA LLM API Gateway](02-nvidia-gateway.md) (`projects/02-fastapi-nvidia-llm`) | FastAPI, NVIDIA NIM, SSE, retries | ✅ 17 passed (96% cov) |
+| 03 | [Document RAG Assistant](03-document-rag.md) (`projects/03-document-rag`) | Chunking, embeddings, SQLite vectors, HF Spaces | ✅ 52 passed (92% cov) |
+| 04 | [Production Hybrid RAG](04-production-rag.md) (`projects/04-production-rag`) | BM25 + Dense RRF, MMR, cache, golden eval | ✅ 27 passed (95% cov) |
+| 05 | [LangChain 1.x App](05-langchain-app.md) (`projects/05-langchain-application`) | `create_agent`, `@tool` Literal, callbacks | ✅ 13 passed (96% cov) |
+| 06 | [LangGraph Research Agent](06-langgraph-agent.md) (`projects/06-langgraph-agent`) | `StateGraph`, checkpoints, retry/fallback, `interrupt()` | ✅ 13 passed (96% cov) |
+| 07 | [MCP 2.x Server & Client](07-mcp-server.md) (`projects/07-mcp-server`) | `MCPServer`, `Client`, path/SQL/token guards | ✅ 28 passed (98% cov) |
+| 08 | [AI Engineering Capstone](08-ai-capstone.md) (`projects/08-ai-engineering-capstone`) | Auth, 429 rate-limit, Hybrid RAG, LangGraph+MCP, Docker | ✅ 22 passed (97% cov) |
+
+</div>
 
 ## Quick Run Commands
 
