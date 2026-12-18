@@ -71,8 +71,12 @@
           <span class="atlas-pill atlas-pill--diff">{{ page.meta.difficulty }}</span>
         {% endif %}
         {% if page.meta.colab %}
+          {% set nb_html = 'assets/notebooks/' ~ page.meta.colab.split('/')[-1].replace('.ipynb', '.html') %}
           <a class="atlas-pill atlas-pill--colab" href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/{{ page.meta.colab }}" target="_blank" rel="noopener">
             🚀 Open in Colab
+          </a>
+          <a class="atlas-pill atlas-pill--status" href="{{ nb_html | url }}" target="_blank" rel="noopener">
+            📄 Notebook Preview
           </a>
         {% endif %}
       </div>

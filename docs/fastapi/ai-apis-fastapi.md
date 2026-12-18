@@ -1,5 +1,6 @@
 ---
 title: AI APIs with FastAPI
+colab: notebooks/08_fastapi_client_calls.ipynb
 ---
 
 # AI APIs with FastAPI — Chat, Streaming, RAG aur Ingestion Endpoints

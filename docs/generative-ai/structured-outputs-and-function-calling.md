@@ -4,6 +4,7 @@ description: Enforcing strict JSON schemas, Pydantic validation retry loops, too
 tags: [genai, python, pydantic]
 status: evergreen
 difficulty: intermediate
+colab: notebooks/06_prompting_structured_output.ipynb
 ---
 
 # 📐 Structured Outputs & Function Calling

@@ -4,6 +4,7 @@ description: Pausing LangGraph execution cleanly with interrupt() and resuming f
 tags: [langgraph, agents, security]
 status: evergreen
 difficulty: intermediate
+colab: notebooks/11_langgraph_state_hitl.ipynb
 ---
 
 # 🙋 Human-in-the-Loop (HITL) — `interrupt()` & `Command(resume=...)`

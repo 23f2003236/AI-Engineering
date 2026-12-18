@@ -1,5 +1,6 @@
 ---
 title: NLP & Embeddings
+colab: notebooks/05_embeddings_cosine_search.ipynb
 ---
 
 # NLP & Embeddings — Text ko Numbers me Convert karna

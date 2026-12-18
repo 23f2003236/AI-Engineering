@@ -4,6 +4,7 @@ description: Building calibrated pairwise/rubric judges, mitigating position and
 tags: [evals, devops, testing]
 status: evergreen
 difficulty: intermediate
+colab: notebooks/22_llm_as_judge.ipynb
 ---
 
 # ⚖️ LLM-as-Judge & Automated CI Regression Gates

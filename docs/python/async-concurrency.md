@@ -1,5 +1,6 @@
 ---
 title: Async & Concurrency
+colab: notebooks/02_python_async.ipynb
 ---
 
 # Async & Concurrency — asyncio, Threads, GIL aur LLM Concurrency

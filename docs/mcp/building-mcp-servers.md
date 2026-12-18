@@ -4,6 +4,7 @@ description: Building MCPServer tools, resources, prompts, STDIO and Streamable 
 tags: [mcp, python]
 status: evergreen
 difficulty: intermediate
+colab: notebooks/12_mcp_client.ipynb
 ---
 
 # 🔨 Building MCP 2.x Servers & Clients from Scratch

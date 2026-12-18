@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11_langgraph_state_hitl — Executed Notebook Preview</title>
+  <style>
+    :root { color-scheme: dark light; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      max-width: 960px; margin: 2rem auto; padding: 0 1.25rem;
+      background: #0b1120; color: #e2e8f0; line-height: 1.6;
+    }
+    a { color: #38bdf8; }
+    .atlas-nb-bar {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+      padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 1.5rem;
+      background: #111827; border: 1px solid #1e293b; font-size: 0.92rem;
+    }
+    .jp-Cell { margin-bottom: 1.25rem; }
+    .jp-InputArea pre, .jp-OutputArea pre, pre {
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 8px;
+      padding: 0.85rem 1rem; overflow-x: auto; font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+    .jp-OutputArea pre { border-left: 3px solid #34d399; background: #09131d; }
+    .jp-InputPrompt, .jp-OutputPrompt {
+      font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.78rem; color: #94a3b8;
+    }
+    table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.9rem; }
+    th, td { border: 1px solid #334155; padding: 0.4rem 0.65rem; text-align: left; }
+    th { background: #1e293b; }
+    code { background: #1e293b; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; }
+    pre code { background: transparent; padding: 0; }
+    blockquote { border-left: 3px solid #38bdf8; padding-left: 0.9rem; color: #cbd5e1; margin-left: 0; }
+  </style>
+</head>
+<body>
+  <div class="atlas-nb-bar">
+    <strong>AI Engineering Atlas — Executed Notebook Preview</strong>
+    <span>(Static HTML export from CI; zero-secret offline run)</span>
+    <a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/11_langgraph_state_hitl.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
+    <a href="../../">Back to Atlas Home</a>
+  </div>
+  <div class="cell border-box-sizing text_cell rendered" id="cell-id=bbbda6f5"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h1 id="11.-LangGraph-State-Graphs,-Checkpoints,-Retries-&amp;-HITL-interrupt()">11. LangGraph State Graphs, Checkpoints, Retries &amp; HITL interrupt()<a class="anchor-link" href="#11.-LangGraph-State-Graphs,-Checkpoints,-Retries-&amp;-HITL-interrupt()">¶</a></h1><p><a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/11_langgraph_state_hitl.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a> <a href="https://23f2003236.github.io/AI-Engineering/langgraph/human-in-the-loop/">Read Chapter</a> · <a href="https://23f2003236.github.io/AI-Engineering/assets/notebooks/11_langgraph_state_hitl.html">Static Executed Preview</a></p>
+<p><strong>Learning Goals:</strong></p>
+<ul>
+<li><code>TypedDict</code> + reducer (<code>operator.add</code>) ke saath cyclic <code>StateGraph</code> banana.</li>
+<li>Retry exhaustion + fallback degradation edge verify karna.</li>
+<li><code>InMemorySaver</code> checkpoint ke saath <code>interrupt()</code> + <code>Command(resume=...)</code> human approval test karna.</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> Yeh notebook zero-cost <code>OFFLINE_FALLBACK</code> mode me 100% chalta hai. Live NVIDIA NIM calls test karne ke liye Colab <strong>Secrets</strong> sidebar me <code>NVIDIA_API_KEY</code> set karein.</p>
+</blockquote>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=e87f9132">
+<div class="input">
+<div class="prompt input_prompt">In [1]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">importlib.util</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">PINNED</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">'langgraph==1.3.4'</span><span class="p">,</span> <span class="s1">'langgraph'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'langgraph-checkpoint==4.4.1'</span><span class="p">,</span> <span class="s1">'langgraph.checkpoint'</span><span class="p">)]</span>
+<span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">pkg</span> <span class="k">for</span> <span class="n">pkg</span><span class="p">,</span> <span class="n">mod</span> <span class="ow">in</span> <span class="n">PINNED</span> <span class="k">if</span> <span class="n">importlib</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">find_spec</span><span class="p">(</span><span class="n">mod</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+    <span class="n">subprocess</span><span class="o">.</span><span class="n">check_call</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s1">'-m'</span><span class="p">,</span> <span class="s1">'pip'</span><span class="p">,</span> <span class="s1">'install'</span><span class="p">,</span> <span class="s1">'-q'</span><span class="p">,</span> <span class="o">*</span><span class="n">missing</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Dependencies ready:'</span><span class="p">,</span> <span class="p">[</span><span class="n">pkg</span> <span class="k">for</span> <span class="n">pkg</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">PINNED</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Dependencies ready: ['langgraph==1.3.4', 'langgraph-checkpoint==4.4.1']
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=96e87cc7">
+<div class="input">
+<div class="prompt input_prompt">In [2]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_nvidia_api_key</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read NVIDIA_API_KEY from Colab Secrets (if running on Colab) or environment."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">userdata</span>  <span class="c1"># type: ignore</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">userdata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">key</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">]</span> <span class="o">=</span> <span class="n">key</span>
+            <span class="k">return</span> <span class="n">key</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">val</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">val</span> <span class="ow">or</span> <span class="kc">None</span>
+
+<span class="n">NVIDIA_API_KEY</span> <span class="o">=</span> <span class="n">get_nvidia_api_key</span><span class="p">()</span>
+<span class="n">EXECUTION_MODE</span> <span class="o">=</span> <span class="s2">"LIVE_NIM"</span> <span class="k">if</span> <span class="n">NVIDIA_API_KEY</span> <span class="k">else</span> <span class="s2">"OFFLINE_FALLBACK"</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Running in </span><span class="si">{</span><span class="n">EXECUTION_MODE</span><span class="si">}</span><span class="s2"> mode (notebook always completes offline cleanly)."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Running in OFFLINE_FALLBACK mode (notebook always completes offline cleanly).
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=d673348a"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Step-1-%E2%80%94-Cyclic-Graph-with-Bounded-Retries-&amp;-Fallback">Step 1 — Cyclic Graph with Bounded Retries &amp; Fallback<a class="anchor-link" href="#Step-1-%E2%80%94-Cyclic-Graph-with-Bounded-Retries-&amp;-Fallback">¶</a></h2><p>Sequential chains me fail hone par seedha crash aata hai; LangGraph me conditional edges bounded retries ke baad safe fallback path route karti hain.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=43a13a5f">
+<div class="input">
+<div class="prompt input_prompt">In [3]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span><span class="p">,</span> <span class="n">TypedDict</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">operator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.graph</span><span class="w"> </span><span class="kn">import</span> <span class="n">StateGraph</span><span class="p">,</span> <span class="n">START</span><span class="p">,</span> <span class="n">END</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.checkpoint.memory</span><span class="w"> </span><span class="kn">import</span> <span class="n">InMemorySaver</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Command</span><span class="p">,</span> <span class="n">interrupt</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">AgentState</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+    <span class="n">query</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">attempts</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">max_attempts</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">logs</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">operator</span><span class="o">.</span><span class="n">add</span><span class="p">]</span>
+    <span class="n">draft</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">approved</span><span class="p">:</span> <span class="nb">bool</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">worker_node</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">AgentState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">nxt</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="s2">"attempts"</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="s2">"flaky"</span> <span class="ow">in</span> <span class="n">state</span><span class="p">[</span><span class="s2">"query"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">nxt</span> <span class="o">&lt;=</span> <span class="n">state</span><span class="p">[</span><span class="s2">"max_attempts"</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"attempts"</span><span class="p">:</span> <span class="n">nxt</span><span class="p">,</span> <span class="s2">"logs"</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"attempt </span><span class="si">{</span><span class="n">nxt</span><span class="si">}</span><span class="s2"> failed (transient)"</span><span class="p">]}</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"attempts"</span><span class="p">:</span> <span class="n">nxt</span><span class="p">,</span> <span class="s2">"draft"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Verified answer for: </span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="s1">'query'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"logs"</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"attempt </span><span class="si">{</span><span class="n">nxt</span><span class="si">}</span><span class="s2"> succeeded"</span><span class="p">]}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">route_after_worker</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">AgentState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"draft"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"human_review"</span>
+    <span class="k">if</span> <span class="n">state</span><span class="p">[</span><span class="s2">"attempts"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">state</span><span class="p">[</span><span class="s2">"max_attempts"</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="s2">"fallback"</span>
+    <span class="k">return</span> <span class="s2">"worker"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fallback_node</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">AgentState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"draft"</span><span class="p">:</span> <span class="s2">"Safe degraded response: upstream retries exhausted."</span><span class="p">,</span> <span class="s2">"logs"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"routed to fallback"</span><span class="p">]}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">human_review_node</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">AgentState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">decision</span> <span class="o">=</span> <span class="n">interrupt</span><span class="p">({</span><span class="s2">"draft"</span><span class="p">:</span> <span class="n">state</span><span class="p">[</span><span class="s2">"draft"</span><span class="p">],</span> <span class="s2">"question"</span><span class="p">:</span> <span class="s2">"Approve draft? (yes/no)"</span><span class="p">})</span>
+    <span class="n">ok</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">decision</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"yes"</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"approved"</span><span class="p">:</span> <span class="n">ok</span><span class="p">,</span> <span class="s2">"logs"</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"human approved=</span><span class="si">{</span><span class="n">ok</span><span class="si">}</span><span class="s2">"</span><span class="p">]}</span>
+
+<span class="n">builder</span> <span class="o">=</span> <span class="n">StateGraph</span><span class="p">(</span><span class="n">AgentState</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">"worker"</span><span class="p">,</span> <span class="n">worker_node</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">"fallback"</span><span class="p">,</span> <span class="n">fallback_node</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">"human_review"</span><span class="p">,</span> <span class="n">human_review_node</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">START</span><span class="p">,</span> <span class="s2">"worker"</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_conditional_edges</span><span class="p">(</span><span class="s2">"worker"</span><span class="p">,</span> <span class="n">route_after_worker</span><span class="p">,</span> <span class="p">{</span><span class="s2">"worker"</span><span class="p">:</span> <span class="s2">"worker"</span><span class="p">,</span> <span class="s2">"fallback"</span><span class="p">:</span> <span class="s2">"fallback"</span><span class="p">,</span> <span class="s2">"human_review"</span><span class="p">:</span> <span class="s2">"human_review"</span><span class="p">})</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">"fallback"</span><span class="p">,</span> <span class="n">END</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">"human_review"</span><span class="p">,</span> <span class="n">END</span><span class="p">)</span>
+
+<span class="n">graph</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">checkpointer</span><span class="o">=</span><span class="n">InMemorySaver</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=91085fc2"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Step-2-%E2%80%94-Running-Checkpointed-Pause-(interrupt)-&amp;-Command(resume=...)">Step 2 — Running Checkpointed Pause (<code>interrupt</code>) &amp; <code>Command(resume=...)</code><a class="anchor-link" href="#Step-2-%E2%80%94-Running-Checkpointed-Pause-(interrupt)-&amp;-Command(resume=...)">¶</a></h2><p>Same <code>thread_id</code> par graph exactly checkpointed state se resume hota hai aur duplicate retry loop dubara nahi chalta.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=38e003f4">
+<div class="input">
+<div class="prompt input_prompt">In [4]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">cfg_ok</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"configurable"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"thread_id"</span><span class="p">:</span> <span class="s2">"thread-hitl-1"</span><span class="p">}}</span>
+<span class="n">paused</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">invoke</span><span class="p">({</span><span class="s2">"query"</span><span class="p">:</span> <span class="s2">"explain checkpoints"</span><span class="p">,</span> <span class="s2">"attempts"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"max_attempts"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"logs"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"draft"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"approved"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span> <span class="n">config</span><span class="o">=</span><span class="n">cfg_ok</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Paused interrupt payload:"</span><span class="p">,</span> <span class="n">paused</span><span class="p">[</span><span class="s2">"__interrupt__"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+
+<span class="n">resumed</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">Command</span><span class="p">(</span><span class="n">resume</span><span class="o">=</span><span class="s2">"yes"</span><span class="p">),</span> <span class="n">config</span><span class="o">=</span><span class="n">cfg_ok</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Resumed final state:"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"approved"</span><span class="p">:</span> <span class="n">resumed</span><span class="p">[</span><span class="s2">"approved"</span><span class="p">],</span> <span class="s2">"logs"</span><span class="p">:</span> <span class="n">resumed</span><span class="p">[</span><span class="s2">"logs"</span><span class="p">]})</span>
+<span class="k">assert</span> <span class="n">resumed</span><span class="p">[</span><span class="s2">"approved"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">True</span>
+
+<span class="n">cfg_fail</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"configurable"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"thread_id"</span><span class="p">:</span> <span class="s2">"thread-retry-exhaust"</span><span class="p">}}</span>
+<span class="n">exhausted</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">invoke</span><span class="p">({</span><span class="s2">"query"</span><span class="p">:</span> <span class="s2">"flaky endpoint"</span><span class="p">,</span> <span class="s2">"attempts"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"max_attempts"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"logs"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"draft"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"approved"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span> <span class="n">config</span><span class="o">=</span><span class="n">cfg_fail</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Retry exhaustion state:"</span><span class="p">,</span> <span class="n">exhausted</span><span class="p">[</span><span class="s2">"draft"</span><span class="p">],</span> <span class="n">exhausted</span><span class="p">[</span><span class="s2">"logs"</span><span class="p">])</span>
+<span class="k">assert</span> <span class="s2">"fallback"</span> <span class="ow">in</span> <span class="n">exhausted</span><span class="p">[</span><span class="s2">"logs"</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Paused interrupt payload: {'draft': 'Verified answer for: explain checkpoints', 'question': 'Approve draft? (yes/no)'}
+Resumed final state: {'approved': True, 'logs': ['attempt 1 succeeded', 'human approved=True']}
+Retry exhaustion state: Safe degraded response: upstream retries exhausted. ['attempt 1 failed (transient)', 'attempt 2 failed (transient)', 'routed to fallback']
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=dae54d45"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Hands-On-Exercises">Hands-On Exercises<a class="anchor-link" href="#Hands-On-Exercises">¶</a></h2><ol>
+<li><strong>Exercise 1:</strong> <code>human_review_node</code> reject (<code>no</code>) hone par <code>'revise'</code> node par conditional edge route karo.</li>
+<li><strong>Exercise 2:</strong> <code>graph.get_state(cfg_ok)</code> inspect karke checkpoint history check karo.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=2073a520">
+<div class="input">
+<div class="prompt input_prompt">In [5]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">snap</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">get_state</span><span class="p">(</span><span class="n">cfg_ok</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Checkpoint values keys:"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">snap</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span> <span class="s2">"| next nodes:"</span><span class="p">,</span> <span class="n">snap</span><span class="o">.</span><span class="n">next</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">snap</span><span class="o">.</span><span class="n">next</span> <span class="o">==</span> <span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Checkpoint values keys: ['query', 'attempts', 'max_attempts', 'logs', 'draft', 'approved'] | next nodes: ()
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=4ae43f97"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="What-to-Try-Next">What to Try Next<a class="anchor-link" href="#What-to-Try-Next">¶</a></h2><ul>
+<li><strong>Companion Chapter:</strong> <a href="https://23f2003236.github.io/AI-Engineering/langgraph/human-in-the-loop/">langgraph/human-in-the-loop/</a></li>
+<li><strong>Flagship Project:</strong> <a href="https://23f2003236.github.io/AI-Engineering/projects/06-langgraph-agent/">Project 06 — LangGraph Agent</a></li>
+<li><strong>Practice &amp; Recall:</strong> <a href="https://23f2003236.github.io/AI-Engineering/flashcards/">Flashcards Trainer</a> · <a href="https://23f2003236.github.io/AI-Engineering/interview-preparation/mock-interview/">Mock Interview Simulator</a></li>
+<li><strong>Suggested Experiment:</strong> Study <code>projects/06-langgraph-agent</code> to see how state reducers and checkpoints persist multi-step research runs.</li>
+</ul>
+</div>
+</div>
+</div>
+
+</body>
+</html>

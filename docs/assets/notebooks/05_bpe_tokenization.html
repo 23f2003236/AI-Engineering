@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05_bpe_tokenization — Executed Notebook Preview</title>
+  <style>
+    :root { color-scheme: dark light; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      max-width: 960px; margin: 2rem auto; padding: 0 1.25rem;
+      background: #0b1120; color: #e2e8f0; line-height: 1.6;
+    }
+    a { color: #38bdf8; }
+    .atlas-nb-bar {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+      padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 1.5rem;
+      background: #111827; border: 1px solid #1e293b; font-size: 0.92rem;
+    }
+    .jp-Cell { margin-bottom: 1.25rem; }
+    .jp-InputArea pre, .jp-OutputArea pre, pre {
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 8px;
+      padding: 0.85rem 1rem; overflow-x: auto; font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+    .jp-OutputArea pre { border-left: 3px solid #34d399; background: #09131d; }
+    .jp-InputPrompt, .jp-OutputPrompt {
+      font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.78rem; color: #94a3b8;
+    }
+    table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.9rem; }
+    th, td { border: 1px solid #334155; padding: 0.4rem 0.65rem; text-align: left; }
+    th { background: #1e293b; }
+    code { background: #1e293b; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; }
+    pre code { background: transparent; padding: 0; }
+    blockquote { border-left: 3px solid #38bdf8; padding-left: 0.9rem; color: #cbd5e1; margin-left: 0; }
+  </style>
+</head>
+<body>
+  <div class="atlas-nb-bar">
+    <strong>AI Engineering Atlas — Executed Notebook Preview</strong>
+    <span>(Static HTML export from CI; zero-secret offline run)</span>
+    <a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/05_bpe_tokenization.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
+    <a href="../../">Back to Atlas Home</a>
+  </div>
+  <div class="cell border-box-sizing text_cell rendered" id="cell-id=55126b1e"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h1 id="05.-BPE-Tokenization-from-Scratch-&amp;-Token-Cost-Accounting">05. BPE Tokenization from Scratch &amp; Token Cost Accounting<a class="anchor-link" href="#05.-BPE-Tokenization-from-Scratch-&amp;-Token-Cost-Accounting">¶</a></h1><p><a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/05_bpe_tokenization.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a> <a href="https://23f2003236.github.io/AI-Engineering/deep-learning/tokenization-deep-dive/">Read Chapter</a> · <a href="https://23f2003236.github.io/AI-Engineering/assets/notebooks/05_bpe_tokenization.html">Static Executed Preview</a></p>
+<p><strong>Learning Goals:</strong></p>
+<ul>
+<li>Byte-Pair Encoding (BPE) merge training aur encoding loop scratch se implement karna.</li>
+<li>English vs Hinglish vs JSON code par <code>tiktoken</code> compression ratio aur token cost compare karna.</li>
+<li>Digit splitting aur context-budget bugs samajhna.</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> Yeh notebook zero-cost <code>OFFLINE_FALLBACK</code> mode me 100% chalta hai. Live NVIDIA NIM calls test karne ke liye Colab <strong>Secrets</strong> sidebar me <code>NVIDIA_API_KEY</code> set karein.</p>
+</blockquote>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=a1217026">
+<div class="input">
+<div class="prompt input_prompt">In [1]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Pure Python standard library notebook ready on </span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Pure Python standard library notebook ready on 3.12.3
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=c390b83b">
+<div class="input">
+<div class="prompt input_prompt">In [2]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_nvidia_api_key</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read NVIDIA_API_KEY from Colab Secrets (if running on Colab) or environment."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">userdata</span>  <span class="c1"># type: ignore</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">userdata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">key</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">]</span> <span class="o">=</span> <span class="n">key</span>
+            <span class="k">return</span> <span class="n">key</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">val</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">val</span> <span class="ow">or</span> <span class="kc">None</span>
+
+<span class="n">NVIDIA_API_KEY</span> <span class="o">=</span> <span class="n">get_nvidia_api_key</span><span class="p">()</span>
+<span class="n">EXECUTION_MODE</span> <span class="o">=</span> <span class="s2">"LIVE_NIM"</span> <span class="k">if</span> <span class="n">NVIDIA_API_KEY</span> <span class="k">else</span> <span class="s2">"OFFLINE_FALLBACK"</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Running in </span><span class="si">{</span><span class="n">EXECUTION_MODE</span><span class="si">}</span><span class="s2"> mode (notebook always completes offline cleanly)."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Running in OFFLINE_FALLBACK mode (notebook always completes offline cleanly).
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=012fa557"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Step-1-%E2%80%94-Training-Mini-BPE-Merges-on-UTF-8-Bytes">Step 1 — Training Mini BPE Merges on UTF-8 Bytes<a class="anchor-link" href="#Step-1-%E2%80%94-Training-Mini-BPE-Merges-on-UTF-8-Bytes">¶</a></h2><p>Modern tokenizers (<code>cl100k_base</code>, <code>o200k_base</code>) raw Unicode characters par nahi balki UTF-8 byte sequence (<code>0..255</code>) par frequent pairs merge karke vocabulary banate hain taaki koi <code>&lt;UNK&gt;</code> token na bache.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=5907df93">
+<div class="input">
+<div class="prompt input_prompt">In [3]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">train_bpe</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">num_merges</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">12</span><span class="p">):</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span>
+    <span class="n">merges</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">vocab</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">256</span><span class="p">)}</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_merges</span><span class="p">):</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">ids</span><span class="p">[</span><span class="mi">1</span><span class="p">:]))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">counts</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">pair</span><span class="p">,</span> <span class="n">freq</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">freq</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">new_id</span> <span class="o">=</span> <span class="mi">256</span> <span class="o">+</span> <span class="n">step</span>
+        <span class="n">merges</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_id</span>
+        <span class="n">vocab</span><span class="p">[</span><span class="n">new_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">vocab</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">+</span> <span class="n">vocab</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+        <span class="n">new_ids</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span>
+        <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">ids</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span> <span class="o">==</span> <span class="n">pair</span><span class="p">:</span>
+                <span class="n">new_ids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">new_id</span><span class="p">)</span>
+                <span class="n">i</span> <span class="o">+=</span> <span class="mi">2</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">new_ids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+                <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="n">new_ids</span>
+    <span class="k">return</span> <span class="n">ids</span><span class="p">,</span> <span class="n">merges</span><span class="p">,</span> <span class="n">vocab</span>
+
+<span class="n">corpus</span> <span class="o">=</span> <span class="s2">"retrieval augmented generation retrieval rerank hybrid retrieval rag pipeline "</span> <span class="o">*</span> <span class="mi">3</span>
+<span class="n">compressed</span><span class="p">,</span> <span class="n">merges</span><span class="p">,</span> <span class="n">vocab</span> <span class="o">=</span> <span class="n">train_bpe</span><span class="p">(</span><span class="n">corpus</span><span class="p">,</span> <span class="n">num_merges</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">decoded</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">vocab</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">compressed</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">decoded</span> <span class="o">==</span> <span class="n">corpus</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Raw UTF-8 bytes: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">corpus</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="si">}</span><span class="s2"> -&gt; BPE tokens: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">compressed</span><span class="p">)</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">merges</span><span class="p">)</span><span class="si">}</span><span class="s2"> merges)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Raw UTF-8 bytes: 234 -&gt; BPE tokens: 120 (15 merges)
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=353be9f8"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Step-2-%E2%80%94-Encoding-&amp;-Decoding-New-Text-with-Learned-Merges">Step 2 — Encoding &amp; Decoding New Text with Learned Merges<a class="anchor-link" href="#Step-2-%E2%80%94-Encoding-&amp;-Decoding-New-Text-with-Learned-Merges">¶</a></h2><p>Inference time par lowest merge-rank pair ko iteratively replace karke exact lossless text encode/decode hota hai.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=d4d9b330">
+<div class="input">
+<div class="prompt input_prompt">In [4]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">encode_bpe</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">merges</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span>
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">ids</span><span class="p">[</span><span class="mi">1</span><span class="p">:]))</span>
+        <span class="n">candidates</span> <span class="o">=</span> <span class="p">[(</span><span class="n">merges</span><span class="p">[</span><span class="n">p</span><span class="p">],</span> <span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pairs</span> <span class="k">if</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">merges</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">candidates</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">best_pair</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span>
+        <span class="n">new_id</span> <span class="o">=</span> <span class="n">merges</span><span class="p">[</span><span class="n">best_pair</span><span class="p">]</span>
+        <span class="n">out</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span>
+        <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">ids</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span> <span class="o">==</span> <span class="n">best_pair</span><span class="p">:</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">new_id</span><span class="p">);</span> <span class="n">i</span> <span class="o">+=</span> <span class="mi">2</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span> <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="n">out</span>
+    <span class="k">return</span> <span class="n">ids</span>
+
+<span class="n">sample</span> <span class="o">=</span> <span class="s2">"hybrid retrieval rag"</span>
+<span class="n">enc</span> <span class="o">=</span> <span class="n">encode_bpe</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">merges</span><span class="p">)</span>
+<span class="n">dec</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">vocab</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">enc</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">dec</span> <span class="o">==</span> <span class="n">sample</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Encoded IDs:"</span><span class="p">,</span> <span class="n">enc</span><span class="p">,</span> <span class="s2">"-&gt; Lossless decode:"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">dec</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Encoded IDs: [104, 121, 98, 257, 100, 264, 256, 97, 103] -&gt; Lossless decode: 'hybrid retrieval rag'
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=aaa7c3a3"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Step-3-%E2%80%94-Comparing-English-vs-Hinglish-vs-Hindi-vs-JSON-Cost-(Offline-BPE-vs-UTF-8-Bytes)">Step 3 — Comparing English vs Hinglish vs Hindi vs JSON Cost (Offline BPE vs UTF-8 Bytes)<a class="anchor-link" href="#Step-3-%E2%80%94-Comparing-English-vs-Hinglish-vs-Hindi-vs-JSON-Cost-(Offline-BPE-vs-UTF-8-Bytes)">¶</a></h2><p>Non-English scripts aur heavy punctuation JSON structures kitne zyada tokens/bytes consume karte hain yeh seedha API bill aur latency decide karta hai.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=c67b22f0">
+<div class="input">
+<div class="prompt input_prompt">In [5]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">samples</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"English"</span><span class="p">:</span> <span class="s2">"Hybrid retrieval combines dense vectors with BM25 lexical ranking."</span><span class="p">,</span>
+    <span class="s2">"Hinglish"</span><span class="p">:</span> <span class="s2">"Hybrid retrieval dense vectors aur BM25 lexical ranking ko combine karta hai."</span><span class="p">,</span>
+    <span class="s2">"Devanagari"</span><span class="p">:</span> <span class="s2">"हाइब्रिड रिट्रीवल डेंस वेक्टर और बीएम25 रैंकिंग को मिलाता है।"</span><span class="p">,</span>
+    <span class="s2">"CompactJSON"</span><span class="p">:</span> <span class="s1">'{"query":"rag","top_k":5,"use_rerank":true}'</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">txt</span> <span class="ow">in</span> <span class="n">samples</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">utf8_bytes</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">txt</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span>
+    <span class="n">bpe_ids</span> <span class="o">=</span> <span class="n">encode_bpe</span><span class="p">(</span><span class="n">txt</span><span class="p">,</span> <span class="n">merges</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">12s</span><span class="si">}</span><span class="s2"> | chars=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">txt</span><span class="p">)</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2"> | utf8_bytes=</span><span class="si">{</span><span class="n">utf8_bytes</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2"> | our_bpe_tokens=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bpe_ids</span><span class="p">)</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2"> | bytes/char=</span><span class="si">{</span><span class="n">utf8_bytes</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">txt</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>English      | chars= 66 | utf8_bytes= 66 | our_bpe_tokens= 54 | bytes/char=1.00
+Hinglish     | chars= 77 | utf8_bytes= 77 | our_bpe_tokens= 63 | bytes/char=1.00
+Devanagari   | chars= 61 | utf8_bytes=161 | our_bpe_tokens=161 | bytes/char=2.64
+CompactJSON  | chars= 43 | utf8_bytes= 43 | our_bpe_tokens= 41 | bytes/char=1.00
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=6f7cd1f5"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Hands-On-Exercises">Hands-On Exercises<a class="anchor-link" href="#Hands-On-Exercises">¶</a></h2><ol>
+<li><strong>Exercise 1:</strong> Apne custom <code>vocab</code> me longest merged token string find karo aur print karo.</li>
+<li><strong>Exercise 2:</strong> Ek <code>estimate_context_fit(text, max_tokens=20)</code> helper likho jo word-safe/token-safe trim kare.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=a5742349">
+<div class="input">
+<div class="prompt input_prompt">In [6]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">longest_id</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">vocab</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">vocab</span><span class="p">[</span><span class="n">k</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Longest learned subword:"</span><span class="p">,</span> <span class="n">vocab</span><span class="p">[</span><span class="n">longest_id</span><span class="p">]</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">))</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">vocab</span><span class="p">[</span><span class="n">longest_id</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Longest learned subword:  retrieval
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=97e73bd3"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="What-to-Try-Next">What to Try Next<a class="anchor-link" href="#What-to-Try-Next">¶</a></h2><ul>
+<li><strong>Companion Chapter:</strong> <a href="https://23f2003236.github.io/AI-Engineering/deep-learning/tokenization-deep-dive/">deep-learning/tokenization-deep-dive/</a></li>
+<li><strong>Flagship Project:</strong> <a href="https://23f2003236.github.io/AI-Engineering/projects/01-python-toolkit/">Project 01 — Python Foundations</a></li>
+<li><strong>Practice &amp; Recall:</strong> <a href="https://23f2003236.github.io/AI-Engineering/flashcards/">Flashcards Trainer</a> · <a href="https://23f2003236.github.io/AI-Engineering/interview-preparation/mock-interview/">Mock Interview Simulator</a></li>
+<li><strong>Suggested Experiment:</strong> Inspect how multi-digit numbers like <code>987654321</code> split in <code>cl100k_base</code> vs <code>o200k_base</code>.</li>
+</ul>
+</div>
+</div>
+</div>
+
+</body>
+</html>

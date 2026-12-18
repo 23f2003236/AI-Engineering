@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>21_lora_qlora_peft — Executed Notebook Preview</title>
+  <style>
+    :root { color-scheme: dark light; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      max-width: 960px; margin: 2rem auto; padding: 0 1.25rem;
+      background: #0b1120; color: #e2e8f0; line-height: 1.6;
+    }
+    a { color: #38bdf8; }
+    .atlas-nb-bar {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+      padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 1.5rem;
+      background: #111827; border: 1px solid #1e293b; font-size: 0.92rem;
+    }
+    .jp-Cell { margin-bottom: 1.25rem; }
+    .jp-InputArea pre, .jp-OutputArea pre, pre {
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 8px;
+      padding: 0.85rem 1rem; overflow-x: auto; font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+    .jp-OutputArea pre { border-left: 3px solid #34d399; background: #09131d; }
+    .jp-InputPrompt, .jp-OutputPrompt {
+      font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.78rem; color: #94a3b8;
+    }
+    table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.9rem; }
+    th, td { border: 1px solid #334155; padding: 0.4rem 0.65rem; text-align: left; }
+    th { background: #1e293b; }
+    code { background: #1e293b; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; }
+    pre code { background: transparent; padding: 0; }
+    blockquote { border-left: 3px solid #38bdf8; padding-left: 0.9rem; color: #cbd5e1; margin-left: 0; }
+  </style>
+</head>
+<body>
+  <div class="atlas-nb-bar">
+    <strong>AI Engineering Atlas — Executed Notebook Preview</strong>
+    <span>(Static HTML export from CI; zero-secret offline run)</span>
+    <a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/21_lora_qlora_peft.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
+    <a href="../../">Back to Atlas Home</a>
+  </div>
+  <div class="cell border-box-sizing text_cell rendered" id="cell-id=1ce3e294"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h1 id="21.-LoRA-Low-Rank-Decomposition-&amp;-Quantization-VRAM-Calculator">21. LoRA Low-Rank Decomposition &amp; Quantization VRAM Calculator<a class="anchor-link" href="#21.-LoRA-Low-Rank-Decomposition-&amp;-Quantization-VRAM-Calculator">¶</a></h1><p><a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/21_lora_qlora_peft.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a> <a href="https://23f2003236.github.io/AI-Engineering/fine-tuning/lora-qlora-peft/">Read Chapter</a> · <a href="https://23f2003236.github.io/AI-Engineering/assets/notebooks/21_lora_qlora_peft.html">Static Executed Preview</a></p>
+<p><strong>Learning Goals:</strong></p>
+<ul>
+<li>Frozen weight matrix $W_0$ + trainable LoRA adapters $\Delta W = \frac{\alpha}{r} B A$ pure NumPy me implement karna.</li>
+<li>Trainable parameter reduction (full fine-tune vs LoRA rank <code>r=8/16</code>) prove karna.</li>
+<li>FP16 vs QLoRA 4-bit NF4 adapter + optimizer + KV-cache VRAM budget compute karna.</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> Yeh notebook zero-cost <code>OFFLINE_FALLBACK</code> mode me 100% chalta hai. Live NVIDIA NIM calls test karne ke liye Colab <strong>Secrets</strong> sidebar me <code>NVIDIA_API_KEY</code> set karein.</p>
+</blockquote>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=79f7ad89">
+<div class="input">
+<div class="prompt input_prompt">In [1]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">importlib.util</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">PINNED</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">'numpy==2.5.5'</span><span class="p">,</span> <span class="s1">'numpy'</span><span class="p">)]</span>
+<span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">pkg</span> <span class="k">for</span> <span class="n">pkg</span><span class="p">,</span> <span class="n">mod</span> <span class="ow">in</span> <span class="n">PINNED</span> <span class="k">if</span> <span class="n">importlib</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">find_spec</span><span class="p">(</span><span class="n">mod</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+    <span class="n">subprocess</span><span class="o">.</span><span class="n">check_call</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s1">'-m'</span><span class="p">,</span> <span class="s1">'pip'</span><span class="p">,</span> <span class="s1">'install'</span><span class="p">,</span> <span class="s1">'-q'</span><span class="p">,</span> <span class="o">*</span><span class="n">missing</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Dependencies ready:'</span><span class="p">,</span> <span class="p">[</span><span class="n">pkg</span> <span class="k">for</span> <span class="n">pkg</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">PINNED</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Dependencies ready: ['numpy==2.5.5']
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=36b364bc">
+<div class="input">
+<div class="prompt input_prompt">In [2]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_nvidia_api_key</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read NVIDIA_API_KEY from Colab Secrets (if running on Colab) or environment."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">userdata</span>  <span class="c1"># type: ignore</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">userdata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">key</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">]</span> <span class="o">=</span> <span class="n">key</span>
+            <span class="k">return</span> <span class="n">key</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">val</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">val</span> <span class="ow">or</span> <span class="kc">None</span>
+
+<span class="n">NVIDIA_API_KEY</span> <span class="o">=</span> <span class="n">get_nvidia_api_key</span><span class="p">()</span>
+<span class="n">EXECUTION_MODE</span> <span class="o">=</span> <span class="s2">"LIVE_NIM"</span> <span class="k">if</span> <span class="n">NVIDIA_API_KEY</span> <span class="k">else</span> <span class="s2">"OFFLINE_FALLBACK"</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Running in </span><span class="si">{</span><span class="n">EXECUTION_MODE</span><span class="si">}</span><span class="s2"> mode (notebook always completes offline cleanly)."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Running in OFFLINE_FALLBACK mode (notebook always completes offline cleanly).
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=18959e5c"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Step-1-%E2%80%94-LoRA-Mathematics-in-Pure-NumPy-(W-+-(alpha/r)-*-B-@-A)">Step 1 — LoRA Mathematics in Pure NumPy (<code>W + (alpha/r) * B @ A</code>)<a class="anchor-link" href="#Step-1-%E2%80%94-LoRA-Mathematics-in-Pure-NumPy-(W-+-(alpha/r)-*-B-@-A)">¶</a></h2><p>Base model weight $W_0 \in \mathbb{R}^{d \times k}$ frozen rehta hai; sirf do chhote matrices $B \in \mathbb{R}^{d \times r}$ (zero-initialized taaki step 0 par output exact base model rahe) aur $A \in \mathbb{R}^{r \times k}$ train hote hain.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=41241e51">
+<div class="input">
+<div class="prompt input_prompt">In [3]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">d_out</span><span class="p">,</span> <span class="n">d_in</span><span class="p">,</span> <span class="n">rank</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mi">4096</span><span class="p">,</span> <span class="mi">4096</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mf">16.0</span>
+<span class="n">W0</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">d_out</span><span class="p">,</span> <span class="n">d_in</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">rank</span><span class="p">,</span> <span class="n">d_in</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">d_out</span><span class="p">,</span> <span class="n">rank</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+
+<span class="n">full_params</span> <span class="o">=</span> <span class="n">W0</span><span class="o">.</span><span class="n">size</span>
+<span class="n">lora_params</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">size</span> <span class="o">+</span> <span class="n">B</span><span class="o">.</span><span class="n">size</span>
+<span class="n">ratio</span> <span class="o">=</span> <span class="n">lora_params</span> <span class="o">/</span> <span class="n">full_params</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Full layer params: </span><span class="si">{</span><span class="n">full_params</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> | LoRA r=</span><span class="si">{</span><span class="n">rank</span><span class="si">}</span><span class="s2"> trainable: </span><span class="si">{</span><span class="n">lora_params</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">ratio</span><span class="o">*</span><span class="mi">100</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">%)"</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">d_in</span><span class="p">,))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">y_init</span> <span class="o">=</span> <span class="p">(</span><span class="n">W0</span> <span class="o">@</span> <span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">alpha</span> <span class="o">/</span> <span class="n">rank</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">B</span> <span class="o">@</span> <span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">x</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">y_init</span><span class="p">,</span> <span class="n">W0</span> <span class="o">@</span> <span class="n">x</span><span class="p">)</span>  <span class="c1"># exact match at step 0!</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Step-0 output exact equivalence verified!"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Full layer params: 16,777,216 | LoRA r=8 trainable: 65,536 (0.391%)
+Step-0 output exact equivalence verified!
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=75556df0"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Step-2-%E2%80%94-Full-FT-vs-LoRA-vs-QLoRA-(4-bit)-Memory-Estimator">Step 2 — Full FT vs LoRA vs QLoRA (4-bit) Memory Estimator<a class="anchor-link" href="#Step-2-%E2%80%94-Full-FT-vs-LoRA-vs-QLoRA-(4-bit)-Memory-Estimator">¶</a></h2><p>AdamW optimizer states + gradients FP32 me har trainable parameter ke liye ~12–16 bytes khate hain, isliye trainable params shrink karna sabse bada VRAM lever hai.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=1422a3ae">
+<div class="input">
+<div class="prompt input_prompt">In [4]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">estimate_finetune_vram_gb</span><span class="p">(</span>
+    <span class="n">params_b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"qlora_4bit"</span><span class="p">,</span>
+    <span class="n">lora_frac</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.005</span><span class="p">,</span>
+    <span class="n">kv_and_act_gb</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">params_b</span> <span class="o">*</span> <span class="mf">1e9</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"full_fp16"</span><span class="p">:</span>
+        <span class="n">weights_gb</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1e9</span>
+        <span class="n">trainable_n</span> <span class="o">=</span> <span class="n">n</span>
+        <span class="n">opt_grad_gb</span> <span class="o">=</span> <span class="p">(</span><span class="n">trainable_n</span> <span class="o">*</span> <span class="mi">16</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1e9</span>  <span class="c1"># FP32 AdamW + grads</span>
+    <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"lora_fp16"</span><span class="p">:</span>
+        <span class="n">weights_gb</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1e9</span>
+        <span class="n">trainable_n</span> <span class="o">=</span> <span class="n">n</span> <span class="o">*</span> <span class="n">lora_frac</span>
+        <span class="n">opt_grad_gb</span> <span class="o">=</span> <span class="p">(</span><span class="n">trainable_n</span> <span class="o">*</span> <span class="mi">16</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1e9</span>
+    <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"qlora_4bit"</span><span class="p">:</span>
+        <span class="n">weights_gb</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="mf">0.55</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1e9</span>  <span class="c1"># 4-bit weights + double-quant overhead</span>
+        <span class="n">trainable_n</span> <span class="o">=</span> <span class="n">n</span> <span class="o">*</span> <span class="n">lora_frac</span>
+        <span class="n">opt_grad_gb</span> <span class="o">=</span> <span class="p">(</span><span class="n">trainable_n</span> <span class="o">*</span> <span class="mi">16</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1e9</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">weights_gb</span> <span class="o">+</span> <span class="n">opt_grad_gb</span> <span class="o">+</span> <span class="n">kv_and_act_gb</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"weights_gb"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">weights_gb</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"opt_grad_gb"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">opt_grad_gb</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"total_gb"</span><span class="p">:</span> <span class="n">total</span><span class="p">}</span>
+
+<span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"full_fp16"</span><span class="p">,</span> <span class="s2">"lora_fp16"</span><span class="p">,</span> <span class="s2">"qlora_4bit"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"8B model [</span><span class="si">{</span><span class="n">m</span><span class="si">:</span><span class="s2">10s</span><span class="si">}</span><span class="s2">] -&gt;"</span><span class="p">,</span> <span class="n">estimate_finetune_vram_gb</span><span class="p">(</span><span class="mf">8.0</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>8B model [full_fp16 ] -&gt; {'weights_gb': 16.0, 'opt_grad_gb': 128.0, 'total_gb': 147.0}
+8B model [lora_fp16 ] -&gt; {'weights_gb': 16.0, 'opt_grad_gb': 0.64, 'total_gb': 19.64}
+8B model [qlora_4bit] -&gt; {'weights_gb': 4.4, 'opt_grad_gb': 0.64, 'total_gb': 8.04}
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=b3653d96"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Hands-On-Exercises">Hands-On Exercises<a class="anchor-link" href="#Hands-On-Exercises">¶</a></h2><ol>
+<li><strong>Exercise 1:</strong> Gradient update ke baad <code>W_merged = W0 + (alpha/rank) * (B @ A)</code> merge karke verify karo merged forward pass zero runtime adapter overhead deta hai.</li>
+<li><strong>Exercise 2:</strong> 70B model QLoRA VRAM budget calculate karo.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=374a470a">
+<div class="input">
+<div class="prompt input_prompt">In [5]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">B_trained</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">d_out</span><span class="p">,</span> <span class="n">rank</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">W_merged</span> <span class="o">=</span> <span class="n">W0</span> <span class="o">+</span> <span class="p">(</span><span class="n">alpha</span> <span class="o">/</span> <span class="n">rank</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">B_trained</span> <span class="o">@</span> <span class="n">A</span><span class="p">)</span>
+<span class="n">y_unmerged</span> <span class="o">=</span> <span class="p">(</span><span class="n">W0</span> <span class="o">@</span> <span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">alpha</span> <span class="o">/</span> <span class="n">rank</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">B_trained</span> <span class="o">@</span> <span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">x</span><span class="p">))</span>
+<span class="n">y_merged</span> <span class="o">=</span> <span class="n">W_merged</span> <span class="o">@</span> <span class="n">x</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">y_unmerged</span><span class="p">,</span> <span class="n">y_merged</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Exercise 1 PASS: merged weights exact match! | 70B QLoRA:"</span><span class="p">,</span> <span class="n">estimate_finetune_vram_gb</span><span class="p">(</span><span class="mf">70.0</span><span class="p">,</span> <span class="s2">"qlora_4bit"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Exercise 1 PASS: merged weights exact match! | 70B QLoRA: {'weights_gb': 38.5, 'opt_grad_gb': 5.6, 'total_gb': 47.1}
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=65fb4c53"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="What-to-Try-Next">What to Try Next<a class="anchor-link" href="#What-to-Try-Next">¶</a></h2><ul>
+<li><strong>Companion Chapter:</strong> <a href="https://23f2003236.github.io/AI-Engineering/fine-tuning/lora-qlora-peft/">fine-tuning/lora-qlora-peft/</a></li>
+<li><strong>Flagship Project:</strong> <a href="https://23f2003236.github.io/AI-Engineering/projects/08-ai-engineering-capstone/">Project 08 — AI Engineering Capstone</a></li>
+<li><strong>Practice &amp; Recall:</strong> <a href="https://23f2003236.github.io/AI-Engineering/flashcards/">Flashcards Trainer</a> · <a href="https://23f2003236.github.io/AI-Engineering/interview-preparation/mock-interview/">Mock Interview Simulator</a></li>
+<li><strong>Suggested Experiment:</strong> Inspect <code>docs/local-llms/quantization-and-vram-math.md</code> for inference KV-cache sizing.</li>
+</ul>
+</div>
+</div>
+</div>
+
+</body>
+</html>

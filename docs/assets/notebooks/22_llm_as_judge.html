@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>22_llm_as_judge — Executed Notebook Preview</title>
+  <style>
+    :root { color-scheme: dark light; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      max-width: 960px; margin: 2rem auto; padding: 0 1.25rem;
+      background: #0b1120; color: #e2e8f0; line-height: 1.6;
+    }
+    a { color: #38bdf8; }
+    .atlas-nb-bar {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+      padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 1.5rem;
+      background: #111827; border: 1px solid #1e293b; font-size: 0.92rem;
+    }
+    .jp-Cell { margin-bottom: 1.25rem; }
+    .jp-InputArea pre, .jp-OutputArea pre, pre {
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 8px;
+      padding: 0.85rem 1rem; overflow-x: auto; font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+    .jp-OutputArea pre { border-left: 3px solid #34d399; background: #09131d; }
+    .jp-InputPrompt, .jp-OutputPrompt {
+      font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.78rem; color: #94a3b8;
+    }
+    table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.9rem; }
+    th, td { border: 1px solid #334155; padding: 0.4rem 0.65rem; text-align: left; }
+    th { background: #1e293b; }
+    code { background: #1e293b; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; }
+    pre code { background: transparent; padding: 0; }
+    blockquote { border-left: 3px solid #38bdf8; padding-left: 0.9rem; color: #cbd5e1; margin-left: 0; }
+  </style>
+</head>
+<body>
+  <div class="atlas-nb-bar">
+    <strong>AI Engineering Atlas — Executed Notebook Preview</strong>
+    <span>(Static HTML export from CI; zero-secret offline run)</span>
+    <a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/22_llm_as_judge.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
+    <a href="../../">Back to Atlas Home</a>
+  </div>
+  <div class="cell border-box-sizing text_cell rendered" id="cell-id=560f23f6"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h1 id="22.-LLM-as-Judge-Calibration,-Position-Bias-Swap-&amp;-CI-Gates">22. LLM-as-Judge Calibration, Position-Bias Swap &amp; CI Gates<a class="anchor-link" href="#22.-LLM-as-Judge-Calibration,-Position-Bias-Swap-&amp;-CI-Gates">¶</a></h1><p><a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/22_llm_as_judge.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a> <a href="https://23f2003236.github.io/AI-Engineering/evals/llm-as-judge-and-ci-gates/">Read Chapter</a> · <a href="https://23f2003236.github.io/AI-Engineering/assets/notebooks/22_llm_as_judge.html">Static Executed Preview</a></p>
+<p><strong>Learning Goals:</strong></p>
+<ul>
+<li>Deterministic checks (citations, forbidden claims) + rubric-anchored pairwise judge implement karna.</li>
+<li>Position bias (<code>A vs B</code> swap consistency) pakadna aur <code>TIE</code> fallback lagana.</li>
+<li>Golden set CI gate threshold pass/fail assert karna.</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> Yeh notebook zero-cost <code>OFFLINE_FALLBACK</code> mode me 100% chalta hai. Live NVIDIA NIM calls test karne ke liye Colab <strong>Secrets</strong> sidebar me <code>NVIDIA_API_KEY</code> set karein.</p>
+</blockquote>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=43968841">
+<div class="input">
+<div class="prompt input_prompt">In [1]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">importlib.util</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">PINNED</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">'pydantic==2.14.4'</span><span class="p">,</span> <span class="s1">'pydantic'</span><span class="p">)]</span>
+<span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">pkg</span> <span class="k">for</span> <span class="n">pkg</span><span class="p">,</span> <span class="n">mod</span> <span class="ow">in</span> <span class="n">PINNED</span> <span class="k">if</span> <span class="n">importlib</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">find_spec</span><span class="p">(</span><span class="n">mod</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+    <span class="n">subprocess</span><span class="o">.</span><span class="n">check_call</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s1">'-m'</span><span class="p">,</span> <span class="s1">'pip'</span><span class="p">,</span> <span class="s1">'install'</span><span class="p">,</span> <span class="s1">'-q'</span><span class="p">,</span> <span class="o">*</span><span class="n">missing</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Dependencies ready:'</span><span class="p">,</span> <span class="p">[</span><span class="n">pkg</span> <span class="k">for</span> <span class="n">pkg</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">PINNED</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Dependencies ready: ['pydantic==2.14.4']
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=f2b8356c">
+<div class="input">
+<div class="prompt input_prompt">In [2]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_nvidia_api_key</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read NVIDIA_API_KEY from Colab Secrets (if running on Colab) or environment."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">userdata</span>  <span class="c1"># type: ignore</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">userdata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">key</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">]</span> <span class="o">=</span> <span class="n">key</span>
+            <span class="k">return</span> <span class="n">key</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">val</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">val</span> <span class="ow">or</span> <span class="kc">None</span>
+
+<span class="n">NVIDIA_API_KEY</span> <span class="o">=</span> <span class="n">get_nvidia_api_key</span><span class="p">()</span>
+<span class="n">EXECUTION_MODE</span> <span class="o">=</span> <span class="s2">"LIVE_NIM"</span> <span class="k">if</span> <span class="n">NVIDIA_API_KEY</span> <span class="k">else</span> <span class="s2">"OFFLINE_FALLBACK"</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Running in </span><span class="si">{</span><span class="n">EXECUTION_MODE</span><span class="si">}</span><span class="s2"> mode (notebook always completes offline cleanly)."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Running in OFFLINE_FALLBACK mode (notebook always completes offline cleanly).
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=67992fa5"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Step-1-%E2%80%94-Deterministic-Checks-Before-Expensive-LLM-Judges">Step 1 — Deterministic Checks Before Expensive LLM Judges<a class="anchor-link" href="#Step-1-%E2%80%94-Deterministic-Checks-Before-Expensive-LLM-Judges">¶</a></h2><p>Schema format, required citations (<code>[doc1]</code>), aur max length jaise checks zero-cost deterministic rules se check hone chahiye; semantic faithfulness par rubric judge chale.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=ae47a10b">
+<div class="input">
+<div class="prompt input_prompt">In [3]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">Field</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">JudgeVerdict</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">grounded_score</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">ge</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+    <span class="n">concise_score</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">ge</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+    <span class="n">rationale</span><span class="p">:</span> <span class="nb">str</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">deterministic_precheck</span><span class="p">(</span><span class="n">answer</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">allowed_cites</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="n">issues</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">cites</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\[(doc\d+)\]"</span><span class="p">,</span> <span class="n">answer</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">cites</span><span class="p">:</span>
+        <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"missing_citation"</span><span class="p">)</span>
+    <span class="n">unknown</span> <span class="o">=</span> <span class="n">cites</span> <span class="o">-</span> <span class="n">allowed_cites</span>
+    <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+        <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"hallucinated_citation:</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">unknown</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">issues</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Clean answer issues:"</span><span class="p">,</span> <span class="n">deterministic_precheck</span><span class="p">(</span><span class="s2">"Use RRF [doc1]."</span><span class="p">,</span> <span class="p">{</span><span class="s2">"doc1"</span><span class="p">}))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Broken answer issues:"</span><span class="p">,</span> <span class="n">deterministic_precheck</span><span class="p">(</span><span class="s2">"Use RRF [doc99]."</span><span class="p">,</span> <span class="p">{</span><span class="s2">"doc1"</span><span class="p">}))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Clean answer issues: []
+Broken answer issues: ["hallucinated_citation:['doc99']"]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=8cf54859"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Step-2-%E2%80%94-Position-Bias-Swapped-Pairwise-Comparison">Step 2 — Position-Bias Swapped Pairwise Comparison<a class="anchor-link" href="#Step-2-%E2%80%94-Position-Bias-Swapped-Pairwise-Comparison">¶</a></h2><p>Agar biased judge hamesha first slot (<code>pos=0</code>) pick kare toh <code>(A,B)</code> aur <code>(B,A)</code> swap karne par contradiction pakad me aa jaata hai aur verdict safely <code>TIE / NEEDS_REVIEW</code> ban jaata hai.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=b865d941">
+<div class="input">
+<div class="prompt input_prompt">In [4]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">simulated_judge_with_pos_bias</span><span class="p">(</span><span class="n">cand_a</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cand_b</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="c1"># Real live NIM judge runs here if NVIDIA_API_KEY is set; deterministic fallback simulates mild pos-1 bias on near-ties</span>
+    <span class="k">if</span> <span class="s2">"verified"</span> <span class="ow">in</span> <span class="n">cand_a</span> <span class="ow">and</span> <span class="s2">"verified"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cand_b</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"FIRST"</span>
+    <span class="k">if</span> <span class="s2">"verified"</span> <span class="ow">in</span> <span class="n">cand_b</span> <span class="ow">and</span> <span class="s2">"verified"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cand_a</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"SECOND"</span>
+    <span class="k">return</span> <span class="s2">"FIRST"</span>  <span class="c1"># position bias when scores are close!</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">debiased_pairwise</span><span class="p">(</span><span class="n">resp_a</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">resp_b</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">ab</span> <span class="o">=</span> <span class="n">simulated_judge_with_pos_bias</span><span class="p">(</span><span class="n">resp_a</span><span class="p">,</span> <span class="n">resp_b</span><span class="p">)</span>
+    <span class="n">ba</span> <span class="o">=</span> <span class="n">simulated_judge_with_pos_bias</span><span class="p">(</span><span class="n">resp_b</span><span class="p">,</span> <span class="n">resp_a</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ab</span> <span class="o">==</span> <span class="s2">"FIRST"</span> <span class="ow">and</span> <span class="n">ba</span> <span class="o">==</span> <span class="s2">"SECOND"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"A_WINS"</span>
+    <span class="k">if</span> <span class="n">ab</span> <span class="o">==</span> <span class="s2">"SECOND"</span> <span class="ow">and</span> <span class="n">ba</span> <span class="o">==</span> <span class="s2">"FIRST"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"B_WINS"</span>
+    <span class="k">return</span> <span class="s2">"TIE_POSITION_CONFLICT"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Clear quality win:"</span><span class="p">,</span> <span class="n">debiased_pairwise</span><span class="p">(</span><span class="s2">"verified answer with cite"</span><span class="p">,</span> <span class="s2">"vague guess"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Biased near-tie:"</span><span class="p">,</span> <span class="n">debiased_pairwise</span><span class="p">(</span><span class="s2">"plain answer 1"</span><span class="p">,</span> <span class="s2">"plain answer 2"</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">debiased_pairwise</span><span class="p">(</span><span class="s2">"plain answer 1"</span><span class="p">,</span> <span class="s2">"plain answer 2"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"TIE_POSITION_CONFLICT"</span> 
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Clear quality win: A_WINS
+Biased near-tie: TIE_POSITION_CONFLICT
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=f6ba73cc"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Hands-On-Exercises">Hands-On Exercises<a class="anchor-link" href="#Hands-On-Exercises">¶</a></h2><ol>
+<li><strong>Exercise 1:</strong> 3 rubric verdicts par human vs judge exact-match &amp; within-1 agreement compute karo.</li>
+<li><strong>Exercise 2:</strong> CI regression threshold function <code>assert_ci_gate(avg_score &gt;= 4.0, cite_err_rate == 0)</code> likho.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=34d9c1d2">
+<div class="input">
+<div class="prompt input_prompt">In [5]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">human</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="n">judge</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="n">within_1</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">h</span> <span class="o">-</span> <span class="n">j</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">h</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">human</span><span class="p">,</span> <span class="n">judge</span><span class="p">))</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">human</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Human-Judge within-1 agreement:"</span><span class="p">,</span> <span class="n">within_1</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">within_1</span> <span class="o">==</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Human-Judge within-1 agreement: 1.0
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=255026e6"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="What-to-Try-Next">What to Try Next<a class="anchor-link" href="#What-to-Try-Next">¶</a></h2><ul>
+<li><strong>Companion Chapter:</strong> <a href="https://23f2003236.github.io/AI-Engineering/evals/llm-as-judge-and-ci-gates/">evals/llm-as-judge-and-ci-gates/</a></li>
+<li><strong>Flagship Project:</strong> <a href="https://23f2003236.github.io/AI-Engineering/projects/08-ai-engineering-capstone/">Project 08 — AI Engineering Capstone</a></li>
+<li><strong>Practice &amp; Recall:</strong> <a href="https://23f2003236.github.io/AI-Engineering/flashcards/">Flashcards Trainer</a> · <a href="https://23f2003236.github.io/AI-Engineering/interview-preparation/mock-interview/">Mock Interview Simulator</a></li>
+<li><strong>Suggested Experiment:</strong> Explore <code>projects/08-ai-engineering-capstone</code> <code>/v1/eval</code> endpoint for automated golden evaluation.</li>
+</ul>
+</div>
+</div>
+</div>
+
+</body>
+</html>

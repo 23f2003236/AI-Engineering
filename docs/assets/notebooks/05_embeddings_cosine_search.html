@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05_embeddings_cosine_search — Executed Notebook Preview</title>
+  <style>
+    :root { color-scheme: dark light; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      max-width: 960px; margin: 2rem auto; padding: 0 1.25rem;
+      background: #0b1120; color: #e2e8f0; line-height: 1.6;
+    }
+    a { color: #38bdf8; }
+    .atlas-nb-bar {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+      padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 1.5rem;
+      background: #111827; border: 1px solid #1e293b; font-size: 0.92rem;
+    }
+    .jp-Cell { margin-bottom: 1.25rem; }
+    .jp-InputArea pre, .jp-OutputArea pre, pre {
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 8px;
+      padding: 0.85rem 1rem; overflow-x: auto; font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+    .jp-OutputArea pre { border-left: 3px solid #34d399; background: #09131d; }
+    .jp-InputPrompt, .jp-OutputPrompt {
+      font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.78rem; color: #94a3b8;
+    }
+    table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.9rem; }
+    th, td { border: 1px solid #334155; padding: 0.4rem 0.65rem; text-align: left; }
+    th { background: #1e293b; }
+    code { background: #1e293b; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; }
+    pre code { background: transparent; padding: 0; }
+    blockquote { border-left: 3px solid #38bdf8; padding-left: 0.9rem; color: #cbd5e1; margin-left: 0; }
+  </style>
+</head>
+<body>
+  <div class="atlas-nb-bar">
+    <strong>AI Engineering Atlas — Executed Notebook Preview</strong>
+    <span>(Static HTML export from CI; zero-secret offline run)</span>
+    <a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/05_embeddings_cosine_search.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
+    <a href="../../">Back to Atlas Home</a>
+  </div>
+  <div class="cell border-box-sizing text_cell rendered" id="cell-id=0368bd46"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h1 id="05.-Semantic-Embeddings-&amp;-Cosine-Search-Index-from-Scratch">05. Semantic Embeddings &amp; Cosine Search Index from Scratch<a class="anchor-link" href="#05.-Semantic-Embeddings-&amp;-Cosine-Search-Index-from-Scratch">¶</a></h1><p><a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/05_embeddings_cosine_search.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a> <a href="https://23f2003236.github.io/AI-Engineering/deep-learning/nlp-embeddings/">Read Chapter</a> · <a href="https://23f2003236.github.io/AI-Engineering/assets/notebooks/05_embeddings_cosine_search.html">Static Executed Preview</a></p>
+<p><strong>Learning Goals:</strong></p>
+<ul>
+<li>Character/word TF-IDF &amp; L2-normalized embedding space build karna (plus live NVIDIA NIM option).</li>
+<li>Cosine similarity vs raw Dot Product normalization traps prove karna.</li>
+<li>Mini semantic retriever with score threshold refusal evaluate karna.</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> Yeh notebook zero-cost <code>OFFLINE_FALLBACK</code> mode me 100% chalta hai. Live NVIDIA NIM calls test karne ke liye Colab <strong>Secrets</strong> sidebar me <code>NVIDIA_API_KEY</code> set karein.</p>
+</blockquote>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=68fc25e4">
+<div class="input">
+<div class="prompt input_prompt">In [1]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">importlib.util</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">PINNED</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">'numpy==2.5.5'</span><span class="p">,</span> <span class="s1">'numpy'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'scikit-learn==1.10.0'</span><span class="p">,</span> <span class="s1">'sklearn'</span><span class="p">)]</span>
+<span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">pkg</span> <span class="k">for</span> <span class="n">pkg</span><span class="p">,</span> <span class="n">mod</span> <span class="ow">in</span> <span class="n">PINNED</span> <span class="k">if</span> <span class="n">importlib</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">find_spec</span><span class="p">(</span><span class="n">mod</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+    <span class="n">subprocess</span><span class="o">.</span><span class="n">check_call</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s1">'-m'</span><span class="p">,</span> <span class="s1">'pip'</span><span class="p">,</span> <span class="s1">'install'</span><span class="p">,</span> <span class="s1">'-q'</span><span class="p">,</span> <span class="o">*</span><span class="n">missing</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Dependencies ready:'</span><span class="p">,</span> <span class="p">[</span><span class="n">pkg</span> <span class="k">for</span> <span class="n">pkg</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">PINNED</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Dependencies ready: ['numpy==2.5.5', 'scikit-learn==1.10.0']
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=ae40de44">
+<div class="input">
+<div class="prompt input_prompt">In [2]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_nvidia_api_key</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read NVIDIA_API_KEY from Colab Secrets (if running on Colab) or environment."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">userdata</span>  <span class="c1"># type: ignore</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">userdata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">key</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">]</span> <span class="o">=</span> <span class="n">key</span>
+            <span class="k">return</span> <span class="n">key</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">val</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">val</span> <span class="ow">or</span> <span class="kc">None</span>
+
+<span class="n">NVIDIA_API_KEY</span> <span class="o">=</span> <span class="n">get_nvidia_api_key</span><span class="p">()</span>
+<span class="n">EXECUTION_MODE</span> <span class="o">=</span> <span class="s2">"LIVE_NIM"</span> <span class="k">if</span> <span class="n">NVIDIA_API_KEY</span> <span class="k">else</span> <span class="s2">"OFFLINE_FALLBACK"</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Running in </span><span class="si">{</span><span class="n">EXECUTION_MODE</span><span class="si">}</span><span class="s2"> mode (notebook always completes offline cleanly)."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Running in OFFLINE_FALLBACK mode (notebook always completes offline cleanly).
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=3d884605"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Step-1-%E2%80%94-Deterministic-Embedding-Space-(TF-IDF-+-Normalization)-vs-Live-NIM">Step 1 — Deterministic Embedding Space (TF-IDF + Normalization) vs Live NIM<a class="anchor-link" href="#Step-1-%E2%80%94-Deterministic-Embedding-Space-(TF-IDF-+-Normalization)-vs-Live-NIM">¶</a></h2><p>Offline reproducibility ke liye <code>TfidfVectorizer</code> + <code>L2 norm</code> fast vector space banata hai; jab <code>NVIDIA_API_KEY</code> set ho toh <code>nvidia/nv-embedqa-e5-v5</code> (<code>input_type='passage'</code> / <code>'query'</code>) drop-in swap ho sakta hai.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=a3b441d1">
+<div class="input">
+<div class="prompt input_prompt">In [3]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_extraction.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">TfidfVectorizer</span>
+
+<span class="n">CORPUS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="s2">"doc1"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"FastAPI async def endpoints should use httpx.AsyncClient to avoid blocking the event loop."</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="s2">"doc2"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Reciprocal Rank Fusion merges Okapi BM25 lexical ranks and dense vector ranks with k=60."</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="s2">"doc3"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"LangGraph InMemorySaver stores checkpoints per thread_id to support HITL interrupt resume."</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="s2">"doc4"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"MCP servers enforce Path.resolve().relative_to() to block path traversal and null bytes."</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="s2">"doc5"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"SQLite WAL mode allows concurrent readers alongside one active writer without database locks."</span><span class="p">},</span>
+<span class="p">]</span>
+
+<span class="n">vec</span> <span class="o">=</span> <span class="n">TfidfVectorizer</span><span class="p">(</span><span class="n">ngram_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">lowercase</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">vec</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">([</span><span class="n">d</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">CORPUS</span><span class="p">])</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">norms</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">X_norm</span> <span class="o">=</span> <span class="n">X</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">norms</span><span class="p">,</span> <span class="mf">1e-12</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Indexed embedding matrix shape:"</span><span class="p">,</span> <span class="n">X_norm</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Indexed embedding matrix shape: (5, 120)
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=ea22d019"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Step-2-%E2%80%94-Cosine-Search-+-Refusal-Threshold-Gate">Step 2 — Cosine Search + Refusal Threshold Gate<a class="anchor-link" href="#Step-2-%E2%80%94-Cosine-Search-+-Refusal-Threshold-Gate">¶</a></h2><p>Sirf top match dikhana risky hai agar top cosine score near-zero ho (out-of-domain query). Minimum threshold gating false RAG synthesis rokta hai.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=eeb537bc">
+<div class="input">
+<div class="prompt input_prompt">In [4]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">search_docs</span><span class="p">(</span><span class="n">query</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">top_k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">min_score</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.08</span><span class="p">):</span>
+    <span class="n">q_vec</span> <span class="o">=</span> <span class="n">vec</span><span class="o">.</span><span class="n">transform</span><span class="p">([</span><span class="n">query</span><span class="p">])</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">q_norm</span> <span class="o">=</span> <span class="n">q_vec</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">q_vec</span><span class="p">)),</span> <span class="mf">1e-12</span><span class="p">)</span>
+    <span class="n">sims</span> <span class="o">=</span> <span class="n">X_norm</span> <span class="o">@</span> <span class="n">q_norm</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">sims</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">][:</span><span class="n">top_k</span><span class="p">]</span>
+    <span class="n">hits</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="n">CORPUS</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="s2">"id"</span><span class="p">],</span> <span class="s2">"score"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">sims</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"text"</span><span class="p">:</span> <span class="n">CORPUS</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="s2">"text"</span><span class="p">]}</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">order</span> <span class="k">if</span> <span class="nb">float</span><span class="p">(</span><span class="n">sims</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="n">min_score</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="n">hits</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Query 'how to prevent blocking fastapi loop':"</span><span class="p">,</span> <span class="n">search_docs</span><span class="p">(</span><span class="s2">"how to prevent blocking fastapi loop"</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"id"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Out-of-domain 'chocolate cake recipe':"</span><span class="p">,</span> <span class="n">search_docs</span><span class="p">(</span><span class="s2">"chocolate cake recipe"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Query 'how to prevent blocking fastapi loop': doc1
+Out-of-domain 'chocolate cake recipe': []
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=566322e1"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Step-3-%E2%80%94-Why-L2-Normalization-Matters-Before-Dot-Product">Step 3 — Why L2 Normalization Matters Before Dot Product<a class="anchor-link" href="#Step-3-%E2%80%94-Why-L2-Normalization-Matters-Before-Dot-Product">¶</a></h2><p>Unnormalized vectors par lamba duplicate paragraph chhote precise paragraph ko raw dot product me hara sakta hai.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=77ac832f">
+<div class="input">
+<div class="prompt input_prompt">In [5]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">v_short</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+<span class="n">v_long</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>  <span class="c1"># longer norm but tilted angle!</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Raw dot products (short vs long):"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">v_short</span> <span class="o">@</span> <span class="n">q</span><span class="p">),</span> <span class="s2">"vs"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">v_long</span> <span class="o">@</span> <span class="n">q</span><span class="p">))</span>
+<span class="n">cos_short</span> <span class="o">=</span> <span class="p">(</span><span class="n">v_short</span> <span class="o">@</span> <span class="n">q</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">v_short</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="n">cos_long</span> <span class="o">=</span> <span class="p">(</span><span class="n">v_long</span> <span class="o">@</span> <span class="n">q</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">v_long</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Cosine similarities (short vs long):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">cos_short</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"vs"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">cos_long</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">cos_short</span> <span class="o">&gt;</span> <span class="n">cos_long</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Raw dot products (short vs long): 2.0 vs 11.0
+Cosine similarities (short vs long): 1.0 vs 0.774
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=2422521e"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Hands-On-Exercises">Hands-On Exercises<a class="anchor-link" href="#Hands-On-Exercises">¶</a></h2><ol>
+<li><strong>Exercise 1:</strong> <code>CORPUS</code> me ek aur document add karo KV cache &amp; PagedAttention par aur verify karo query <code>'VRAM OOM'</code> usse #1 rank kare.</li>
+<li><strong>Exercise 2:</strong> Duplicate text vector add karke cosine similarity <code>~1.0</code> verify karo.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=bb8ceb9a">
+<div class="input">
+<div class="prompt input_prompt">In [6]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">extra_docs</span> <span class="o">=</span> <span class="n">CORPUS</span> <span class="o">+</span> <span class="p">[{</span><span class="s2">"id"</span><span class="p">:</span> <span class="s2">"doc6"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"PagedAttention reduces KV cache VRAM OOM fragmentation during vLLM serving."</span><span class="p">}]</span>
+<span class="n">vec2</span> <span class="o">=</span> <span class="n">TfidfVectorizer</span><span class="p">(</span><span class="n">ngram_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">([</span><span class="n">d</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">extra_docs</span><span class="p">])</span>
+<span class="n">M</span> <span class="o">=</span> <span class="n">vec2</span><span class="o">.</span><span class="n">transform</span><span class="p">([</span><span class="n">d</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">extra_docs</span><span class="p">])</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+<span class="n">M</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="mf">1e-12</span><span class="p">)</span>
+<span class="n">qv</span> <span class="o">=</span> <span class="n">vec2</span><span class="o">.</span><span class="n">transform</span><span class="p">([</span><span class="s2">"KV cache VRAM OOM"</span><span class="p">])</span><span class="o">.</span><span class="n">toarray</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">qv</span> <span class="o">/=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">qv</span><span class="p">)),</span> <span class="mf">1e-12</span><span class="p">)</span>
+<span class="n">best_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">M</span> <span class="o">@</span> <span class="n">qv</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Exercise 1 top doc:"</span><span class="p">,</span> <span class="n">extra_docs</span><span class="p">[</span><span class="n">best_idx</span><span class="p">][</span><span class="s2">"id"</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">extra_docs</span><span class="p">[</span><span class="n">best_idx</span><span class="p">][</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"doc6"</span> 
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Exercise 1 top doc: doc6
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=8bf32544"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="What-to-Try-Next">What to Try Next<a class="anchor-link" href="#What-to-Try-Next">¶</a></h2><ul>
+<li><strong>Companion Chapter:</strong> <a href="https://23f2003236.github.io/AI-Engineering/deep-learning/nlp-embeddings/">deep-learning/nlp-embeddings/</a></li>
+<li><strong>Flagship Project:</strong> <a href="https://23f2003236.github.io/AI-Engineering/projects/03-document-rag/">Project 03 — Document RAG</a></li>
+<li><strong>Practice &amp; Recall:</strong> <a href="https://23f2003236.github.io/AI-Engineering/flashcards/">Flashcards Trainer</a> · <a href="https://23f2003236.github.io/AI-Engineering/interview-preparation/mock-interview/">Mock Interview Simulator</a></li>
+<li><strong>Suggested Experiment:</strong> Compare dense embeddings vs Okapi BM25 on exact error codes in notebook <code>09_hybrid_rag_lab.ipynb</code>.</li>
+</ul>
+</div>
+</div>
+</div>
+
+</body>
+</html>

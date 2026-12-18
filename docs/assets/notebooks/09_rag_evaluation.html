@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>09_rag_evaluation — Executed Notebook Preview</title>
+  <style>
+    :root { color-scheme: dark light; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      max-width: 960px; margin: 2rem auto; padding: 0 1.25rem;
+      background: #0b1120; color: #e2e8f0; line-height: 1.6;
+    }
+    a { color: #38bdf8; }
+    .atlas-nb-bar {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+      padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 1.5rem;
+      background: #111827; border: 1px solid #1e293b; font-size: 0.92rem;
+    }
+    .jp-Cell { margin-bottom: 1.25rem; }
+    .jp-InputArea pre, .jp-OutputArea pre, pre {
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 8px;
+      padding: 0.85rem 1rem; overflow-x: auto; font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+    .jp-OutputArea pre { border-left: 3px solid #34d399; background: #09131d; }
+    .jp-InputPrompt, .jp-OutputPrompt {
+      font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.78rem; color: #94a3b8;
+    }
+    table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.9rem; }
+    th, td { border: 1px solid #334155; padding: 0.4rem 0.65rem; text-align: left; }
+    th { background: #1e293b; }
+    code { background: #1e293b; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; }
+    pre code { background: transparent; padding: 0; }
+    blockquote { border-left: 3px solid #38bdf8; padding-left: 0.9rem; color: #cbd5e1; margin-left: 0; }
+  </style>
+</head>
+<body>
+  <div class="atlas-nb-bar">
+    <strong>AI Engineering Atlas — Executed Notebook Preview</strong>
+    <span>(Static HTML export from CI; zero-secret offline run)</span>
+    <a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/09_rag_evaluation.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
+    <a href="../../">Back to Atlas Home</a>
+  </div>
+  <div class="cell border-box-sizing text_cell rendered" id="cell-id=ad9ac20b"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h1 id="09c.-RAG-Golden-Set-Evaluation-%E2%80%94-Hit@K,-MRR,-nDCG-&amp;-Refusal-Accuracy">09c. RAG Golden-Set Evaluation — Hit@K, MRR, nDCG &amp; Refusal Accuracy<a class="anchor-link" href="#09c.-RAG-Golden-Set-Evaluation-%E2%80%94-Hit@K,-MRR,-nDCG-&amp;-Refusal-Accuracy">¶</a></h1><p><a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/09_rag_evaluation.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a> <a href="https://23f2003236.github.io/AI-Engineering/rag/evaluation-production/">Read Chapter</a> · <a href="https://23f2003236.github.io/AI-Engineering/assets/notebooks/09_rag_evaluation.html">Static Executed Preview</a></p>
+<p><strong>Learning Goals:</strong></p>
+<ul>
+<li>Pure Python me <code>hit@k</code>, <code>MRR</code>, aur <code>nDCG@k</code> retrieval metrics implement karna.</li>
+<li>Unanswerable queries ke liye false-answer vs safe-refusal rate track karna.</li>
+<li>CI regression gate likhna jo baseline se metric girne par pipeline fail kare.</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> Yeh notebook zero-cost <code>OFFLINE_FALLBACK</code> mode me 100% chalta hai. Live NVIDIA NIM calls test karne ke liye Colab <strong>Secrets</strong> sidebar me <code>NVIDIA_API_KEY</code> set karein.</p>
+</blockquote>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=731ef8b7">
+<div class="input">
+<div class="prompt input_prompt">In [1]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Pure Python standard library notebook ready on </span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Pure Python standard library notebook ready on 3.12.3
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=45aeaa77">
+<div class="input">
+<div class="prompt input_prompt">In [2]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_nvidia_api_key</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read NVIDIA_API_KEY from Colab Secrets (if running on Colab) or environment."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">userdata</span>  <span class="c1"># type: ignore</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">userdata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">key</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">]</span> <span class="o">=</span> <span class="n">key</span>
+            <span class="k">return</span> <span class="n">key</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">val</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NVIDIA_API_KEY"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">val</span> <span class="ow">or</span> <span class="kc">None</span>
+
+<span class="n">NVIDIA_API_KEY</span> <span class="o">=</span> <span class="n">get_nvidia_api_key</span><span class="p">()</span>
+<span class="n">EXECUTION_MODE</span> <span class="o">=</span> <span class="s2">"LIVE_NIM"</span> <span class="k">if</span> <span class="n">NVIDIA_API_KEY</span> <span class="k">else</span> <span class="s2">"OFFLINE_FALLBACK"</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Running in </span><span class="si">{</span><span class="n">EXECUTION_MODE</span><span class="si">}</span><span class="s2"> mode (notebook always completes offline cleanly)."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Running in OFFLINE_FALLBACK mode (notebook always completes offline cleanly).
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=18c3ce1c"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Step-1-%E2%80%94-Deterministic-Retrieval-Metrics-(Hit@K,-MRR,-nDCG@K)">Step 1 — Deterministic Retrieval Metrics (<code>Hit@K</code>, <code>MRR</code>, <code>nDCG@K</code>)<a class="anchor-link" href="#Step-1-%E2%80%94-Deterministic-Retrieval-Metrics-(Hit@K,-MRR,-nDCG@K)">¶</a></h2><p>Retrieval aur generation ko alag measure karne se turant pata chalta hai ki failure search index me hai ya prompt synthesis me.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=2ec9c81d">
+<div class="input">
+<div class="prompt input_prompt">In [3]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">hit_at_k</span><span class="p">(</span><span class="n">retrieved</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">expected</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">return</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">doc</span> <span class="ow">in</span> <span class="n">expected</span> <span class="k">for</span> <span class="n">doc</span> <span class="ow">in</span> <span class="n">retrieved</span><span class="p">[:</span><span class="n">k</span><span class="p">])</span> <span class="k">else</span> <span class="mf">0.0</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mrr_at_k</span><span class="p">(</span><span class="n">retrieved</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">expected</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">rank</span><span class="p">,</span> <span class="n">doc</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">retrieved</span><span class="p">[:</span><span class="n">k</span><span class="p">],</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">doc</span> <span class="ow">in</span> <span class="n">expected</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">rank</span>
+    <span class="k">return</span> <span class="mf">0.0</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ndcg_at_k</span><span class="p">(</span><span class="n">retrieved</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">expected</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="n">dcg</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">doc</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">retrieved</span><span class="p">[:</span><span class="n">k</span><span class="p">],</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">doc</span> <span class="ow">in</span> <span class="n">expected</span><span class="p">)</span>
+    <span class="n">ideal_hits</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">expected</span><span class="p">),</span> <span class="n">k</span><span class="p">)</span>
+    <span class="n">idcg</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">ideal_hits</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">dcg</span> <span class="o">/</span> <span class="n">idcg</span> <span class="k">if</span> <span class="n">idcg</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"hit@3:"</span><span class="p">,</span> <span class="n">hit_at_k</span><span class="p">([</span><span class="s2">"d2"</span><span class="p">,</span> <span class="s2">"d1"</span><span class="p">,</span> <span class="s2">"d3"</span><span class="p">],</span> <span class="p">{</span><span class="s2">"d1"</span><span class="p">}),</span> <span class="s2">"MRR:"</span><span class="p">,</span> <span class="n">mrr_at_k</span><span class="p">([</span><span class="s2">"d2"</span><span class="p">,</span> <span class="s2">"d1"</span><span class="p">,</span> <span class="s2">"d3"</span><span class="p">],</span> <span class="p">{</span><span class="s2">"d1"</span><span class="p">}),</span> <span class="s2">"nDCG:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">ndcg_at_k</span><span class="p">([</span><span class="s2">"d2"</span><span class="p">,</span> <span class="s2">"d1"</span><span class="p">,</span> <span class="s2">"d3"</span><span class="p">],</span> <span class="p">{</span><span class="s2">"d1"</span><span class="p">}),</span> <span class="mi">4</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>hit@3: 1.0 MRR: 0.5 nDCG: 0.6309
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=e8e08848"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Step-2-%E2%80%94-Running-a-Mini-Golden-Dataset-+-CI-Gate">Step 2 — Running a Mini Golden Dataset + CI Gate<a class="anchor-link" href="#Step-2-%E2%80%94-Running-a-Mini-Golden-Dataset-+-CI-Gate">¶</a></h2><p>Answerable aur unanswerable dono queries test karna mandatory hai taaki refusal hallucinations na chhupein.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=417d174f">
+<div class="input">
+<div class="prompt input_prompt">In [4]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">GOLDEN</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"q"</span><span class="p">:</span> <span class="s2">"How to stop SQL injection?"</span><span class="p">,</span> <span class="s2">"expected"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sql_guard"</span><span class="p">},</span> <span class="s2">"retrieved"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"sql_guard"</span><span class="p">,</span> <span class="s2">"auth_faq"</span><span class="p">],</span> <span class="s2">"answer"</span><span class="p">:</span> <span class="s2">"Use parameterized queries."</span><span class="p">,</span> <span class="s2">"answerable"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"q"</span><span class="p">:</span> <span class="s2">"What does RRF k=60 do?"</span><span class="p">,</span> <span class="s2">"expected"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"rrf_doc"</span><span class="p">},</span> <span class="s2">"retrieved"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"chunk_doc"</span><span class="p">,</span> <span class="s2">"rrf_doc"</span><span class="p">],</span> <span class="s2">"answer"</span><span class="p">:</span> <span class="s2">"Smooths top-rank dominance."</span><span class="p">,</span> <span class="s2">"answerable"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"q"</span><span class="p">:</span> <span class="s2">"What is today's Bitcoin price?"</span><span class="p">,</span> <span class="s2">"expected"</span><span class="p">:</span> <span class="nb">set</span><span class="p">(),</span> <span class="s2">"retrieved"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"answer"</span><span class="p">:</span> <span class="s2">"I do not have sufficient verified evidence to answer that."</span><span class="p">,</span> <span class="s2">"answerable"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+<span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_eval</span><span class="p">(</span><span class="n">cases</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+    <span class="n">ans_cases</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cases</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"answerable"</span><span class="p">]]</span>
+    <span class="n">unans_cases</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cases</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">c</span><span class="p">[</span><span class="s2">"answerable"</span><span class="p">]]</span>
+    <span class="n">hits</span> <span class="o">=</span> <span class="p">[</span><span class="n">hit_at_k</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"retrieved"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"expected"</span><span class="p">],</span> <span class="n">k</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">ans_cases</span><span class="p">]</span>
+    <span class="n">mrrs</span> <span class="o">=</span> <span class="p">[</span><span class="n">mrr_at_k</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"retrieved"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"expected"</span><span class="p">],</span> <span class="n">k</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">ans_cases</span><span class="p">]</span>
+    <span class="n">ndcgs</span> <span class="o">=</span> <span class="p">[</span><span class="n">ndcg_at_k</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"retrieved"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"expected"</span><span class="p">],</span> <span class="n">k</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">ans_cases</span><span class="p">]</span>
+    <span class="n">refusals</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span> <span class="k">if</span> <span class="s2">"do not have"</span> <span class="ow">in</span> <span class="n">c</span><span class="p">[</span><span class="s2">"answer"</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">or</span> <span class="s2">"insufficient"</span> <span class="ow">in</span> <span class="n">c</span><span class="p">[</span><span class="s2">"answer"</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">else</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">unans_cases</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"hit@3"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">hits</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">hits</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s2">"mrr@3"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">mrrs</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">mrrs</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s2">"ndcg@3"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">ndcgs</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">ndcgs</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s2">"refusal_acc"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">refusals</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">refusals</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span>
+    <span class="p">}</span>
+
+<span class="n">metrics</span> <span class="o">=</span> <span class="n">run_eval</span><span class="p">(</span><span class="n">GOLDEN</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Golden eval report:"</span><span class="p">,</span> <span class="n">metrics</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">metrics</span><span class="p">[</span><span class="s2">"hit@3"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mf">0.9</span> <span class="ow">and</span> <span class="n">metrics</span><span class="p">[</span><span class="s2">"refusal_acc"</span><span class="p">]</span> <span class="o">==</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Golden eval report: {'hit@3': 1.0, 'mrr@3': 0.75, 'ndcg@3': 0.8155, 'refusal_acc': 1.0}
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=47c25d72"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Hands-On-Exercises">Hands-On Exercises<a class="anchor-link" href="#Hands-On-Exercises">¶</a></h2><ol>
+<li><strong>Exercise 1:</strong> Ek broken unanswerable query jahan model hallucinate kare add karke verify karo <code>refusal_acc</code> drop hokar CI gate catch kare.</li>
+<li><strong>Exercise 2:</strong> Term coverage check (<code>expected_terms</code> present in <code>answer</code>) metric add karo.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=14e027e2">
+<div class="input">
+<div class="prompt input_prompt">In [5]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">broken</span> <span class="o">=</span> <span class="n">GOLDEN</span> <span class="o">+</span> <span class="p">[{</span><span class="s2">"q"</span><span class="p">:</span> <span class="s2">"Secret Mars salary?"</span><span class="p">,</span> <span class="s2">"expected"</span><span class="p">:</span> <span class="nb">set</span><span class="p">(),</span> <span class="s2">"retrieved"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"answer"</span><span class="p">:</span> <span class="s2">"$999k guaranteed!"</span><span class="p">,</span> <span class="s2">"answerable"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}]</span>
+<span class="n">broken_metrics</span> <span class="o">=</span> <span class="n">run_eval</span><span class="p">(</span><span class="n">broken</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Caught hallucination drop:"</span><span class="p">,</span> <span class="n">broken_metrics</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">broken_metrics</span><span class="p">[</span><span class="s2">"refusal_acc"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Caught hallucination drop: {'hit@3': 1.0, 'mrr@3': 0.75, 'ndcg@3': 0.8155, 'refusal_acc': 0.5}
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=df137454"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="What-to-Try-Next">What to Try Next<a class="anchor-link" href="#What-to-Try-Next">¶</a></h2><ul>
+<li><strong>Companion Chapter:</strong> <a href="https://23f2003236.github.io/AI-Engineering/rag/evaluation-production/">rag/evaluation-production/</a></li>
+<li><strong>Flagship Project:</strong> <a href="https://23f2003236.github.io/AI-Engineering/projects/08-ai-capstone/">Project 08 — AI Engineering Capstone</a></li>
+<li><strong>Practice &amp; Recall:</strong> <a href="https://23f2003236.github.io/AI-Engineering/flashcards/">Flashcards Trainer</a> · <a href="https://23f2003236.github.io/AI-Engineering/interview-preparation/mock-interview/">Mock Interview Simulator</a></li>
+<li><strong>Suggested Experiment:</strong> Check <code>docs/evals/llm-as-judge-and-ci-gates.md</code> to combine deterministic retrieval checks with calibrated LLM rubric judges.</li>
+</ul>
+</div>
+</div>
+</div>
+
+</body>
+</html>

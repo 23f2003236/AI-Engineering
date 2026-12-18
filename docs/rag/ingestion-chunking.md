@@ -1,5 +1,6 @@
 ---
 title: Ingestion & Chunking
+colab: notebooks/09_chunking_strategies.ipynb
 ---
 
 # RAG Ingestion & Chunking — Quality ka Sabse Bada Lever

@@ -40,6 +40,10 @@ jobs:
             (cd "$dir" && pytest --cov --cov-fail-under=80 --cov-report=term-missing -ra)
           done
 
+      - name: Execute non-secret notebooks & export previews
+        run: |
+          python scripts/execute_notebooks.py
+
       - name: Generate platform data & strict MkDocs build
         run: |
           python scripts/generate_og_cards.py

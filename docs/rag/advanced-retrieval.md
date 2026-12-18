@@ -1,5 +1,6 @@
 ---
 title: Advanced Retrieval
+colab: notebooks/09_hybrid_rag_lab.ipynb
 ---
 
 # Advanced Retrieval — Hybrid Search, Reranking, Query Transformation

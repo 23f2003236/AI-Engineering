@@ -4,6 +4,7 @@ description: Composing LangChain 1.x Runnables with pipe syntax, RunnableParalle
 tags: [langchain, python]
 status: evergreen
 difficulty: intermediate
+colab: notebooks/10_langchain_lcel.ipynb
 ---
 
 # 🔗 LCEL Runnables & When NOT to Use LangChain

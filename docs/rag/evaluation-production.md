@@ -1,5 +1,6 @@
 ---
 title: RAG Evaluation & Production
+colab: notebooks/09_rag_evaluation.ipynb
 ---
 
 # RAG Evaluation & Production Operations
