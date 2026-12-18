@@ -45,6 +45,11 @@ jobs:
       - name: Build documentation (strict — warnings fail the build)
         run: mkdocs build --strict
 
+      - name: Verify claims and built internal links
+        run: |
+          python scripts/check_claims.py
+          python scripts/check_site_links.py
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

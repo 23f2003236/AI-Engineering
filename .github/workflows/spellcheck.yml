@@ -1,0 +1,24 @@
+name: spellcheck
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  cspell:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run cspell with Hinglish + AI technical dictionary
+        uses: streetsidesoftware/cspell-action@v7
+        with:
+          config: .cspell.json
+          files: |
+            README.md
+            CONTRIBUTING.md
+            docs/**/*.md
+          incremental_files_only: false
+          strict: true

@@ -22,7 +22,7 @@ tradeoffs → bottlenecks.
 
 1. **Clarify** — requirements + assumptions (scope, scale, latency budget, cost budget).
 2. **Estimate** — QPS, storage, tokens/day.
-3. **High-level architecture** — components + data flow (diagram banaо).
+3. **High-level architecture** — components + data flow (diagram banao).
 4. **Deep dive** — data model, APIs, ek critical component.
 5. **Bottlenecks + failure scenarios** — kya todega, kaise handle.
 6. **Tradeoffs** — har decision ka alternative + kyun ye chuna.

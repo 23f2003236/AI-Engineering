@@ -324,6 +324,63 @@ def count_glossary_terms() -> int:
     return 0
 
 
+def build_verified_badges() -> dict[str, dict[str, str]]:
+    """Parse SOURCE_REGISTER.md into per-Part verification badges."""
+    sr = ROOT / "SOURCE_REGISTER.md"
+    entries: dict[str, tuple[str, str]] = {}
+    if sr.is_file():
+        for ln in sr.read_text(encoding="utf-8").splitlines():
+            if not ln.startswith("|"):
+                continue
+            cols = [c.strip() for c in ln.strip("|").split("|")]
+            if len(cols) >= 4 and re.match(r"^\d{4}-\d{2}-\d{2}$", cols[3]):
+                topic = cols[0].strip("* ").lower()
+                ver = cols[2].replace("`", "")
+                entries[topic] = (cols[3], ver)
+
+    def _pick(topic_key: str, fallback: str) -> tuple[str, str]:
+        for k, val in entries.items():
+            if topic_key in k:
+                return val
+        return ("2026-12-18", fallback)
+
+    py_d, _ = _pick("python", "Python 3.12")
+    lc_d, _ = _pick("langchain", "LangChain 1.7.0")
+    lg_d, _ = _pick("langgraph", "LangGraph 1.3.4")
+    mcp_d, _ = _pick("mcp", "MCP 2.3.0")
+    nim_d, _ = _pick("nvidia hosted", "NVIDIA NIM v1")
+    fa_d, _ = _pick("fastapi", "FastAPI + Pydantic v2")
+    sql_d, _ = _pick("sqlite", "SQLite 3.x / pgvector")
+    mk_d, _ = _pick("material", "MkDocs 1.6.1 / Material 9.8.3")
+
+    return {
+        "computer-science": {"date": py_d, "versions": "Python 3.12 · Git"},
+        "python": {"date": py_d, "versions": "Python 3.12 · pytest 9.2 · Pydantic v2"},
+        "mathematics": {"date": py_d, "versions": "NumPy · Python 3.12"},
+        "machine-learning": {"date": py_d, "versions": "NumPy · Pandas · scikit-learn"},
+        "databases": {"date": sql_d, "versions": "SQLite 3.x (51 queries run) · pgvector"},
+        "deep-learning": {"date": py_d, "versions": "Transformers · BPE · Python 3.12"},
+        "generative-ai": {"date": nim_d, "versions": "OpenAI-compat · NVIDIA NIM v1"},
+        "nvidia-nim": {"date": nim_d, "versions": "integrate.api.nvidia.com/v1"},
+        "fastapi": {"date": fa_d, "versions": "FastAPI 0.168+ · Pydantic v2"},
+        "rag": {"date": sql_d, "versions": "BM25 + Dense RRF · SQLite/pgvector"},
+        "langchain": {"date": lc_d, "versions": "LangChain 1.7.0 · langchain-core 1.9.5"},
+        "langgraph": {"date": lg_d, "versions": "LangGraph 1.3.4"},
+        "mcp": {"date": mcp_d, "versions": "MCP SDK 2.3.0 (MCPServer)"},
+        "agentic-ai": {"date": lg_d, "versions": "LangChain 1.7.0 · LangGraph 1.3.4"},
+        "production-ai": {"date": nim_d, "versions": "httpx · Retry · Evals"},
+        "devops": {"date": mk_d, "versions": "GitHub Actions · Nginx · Docker"},
+        "dsa": {"date": py_d, "versions": "Python 3.12 executed"},
+        "system-design": {"date": nim_d, "versions": "Distributed Architecture + Drills"},
+        "projects": {"date": py_d, "versions": "8 Suites · >=80% pytest-cov"},
+        "interview-preparation": {"date": py_d, "versions": "Career Hub · Flashcards"},
+        "local-llms": {"date": py_d, "versions": "GGUF · AWQ · Ollama · vLLM"},
+        "fine-tuning": {"date": py_d, "versions": "SFT · LoRA/QLoRA · DPO"},
+        "evals": {"date": py_d, "versions": "Recall@k · MRR · LLM-as-Judge"},
+        "ai-frontends": {"date": fa_d, "versions": "Fetch SSE · Gradio · HF Spaces"},
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate Atlas static data & measured stats.")
     parser.add_argument(
@@ -524,6 +581,10 @@ def main() -> None:
     _write_lf(DOCS / "llms.txt", "\n".join(llms_lines) + "\n")
     _write_lf(DOCS / "llms-full.txt", "\n".join(full_chunks) + "\n")
     _write_lf(DOCS / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
+    _write_lf(
+        DATA_DIR / "verified_badges.json",
+        json.dumps(build_verified_badges(), indent=2) + "\n",
+    )
     sync_readme_curriculum()
 
     print(

@@ -1,0 +1,98 @@
+{
+  "computer-science": {
+    "date": "2026-12-18",
+    "versions": "Python 3.12 \u00b7 Git"
+  },
+  "python": {
+    "date": "2026-12-18",
+    "versions": "Python 3.12 \u00b7 pytest 9.2 \u00b7 Pydantic v2"
+  },
+  "mathematics": {
+    "date": "2026-12-18",
+    "versions": "NumPy \u00b7 Python 3.12"
+  },
+  "machine-learning": {
+    "date": "2026-12-18",
+    "versions": "NumPy \u00b7 Pandas \u00b7 scikit-learn"
+  },
+  "databases": {
+    "date": "2026-12-18",
+    "versions": "SQLite 3.x (51 queries run) \u00b7 pgvector"
+  },
+  "deep-learning": {
+    "date": "2026-12-18",
+    "versions": "Transformers \u00b7 BPE \u00b7 Python 3.12"
+  },
+  "generative-ai": {
+    "date": "2026-12-18",
+    "versions": "OpenAI-compat \u00b7 NVIDIA NIM v1"
+  },
+  "nvidia-nim": {
+    "date": "2026-12-18",
+    "versions": "integrate.api.nvidia.com/v1"
+  },
+  "fastapi": {
+    "date": "2026-12-18",
+    "versions": "FastAPI 0.168+ \u00b7 Pydantic v2"
+  },
+  "rag": {
+    "date": "2026-12-18",
+    "versions": "BM25 + Dense RRF \u00b7 SQLite/pgvector"
+  },
+  "langchain": {
+    "date": "2026-12-18",
+    "versions": "LangChain 1.7.0 \u00b7 langchain-core 1.9.5"
+  },
+  "langgraph": {
+    "date": "2026-12-18",
+    "versions": "LangGraph 1.3.4"
+  },
+  "mcp": {
+    "date": "2026-12-18",
+    "versions": "MCP SDK 2.3.0 (MCPServer)"
+  },
+  "agentic-ai": {
+    "date": "2026-12-18",
+    "versions": "LangChain 1.7.0 \u00b7 LangGraph 1.3.4"
+  },
+  "production-ai": {
+    "date": "2026-12-18",
+    "versions": "httpx \u00b7 Retry \u00b7 Evals"
+  },
+  "devops": {
+    "date": "2026-12-18",
+    "versions": "GitHub Actions \u00b7 Nginx \u00b7 Docker"
+  },
+  "dsa": {
+    "date": "2026-12-18",
+    "versions": "Python 3.12 executed"
+  },
+  "system-design": {
+    "date": "2026-12-18",
+    "versions": "Distributed Architecture + Drills"
+  },
+  "projects": {
+    "date": "2026-12-18",
+    "versions": "8 Suites \u00b7 >=80% pytest-cov"
+  },
+  "interview-preparation": {
+    "date": "2026-12-18",
+    "versions": "Career Hub \u00b7 Flashcards"
+  },
+  "local-llms": {
+    "date": "2026-12-18",
+    "versions": "GGUF \u00b7 AWQ \u00b7 Ollama \u00b7 vLLM"
+  },
+  "fine-tuning": {
+    "date": "2026-12-18",
+    "versions": "SFT \u00b7 LoRA/QLoRA \u00b7 DPO"
+  },
+  "evals": {
+    "date": "2026-12-18",
+    "versions": "Recall@k \u00b7 MRR \u00b7 LLM-as-Judge"
+  },
+  "ai-frontends": {
+    "date": "2026-12-18",
+    "versions": "Fetch SSE \u00b7 Gradio \u00b7 HF Spaces"
+  }
+}

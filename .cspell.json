@@ -1,0 +1,31 @@
+{
+  "version": "0.2",
+  "language": "en,en-IN",
+  "ignorePaths": [
+    "docs/assets/**",
+    "docs/llms*.txt",
+    "docs/robots.txt",
+    "site/**",
+    ".venv/**",
+    "projects/**"
+  ],
+  "ignoreRegExpList": [
+    "```[\\s\\S]*?```",
+    "`[^`]+`",
+    "<script[\\s\\S]*?</script>",
+    "https?://[^\\s)]+"
+  ],
+  "dictionaryDefinitions": [
+    {
+      "name": "atlas-hinglish",
+      "path": "./.github/dictionaries/hinglish.txt",
+      "addWords": true
+    }
+  ],
+  "dictionaries": [
+    "en_US",
+    "python",
+    "softwareTerms",
+    "atlas-hinglish"
+  ]
+}

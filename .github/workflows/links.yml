@@ -1,0 +1,46 @@
+name: links
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 4 * * 1" # Weekly Monday 04:00 UTC
+
+jobs:
+  link-checker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Build static site
+        run: |
+          pip install -r requirements.txt
+          python scripts/generate_og_cards.py
+          python scripts/generate_platform_data.py --reuse-test-counts
+          mkdocs build --strict
+
+      - name: Check built site internal links and anchors
+        run: python scripts/check_site_links.py
+
+      - name: Check external links with Lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >
+            --verbose
+            --no-progress
+            --accept 200..299,403,429
+            --exclude "^http://127\.0\.0\.1"
+            --exclude "^http://localhost"
+            --exclude "colab\.research\.google\.com"
+            site/**/*.html README.md docs/**/*.md
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

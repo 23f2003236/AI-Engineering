@@ -15,6 +15,11 @@ Pure AI Engineering Atlas ke chapters aur unke internal connections ka live inte
     <button id="atlas-graph-reset" type="button" class="atlas-complete" style="margin-top:0">Reset View</button>
     <span id="atlas-graph-stats" class="atlas-graph-stats">Loading graph...</span>
   </div>
-  <canvas id="atlas-graph-canvas" height="540"></canvas>
+  <canvas id="atlas-graph-canvas" height="540" aria-label="Interactive Knowledge Graph canvas showing chapter connections"></canvas>
   <div id="atlas-graph-tooltip" class="atlas-graph-tooltip" hidden></div>
 </div>
+
+<details open class="atlas-card-box">
+  <summary><strong>♿ Keyboard &amp; Screen-Reader Accessible Chapter Index (Synced with Filter)</strong></summary>
+  <div id="atlas-graph-a11y-list" style="margin-top:0.75rem">Loading accessible chapter list...</div>
+</details>

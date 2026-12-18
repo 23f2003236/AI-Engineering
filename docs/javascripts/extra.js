@@ -136,6 +136,18 @@
     return _statsPromise;
   }
 
+  var _badgesCache = null;
+  var _badgesPromise = null;
+  function loadVerifiedBadges() {
+    if (_badgesCache) return Promise.resolve(_badgesCache);
+    if (_badgesPromise) return _badgesPromise;
+    _badgesPromise = fetch(assetUrl("assets/data/verified_badges.json"))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { _badgesCache = d; return d; })
+      .catch(function () { return null; });
+    return _badgesPromise;
+  }
+
   function relSiteUrlFromCurrent(nodeUrl) {
     return new URL(nodeUrl || "", siteScopeUrl()).href;
   }
@@ -430,6 +442,20 @@
       rt.className = "atlas-pill atlas-pill--readtime";
       rt.textContent = "⏱️ ~" + mins + " min read";
       strip.appendChild(rt);
+
+      loadVerifiedBadges().then(function (badges) {
+        if (!badges || article.querySelector(".atlas-pill--verified")) return;
+        var scopePath = new URL(siteScopeUrl()).pathname;
+        var relPath = window.location.pathname;
+        if (relPath.indexOf(scopePath) === 0) relPath = relPath.slice(scopePath.length);
+        var partKey = (relPath.replace(/^\//, "").split("/")[0] || "").trim();
+        var badgeInfo = badges[partKey];
+        if (!badgeInfo) return;
+        var vb = document.createElement("span");
+        vb.className = "atlas-pill atlas-pill--verified";
+        vb.textContent = "✅ Verified " + badgeInfo.date + " · " + badgeInfo.versions;
+        strip.appendChild(vb);
+      });
     }
 
     /* Completion button (skip indexes & hubs) */
@@ -938,10 +964,43 @@
         var n = pickNode(ev);
         if (n) window.location.href = relSiteUrlFromCurrent(n.url);
       });
+      var a11yBox = document.getElementById("atlas-graph-a11y-list");
+      function renderA11yList() {
+        if (!a11yBox) return;
+        var matching = nodes.filter(function (n) {
+          return !query || n.title.toLowerCase().indexOf(query) !== -1 || n.part.toLowerCase().indexOf(query) !== -1;
+        });
+        if (!matching.length) {
+          a11yBox.innerHTML = "<p>No matching chapters found.</p>";
+          return;
+        }
+        var degree = {};
+        edges.forEach(function (e) {
+          degree[e.source] = (degree[e.source] || 0) + 1;
+          degree[e.target] = (degree[e.target] || 0) + 1;
+        });
+        var ul = document.createElement("ul");
+        ul.className = "atlas-graph-a11y-list";
+        matching.forEach(function (n) {
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = relSiteUrlFromCurrent(n.url);
+          a.textContent = n.title;
+          var meta = document.createElement("small");
+          meta.textContent = " (" + n.part + " · " + (degree[n.url] || 0) + " links)";
+          li.appendChild(a);
+          li.appendChild(meta);
+          ul.appendChild(li);
+        });
+        a11yBox.innerHTML = "";
+        a11yBox.appendChild(ul);
+      }
+
       if (searchEl) {
         searchEl.addEventListener("input", function () {
           query = searchEl.value.trim().toLowerCase();
           draw();
+          renderA11yList();
         });
       }
       if (resetBtn) {
@@ -950,9 +1009,11 @@
           if (searchEl) searchEl.value = "";
           hovered = null;
           draw();
+          renderA11yList();
         });
       }
       draw();
+      renderA11yList();
     });
   }
 
@@ -1343,10 +1404,24 @@
     });
     select.addEventListener("change", function () { applyThemePreset(select.value); });
 
+    var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var reduceMotion = !!(motionQuery && motionQuery.matches);
     var snowEnabled = storageGet(SNOW_KEY, true);
     var snowBtn = document.createElement("button");
     snowBtn.type = "button";
-    var paintSnowBtn = function () { snowBtn.textContent = snowEnabled ? "❄️ On" : "❄️ Off"; };
+    var paintSnowBtn = function () {
+      if (reduceMotion) {
+        snowBtn.textContent = "❄️ Motion Off";
+        snowBtn.title = "Disabled automatically by system reduced-motion setting";
+        snowBtn.setAttribute("aria-label", "Snowfall disabled by reduced-motion preference");
+        snowBtn.setAttribute("aria-pressed", "false");
+        return;
+      }
+      snowBtn.textContent = snowEnabled ? "❄️ Snow: On" : "❄️ Snow: Off";
+      snowBtn.title = "Toggle background snowfall";
+      snowBtn.setAttribute("aria-label", snowEnabled ? "Turn off background snowfall" : "Turn on background snowfall");
+      snowBtn.setAttribute("aria-pressed", snowEnabled ? "true" : "false");
+    };
     paintSnowBtn();
 
     var randBtn = document.createElement("button");
@@ -1399,9 +1474,9 @@
     });
 
     /* Subtle Snowfall Canvas */
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var canvas = document.createElement("canvas");
     canvas.id = "atlas-snow";
+    canvas.setAttribute("aria-hidden", "true");
     document.body.appendChild(canvas);
     var ctx = canvas.getContext("2d");
     var flakes = [];
@@ -1435,26 +1510,37 @@
         if (f.x < -4) f.x = canvas.width + 4;
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = dark ? "rgba(226, 232, 240, " + f.alpha + ")" : "rgba(56, 189, 248, " + (f.alpha * 0.65) + ")";
+        ctx.fillStyle = dark ? "rgba(226, 232, 240, " + f.alpha + ")" : "rgba(3, 105, 161, " + (f.alpha * 0.55) + ")";
         ctx.fill();
       }
       rafId = window.requestAnimationFrame(drawSnow);
     }
     function syncSnow() {
+      paintSnowBtn();
       canvas.style.display = (snowEnabled && !reduceMotion) ? "block" : "none";
       if (snowEnabled && !reduceMotion && !rafId) {
         resize();
         if (!flakes.length) seedFlakes();
         drawSnow();
+      } else if ((!snowEnabled || reduceMotion) && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
     }
 
     snowBtn.addEventListener("click", function () {
+      if (reduceMotion) return;
       snowEnabled = !snowEnabled;
       storageSet(SNOW_KEY, snowEnabled);
-      paintSnowBtn();
       syncSnow();
     });
+    if (motionQuery && motionQuery.addEventListener) {
+      motionQuery.addEventListener("change", function (ev) {
+        reduceMotion = !!ev.matches;
+        syncSnow();
+      });
+    }
     window.addEventListener("resize", function () { resize(); seedFlakes(); });
     syncSnow();
   }

@@ -66,3 +66,12 @@ Conventional Commits: `docs:`, `feat:`, `fix:`, `test:`, `chore:` — e.g.,
 - [ ] Interview answers technically correct?
 - [ ] Sources real + verified + SOURCE_REGISTER me logged?
 - [ ] Koi placeholder (【…】, TODO, XXX) nahi bacha?
+
+## Toolchain Pins & Ecosystem Migration Plan
+
+`requirements.txt` me website build dependencies exact-pinned hain:
+- `mkdocs==1.6.1`, `mkdocs-material==9.8.3`, `pymdown-extensions==14.0`, plus `rss`, `git-revision-date-localized`, `redirects`, `minify`, aur `glightbox` plugins.
+
+**Kyun exact-pinned?**
+- Material for MkDocs upstream ne announce kiya hai ki security/critical maintenance **May 5, 2027** tak rahegi jabki naya successor toolchain (**Zensical** / **ProperDocs**) evolve ho raha hai.
+- **Migration policy:** Jab tak hamare sabhi plugins (`rss`, `git-revision-date-localized`, `tags`, `redirects`, `minify`, `glightbox`) aur `overrides/main.html` templates 100% cleanly successor build par verify nahi hote, production `main` pinned `mkdocs==1.6.1` par hi rehta hai. Scratch branch check (`test/properdocs-check` with `properdocs 1.6.7 --strict`) ne `exit=0` (`31.62s`) confirm kiya (future warning: rename `mkdocs.yml` -> `properdocs.yml` when switching).

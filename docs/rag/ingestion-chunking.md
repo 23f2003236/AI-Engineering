@@ -249,7 +249,7 @@ parent ek complete section.
 - **Performance:** parsing CPU-heavy (processes pool — [async chapter](../python/async-concurrency.md));
   embedding batching; OCR expensive — async queue me.
 - **Security:** uploaded files = untrusted (size limits, type sniffing, zip-bomb checks);
-  PDF parsers CVE-sensitive — update rakhо; tenant metadata mandatory
+  PDF parsers CVE-sensitive — update rakho; tenant metadata mandatory
   ([security](../production-ai/ai-security.md)).
 
 ## 15. Exercises

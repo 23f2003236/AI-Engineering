@@ -6,8 +6,8 @@
 site_name: AI Engineering Atlas
 site_description: >
   A complete beginner-to-advanced, production-ready and interview-focused AI
-  Engineering platform. Learn AI Engineering from first principles, build real
-  systems, and master interviews — Hinglish me, bilkul zero se.
+  Engineering book. Learn AI Engineering from first principles, build real
+  systems, and master interviews in conversational Hinglish.
 site_author: AI Engineering Atlas
 copyright: AI Engineering Atlas — free and open educational resource
 
@@ -127,6 +127,7 @@ plugins:
       redirect_maps: {}
   - minify:
       minify_html: true
+  - glightbox
 
 extra:
   giscus:

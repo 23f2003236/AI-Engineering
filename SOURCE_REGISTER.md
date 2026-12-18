@@ -9,8 +9,8 @@ Har verified technical source ka record — version, verification date, aur note
 | MkDocs | [mkdocs.org](https://www.mkdocs.org/) | 1.6.1 (installed, pinned) | 2026-12-18 | Build-tested this repo |
 | Material for MkDocs | [squidfunk.github.io/mkdocs-material](https://squidfunk.github.io/mkdocs-material/) | 9.8.3 (installed, pinned) | 2026-12-18 | **EOL notice: 2027-05-05; successor = Zensical** — migration evaluated after 1.0 stable |
 | pymdown-extensions | [facelessuser.github.io/pymdown-extensions](https://facelessuser.github.io/pymdown-extensions/) | 14.0 (installed, pinned) | 2026-12-18 | `mermaid_format` helper REMOVED — use `fence_code_format`; tabbed slugify = `!!python/object/apply:pymdownx.slugs.slugify []` |
-| Mermaid.js | [mermaid.js.org](https://mermaid.js.org/intro/) | v11 via unpkg CDN | 2026-12-18 | Theme-sync via extra.js (race-safe guarded renderer); browser-verified |
-| MathJax | [mathjax.org](https://www.mathjax.org/) | v3 via unpkg CDN (`tex-mml-chtml`) | 2026-12-18 | Official Material pattern |
+| Mermaid.js | [mermaid.js.org](https://mermaid.js.org/intro/) | 11.17.2 (self-hosted vendor bundle) | 2026-12-18 | Theme-sync via extra.js (race-safe + graceful fallback); zero unpinned CDN fetches |
+| MathJax | [mathjax.org](https://www.mathjax.org/) | 3.2.2 (self-hosted `tex-svg.js`) | 2026-12-18 | Self-hosted single-file bundle under `docs/assets/vendor/`; graceful no-op if unavailable |
 | Blue Book (reference site) | [lyz-code.github.io/blue-book](https://lyz-code.github.io/blue-book/) | layout/design inspiration only | 2026-12-18 | mkdocs.yml inspected; design philosophy replicated, content original |
 | NVIDIA hosted API | [docs.api.nvidia.com/nim/reference/llm-apis](https://docs.api.nvidia.com/nim/reference/llm-apis) | base URL `https://integrate.api.nvidia.com/v1` | 2026-12-18 | OpenAI-compatible; Bearer `nvapi-...`; streaming SSE |
 | NVIDIA API Catalog | [build.nvidia.com](https://build.nvidia.com/) | live-verified `nvidia/nemotron-3.5-bolt-e4b` (chat), `nvidia/nemotron-3.5-lightning-30b-a3b` (reasoning), `nvidia/nemotron-3.5-embed-1b` (2048-dim embed) | 2026-12-18 | Some `/v1/models` entries return 404 without account function enablement; always test + keep `NVIDIA_MODEL` configurable via env |
@@ -46,7 +46,7 @@ Har verified technical source ka record — version, verification date, aur note
 
 | What | How verified | Result |
 |---|---|---|
-| Site build | `mkdocs build --strict` | 0 warnings (77 Markdown pages + custom 404 + 3 original SVGs) |
+| Site build | `mkdocs build --strict` | 0 warnings / 0 errors (all Markdown pages + custom 404 + SVGs + PNG cards + self-hosted vendor JS) |
 | Live NVIDIA NIM calls | `https://integrate.api.nvidia.com/v1` (`ATLAS_MOCK=0` + `-m live`) | All 8 `@pytest.mark.live` smoke tests pass (`nemotron-3.5-bolt-e4b` chat + SSE stream, `nvidia/nemotron-3.5-embed-1b` with `input_type="passage"/"query"`) |
 | Interactive features | localStorage completion + progress dashboard + 19 chapter quizzes + themes + snowfall | wired & active |
 | Project 01 (`atlas_textkit`) | `pytest --cov=atlas_textkit` (`>=80%` gate) | 23 passed, 1 live passed (99.03% cov) |

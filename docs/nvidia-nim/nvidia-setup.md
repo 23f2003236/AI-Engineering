@@ -6,7 +6,7 @@ title: NVIDIA Setup & First Call
 
 ## 1. Introduction
 
-Yeh chapter tumhare NVIDIA hosted inference journey ka Day-0 hai: account bananа, API key
+Yeh chapter tumhare NVIDIA hosted inference journey ka Day-0 hai: account banana, API key
 secure karna, environment configure karna, pehli call (curl + Python dono se), aur model
 selection ka disciplined process. Har step me security rule ke saath — kyunki API key
 leak = credit card leak jaisa serious.

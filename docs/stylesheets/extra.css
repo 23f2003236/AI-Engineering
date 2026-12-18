@@ -5,13 +5,18 @@
 
 :root {
   --atlas-primary: #37474f;      /* blue grey 700 — header/nav */
-  --atlas-accent: #29b6f6;       /* light blue 400 — links & highlights */
+  --atlas-accent: #0369a1;       /* accessible deep sky on light backgrounds */
   --atlas-deep: #1a2530;         /* deep slate — hero backgrounds */
   --atlas-code-bg: #263238;
   --atlas-font-text: "Segoe UI", "Noto Sans", Roboto, "Helvetica Neue",
     system-ui, Arial, sans-serif;
   --atlas-font-code: "JetBrains Mono", "Cascadia Code", Consolas, Menlo,
     "DejaVu Sans Mono", monospace;
+}
+
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: #0369a1;
+  --atlas-accent: #0369a1;
 }
 
 /* ---------- Typography & reading comfort ---------- */
@@ -227,12 +232,20 @@ body,
 }
 
 .atlas-progress__item .status-done {
-  color: #4caf50;
+  color: #15803d;
   font-weight: 700;
 }
 
 .atlas-progress__item .status-pending {
-  color: rgba(127, 127, 127, 0.8);
+  color: #475569;
+}
+
+[data-md-color-scheme="slate"] .atlas-progress__item .status-done {
+  color: #4ade80;
+}
+
+[data-md-color-scheme="slate"] .atlas-progress__item .status-pending {
+  color: #cbd5e1;
 }
 
 /* ---------- Homepage hero ---------- */
@@ -427,9 +440,28 @@ body,
 }
 
 .atlas-pill--colab {
-  border-color: rgba(251, 191, 36, 0.55);
-  color: #fbbf24 !important;
+  border-color: rgba(180, 83, 9, 0.55);
+  background: rgba(254, 243, 199, 0.75);
+  color: #92400e !important;
   text-decoration: none;
+}
+
+[data-md-color-scheme="slate"] .atlas-pill--colab {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.12);
+  color: #fcd34d !important;
+}
+
+.atlas-pill--verified {
+  border-color: rgba(5, 150, 105, 0.5);
+  background: rgba(16, 185, 129, 0.12);
+  color: #065f46;
+}
+
+[data-md-color-scheme="slate"] .atlas-pill--verified {
+  border-color: rgba(52, 211, 153, 0.5);
+  background: rgba(52, 211, 153, 0.12);
+  color: #6ee7b7;
 }
 
 .atlas-pill--readtime {
@@ -613,16 +645,42 @@ body,
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
   font-size: 0.76rem;
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  opacity: 0.55;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  color: #475569;
+}
+
+[data-md-color-scheme="slate"] .atlas-badge {
+  color: #cbd5e1;
 }
 
 .atlas-badge.is-earned {
-  opacity: 1;
-  border-color: #34d399;
-  background: rgba(52, 211, 153, 0.14);
-  color: #34d399;
+  border-color: #059669;
+  background: rgba(16, 185, 129, 0.14);
+  color: #065f46;
   font-weight: 700;
+}
+
+[data-md-color-scheme="slate"] .atlas-badge.is-earned {
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+[data-md-color-scheme="default"] .atlas-flashcard__controls select option,
+[data-md-color-scheme="default"] .atlas-wizard select option,
+[data-md-color-scheme="default"] .atlas-theme-bar select option {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.atlas-graph-a11y-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.45rem 0.9rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 280px;
+  overflow-y: auto;
 }
 
 /* ---------- Keyboard Shortcuts Modal ---------- */

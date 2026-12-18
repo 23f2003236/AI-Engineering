@@ -210,7 +210,7 @@ embeddings, geo/ACL filters.
 - Numbers pehle bolo (estimates) — credibility instantly.
 - Diagram ko narrate karo: "request yahan se → yeh hota hai..."
 - Ek component deep dive offer karo ("chahe to model gateway detail me kholu?").
-- Tradeoff table likhо — alternatives + kyun rejected.
+- Tradeoff table likho — alternatives + kyun rejected.
 - AI-specific signals: token budgets, streaming, evals, cost routing, injection defence —
   yeh AI-round me differentiate karte hain.
 

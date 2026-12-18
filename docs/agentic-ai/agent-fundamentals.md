@@ -202,7 +202,7 @@ Reason→Act→Observe→(repeat)→Final — poora loop mechanics dikh gaya.
 ## 13. Common mistakes
 
 - **Har task me agent** — cost/reliability hit; workflow pehle evaluate karo.
-- **Max steps/бudget nahi** — runaway loops; production me mandatory.
+- **Max steps/budget nahi** — runaway loops; production me mandatory.
 - **Memory infinite append** — context overflow; trim/summarize.
 - **Tool results blind trust** — injection vector; validate + size caps.
 - **Evaluation skip** — "kaam karta hai" 10 runs me ≠ production reliability; golden
