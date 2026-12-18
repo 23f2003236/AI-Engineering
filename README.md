@@ -1,158 +1,147 @@
 # 🧭 AI Engineering Atlas
 
-**A Complete Beginner-to-Advanced, Production-Ready and Interview-Focused AI Engineering Book**
+[![CI](https://github.com/23f2003236/AI-Engineering/actions/workflows/ci.yml/badge.svg)](https://github.com/23f2003236/AI-Engineering/actions/workflows/ci.yml)
+[![Deploy GitHub Pages](https://github.com/23f2003236/AI-Engineering/actions/workflows/deploy.yml/badge.svg)](https://github.com/23f2003236/AI-Engineering/actions/workflows/deploy.yml)
+[![Pages Live](https://img.shields.io/website?url=https%3A%2F%2F23f2003236.github.io%2FAI-Engineering%2F&label=Live%20Book)](https://23f2003236.github.io/AI-Engineering/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> *Learn AI Engineering from First Principles. Build Real Systems. Understand Everything.*
+> **Learn AI Engineering from First Principles. Build Real Systems. Crack Interviews.**
 
-Yeh ek complete, self-contained AI Engineering book hai — MkDocs Material par bana,
-GitHub Pages par deploy hota hua, aur **natural Hinglish** me likha hua. Ek beginner yahan
-se AI Engineering seekh sakta hai bina YouTube tutorials, bina paid courses, bina scattered
-documentation ke.
+**Live Reading Platform:** [https://23f2003236.github.io/AI-Engineering/](https://23f2003236.github.io/AI-Engineering/)
 
-**Live site (GitHub Pages):** [https://23f2003236.github.io/AI-Engineering/](https://23f2003236.github.io/AI-Engineering/)
+![AI Engineering Atlas Desktop Preview](docs/assets/preview-desktop.png)
+
+## What Is This Book?
+
+**AI Engineering Atlas** ek free, open-source, self-contained AI Engineering learning platform hai — **MkDocs Material** par built aur **natural Hinglish** (conversational Hindi explanations + exact English engineering terminology) me likha hua. Goal simple hai: koi bhi beginner scattered playlists ya paid bootcamps ke bina **Computer Science → Python → Maths → SQL/Vector DBs → Transformers → RAG → LangChain/LangGraph/MCP → Local LLMs & Fine-Tuning → Production System Design** first principles se seekh sake, real tested codebases run kare, aur interviews confidently handle kare.
+
+Live measured platform totals (pages, words, quizzes, flashcards, notebooks, tests, glossary terms, Career Hub Q&As) automatically build time par [`docs/assets/data/stats.json`](docs/assets/data/stats.json) me emit hote hain so docs aur homepage kabhi drift na karein.
 
 ---
 
-## ✨ Features
+## Key Capabilities
 
-- **24-part curriculum (Parts 00–23)** — CS foundations → Python → Maths/ML Toolkit → Databases/SQL → Deep Learning/LLMs → Generative AI → NVIDIA NIM → FastAPI → RAG (deepest module) → LangChain 1.x / LangGraph 1.x / MCP 2.x / Agentic AI → Production AI & LLMOps → DevOps → DSA → System Design → 8 Industry Projects → Career Hub → Open-Source Local LLMs → Fine-Tuning/Alignment → Evals/LLM-as-Judge → AI Frontends
-- **Digital Garden, Cheatsheets & Platform Hubs** — Interactive Knowledge Graph (`atlas-graph`), 322 Spaced-Repetition Flashcards, 10 Printable Cheatsheets, A–Z Glossary, Digital Garden (`garden/`), Start Here Track Wizard, Reading Time pill & Related/Backlinks footer
-- **Blue Book-inspired three-column layout** — left curriculum nav (`>` chevrons), main reading area, right auto-TOC
-- **4 Reading Themes + Subtle Snowfall** (`Dark Black`, `Blue Book Slate`, `Midnight Emerald`, `Daylight Light` + system detection + localStorage persistence)
-- **Mermaid diagrams**, **MathJax maths**, 5 custom SVG diagrams/cards, syntax-highlighted code with copy buttons
-- **Gamified Browser-Local Learning Engine** — 108 embedded quizzes, chapter completion tracking, XP, streaks, badges, and JSON Export/Import (`localStorage`; zero fake backend/login)
-- **Full-text search** + **SEO / LLM-friendly outputs** (`sitemap.xml`, `feed_rss_created.xml`, `llms.txt`, `llms-full.txt`, `robots.txt`)
-- **Windows PowerShell + Linux Bash tabs** throughout — dono OS ke learners ke liye
-- **Runnable projects + Colab notebooks** — 8 codebases with executed tests ([projects/](projects/)) + 4 interactive notebooks ([notebooks/](notebooks/))
-- **Anti-hallucination discipline** — [SOURCE_REGISTER.md](SOURCE_REGISTER.md) me har verified source/version/date recorded
+- **Three-Column Blue Book Reader:** Collapsible left curriculum tree, comfortable reading canvas, sticky auto-generated right Table of Contents, 4 selectable themes (`Dark Black`, `Blue Book Slate`, `Midnight Emerald`, `Daylight Light`), and toggleable snowfall.
+- **Interactive Learning Tools (`localStorage` — Zero Fake Backend):** Start Here 3-Track Wizard, embedded chapter quizzes, SM-2 Spaced-Repetition Flashcards ([`docs/flashcards.md`](docs/flashcards.md)), Interactive Knowledge Graph ([`docs/atlas-graph.md`](docs/atlas-graph.md)), Printable Cheatsheets ([`docs/cheatsheets/index.md`](docs/cheatsheets/index.md)), Hover Glossary ([`docs/glossary.md`](docs/glossary.md)), and Gamified Progress Dashboard with JSON Export/Import ([`docs/progress.md`](docs/progress.md)).
+- **Digital Garden & Feeds:** Dated engineering TILs, verified release notes, reading list, RSS feed, and LLM discovery indexes ([`docs/llms.txt`](docs/llms.txt)).
+- **Runnable Projects & Executable Notebooks:** Mock-first (`ATLAS_MOCK=1`) + optional live NVIDIA NIM (`integrate.api.nvidia.com/v1`) codebases in [`projects/`](projects/) and Colab-ready notebooks in [`notebooks/`](notebooks/).
 
-## 🚀 Local development
+---
 
-=== "Windows PowerShell"
+## Curriculum Map
 
-    ```powershell
-    py -3 -m venv .venv
-    .\.venv\Scripts\Activate.ps1
-    pip install -r requirements.txt
-    mkdocs serve          # http://127.0.0.1:8000
-    ```
+*Auto-generated directly from [`mkdocs.yml`](mkdocs.yml) `nav:` via [`scripts/generate_platform_data.py`](scripts/generate_platform_data.py):*
 
-=== "Linux / Bash"
+<!-- BEGIN:NAV_CURRICULUM -->
+| Section | Chapters | Entry Point |
+|---|---|---|
+| **Part 00 — Platform & Hubs** | 9 | [docs/how-to-use-this-book.md](docs/how-to-use-this-book.md) |
+| **Cheatsheets** | 11 | [docs/cheatsheets/index.md](docs/cheatsheets/index.md) |
+| **Digital Garden** | 12 | [docs/garden/index.md](docs/garden/index.md) |
+| **Part 01 — Computer Science Foundations** | 7 | [docs/computer-science/index.md](docs/computer-science/index.md) |
+| **Part 02 — Python: Zero to Advanced** | 10 | [docs/python/index.md](docs/python/index.md) |
+| **Part 03 — Mathematics & ML Foundations** | 9 | [docs/mathematics/index.md](docs/mathematics/index.md) |
+| **Part 04 — Databases, DBMS & SQL** | 8 | [docs/databases/index.md](docs/databases/index.md) |
+| **Part 05 — Deep Learning & LLM Foundations** | 8 | [docs/deep-learning/index.md](docs/deep-learning/index.md) |
+| **Part 06 — Generative AI Engineering** | 7 | [docs/generative-ai/index.md](docs/generative-ai/index.md) |
+| **Part 07 — NVIDIA API & NIM Engineering** | 4 | [docs/nvidia-nim/index.md](docs/nvidia-nim/index.md) |
+| **Part 08 — FastAPI & Backend Engineering** | 7 | [docs/fastapi/index.md](docs/fastapi/index.md) |
+| **Part 09 — Retrieval Augmented Generation** | 9 | [docs/rag/index.md](docs/rag/index.md) |
+| **Part 10 — LangChain** | 6 | [docs/langchain/index.md](docs/langchain/index.md) |
+| **Part 11 — LangGraph** | 6 | [docs/langgraph/index.md](docs/langgraph/index.md) |
+| **Part 12 — Model Context Protocol** | 5 | [docs/mcp/index.md](docs/mcp/index.md) |
+| **Part 13 — Agentic AI Engineering** | 8 | [docs/agentic-ai/index.md](docs/agentic-ai/index.md) |
+| **Part 14 — Production AI & LLMOps** | 5 | [docs/production-ai/index.md](docs/production-ai/index.md) |
+| **Part 15 — DevOps & Deployment** | 4 | [docs/devops/index.md](docs/devops/index.md) |
+| **Part 16 — DSA for AI Interviews** | 6 | [docs/dsa/index.md](docs/dsa/index.md) |
+| **Part 17 — AI System Design** | 8 | [docs/system-design/index.md](docs/system-design/index.md) |
+| **Part 18 — Industry Projects** | 9 | [docs/projects/index.md](docs/projects/index.md) |
+| **Part 19 — Career & Interview Hub** | 10 | [docs/interview-preparation/index.md](docs/interview-preparation/index.md) |
+| **Part 20 — Open-Source LLMs & Local Inference** | 4 | [docs/local-llms/index.md](docs/local-llms/index.md) |
+| **Part 21 — Fine-Tuning & Alignment** | 4 | [docs/fine-tuning/index.md](docs/fine-tuning/index.md) |
+| **Part 22 — LLM Evaluation & Testing** | 3 | [docs/evals/index.md](docs/evals/index.md) |
+| **Part 23 — AI Frontends & Demos** | 3 | [docs/ai-frontends/index.md](docs/ai-frontends/index.md) |
+<!-- END:NAV_CURRICULUM -->
 
-    ```bash
-    python3 -m venv .venv
-    source .venv/bin/activate
-    pip install -r requirements.txt
-    mkdocs serve          # http://127.0.0.1:8000
-    ```
+---
 
-Strict build (CI ke barabar — warnings fail karte hain):
+## Quick Start (Local Website Preview)
+
+**Windows PowerShell:**
+
+```powershell
+git clone https://github.com/23f2003236/AI-Engineering.git
+cd AI-Engineering
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python scripts/generate_platform_data.py --reuse-test-counts
+mkdocs serve
+```
+
+**Linux / macOS Bash:**
 
 ```bash
+git clone https://github.com/23f2003236/AI-Engineering.git
+cd AI-Engineering
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python scripts/generate_platform_data.py --reuse-test-counts
+mkdocs serve
+```
+
+Open `http://127.0.0.1:8000` in your browser. To run the same strict validation CI runs:
+
+```bash
+python scripts/generate_platform_data.py --reuse-test-counts
 mkdocs build --strict
 ```
 
-Versions verified 2026-12-18: `mkdocs==1.6.1`, `mkdocs-material==9.8.3`,
-`pymdown-extensions==14.0` (pinned in [requirements.txt](requirements.txt)).
+---
 
-## 📦 Deploy to GitHub Pages (apne repo se)
+## Running Industry Project Tests & Notebooks
 
-Is book ka deploy workflow already hai:
-[.github/workflows/deploy.yml](.github/workflows/deploy.yml) — push to `main` par
-strict build + Pages publish karta hai. **Setup:**
+Har project [`projects/`](projects/) directory me self-contained `pyproject.toml`, `.env.example`, aur offline deterministic mock tests (`-m "not live"`) ke saath aata hai, enforced with `>= 80%` `pytest-cov` line coverage on `src/`:
 
-1. GitHub par naya repository banao (e.g., `AI-Engineering-Atlas`).
-2. `mkdocs.yml` me `repo_url` / `repo_name` uncomment karke apna username/repo daalo.
-3. Files commit + push karo:
-   ```bash
-   git init && git add . && git commit -m "feat: AI Engineering Atlas v0.1"
-   git remote add origin https://github.com/23f2003236/AI-Engineering.git
-   git push -u origin main
-   ```
-4. Repo **Settings → Pages → Source = GitHub Actions**.
-5. Actions tab me `deploy` workflow green hone do → live URL verify karo.
-
-Troubleshooting (404/paths): [docs Part 15](docs/devops/docker-cicd.md) +
-[official Pages docs](https://docs.github.com/en/pages).
-
-## 🗂️ Repository structure
-
-```text
-├── .github/workflows/deploy.yml   # GitHub Actions → strict build + GitHub Pages
-├── .github/workflows/ci.yml       # PR CI check (projects pytest + mkdocs strict)
-├── docs/                          # 177 Markdown pages: Parts 00–23, Garden, Cheatsheets, Flashcards, Graph, 108 quizzes + SVGs
-├── notebooks/                     # 4 runnable Colab/Jupyter lab notebooks (.ipynb)
-├── overrides/                     # custom main.html (OG/JSON-LD/meta strip) + 404.html
-├── scripts/generate_platform_data.py # graph.json, flashcards.json, llms.txt, robots.txt
-├── projects/                      # 8 runnable codebases + 103 passing tests
-│   ├── 01-python-foundations/     # atlas_textkit package (19 tests ✅)
-│   ├── 02-fastapi-nvidia-llm/     # NVIDIA gateway (9 tests ✅ + mock mode)
-│   ├── 03-document-rag/           # Document RAG Assistant (51 tests ✅)
-│   ├── 04-production-rag/         # Production Hybrid RAG + Eval (8 tests ✅)
-│   ├── 05-langchain-application/  # LangChain 1.7.0 create_agent app (6 tests ✅)
-│   ├── 06-langgraph-agent/        # LangGraph 1.3.4 Research Agent (4 tests ✅)
-│   ├── 07-mcp-server/             # MCP 2.3.0 Server + Security Guards (3 tests ✅)
-│   └── 08-ai-engineering-capstone/# Multi-Tenant Capstone + Docker (3 tests ✅)
-├── mkdocs.yml                     # site config + complete nav + plugins
-├── requirements.txt               # pinned build + plugin deps
-├── CONTENT_MATRIX.md              # per-chapter status tracker
-├── PROJECT_STATUS.md              # session log: kya done, kya next
-├── SOURCE_REGISTER.md             # verified sources + dates
-├── CHANGELOG.md                   # release history
-└── CONTRIBUTING.md
+```bash
+# Example: Project 04 (run inside project folder or pass -c pyproject.toml)
+cd projects/04-production-rag
+pip install -e ".[dev]"
+pytest -m "not live" --cov=src --cov-fail-under=80 -q
 ```
 
-## 📖 Curriculum map
+Live NVIDIA NIM smoke tests (`@pytest.mark.live`) tab execute hote hain jab tum terminal session me apna key export karte ho (`NVIDIA_API_KEY` from [build.nvidia.com](https://build.nvidia.com/) — kabhi commit mat karna):
 
-| Part | Topic | Part | Topic |
-|---|---|---|---|
-| 00 | Platform hubs, roadmap, graph, flashcards, progress | 12 | MCP (`MCPServer` 2.x) |
-| 01 | CS foundations, Linux/Bash, Regex | 13 | Agentic AI |
-| 02 | Python zero→advanced, Pydantic, Pytest | 14 | Production AI & LLMOps |
-| 03 | Maths, Info Theory, NumPy/Pandas & ML | 15 | DevOps, Cloud & Nginx |
-| 04 | Databases, SQL, EXPLAIN, `pgvector`, Redis | 16 | DSA Top 50 & Patterns |
-| 05 | Deep learning, BPE, Transformers, MoE | 17 | AI System Design (17 systems) & Drills |
-| 06 | Generative AI engineering | 18 | 8 Industry Project Walkthroughs |
-| 07 | NVIDIA API / NIM & Local Adapters | 19 | Career & Interview Hub (Role Map, Mock, 90-Day Plan) |
-| 08 | FastAPI backend, SQLAlchemy, JWT, WS | 20 | Open-Source LLMs & Local Inference (Ollama/vLLM) |
-| 09 | RAG (deepest module — Hybrid/Graph/Eval) | 21 | Fine-Tuning & Alignment (SFT/LoRA/QLoRA/DPO) |
-| 10 | LangChain 1.x | 22 | LLM Evaluation & CI Gates |
-| 11 | LangGraph 1.x | 23 | AI Frontends (SSE UI, Gradio, Streamlit, HF Spaces) |
+```bash
+# Optional live mode (keys remain local env-only)
+export NVIDIA_API_KEY="nvapi-..."
+pytest -m live -q
+```
 
-## 📊 Status
+Notebooks [`notebooks/`](notebooks/) me hain; CI automatically non-secret cells ko `jupyter nbconvert --execute` se execute aur HTML preview render karta hai.
 
-[PROJECT_STATUS.md](PROJECT_STATUS.md) — kya complete hai, kya in-progress, exact next
-steps. [CONTENT_MATRIX.md](CONTENT_MATRIX.md) — har chapter ka tracked status.
+---
 
-**Honesty note:** yeh book koi job guarantee nahi deti. NVIDIA free endpoints ke quotas
-change ho sakte hain — model IDs use se pehle [build.nvidia.com](https://build.nvidia.com/)
-par verify karo (process: [Part 07](docs/nvidia-nim/nvidia-setup.md)).
+## Deploying Your Own Fork to GitHub Pages
 
-## 🧪 Verified test results (2026-12-18)
+1. Fork [`23f2003236/AI-Engineering`](https://github.com/23f2003236/AI-Engineering) on GitHub.
+2. Apne fork ke [`mkdocs.yml`](mkdocs.yml) me `site_url`, `repo_url`, aur `repo_name` apni GitHub ID / repo name par update karo.
+3. Fork settings me **Settings → Pages → Build and deployment → Source = GitHub Actions** select karo.
+4. `main` branch par push karte hi [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) strict build chalakar GitHub Pages par publish kar dega.
+5. Path issues ya Nginx/Cloud hosting debugging ke liye [Part 15 — Docker & CI/CD](docs/devops/docker-cicd.md) aur [Part 15 — Cloud Deployment Hands-On](docs/devops/cloud-deployment-hands-on.md) dekho.
 
-| Suite | Result |
-|---|---|
-| `projects/01-python-foundations` pytest | **19 passed** |
-| `projects/02-fastapi-nvidia-llm` pytest | **9 passed** (mocked; CI-safe) |
-| `projects/03-document-rag` pytest | **51 passed** (mocked; CI-safe) |
-| `projects/04-production-rag` pytest | **8 passed** (golden-set eval + API) |
-| `projects/05-langchain-application` pytest | **6 passed** (LangChain 1.7.0) |
-| `projects/06-langgraph-agent` pytest | **4 passed** (LangGraph 1.3.4 HITL + retries) |
-| `projects/07-mcp-server` pytest | **3 passed** (MCP 2.3.0 `MCPServer` + guards) |
-| `projects/08-ai-engineering-capstone` pytest | **3 passed** (Capstone end-to-end) |
-| SQL chapter solutions (SQLite) | **51/51 execute** |
-| `mkdocs build --strict` | **zero warnings (177 Markdown pages / 178 HTML files)** |
-| `scripts/generate_platform_data.py` | **177 graph nodes, 687 edges, 322 flashcards** |
-| NumPy cosine demo (`linear-algebra-essentials.md`) | **executed cleanly (`numpy==2.5.5`)** |
+---
 
-## 💡 Philosophy
+## How to Contribute
 
-> **"Don't just teach someone how to use AI libraries. Teach them how AI systems work,
-> why they work, how to engineer them, how to debug them, and how to build
-> production-grade systems from scratch."**
+- **Hinglish Tone & Formatting:** Read [`docs/contributing/style-guide.md`](docs/contributing/style-guide.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- **Verified Versions Only:** Kisi bhi naye API ya package claim ko source URL aur verification date ke saath [`SOURCE_REGISTER.md`](SOURCE_REGISTER.md) me record karo ([`docs/verified-sources.md`](docs/verified-sources.md)).
+- **Code of Conduct:** [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+- **Status & Coverage Trackers:** [`PROJECT_STATUS.md`](PROJECT_STATUS.md) · [`CONTENT_MATRIX.md`](CONTENT_MATRIX.md) · [`CHANGELOG.md`](CHANGELOG.md).
 
-The objective is understanding, implementation and engineering maturity.
+---
 
-## 📄 License
+## License
 
-[MIT](LICENSE) — free to learn, share, and adapt.
+Released under the [MIT License](LICENSE). Honesty policy: this resource builds genuine engineering depth and offers zero fake job guarantees.

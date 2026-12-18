@@ -195,6 +195,49 @@ def count_parts_in_nav() -> int:
     return sum(1 for k in keys if str(k).startswith("Part "))
 
 
+def build_readme_curriculum_table() -> str:
+    """Build Markdown curriculum table directly from mkdocs.yml nav: entries."""
+    cfg = yaml.load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"), Loader=_MkDocsIgnoreLoader)
+    nav = cfg.get("nav", [])
+    rows = [
+        "| Section | Chapters | Entry Point |",
+        "|---|---|---|",
+    ]
+    for item in nav:
+        if not isinstance(item, dict):
+            continue
+        section, children = next(iter(item.items()))
+        if not isinstance(children, list) or not children:
+            continue
+        first_entry = children[0]
+        if isinstance(first_entry, dict):
+            first_path = next(iter(first_entry.values()))
+        else:
+            first_path = str(first_entry)
+        rows.append(f"| **{section}** | {len(children)} | [docs/{first_path}](docs/{first_path}) |")
+    return "\n".join(rows)
+
+
+def sync_readme_curriculum() -> None:
+    readme_path = ROOT / "README.md"
+    if not readme_path.is_file():
+        return
+    txt = readme_path.read_text(encoding="utf-8")
+    begin = "<!-- BEGIN:NAV_CURRICULUM -->"
+    end = "<!-- END:NAV_CURRICULUM -->"
+    if begin not in txt or end not in txt:
+        return
+    table = build_readme_curriculum_table()
+    updated = re.sub(
+        re.escape(begin) + r".*?" + re.escape(end),
+        f"{begin}\n{table}\n{end}",
+        txt,
+        flags=re.S,
+    )
+    if updated != txt:
+        _write_lf(readme_path, updated)
+
+
 def build_glossary_artifacts() -> int:
     """Validate docs/data/glossary.yml (>=200 terms) and emit docs/glossary.md + glossary.json."""
     yml_path = DOCS / "data" / "glossary.yml"
@@ -481,6 +524,7 @@ def main() -> None:
     _write_lf(DOCS / "llms.txt", "\n".join(llms_lines) + "\n")
     _write_lf(DOCS / "llms-full.txt", "\n".join(full_chunks) + "\n")
     _write_lf(DOCS / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
+    sync_readme_curriculum()
 
     print(
         f"Generated graph.json ({len(pages)} nodes, {len(edges)} edges), "

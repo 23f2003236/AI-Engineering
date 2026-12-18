@@ -48,7 +48,7 @@ jobs:
         run: |
           python scripts/generate_og_cards.py
           python scripts/generate_platform_data.py
-          git diff --exit-code docs/assets/data docs/llms.txt docs/robots.txt docs/glossary.md
+          git diff --exit-code docs/assets/data docs/llms.txt docs/robots.txt docs/glossary.md README.md
 
       - name: Strict MkDocs build
         run: mkdocs build --strict
