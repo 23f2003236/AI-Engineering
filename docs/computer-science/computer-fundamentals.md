@@ -241,6 +241,22 @@ secrets codebase/history me leak nahi hoti, aur rotation bina redeploy ke possib
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — Computer Fundamentals">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "API secrets ko code me hardcode karne ke bajaye environment variables me kyun rakhte hain?",
+        "options": ["Taaki code repo public hone par keys leak na hon aur env-per-deploy switch ho sake", "CPU speed 2x karne ke liye", "RAM free karne ke liye"],
+        "answer": 0,
+        "explain": "12-factor config keeps secrets strictly out of version control."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [Terminal Basics](terminal-basics.md) — is knowledge ko hands-on karna
 - [Async & Concurrency](../python/async-concurrency.md) — threads vs async ki poori picture
 - [NVIDIA Setup](../nvidia-nim/nvidia-setup.md) — env vars ka real use

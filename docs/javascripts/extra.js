@@ -1,17 +1,26 @@
 /* ==========================================================================
-   AI ENGINEERING ATLAS — interactive learning layer
+   AI ENGINEERING ATLAS v2 — Interactive Learning Engine & Platform Layer
    1. Mermaid rendering with dark/light theme sync
-   2. Browser-local quizzes
-   3. Chapter completion tracking (localStorage)
-   4. Progress dashboard
-   NOTE: sab progress SIRF browser ke localStorage me rehti hai —
-   koi fake backend nahi, koi cross-device sync nahi.
+   2. Embedded Quizzes (localStorage: atlas-quiz:...)
+   3. Chapter completion tracking + Streak + XP + Badges + Export/Import
+   4. Progress dashboard & Start Here 3-Track Wizard
+   5. Theme Preset Switcher + Ambient Snowfall
+   6. Reading time, Backlinks/Related box, Helpfulness Feedback,
+      Knowledge Graph, Flashcards Spaced Repetition, Glossary Filter,
+      Mock Interview Timer, GPU VRAM Calculator, Random Chapter & Shortcuts (?)
    ========================================================================== */
 (function () {
   "use strict";
 
   var COMPLETION_KEY = "atlas-progress-completed";
   var QUIZ_KEY_PREFIX = "atlas-quiz:";
+  var STREAK_KEY = "atlas-study-days";
+  var LAST_VISITED_KEY = "atlas-last-visited";
+  var TRACK_KEY = "atlas-selected-track";
+  var CARDS_KEY = "atlas-flashcards-progress";
+  var FEEDBACK_KEY = "atlas-page-feedback";
+  var THEME_KEY = "atlas-theme-preset";
+  var SNOW_KEY = "atlas-snow-enabled";
 
   function storageGet(key, fallback) {
     try {
@@ -26,14 +35,113 @@
     try {
       window.localStorage.setItem(key, JSON.stringify(value));
     } catch (err) {
-      /* storage blocked — feature gracefully degrades */
+      /* storage blocked */
     }
   }
 
+  function siteScopeUrl() {
+    if (typeof window.__md_scope !== "undefined" && window.__md_scope && window.__md_scope.href) {
+      return window.__md_scope.href;
+    }
+    return window.location.origin + "/";
+  }
+
+  function assetUrl(relPath) {
+    try {
+      return new URL(relPath, siteScopeUrl()).href;
+    } catch (err) {
+      return "/" + relPath;
+    }
+  }
+
+  function pagePath() {
+    return window.location.pathname;
+  }
+
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function recordStudyDay() {
+    var days = storageGet(STREAK_KEY, []);
+    var today = todayIso();
+    if (days.indexOf(today) === -1) {
+      days.push(today);
+      days.sort();
+      if (days.length > 180) days = days.slice(-180);
+      storageSet(STREAK_KEY, days);
+    }
+  }
+
+  function computeStreak() {
+    var days = storageGet(STREAK_KEY, []);
+    if (!days.length) return 0;
+    var set = {};
+    days.forEach(function (d) { set[d] = true; });
+    var streak = 0;
+    var cursor = new Date();
+    for (var i = 0; i < 365; i++) {
+      var key = cursor.toISOString().slice(0, 10);
+      if (set[key]) {
+        streak++;
+        cursor.setUTCDate(cursor.getUTCDate() - 1);
+      } else if (i === 0) {
+        cursor.setUTCDate(cursor.getUTCDate() - 1);
+      } else {
+        break;
+      }
+    }
+    return streak;
+  }
+
+  function trackLastVisited() {
+    var path = pagePath();
+    if (path === "/" || path.endsWith("/progress/") || path.endsWith("/index.html")) return;
+    var h1 = document.querySelector(".md-content h1");
+    var title = h1 ? h1.textContent.trim() : document.title;
+    storageSet(LAST_VISITED_KEY, { path: path, title: title });
+    recordStudyDay();
+  }
+
   /* ------------------------------------------------------------------
-     1. Mermaid — theme-aware rendering (race-safe: scheme-change guard
-        + serialized runs, warna Material ka palette init mid-render
-        mutation trigger kar ke render tod deta hai)
+     Shared graph.json & flashcards.json fetch cache
+  ------------------------------------------------------------------ */
+  var _graphCache = null;
+  var _graphPromise = null;
+  function loadGraphData() {
+    if (_graphCache) return Promise.resolve(_graphCache);
+    if (_graphPromise) return _graphPromise;
+    _graphPromise = fetch(assetUrl("assets/data/graph.json"))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { _graphCache = data; return data; })
+      .catch(function () { return null; });
+    return _graphPromise;
+  }
+
+  function loadFlashcardsData() {
+    return fetch(assetUrl("assets/data/flashcards.json"))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+
+  function relSiteUrlFromCurrent(nodeUrl) {
+    return new URL(nodeUrl || "", siteScopeUrl()).href;
+  }
+
+  function currentRelUrl(graph) {
+    if (!graph || !graph.nodes) return null;
+    var pathname = window.location.pathname;
+    var scopePath = new URL(siteScopeUrl()).pathname;
+    var rel = pathname.indexOf(scopePath) === 0 ? pathname.slice(scopePath.length) : pathname.replace(/^\//, "");
+    rel = rel.replace(/index\.html$/, "");
+    if (graph.outgoing && Object.prototype.hasOwnProperty.call(graph.outgoing, rel)) {
+      return rel;
+    }
+    return null;
+  }
+
+  /* ------------------------------------------------------------------
+     1. Mermaid — theme-aware rendering
   ------------------------------------------------------------------ */
   var _rendering = false;
   var _pendingRerender = false;
@@ -47,7 +155,11 @@
 
   function rememberSource(el) {
     if (!el.dataset.atlasSource) {
-      el.dataset.atlasSource = el.textContent;
+      if (el.querySelector("svg")) return null;
+      var codeEl = el.querySelector("code");
+      var raw = (codeEl ? codeEl.textContent : el.textContent).trim();
+      if (!raw || raw.charAt(0) === "#") return null;
+      el.dataset.atlasSource = raw;
     }
     return el.dataset.atlasSource;
   }
@@ -55,10 +167,19 @@
   function renderMermaid(force) {
     if (typeof window.mermaid === "undefined") return;
     var scheme = schemeIsDark();
-    if (!force && scheme === _lastScheme) return;     /* same scheme — skip */
-    if (_rendering) { _pendingRerender = true; return; }  /* serialize runs */
-    var nodes = document.querySelectorAll(".mermaid");
-    if (!nodes.length) return;
+    if (!force && scheme === _lastScheme) return;
+    if (_rendering) { _pendingRerender = true; return; }
+    var allNodes = Array.prototype.slice.call(document.querySelectorAll(".mermaid"));
+    var nodes = [];
+    allNodes.forEach(function (el) {
+      var src = rememberSource(el);
+      if (src) {
+        el.textContent = src;
+        el.removeAttribute("data-processed");
+        nodes.push(el);
+      }
+    });
+    if (!nodes.length) { _lastScheme = scheme; return; }
 
     _rendering = true;
     _lastScheme = scheme;
@@ -69,13 +190,8 @@
       flowchart: { curve: "smooth" }
     });
 
-    nodes.forEach(function (el) {
-      el.innerHTML = rememberSource(el);
-      el.removeAttribute("data-processed");
-    });
-
     window.mermaid
-      .run({ nodes: Array.prototype.slice.call(nodes) })
+      .run({ nodes: nodes })
       .then(function () {
         _rendering = false;
         _retryCount = 0;
@@ -87,30 +203,21 @@
       .catch(function (err) {
         console.error("Mermaid render failed:", err);
         _rendering = false;
-        /* max 3 retries — transition/layout races recover karne ke liye */
         if (_retryCount < 3) {
           _retryCount++;
-          setTimeout(function () {
-            renderMermaid(true);
-          }, 500);
+          setTimeout(function () { renderMermaid(true); }, 500);
         }
       });
   }
 
   document$.subscribe(function () {
-    /* Instant-navigation transition ke दौरान mermaid text-measure fail hota hai
-       (getBBox) — layout settle hone ke baad render karte hain */
-    setTimeout(function () {
-      renderMermaid(true);
-    }, 120);
+    setTimeout(function () { renderMermaid(true); }, 120);
+    trackLastVisited();
   });
 
-  /* Theme toggle ke baad (debounced) diagrams dobara render karo */
   var themeObserver = new MutationObserver(function () {
     if (_debounceTimer) clearTimeout(_debounceTimer);
-    _debounceTimer = setTimeout(function () {
-      renderMermaid(true);
-    }, 120);
+    _debounceTimer = setTimeout(function () { renderMermaid(true); }, 120);
   });
   document$.subscribe(function () {
     themeObserver.observe(document.body, {
@@ -122,10 +229,6 @@
   /* ------------------------------------------------------------------
      2. Quizzes — <div class="atlas-quiz"> + embedded JSON
   ------------------------------------------------------------------ */
-  function pagePath() {
-    return window.location.pathname;
-  }
-
   function buildQuiz(container, quizIndex) {
     var dataEl = container.querySelector('script[type="application/json"]');
     var body = container.querySelector(".atlas-quiz-body");
@@ -147,7 +250,7 @@
     title.textContent = "🧠 " + (container.dataset.title || "Knowledge check");
     body.appendChild(title);
 
-    var answered = { correct: 0, total: data.questions.length };
+    var total = data.questions.length;
 
     data.questions.forEach(function (q, qi) {
       var qEl = document.createElement("p");
@@ -187,62 +290,53 @@
     var score = document.createElement("span");
     score.className = "atlas-quiz__score";
     if (best !== null) {
-      score.textContent = "Best score: " + best + "/" + answered.total;
+      score.textContent = "Best score: " + best + "/" + total;
     }
     actions.appendChild(score);
 
     checkBtn.addEventListener("click", function () {
       var correct = 0;
       data.questions.forEach(function (q, qi) {
-        var chosen = body.querySelector(
-          'input[name="quiz-' + quizIndex + '-q' + qi + '"]:checked'
-        );
-        var labels = [];
-        var radios = body.querySelectorAll(
-          'input[name="quiz-' + quizIndex + '-q' + qi + '"]'
-        );
+        var chosen = body.querySelector('input[name="quiz-' + quizIndex + '-q' + qi + '"]:checked');
+        var radios = body.querySelectorAll('input[name="quiz-' + quizIndex + '-q' + qi + '"]');
         radios.forEach(function (r) {
           var label = r.closest(".atlas-quiz__option");
           label.classList.remove("is-correct", "is-wrong");
           if (Number(r.value) === q.answer) {
             label.classList.add("is-correct");
           }
-          labels.push(label);
         });
         if (chosen && Number(chosen.value) === q.answer) {
           correct++;
           q._explainEl.classList.add("is-visible");
         } else if (chosen) {
-          chosen
-            .closest(".atlas-quiz__option")
-            .classList.add("is-wrong");
+          chosen.closest(".atlas-quiz__option").classList.add("is-wrong");
           q._explainEl.classList.add("is-visible");
         }
       });
 
       score.textContent =
-        "Score: " + correct + "/" + answered.total +
-        (correct === answered.total ? " — shabaash! 🎉" : " — dubara try karo");
+        "Score: " + correct + "/" + total +
+        (correct === total ? " — shabaash! 🎉" : " — dubara try karo");
 
       var stored = storageGet(storageKey, 0);
       if (correct > stored) storageSet(storageKey, correct);
+      recordStudyDay();
     });
 
     body.appendChild(actions);
   }
 
   document$.subscribe(function () {
-    document
-      .querySelectorAll(".atlas-quiz")
-      .forEach(function (container, index) {
-        if (container.dataset.atlasReady) return;
-        container.dataset.atlasReady = "1";
-        buildQuiz(container, index);
-      });
+    document.querySelectorAll(".atlas-quiz").forEach(function (container, index) {
+      if (container.dataset.atlasReady) return;
+      container.dataset.atlasReady = "1";
+      buildQuiz(container, index);
+    });
   });
 
   /* ------------------------------------------------------------------
-     3. Chapter completion button
+     3. Chapter completion button + Reading time + Backlinks + Feedback
   ------------------------------------------------------------------ */
   function completionMap() {
     return storageGet(COMPLETION_KEY, {});
@@ -264,55 +358,175 @@
       delete map[hit];
     } else {
       map[pagePath()] = new Date().toISOString();
+      recordStudyDay();
     }
     storageSet(COMPLETION_KEY, map);
   }
 
-  function addCompletionButton() {
+  function computeXP() {
+    var doneCount = Object.keys(completionMap()).length;
+    var quizScoreSum = 0;
+    try {
+      for (var i = 0; i < window.localStorage.length; i++) {
+        var k = window.localStorage.key(i);
+        if (k && k.indexOf(QUIZ_KEY_PREFIX) === 0) {
+          quizScoreSum += Number(storageGet(k, 0)) || 0;
+        }
+      }
+    } catch (e) { /* ignore */ }
+    var cardBox = storageGet(CARDS_KEY, {});
+    var cardReviewed = Object.keys(cardBox).length;
+    return doneCount * 50 + quizScoreSum * 15 + cardReviewed * 5;
+  }
+
+  function enhanceArticle() {
     var article = document.querySelector(".md-content__inner");
     if (!article) return;
-    var existing = article.querySelector(".atlas-complete:not(.atlas-quiz .atlas-complete)");
-    /* quiz buttons bhi .atlas-complete hote hain — completion button sirf
-       article ke direct ant me add karte hain */
-    if (article.querySelector("button.atlas-chapter-done")) return;
 
     var path = pagePath();
-    if (path === "/" || path.endsWith("/index/") || path.endsWith("index.html")) {
-      /* Home / section indexes pe completion button zaroori nahi */
-      return;
+    var isHome = path === "/" || path.endsWith("/AI-Engineering/") || path.endsWith("index.html");
+
+    /* Reading time pill */
+    if (!isHome && !article.querySelector(".atlas-pill--readtime")) {
+      var words = (article.textContent || "").trim().split(/\s+/).length;
+      var mins = Math.max(1, Math.round(words / 180));
+      var strip = article.querySelector(".atlas-meta-strip");
+      if (!strip) {
+        strip = document.createElement("div");
+        strip.className = "atlas-meta-strip";
+        var h1 = article.querySelector("h1");
+        if (h1 && h1.parentNode) {
+          h1.parentNode.insertBefore(strip, h1.nextSibling);
+        } else {
+          article.insertBefore(strip, article.firstChild);
+        }
+      }
+      var rt = document.createElement("span");
+      rt.className = "atlas-pill atlas-pill--readtime";
+      rt.textContent = "⏱️ ~" + mins + " min read";
+      strip.appendChild(rt);
     }
 
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "atlas-complete atlas-chapter-done";
-    var paint = function () {
-      if (isCompleted(path)) {
-        btn.classList.add("is-done");
-        btn.textContent = "✓ Chapter complete (click to undo)";
-      } else {
-        btn.classList.remove("is-done");
-        btn.textContent = "Mark chapter as complete";
-      }
-    };
-    paint();
-    btn.addEventListener("click", function () {
-      toggleCompletion(path);
+    /* Completion button (skip indexes & hubs) */
+    if (!isHome && !path.endsWith("/progress/") && !path.endsWith("/atlas-graph/") &&
+        !path.endsWith("/flashcards/") && !article.querySelector("button.atlas-chapter-done")) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "atlas-complete atlas-chapter-done";
+      var paint = function () {
+        if (isCompleted(path)) {
+          btn.classList.add("is-done");
+          btn.textContent = "✓ Chapter complete (+50 XP — click to undo)";
+        } else {
+          btn.classList.remove("is-done");
+          btn.textContent = "Mark chapter as complete (+50 XP)";
+        }
+      };
       paint();
-    });
+      btn.addEventListener("click", function () {
+        toggleCompletion(path);
+        paint();
+      });
+      var footer = article.querySelector(".md-content__footer");
+      if (footer) article.insertBefore(btn, footer);
+      else article.appendChild(btn);
+    }
 
-    /* Prev/next footer se pehle inject karo */
-    var footer = article.querySelector(".md-content__footer");
-    if (footer) {
-      article.insertBefore(btn, footer);
-    } else {
-      article.appendChild(btn);
+    /* Related & Backlinks + Helpfulness Feedback */
+    if (!isHome && !article.querySelector(".atlas-feedback")) {
+      loadGraphData().then(function (graph) {
+        if (!graph || article.querySelector(".atlas-backlinks")) return;
+        var rel = currentRelUrl(graph);
+        if (rel === null) return;
+        var outLinks = (graph.outgoing && graph.outgoing[rel]) || [];
+        var inLinks = (graph.backlinks && graph.backlinks[rel]) || [];
+        if (outLinks.length || inLinks.length) {
+          var box = document.createElement("div");
+          box.className = "atlas-backlinks";
+          var title = document.createElement("strong");
+          title.textContent = "🔗 Digital Garden Connections (Related & Backlinks)";
+          box.appendChild(title);
+
+          var cols = document.createElement("div");
+          cols.className = "atlas-backlinks__cols";
+          var addCol = function (heading, items) {
+            if (!items.length) return;
+            var col = document.createElement("div");
+            var h = document.createElement("p");
+            h.innerHTML = "<small><strong>" + heading + "</strong></small>";
+            col.appendChild(h);
+            var ul = document.createElement("ul");
+            items.slice(0, 6).forEach(function (item) {
+              var li = document.createElement("li");
+              var a = document.createElement("a");
+              a.href = relSiteUrlFromCurrent(item.url);
+              a.textContent = item.title;
+              li.appendChild(a);
+              ul.appendChild(li);
+            });
+            col.appendChild(ul);
+            cols.appendChild(col);
+          };
+          addCol("Yeh bhi padho (Outgoing)", outLinks);
+          addCol("Referenced from (Backlinks)", inLinks);
+          box.appendChild(cols);
+          var ftr = article.querySelector(".md-content__footer");
+          if (ftr) article.insertBefore(box, ftr);
+          else article.appendChild(box);
+        }
+      });
+
+      /* Helpfulness feedback widget */
+      var fbStore = storageGet(FEEDBACK_KEY, {});
+      var fb = document.createElement("div");
+      fb.className = "atlas-feedback";
+      var label = document.createElement("span");
+      label.textContent = "Kya yeh page helpful tha?";
+      fb.appendChild(label);
+
+      ["👍 Yes", "👎 Needs work"].forEach(function (txt, idx) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = txt;
+        var val = idx === 0 ? "yes" : "no";
+        if (fbStore[path] === val) b.classList.add("is-selected");
+        b.addEventListener("click", function () {
+          var map = storageGet(FEEDBACK_KEY, {});
+          map[path] = val;
+          storageSet(FEEDBACK_KEY, map);
+          fb.querySelectorAll("button").forEach(function (x) { x.classList.remove("is-selected"); });
+          b.classList.add("is-selected");
+          note.textContent = val === "yes" ? "Shukriya! 🎉" : "Noted — GitHub issue se bata sakte ho kya improve karein.";
+        });
+        fb.appendChild(b);
+      });
+
+      var note = document.createElement("span");
+      note.style.opacity = "0.8";
+      fb.appendChild(note);
+
+      var issueLink = document.createElement("a");
+      issueLink.style.marginLeft = "auto";
+      issueLink.target = "_blank";
+      issueLink.rel = "noopener";
+      issueLink.href =
+        "https://github.com/23f2003236/AI-Engineering/issues/new?template=bug_report.md&title=" +
+        encodeURIComponent("[Feedback]: " + document.title) +
+        "&body=" +
+        encodeURIComponent("Page URL: " + window.location.href + "\n\nFeedback:\n");
+      issueLink.textContent = "🐞 Report issue on GitHub";
+      fb.appendChild(issueLink);
+
+      var ftr2 = article.querySelector(".md-content__footer");
+      if (ftr2) article.insertBefore(fb, ftr2);
+      else article.appendChild(fb);
     }
   }
 
-  document$.subscribe(addCompletionButton);
+  document$.subscribe(enhanceArticle);
 
   /* ------------------------------------------------------------------
-     4. Progress dashboard (progress.md pe render hota hai)
+     4. Gamified Progress Dashboard (progress.md)
   ------------------------------------------------------------------ */
   function buildProgressDashboard() {
     var body = document.querySelector(".atlas-progress-body");
@@ -328,25 +542,26 @@
     }
 
     var done = 0;
-    /* Site base root nikalo (GH Pages project site: /<repo>/progress/ par
-       yeh page serve hota hai, isliye base root derive karte hain) */
-    var siteRoot = window.location.pathname.replace(/progress\/?$/, "");
-
+    var partTotals = {};
+    var partDone = {};
     var ul = document.createElement("ul");
     ul.className = "atlas-progress__list";
 
     registry.chapters.forEach(function (ch) {
+      var part = (ch.title.split(":")[0] || "Core").trim();
+      partTotals[part] = (partTotals[part] || 0) + 1;
+
       var li = document.createElement("li");
       li.className = "atlas-progress__item";
-
       var link = document.createElement("a");
-      link.href = siteRoot + ch.path;
+      link.href = relSiteUrlFromCurrent(ch.path);
       link.textContent = ch.title;
       li.appendChild(link);
 
       var status = document.createElement("span");
       if (isCompleted(ch.path)) {
         done++;
+        partDone[part] = (partDone[part] || 0) + 1;
         status.className = "status-done";
         status.textContent = "✓ done";
       } else {
@@ -360,9 +575,32 @@
 
     var total = registry.chapters.length;
     var pct = total ? Math.round((done / total) * 100) : 0;
+    var streak = computeStreak();
+    var xp = computeXP();
+    var lastVisited = storageGet(LAST_VISITED_KEY, null);
 
-    var heading = document.createElement("h3");
-    heading.textContent = "Overall progress: " + pct + "% (" + done + "/" + total + ")";
+    body.innerHTML = "";
+
+    /* Gamified summary cards */
+    var stats = document.createElement("div");
+    stats.className = "atlas-stats-bar";
+    [
+      { val: pct + "% (" + done + "/" + total + ")", lbl: "Chapters Completed" },
+      { val: xp + " XP", lbl: "Engineering XP" },
+      { val: "🔥 " + streak + " day(s)", lbl: "Active Study Streak" }
+    ].forEach(function (item) {
+      var card = document.createElement("div");
+      card.className = "atlas-stat";
+      card.innerHTML = "<strong>" + item.val + "</strong><span>" + item.lbl + "</span>";
+      stats.appendChild(card);
+    });
+    body.appendChild(stats);
+
+    if (lastVisited && lastVisited.path) {
+      var cont = document.createElement("p");
+      cont.innerHTML = "▶️ <strong>Continue where you left off:</strong> <a href='" + lastVisited.path + "'>" + lastVisited.title + "</a>";
+      body.appendChild(cont);
+    }
 
     var bar = document.createElement("div");
     bar.className = "atlas-progress__bar";
@@ -370,27 +608,497 @@
     fill.className = "atlas-progress__bar-fill";
     fill.style.width = pct + "%";
     bar.appendChild(fill);
-
-    body.innerHTML = "";
-    body.appendChild(heading);
     body.appendChild(bar);
-    body.appendChild(ul);
 
-    var note = document.createElement("p");
-    note.innerHTML =
-      "<small>⚠️ Yeh progress sirf is browser ke localStorage me store hoti hai — " +
-      "doosre device ya browser par sync nahi hogi.</small>";
-    body.appendChild(note);
+    /* Badges */
+    var badges = document.createElement("div");
+    badges.className = "atlas-badges";
+    var badgeDefs = [
+      { label: "🚀 First Step (1+ ch)", ok: done >= 1 },
+      { label: "🐍 Python & CS Builder (5+ ch)", ok: done >= 5 },
+      { label: "🔍 RAG Specialist (P09 done)", ok: (partDone["P09"] || 0) >= 4 },
+      { label: "🤖 Agent Architect (P10-13)", ok: ((partDone["P10"] || 0) + (partDone["P11"] || 0) + (partDone["P12"] || 0) + (partDone["P13"] || 0)) >= 4 },
+      { label: "🏆 Atlas Finisher (25+ ch)", ok: done >= 25 }
+    ];
+    badgeDefs.forEach(function (b) {
+      var span = document.createElement("span");
+      span.className = "atlas-badge" + (b.ok ? " is-earned" : "");
+      span.textContent = b.label;
+      badges.appendChild(span);
+    });
+    body.appendChild(badges);
+
+    /* Export / Import / Copy Controls */
+    var tools = document.createElement("div");
+    tools.className = "atlas-quiz__actions";
+    tools.style.marginBottom = "1rem";
+
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "atlas-complete";
+    copyBtn.style.marginTop = "0";
+    copyBtn.textContent = "📋 Copy Progress";
+    copyBtn.addEventListener("click", function () {
+      var summary = "AI Engineering Atlas Progress: " + done + "/" + total + " chapters (" + pct + "%) | " + xp + " XP | Streak: " + streak + "d";
+      if (navigator.clipboard) navigator.clipboard.writeText(summary);
+      copyBtn.textContent = "✓ Copied!";
+      setTimeout(function () { copyBtn.textContent = "📋 Copy Progress"; }, 1800);
+    });
+
+    var exportBtn = document.createElement("button");
+    exportBtn.type = "button";
+    exportBtn.className = "atlas-complete";
+    exportBtn.style.marginTop = "0";
+    exportBtn.textContent = "⬇️ Export JSON";
+    exportBtn.addEventListener("click", function () {
+      var payload = {
+        completed: completionMap(),
+        studyDays: storageGet(STREAK_KEY, []),
+        flashcards: storageGet(CARDS_KEY, {}),
+        track: storageGet(TRACK_KEY, null)
+      };
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "atlas-progress-backup.json";
+      a.click();
+    });
+
+    var importLabel = document.createElement("label");
+    importLabel.className = "atlas-complete";
+    importLabel.style.marginTop = "0";
+    importLabel.textContent = "⬆️ Import JSON";
+    var fileIn = document.createElement("input");
+    fileIn.type = "file";
+    fileIn.accept = ".json";
+    fileIn.style.display = "none";
+    fileIn.addEventListener("change", function () {
+      var f = fileIn.files && fileIn.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var parsed = JSON.parse(reader.result);
+          if (parsed.completed) storageSet(COMPLETION_KEY, parsed.completed);
+          if (parsed.studyDays) storageSet(STREAK_KEY, parsed.studyDays);
+          if (parsed.flashcards) storageSet(CARDS_KEY, parsed.flashcards);
+          if (parsed.track) storageSet(TRACK_KEY, parsed.track);
+          buildProgressDashboard();
+        } catch (err) {
+          alert("Invalid JSON backup file.");
+        }
+      };
+      reader.readAsText(f);
+    });
+    importLabel.appendChild(fileIn);
+
+    tools.appendChild(copyBtn);
+    tools.appendChild(exportBtn);
+    tools.appendChild(importLabel);
+    body.appendChild(tools);
+
+    body.appendChild(ul);
   }
 
   document$.subscribe(buildProgressDashboard);
 
   /* ------------------------------------------------------------------
-     5. Theme Preset Selector (Dark Black / Blue Book / Midnight / Light)
-        + Subtle Background Snowfall (localStorage persisted)
+     5. Start Here 3-Track Wizard (index.md)
   ------------------------------------------------------------------ */
-  var THEME_KEY = "atlas-theme-preset";
-  var SNOW_KEY = "atlas-snow-enabled";
+  var TRACK_PLANS = {
+    crash: {
+      name: "30-Day GenAI App Crash Course",
+      desc: "Working devs ke liye fast track: Python refresher → LLM APIs → NVIDIA NIM → FastAPI → RAG → Project 03.",
+      steps: [
+        { title: "P02: Python Engineering & Async", path: "python/async-concurrency/" },
+        { title: "P06: LLM API Fundamentals", path: "generative-ai/llm-api-fundamentals/" },
+        { title: "P07: NVIDIA Setup & First Call", path: "nvidia-nim/nvidia-setup/" },
+        { title: "P08: AI APIs with FastAPI", path: "fastapi/ai-apis-fastapi/" },
+        { title: "P09: RAG Introduction & Hybrid Retrieval", path: "rag/rag-introduction/" },
+        { title: "P18: Build Project 03 & 04", path: "projects/" }
+      ]
+    },
+    sprint: {
+      name: "90-Day AI Engineer Job Sprint",
+      desc: "Interview + Portfolio focused: Python + SQL + RAG + LangGraph + MCP + System Design + Mock Interviews.",
+      steps: [
+        { title: "P02: Python + Testing + Pydantic", path: "python/python-engineering/" },
+        { title: "P04: SQL Essentials & 51 Exercises", path: "databases/sql-exercises/" },
+        { title: "P05: Transformers & LLM Internals", path: "deep-learning/transformers/" },
+        { title: "P09: Production RAG & Evaluation", path: "rag/evaluation-production/" },
+        { title: "P11 & P12: LangGraph + MCP", path: "langgraph/graph-fundamentals/" },
+        { title: "P16 & P17: DSA + AI System Design", path: "system-design/ai-system-designs/" },
+        { title: "P19: Career Hub & Mock Interview", path: "interview-preparation/ai-engineer-interview-guide/" }
+      ]
+    },
+    complete: {
+      name: "6-Month Complete Zero-to-Pro Path",
+      desc: "Absolute beginners ke liye full first-principles journey — CS se lekar Fine-Tuning, Capstone & Career Hub tak.",
+      steps: [
+        { title: "P01: Computer Science & Git", path: "computer-science/computer-fundamentals/" },
+        { title: "P02: Python Zero to Advanced", path: "python/python-fundamentals/" },
+        { title: "P03: Maths & ML Foundations", path: "mathematics/linear-algebra-essentials/" },
+        { title: "P04: DBMS, SQL & pgvector", path: "databases/dbms-fundamentals/" },
+        { title: "P05–09: DL, GenAI, NIM, FastAPI & RAG", path: "rag/" },
+        { title: "P10–15: LangChain, LangGraph, MCP, Agents, DevOps", path: "agentic-ai/" },
+        { title: "P20–23: Local LLMs, LoRA, Evals & Frontends", path: "local-llms/" }
+      ]
+    }
+  };
+
+  function initTrackWizard() {
+    var box = document.getElementById("atlas-wizard");
+    if (!box || box.dataset.ready) return;
+    box.dataset.ready = "1";
+
+    var saved = storageGet(TRACK_KEY, null);
+    var html =
+      "<h3>🎯 Start Here — Apna Learning Track Chuno</h3>" +
+      "<div class='atlas-flashcard__controls'>" +
+      "<label>Level: <select id='wiz-level'><option value='beginner'>Absolute Beginner</option><option value='dev'>Know Python / Backend</option></select></label>" +
+      "<label>Goal: <select id='wiz-goal'><option value='job'>AI Engineer Job</option><option value='app'>Build GenAI App Fast</option><option value='full'>Deep Mastery</option></select></label>" +
+      "<button type='button' id='wiz-go' class='atlas-complete' style='margin-top:0'>Recommend Track</button>" +
+      "</div><div id='wiz-out'></div>";
+    box.innerHTML = html;
+
+    var renderPlan = function (key) {
+      var plan = TRACK_PLANS[key] || TRACK_PLANS.sprint;
+      storageSet(TRACK_KEY, key);
+      var out = box.querySelector("#wiz-out");
+      var listHtml = plan.steps.map(function (s) {
+        var mark = isCompleted(s.path) ? "✅" : "⬜";
+        return "<li>" + mark + " <a href='" + relSiteUrlFromCurrent(s.path) + "'>" + s.title + "</a></li>";
+      }).join("");
+      out.innerHTML = "<p><strong>" + plan.name + "</strong> — " + plan.desc + "</p><ul>" + listHtml + "</ul>";
+    };
+
+    box.querySelector("#wiz-go").addEventListener("click", function () {
+      var lvl = box.querySelector("#wiz-level").value;
+      var goal = box.querySelector("#wiz-goal").value;
+      var pick = goal === "app" ? "crash" : (lvl === "beginner" || goal === "full" ? "complete" : "sprint");
+      renderPlan(pick);
+    });
+    if (saved) renderPlan(saved);
+  }
+
+  document$.subscribe(initTrackWizard);
+
+  /* ------------------------------------------------------------------
+     6. Interactive Knowledge Graph (atlas-graph.md)
+  ------------------------------------------------------------------ */
+  function initKnowledgeGraph() {
+    var canvas = document.getElementById("atlas-graph-canvas");
+    if (!canvas || canvas.dataset.ready) return;
+    canvas.dataset.ready = "1";
+
+    var statsEl = document.getElementById("atlas-graph-stats");
+    var searchEl = document.getElementById("atlas-graph-search");
+    var resetBtn = document.getElementById("atlas-graph-reset");
+    var tip = document.getElementById("atlas-graph-tooltip");
+    var ctx = canvas.getContext("2d");
+
+    loadGraphData().then(function (data) {
+      if (!data || !data.nodes) {
+        if (statsEl) statsEl.textContent = "Could not load graph.json";
+        return;
+      }
+      var width = canvas.clientWidth || 760;
+      var height = 520;
+      canvas.width = width;
+      canvas.height = height;
+
+      var nodes = data.nodes.map(function (n, idx) {
+        var angle = (idx / data.nodes.length) * Math.PI * 2;
+        var rad = 110 + (idx % 5) * 35;
+        return {
+          url: n.url,
+          title: n.title,
+          part: n.part,
+          reading_min: n.reading_min,
+          x: width / 2 + Math.cos(angle) * rad,
+          y: height / 2 + Math.sin(angle) * rad,
+          vx: 0,
+          vy: 0
+        };
+      });
+      var byUrl = {};
+      nodes.forEach(function (n) { byUrl[n.url] = n; });
+      var edges = data.edges.filter(function (e) { return byUrl[e.source] && byUrl[e.target]; });
+
+      /* Run quick static force layout with gentle central gravity */
+      for (var iter = 0; iter < 160; iter++) {
+        for (var i = 0; i < nodes.length; i++) {
+          var a = nodes[i];
+          a.vx += (width / 2 - a.x) * 0.018;
+          a.vy += (height / 2 - a.y) * 0.018;
+          for (var j = i + 1; j < nodes.length; j++) {
+            var b = nodes[j];
+            var dx = a.x - b.x;
+            var dy = a.y - b.y;
+            var d2 = dx * dx + dy * dy + 40;
+            if (d2 > 14000) continue;
+            var f = 95 / d2;
+            a.vx += dx * f; a.vy += dy * f;
+            b.vx -= dx * f; b.vy -= dy * f;
+          }
+        }
+        edges.forEach(function (e) {
+          var s = byUrl[e.source], t = byUrl[e.target];
+          var dx = t.x - s.x, dy = t.y - s.y;
+          s.vx += dx * 0.024; s.vy += dy * 0.024;
+          t.vx -= dx * 0.024; t.vy -= dy * 0.024;
+        });
+        nodes.forEach(function (n) {
+          n.vx *= 0.72; n.vy *= 0.72;
+          n.x = Math.max(32, Math.min(width - 32, n.x + n.vx));
+          n.y = Math.max(32, Math.min(height - 32, n.y + n.vy));
+        });
+      }
+
+      if (statsEl) statsEl.textContent = nodes.length + " chapters · " + edges.length + " connections";
+
+      var hovered = null;
+      var query = "";
+      function draw() {
+        var dark = schemeIsDark();
+        ctx.clearRect(0, 0, width, height);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = dark ? "rgba(148,163,184,0.18)" : "rgba(71,85,105,0.2)";
+        edges.forEach(function (e) {
+          var s = byUrl[e.source], t = byUrl[e.target];
+          ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(t.x, t.y); ctx.stroke();
+        });
+        nodes.forEach(function (n) {
+          var match = !query || n.title.toLowerCase().indexOf(query) !== -1 || n.part.toLowerCase().indexOf(query) !== -1;
+          var r = hovered === n ? 8 : (match && query ? 7 : 4.5);
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = hovered === n ? "#fbbf24" : (match ? (dark ? "#38bdf8" : "#0284c7") : "rgba(148,163,184,0.25)");
+          ctx.fill();
+          if (hovered === n || (query && match)) {
+            ctx.font = "11px Segoe UI, sans-serif";
+            ctx.fillStyle = dark ? "#f8fafc" : "#0f172a";
+            ctx.fillText(n.title.slice(0, 28), n.x + 10, n.y + 4);
+          }
+        });
+      }
+
+      function pickNode(ev) {
+        var rect = canvas.getBoundingClientRect();
+        var mx = (ev.clientX - rect.left) * (canvas.width / rect.width);
+        var my = (ev.clientY - rect.top) * (canvas.height / rect.height);
+        var best = null, bestD = 144;
+        nodes.forEach(function (n) {
+          var d = (n.x - mx) * (n.x - mx) + (n.y - my) * (n.y - my);
+          if (d < bestD) { bestD = d; best = n; }
+        });
+        return best;
+      }
+
+      canvas.addEventListener("mousemove", function (ev) {
+        var n = pickNode(ev);
+        if (n !== hovered) { hovered = n; draw(); }
+        if (n && tip) {
+          tip.hidden = false;
+          tip.style.left = (ev.offsetX + 12) + "px";
+          tip.style.top = (ev.offsetY + 12) + "px";
+          tip.textContent = n.title + " (" + n.part + " · " + n.reading_min + " min)";
+          canvas.style.cursor = "pointer";
+        } else if (tip) {
+          tip.hidden = true;
+          canvas.style.cursor = "grab";
+        }
+      });
+      canvas.addEventListener("click", function (ev) {
+        var n = pickNode(ev);
+        if (n) window.location.href = relSiteUrlFromCurrent(n.url);
+      });
+      if (searchEl) {
+        searchEl.addEventListener("input", function () {
+          query = searchEl.value.trim().toLowerCase();
+          draw();
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          query = "";
+          if (searchEl) searchEl.value = "";
+          hovered = null;
+          draw();
+        });
+      }
+      draw();
+    });
+  }
+
+  document$.subscribe(initKnowledgeGraph);
+
+  /* ------------------------------------------------------------------
+     7. Flashcards Spaced-Repetition App (flashcards.md)
+  ------------------------------------------------------------------ */
+  function initFlashcards() {
+    var app = document.getElementById("atlas-flashcards-app");
+    if (!app || app.dataset.ready) return;
+    app.dataset.ready = "1";
+
+    loadFlashcardsData().then(function (data) {
+      if (!data || !data.cards || !data.cards.length) {
+        app.innerHTML = "<p>No flashcards found yet.</p>";
+        return;
+      }
+      var cards = data.cards;
+      var parts = Array.from(new Set(cards.map(function (c) { return c.part; }))).sort();
+      var idx = 0;
+      var flipped = false;
+      var filtered = cards.slice();
+
+      app.innerHTML =
+        "<div class='atlas-flashcard__controls'>" +
+        "<select id='fc-part'><option value='all'>All Parts (" + cards.length + " cards)</option>" +
+        parts.map(function (p) { return "<option value='" + p + "'>" + p + "</option>"; }).join("") +
+        "</select>" +
+        "<button type='button' id='fc-due' class='atlas-complete' style='margin-top:0'>🎯 Daily 10-Card Drill</button>" +
+        "<span id='fc-counter'></span>" +
+        "</div>" +
+        "<div class='atlas-flashcard' id='fc-card'></div>" +
+        "<div class='atlas-quiz__actions'>" +
+        "<button type='button' id='fc-flip' class='atlas-complete' style='margin-top:0'>Flip Answer</button>" +
+        "<button type='button' id='fc-again' class='atlas-complete' style='margin-top:0'>Again</button>" +
+        "<button type='button' id='fc-good' class='atlas-complete' style='margin-top:0'>Good (+1)</button>" +
+        "<button type='button' id='fc-easy' class='atlas-complete' style='margin-top:0'>Easy (+2)</button>" +
+        "</div>";
+
+      var paint = function () {
+        var cardEl = app.querySelector("#fc-card");
+        var cnt = app.querySelector("#fc-counter");
+        if (!filtered.length) {
+          cardEl.innerHTML = "<p>No cards in this filter.</p>";
+          return;
+        }
+        if (idx >= filtered.length) idx = 0;
+        var c = filtered[idx];
+        var boxMap = storageGet(CARDS_KEY, {});
+        var box = boxMap[c.id] || 0;
+        cnt.textContent = "Card " + (idx + 1) + "/" + filtered.length + " · Leitner Box " + box;
+        cardEl.innerHTML =
+          "<p><small>" + c.chapter + "</small></p>" +
+          "<h3>" + c.question + "</h3>" +
+          (flipped ? "<hr><p><strong>Answer:</strong> " + c.answer + "</p><p><a href='" + relSiteUrlFromCurrent(c.url) + "'>Open chapter →</a></p>" : "<p style='opacity:0.7'>Think of your answer, then click Flip Answer.</p>");
+      };
+
+      var advance = function (delta) {
+        if (!filtered.length) return;
+        var c = filtered[idx];
+        var boxMap = storageGet(CARDS_KEY, {});
+        boxMap[c.id] = delta === 0 ? 1 : Math.min(5, (boxMap[c.id] || 0) + delta);
+        storageSet(CARDS_KEY, boxMap);
+        recordStudyDay();
+        flipped = false;
+        idx = (idx + 1) % filtered.length;
+        paint();
+      };
+
+      app.querySelector("#fc-part").addEventListener("change", function (e) {
+        var val = e.target.value;
+        filtered = val === "all" ? cards.slice() : cards.filter(function (c) { return c.part === val; });
+        idx = 0; flipped = false; paint();
+      });
+      app.querySelector("#fc-due").addEventListener("click", function () {
+        var boxMap = storageGet(CARDS_KEY, {});
+        filtered = cards.slice().sort(function (a, b) { return (boxMap[a.id] || 0) - (boxMap[b.id] || 0); }).slice(0, 10);
+        idx = 0; flipped = false; paint();
+      });
+      app.querySelector("#fc-flip").addEventListener("click", function () { flipped = !flipped; paint(); });
+      app.querySelector("#fc-again").addEventListener("click", function () { advance(0); });
+      app.querySelector("#fc-good").addEventListener("click", function () { advance(1); });
+      app.querySelector("#fc-easy").addEventListener("click", function () { advance(2); });
+      paint();
+    });
+  }
+
+  document$.subscribe(initFlashcards);
+
+  /* ------------------------------------------------------------------
+     8. Glossary Filter + VRAM Calculator + Mock Interview Simulator
+  ------------------------------------------------------------------ */
+  function initPageWidgets() {
+    var glosIn = document.getElementById("atlas-glossary-filter");
+    if (glosIn && !glosIn.dataset.ready) {
+      glosIn.dataset.ready = "1";
+      glosIn.addEventListener("input", function () {
+        var q = glosIn.value.trim().toLowerCase();
+        var rows = document.querySelectorAll("#atlas-glossary-list tbody tr");
+        rows.forEach(function (tr) {
+          tr.style.display = tr.textContent.toLowerCase().indexOf(q) !== -1 ? "" : "none";
+        });
+      });
+    }
+
+    var vramBox = document.getElementById("atlas-vram-calc");
+    if (vramBox && !vramBox.dataset.ready) {
+      vramBox.dataset.ready = "1";
+      vramBox.innerHTML =
+        "<h4>🧮 GPU VRAM Fit Calculator</h4>" +
+        "<div class='atlas-flashcard__controls'>" +
+        "<label>Model Params (B): <input id='vr-p' type='number' value='8' min='1' max='405' style='width:70px'></label>" +
+        "<label>Precision: <select id='vr-q'><option value='2'>FP16 / BF16 (2 B/param)</option><option value='1'>INT8 (1 B/param)</option><option value='0.5' selected>4-bit GGUF/AWQ (0.5 B/param)</option></select></label>" +
+        "<label>KV Overhead (%): <input id='vr-kv' type='number' value='20' min='5' max='100' style='width:65px'></label>" +
+        "</div><p id='vr-out'></p>";
+      var calc = function () {
+        var p = Number(vramBox.querySelector("#vr-p").value) || 8;
+        var bpp = Number(vramBox.querySelector("#vr-q").value) || 0.5;
+        var ov = Number(vramBox.querySelector("#vr-kv").value) || 20;
+        var weightsGb = p * bpp;
+        var totalGb = weightsGb * (1 + ov / 100);
+        var gpu = totalGb <= 8 ? "8 GB (RTX 4060 / Colab T4 16GB)" : (totalGb <= 24 ? "24 GB (RTX 3090/4090 / A10G)" : (totalGb <= 80 ? "80 GB (A100/H100)" : "Multi-GPU tensor parallel"));
+        vramBox.querySelector("#vr-out").innerHTML = "<strong>Weights:</strong> " + weightsGb.toFixed(1) + " GB · <strong>Total Est VRAM:</strong> " + totalGb.toFixed(1) + " GB → <strong>Suggested GPU:</strong> " + gpu;
+      };
+      ["vr-p", "vr-q", "vr-kv"].forEach(function (id) { vramBox.querySelector("#" + id).addEventListener("input", calc); });
+      calc();
+    }
+
+    var mockBox = document.getElementById("atlas-mock-interview");
+    if (mockBox && !mockBox.dataset.ready) {
+      mockBox.dataset.ready = "1";
+      loadFlashcardsData().then(function (data) {
+        if (!data || !data.cards) return;
+        var pool = data.cards;
+        var current = null;
+        var secs = 120;
+        var timer = null;
+        mockBox.innerHTML =
+          "<div class='atlas-flashcard__controls'>" +
+          "<button type='button' id='mi-next' class='atlas-complete' style='margin-top:0'>🎤 Start / Next Random Question</button>" +
+          "<span id='mi-timer' style='font-weight:700'>02:00</span>" +
+          "</div><div class='atlas-flashcard' id='mi-card'><p>Click Start to draw a timed interview question.</p></div>" +
+          "<button type='button' id='mi-reveal' class='atlas-complete' style='margin-top:0'>Reveal Model Answer</button>";
+        var drawQ = function () {
+          current = pool[Math.floor(Math.random() * pool.length)];
+          secs = 120;
+          if (timer) clearInterval(timer);
+          timer = setInterval(function () {
+            secs = Math.max(0, secs - 1);
+            var m = String(Math.floor(secs / 60)).padStart(2, "0");
+            var s = String(secs % 60).padStart(2, "0");
+            mockBox.querySelector("#mi-timer").textContent = m + ":" + s;
+            if (secs === 0) clearInterval(timer);
+          }, 1000);
+          mockBox.querySelector("#mi-card").innerHTML = "<p><small>" + current.chapter + "</small></p><h3>" + current.question + "</h3>";
+        };
+        mockBox.querySelector("#mi-next").addEventListener("click", drawQ);
+        mockBox.querySelector("#mi-reveal").addEventListener("click", function () {
+          if (!current) return;
+          mockBox.querySelector("#mi-card").innerHTML = "<p><small>" + current.chapter + "</small></p><h3>" + current.question + "</h3><hr><p>" + current.answer + "</p>";
+        });
+      });
+    }
+  }
+
+  document$.subscribe(initPageWidgets);
+
+  /* ------------------------------------------------------------------
+     9. Theme Preset Selector + Snowfall + Random Chapter + Shortcuts (?)
+  ------------------------------------------------------------------ */
   var THEMES = [
     { id: "black", label: "Dark Black", scheme: "slate" },
     { id: "bluebook", label: "Blue Book Slate", scheme: "slate" },
@@ -405,25 +1113,29 @@
       document.body.setAttribute("data-md-color-scheme", chosen.scheme);
     }
     storageSet(THEME_KEY, chosen.id);
-    if (typeof renderMermaid === "function") {
-      setTimeout(function () { renderMermaid(true); }, 100);
-    }
+    setTimeout(function () { renderMermaid(true); }, 100);
   }
 
-  function initThemeAndSnowUI() {
+  function openRandomChapter() {
+    loadGraphData().then(function (data) {
+      if (!data || !data.nodes) return;
+      var nonIndex = data.nodes.filter(function (n) { return n.path.indexOf("index.md") === -1; });
+      if (!nonIndex.length) return;
+      var pick = nonIndex[Math.floor(Math.random() * nonIndex.length)];
+      window.location.href = relSiteUrlFromCurrent(pick.url);
+    });
+  }
+
+  function initThemeAndGlobalUI() {
     if (document.querySelector(".atlas-theme-bar")) return;
 
     var currentScheme = document.body.getAttribute("data-md-color-scheme") || "slate";
     var savedTheme = storageGet(THEME_KEY, currentScheme === "default" ? "light" : "black");
-    if (currentScheme === "default" && savedTheme !== "light") {
-      /* Respect initial light system preference unless user explicitly switches */
-      savedTheme = storageGet(THEME_KEY, "light");
-    }
     applyThemePreset(savedTheme);
 
     var bar = document.createElement("div");
     bar.className = "atlas-theme-bar";
-    bar.setAttribute("aria-label", "Theme and snowfall controls");
+    bar.setAttribute("aria-label", "Theme, snowfall, and shortcuts");
 
     var select = document.createElement("select");
     select.title = "Select reading theme";
@@ -435,22 +1147,62 @@
       if (t.id === savedTheme) opt.selected = true;
       select.appendChild(opt);
     });
-    select.addEventListener("change", function () {
-      applyThemePreset(select.value);
-    });
+    select.addEventListener("change", function () { applyThemePreset(select.value); });
 
     var snowEnabled = storageGet(SNOW_KEY, true);
     var snowBtn = document.createElement("button");
     snowBtn.type = "button";
-    snowBtn.title = "Toggle background snowfall";
-    var paintSnowBtn = function () {
-      snowBtn.textContent = snowEnabled ? "❄️ Snow: On" : "❄️ Snow: Off";
-    };
+    var paintSnowBtn = function () { snowBtn.textContent = snowEnabled ? "❄️ On" : "❄️ Off"; };
     paintSnowBtn();
+
+    var randBtn = document.createElement("button");
+    randBtn.type = "button";
+    randBtn.title = "Random chapter (R)";
+    randBtn.textContent = "🎲";
+    randBtn.addEventListener("click", openRandomChapter);
+
+    var helpBtn = document.createElement("button");
+    helpBtn.type = "button";
+    helpBtn.title = "Keyboard shortcuts (?)";
+    helpBtn.textContent = "?";
 
     bar.appendChild(select);
     bar.appendChild(snowBtn);
+    bar.appendChild(randBtn);
+    bar.appendChild(helpBtn);
     document.body.appendChild(bar);
+
+    /* Shortcuts Modal */
+    var modal = document.createElement("div");
+    modal.className = "atlas-shortcut-modal";
+    modal.innerHTML =
+      "<div class='atlas-shortcut-modal__panel'>" +
+      "<h3>⌨️ Keyboard Shortcuts</h3>" +
+      "<ul>" +
+      "<li><code>/</code> or <code>s</code> — Search entire book</li>" +
+      "<li><code>r</code> — Kuch Naya Padho (Random chapter)</li>" +
+      "<li><code>?</code> — Open / close shortcuts</li>" +
+      "<li><code>Esc</code> — Close dialogs</li>" +
+      "</ul>" +
+      "<button type='button' id='atlas-sc-close' class='atlas-complete' style='margin-top:0.4rem'>Close</button>" +
+      "</div>";
+    document.body.appendChild(modal);
+    helpBtn.addEventListener("click", function () { modal.classList.toggle("is-open"); });
+    modal.querySelector("#atlas-sc-close").addEventListener("click", function () { modal.classList.remove("is-open"); });
+    modal.addEventListener("click", function (ev) { if (ev.target === modal) modal.classList.remove("is-open"); });
+
+    document.addEventListener("keydown", function (ev) {
+      var tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (ev.key === "?") {
+        ev.preventDefault();
+        modal.classList.toggle("is-open");
+      } else if (ev.key === "Escape") {
+        modal.classList.remove("is-open");
+      } else if (ev.key === "r" && !ev.ctrlKey && !ev.metaKey) {
+        openRandomChapter();
+      }
+    });
 
     /* Subtle Snowfall Canvas */
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -461,26 +1213,18 @@
     var flakes = [];
     var rafId = null;
 
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
     function seedFlakes() {
       flakes = [];
       var count = Math.min(48, Math.max(22, Math.floor(window.innerWidth / 32)));
       for (var i = 0; i < count; i++) {
         flakes.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: 0.9 + Math.random() * 1.6,
-          vy: 0.35 + Math.random() * 0.65,
-          vx: (Math.random() - 0.5) * 0.35,
-          alpha: 0.25 + Math.random() * 0.4
+          x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+          r: 0.9 + Math.random() * 1.6, vy: 0.35 + Math.random() * 0.65,
+          vx: (Math.random() - 0.5) * 0.35, alpha: 0.25 + Math.random() * 0.4
         });
       }
     }
-
     function drawSnow() {
       if (!snowEnabled || reduceMotion || !ctx) {
         if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -491,21 +1235,17 @@
       var dark = schemeIsDark();
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
-        f.y += f.vy;
-        f.x += f.vx + Math.sin(f.y * 0.015) * 0.2;
+        f.y += f.vy; f.x += f.vx + Math.sin(f.y * 0.015) * 0.2;
         if (f.y > canvas.height + 4) { f.y = -4; f.x = Math.random() * canvas.width; }
         if (f.x > canvas.width + 4) f.x = -4;
         if (f.x < -4) f.x = canvas.width + 4;
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = dark
-          ? "rgba(226, 232, 240, " + f.alpha + ")"
-          : "rgba(56, 189, 248, " + (f.alpha * 0.65) + ")";
+        ctx.fillStyle = dark ? "rgba(226, 232, 240, " + f.alpha + ")" : "rgba(56, 189, 248, " + (f.alpha * 0.65) + ")";
         ctx.fill();
       }
       rafId = window.requestAnimationFrame(drawSnow);
     }
-
     function syncSnow() {
       canvas.style.display = (snowEnabled && !reduceMotion) ? "block" : "none";
       if (snowEnabled && !reduceMotion && !rafId) {
@@ -521,13 +1261,9 @@
       paintSnowBtn();
       syncSnow();
     });
-
-    window.addEventListener("resize", function () {
-      resize();
-      seedFlakes();
-    });
+    window.addEventListener("resize", function () { resize(); seedFlakes(); });
     syncSnow();
   }
 
-  document$.subscribe(initThemeAndSnowUI);
+  document$.subscribe(initThemeAndGlobalUI);
 })();

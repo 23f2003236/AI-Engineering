@@ -72,16 +72,87 @@ Yeh page tumhari **chapter completion tracking** dikhata hai. Har chapter ke end
     { "path": "system-design/ai-system-designs/", "title": "P17: AI System Designs (1–2)" },
     { "path": "system-design/ai-system-designs-2/", "title": "P17: AI System Designs II (3–6)" },
     { "path": "system-design/ai-system-designs-3/", "title": "P17: AI System Designs III (7–12)" },
-    { "path": "interview-preparation/ai-engineer-interview-guide/", "title": "P19: AI Engineer Interview Guide" }
+    { "path": "system-design/capacity-estimation-drills/", "title": "P17: Capacity Estimation Drills" },
+    { "path": "system-design/ai-system-designs-4/", "title": "P17: AI System Designs IV (Voice, Image, Agent)" },
+    { "path": "computer-science/regex-and-text-processing/", "title": "P01: Regex & Text Processing" },
+    { "path": "computer-science/bash-scripting-and-linux/", "title": "P01: Bash Scripting & Linux" },
+    { "path": "python/pydantic-and-data-validation/", "title": "P02: Pydantic v2 & Validation" },
+    { "path": "python/testing-with-pytest-and-mocking/", "title": "P02: Testing with Pytest & Mocking" },
+    { "path": "python/python-interview-50/", "title": "P02: Python Interview 50 Q&A" },
+    { "path": "mathematics/information-theory/", "title": "P03: Information Theory for LLMs" },
+    { "path": "machine-learning/numpy-pandas-essentials/", "title": "P03: NumPy, Pandas, Plotting & Scikit-Learn" },
+    { "path": "databases/sql-performance-and-explain/", "title": "P04: SQL Performance & EXPLAIN" },
+    { "path": "databases/pgvector-hands-on/", "title": "P04: pgvector Hands-On" },
+    { "path": "databases/nosql-and-caching/", "title": "P04: NoSQL, Redis & Caching" },
+    { "path": "deep-learning/tokenization-deep-dive/", "title": "P05: Tokenization Deep Dive (BPE)" },
+    { "path": "deep-learning/inference-optimization/", "title": "P05: LLM Inference Optimization" },
+    { "path": "deep-learning/scaling-moe-and-reasoning/", "title": "P05: Scaling, MoE & Reasoning" },
+    { "path": "generative-ai/structured-outputs-and-function-calling/", "title": "P06: Structured Outputs & Tool Calling" },
+    { "path": "generative-ai/advanced-prompt-patterns/", "title": "P06: Advanced Prompt Patterns" },
+    { "path": "generative-ai/context-engineering-and-cost-optimization/", "title": "P06: Context Engineering & Cost Optimization" },
+    { "path": "nvidia-nim/provider-agnostic-and-local-models/", "title": "P07: Provider-Agnostic Adapters & Local Models" },
+    { "path": "fastapi/fastapi-with-sqlalchemy-postgres/", "title": "P08: FastAPI + SQLAlchemy + PostgreSQL" },
+    { "path": "fastapi/websockets-and-background-jobs/", "title": "P08: WebSockets & Background Jobs" },
+    { "path": "fastapi/auth-jwt-and-oauth2/", "title": "P08: Auth — JWT, API Keys & OAuth2" },
+    { "path": "rag/contextual-retrieval-and-reranking/", "title": "P09: Contextual Retrieval & Reranking" },
+    { "path": "rag/graphrag-and-agentic-rag/", "title": "P09: GraphRAG & Agentic RAG" },
+    { "path": "rag/multimodal-and-sql-rag/", "title": "P09: Multimodal & Text-to-SQL RAG" },
+    { "path": "langchain/lcel-chains/", "title": "P10: LCEL Runnables & Composition" },
+    { "path": "langchain/tools-and-structured-output/", "title": "P10: LangChain Tools & Structured Output" },
+    { "path": "langchain/memory-and-callbacks/", "title": "P10: Memory, Callbacks & Tracing" },
+    { "path": "langchain/langchain-rag-agents/", "title": "P10: LangChain RAG & Agent Integration" },
+    { "path": "langgraph/state-and-persistence/", "title": "P11: State, Reducers & Persistence" },
+    { "path": "langgraph/human-in-the-loop/", "title": "P11: Human-in-the-Loop (interrupt)" },
+    { "path": "langgraph/multi-agent-patterns/", "title": "P11: Multi-Agent Patterns" },
+    { "path": "langgraph/streaming-and-deployment/", "title": "P11: Streaming, Error Recovery & Deployment" },
+    { "path": "mcp/building-mcp-servers/", "title": "P12: Building Production MCP Servers" },
+    { "path": "mcp/mcp-security-and-oauth/", "title": "P12: MCP Security, Permissions & OAuth" },
+    { "path": "mcp/mcp-testing-and-ecosystem/", "title": "P12: MCP Testing & Ecosystem" },
+    { "path": "agentic-ai/agent-design-patterns/", "title": "P13: Agent Design Patterns" },
+    { "path": "agentic-ai/agent-memory/", "title": "P13: Agent Memory Architectures" },
+    { "path": "agentic-ai/multi-agent-architectures/", "title": "P13: Multi-Agent Architectures" },
+    { "path": "agentic-ai/agent-evals/", "title": "P13: Evaluating AI Agents" },
+    { "path": "agentic-ai/computer-use-and-browser-agents/", "title": "P13: Computer-Use & Browser Agents" },
+    { "path": "agentic-ai/agent-framework-comparison/", "title": "P13: Agent Framework Comparison" },
+    { "path": "production-ai/evals-driven-development/", "title": "P14: Evals-Driven Development (EDD)" },
+    { "path": "production-ai/cost-latency-optimization/", "title": "P14: Cost & Latency Optimization" },
+    { "path": "devops/cloud-deployment-hands-on/", "title": "P15: Cloud Deployment Hands-On" },
+    { "path": "devops/nginx-monitoring-and-secrets/", "title": "P15: Nginx, SSE Buffering, Monitoring & Secrets" },
+    { "path": "dsa/dsa-top-50-for-ai-companies/", "title": "P16: Top 50 DSA Problems" },
+    { "path": "projects/01-python-toolkit/", "title": "P18: Project 01 — Python Toolkit" },
+    { "path": "projects/02-nvidia-gateway/", "title": "P18: Project 02 — NVIDIA Gateway" },
+    { "path": "projects/03-document-rag/", "title": "P18: Project 03 — Document RAG" },
+    { "path": "projects/04-production-rag/", "title": "P18: Project 04 — Production Hybrid RAG" },
+    { "path": "projects/05-langchain-app/", "title": "P18: Project 05 — LangChain 1.x App" },
+    { "path": "projects/06-langgraph-agent/", "title": "P18: Project 06 — LangGraph Agent" },
+    { "path": "projects/07-mcp-server/", "title": "P18: Project 07 — MCP 2.x Server" },
+    { "path": "projects/08-ai-capstone/", "title": "P18: Project 08 — AI Capstone" },
+    { "path": "interview-preparation/ai-engineer-interview-guide/", "title": "P19: AI Engineer Interview Guide" },
+    { "path": "interview-preparation/role-map/", "title": "P19: AI Career Role Map" },
+    { "path": "interview-preparation/question-bank-llm-rag-agents/", "title": "P19: Q-Bank — LLM, RAG & Agents" },
+    { "path": "interview-preparation/question-bank-python-sql-ml/", "title": "P19: Q-Bank — Python, SQL, FastAPI, ML" },
+    { "path": "interview-preparation/ml-system-design-questions/", "title": "P19: ML & AI System Design Guide" },
+    { "path": "interview-preparation/behavioral-star-answers-hinglish/", "title": "P19: Behavioral & STAR Answers" },
+    { "path": "interview-preparation/resume-portfolio-templates/", "title": "P19: Resume & Portfolio Templates" },
+    { "path": "interview-preparation/fresher-90-day-job-plan/", "title": "P19: 90-Day India Job Plan" },
+    { "path": "interview-preparation/mock-interview/", "title": "P19: Mock Interview Simulator" },
+    { "path": "local-llms/huggingface-ecosystem/", "title": "P20: Hugging Face Ecosystem" },
+    { "path": "local-llms/quantization-and-vram-math/", "title": "P20: Quantization & VRAM Math" },
+    { "path": "local-llms/ollama-vllm-llamacpp/", "title": "P20: Ollama, llama.cpp & vLLM" },
+    { "path": "fine-tuning/dataset-prep-and-sft/", "title": "P21: Dataset Prep & SFT" },
+    { "path": "fine-tuning/lora-qlora-peft/", "title": "P21: LoRA & QLoRA PEFT" },
+    { "path": "fine-tuning/dpo-and-alignment/", "title": "P21: DPO & Alignment" },
+    { "path": "evals/golden-datasets-and-metrics/", "title": "P22: Golden Datasets & RAG Metrics" },
+    { "path": "evals/llm-as-judge-and-ci-gates/", "title": "P22: LLM-as-Judge & CI Gates" },
+    { "path": "ai-frontends/streaming-chat-ui-js/", "title": "P23: Streaming Chat UI (SSE)" },
+    { "path": "ai-frontends/gradio-streamlit-hf-spaces/", "title": "P23: Gradio, Streamlit & HF Spaces" }
   ]
 }
 </script>
 
 ## Ye feature technically kaise kaam karta hai?
 
-1. Har chapter page ke content ke end me ek button inject hota hai (`docs/javascripts/extra.js`).
-2. Click karne par `localStorage` me `"atlas-progress-completed"` key ke andar page path +
-   timestamp save hota hai.
-3. Yeh dashboard page registry (upar embedded JSON) padhkar har chapter ka status render karta hai
-   aur overall percentage calculate karta hai.
-4. Quizzes bhi isi tarah localStorage me score save karte hain (`atlas-quiz:<page>:<n>` keys).
+1. Har chapter page ke content ke end me ek **"Mark chapter complete"** button aur reading time pill inject hoti hai (`docs/javascripts/extra.js`).
+2. Click karne par browser ke `localStorage` me `"atlas-progress-completed"` key ke andar page path + timestamp save hota hai, saath hi streak/XP stats (`atlas-stats`) update hote hain — bina kisi login ya external server ke.
+3. Yeh dashboard page registry (upar embedded JSON) padhkar har chapter ka status render karta hai, overall percentage + unlocked badges calculate karta hai, aur **Export / Import JSON** controls deta hai taaki tum apna progress backup ya transfer kar sako.
+4. Quizzes (`atlas-quiz:*`), Flashcards SM-2 state (`atlas-flashcards:*`), aur Theme/Snowfall preferences (`atlas-theme-preset`, `atlas-snow-enabled`) bhi 100% browser-local store hote hain.

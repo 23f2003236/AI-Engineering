@@ -15,22 +15,16 @@ documentation ke.
 
 ## ✨ Features
 
-- **19-part curriculum** — CS foundations → Python → Maths/ML → Databases/SQL → Deep
-  Learning/LLMs → Generative AI → NVIDIA NIM → FastAPI → RAG (deepest module) →
-  LangChain/LangGraph/MCP/Agents → Production/LLMOps → DevOps → DSA → System Design →
-  Interview prep
-- **Blue Book-inspired three-column layout** — left curriculum nav, main reading area,
-  right auto-TOC
-- **Dark/light themes** with system preference detection + persistence
-- **Mermaid diagrams** (theme-synced), **MathJax maths**, syntax-highlighted code with
-  copy buttons
-- **Browser-local quizzes + chapter completion tracking** (localStorage; koi fake
-  backend/login nahi — honest local feature)
-- **Full-text search** with suggestions/highlighting
+- **24-part curriculum (Parts 00–23)** — CS foundations → Python → Maths/ML Toolkit → Databases/SQL → Deep Learning/LLMs → Generative AI → NVIDIA NIM → FastAPI → RAG (deepest module) → LangChain 1.x / LangGraph 1.x / MCP 2.x / Agentic AI → Production AI & LLMOps → DevOps → DSA → System Design → 8 Industry Projects → Career Hub → Open-Source Local LLMs → Fine-Tuning/Alignment → Evals/LLM-as-Judge → AI Frontends
+- **Digital Garden, Cheatsheets & Platform Hubs** — Interactive Knowledge Graph (`atlas-graph`), 322 Spaced-Repetition Flashcards, 10 Printable Cheatsheets, A–Z Glossary, Digital Garden (`garden/`), Start Here Track Wizard, Reading Time pill & Related/Backlinks footer
+- **Blue Book-inspired three-column layout** — left curriculum nav (`>` chevrons), main reading area, right auto-TOC
+- **4 Reading Themes + Subtle Snowfall** (`Dark Black`, `Blue Book Slate`, `Midnight Emerald`, `Daylight Light` + system detection + localStorage persistence)
+- **Mermaid diagrams**, **MathJax maths**, 5 custom SVG diagrams/cards, syntax-highlighted code with copy buttons
+- **Gamified Browser-Local Learning Engine** — 108 embedded quizzes, chapter completion tracking, XP, streaks, badges, and JSON Export/Import (`localStorage`; zero fake backend/login)
+- **Full-text search** + **SEO / LLM-friendly outputs** (`sitemap.xml`, `feed_rss_created.xml`, `llms.txt`, `llms-full.txt`, `robots.txt`)
 - **Windows PowerShell + Linux Bash tabs** throughout — dono OS ke learners ke liye
-- **Runnable projects** with executed test results ([projects/](projects/))
-- **Anti-hallucination discipline** — [SOURCE_REGISTER.md](SOURCE_REGISTER.md) me har
-  verified source/version/date recorded
+- **Runnable projects + Colab notebooks** — 8 codebases with executed tests ([projects/](projects/)) + 4 interactive notebooks ([notebooks/](notebooks/))
+- **Anti-hallucination discipline** — [SOURCE_REGISTER.md](SOURCE_REGISTER.md) me har verified source/version/date recorded
 
 ## 🚀 Local development
 
@@ -84,9 +78,12 @@ Troubleshooting (404/paths): [docs Part 15](docs/devops/docker-cicd.md) +
 ## 🗂️ Repository structure
 
 ```text
-├── .github/workflows/deploy.yml   # GitHub Actions → Pages
-├── docs/                          # 76 pages: pura curriculum (Hinglish) + SVGs + quizzes
-├── overrides/404.html             # custom 404 page
+├── .github/workflows/deploy.yml   # GitHub Actions → strict build + GitHub Pages
+├── .github/workflows/ci.yml       # PR CI check (projects pytest + mkdocs strict)
+├── docs/                          # 177 Markdown pages: Parts 00–23, Garden, Cheatsheets, Flashcards, Graph, 108 quizzes + SVGs
+├── notebooks/                     # 4 runnable Colab/Jupyter lab notebooks (.ipynb)
+├── overrides/                     # custom main.html (OG/JSON-LD/meta strip) + 404.html
+├── scripts/generate_platform_data.py # graph.json, flashcards.json, llms.txt, robots.txt
 ├── projects/                      # 8 runnable codebases + 103 passing tests
 │   ├── 01-python-foundations/     # atlas_textkit package (19 tests ✅)
 │   ├── 02-fastapi-nvidia-llm/     # NVIDIA gateway (9 tests ✅ + mock mode)
@@ -96,11 +93,12 @@ Troubleshooting (404/paths): [docs Part 15](docs/devops/docker-cicd.md) +
 │   ├── 06-langgraph-agent/        # LangGraph 1.3.4 Research Agent (4 tests ✅)
 │   ├── 07-mcp-server/             # MCP 2.3.0 Server + Security Guards (3 tests ✅)
 │   └── 08-ai-engineering-capstone/# Multi-Tenant Capstone + Docker (3 tests ✅)
-├── mkdocs.yml                     # site config + complete nav
-├── requirements.txt               # pinned build deps
+├── mkdocs.yml                     # site config + complete nav + plugins
+├── requirements.txt               # pinned build + plugin deps
 ├── CONTENT_MATRIX.md              # per-chapter status tracker
 ├── PROJECT_STATUS.md              # session log: kya done, kya next
 ├── SOURCE_REGISTER.md             # verified sources + dates
+├── CHANGELOG.md                   # release history
 └── CONTRIBUTING.md
 ```
 
@@ -108,16 +106,18 @@ Troubleshooting (404/paths): [docs Part 15](docs/devops/docker-cicd.md) +
 
 | Part | Topic | Part | Topic |
 |---|---|---|---|
-| 00 | How to use + roadmap + progress | 10 | LangChain |
-| 01 | CS foundations | 11 | LangGraph |
-| 02 | Python zero→advanced | 12 | MCP |
-| 03 | Maths + ML foundations | 13 | Agentic AI |
-| 04 | Databases + SQL | 14 | Production AI & LLMOps |
-| 05 | Deep learning + LLM internals | 15 | DevOps & deployment |
-| 06 | Generative AI engineering | 16 | DSA for interviews |
-| 07 | NVIDIA API / NIM | 17 | AI system design |
-| 08 | FastAPI backend | 18 | Industry projects |
-| 09 | RAG (deepest module) | 19 | Interview preparation |
+| 00 | Platform hubs, roadmap, graph, flashcards, progress | 12 | MCP (`MCPServer` 2.x) |
+| 01 | CS foundations, Linux/Bash, Regex | 13 | Agentic AI |
+| 02 | Python zero→advanced, Pydantic, Pytest | 14 | Production AI & LLMOps |
+| 03 | Maths, Info Theory, NumPy/Pandas & ML | 15 | DevOps, Cloud & Nginx |
+| 04 | Databases, SQL, EXPLAIN, `pgvector`, Redis | 16 | DSA Top 50 & Patterns |
+| 05 | Deep learning, BPE, Transformers, MoE | 17 | AI System Design (17 systems) & Drills |
+| 06 | Generative AI engineering | 18 | 8 Industry Project Walkthroughs |
+| 07 | NVIDIA API / NIM & Local Adapters | 19 | Career & Interview Hub (Role Map, Mock, 90-Day Plan) |
+| 08 | FastAPI backend, SQLAlchemy, JWT, WS | 20 | Open-Source LLMs & Local Inference (Ollama/vLLM) |
+| 09 | RAG (deepest module — Hybrid/Graph/Eval) | 21 | Fine-Tuning & Alignment (SFT/LoRA/QLoRA/DPO) |
+| 10 | LangChain 1.x | 22 | LLM Evaluation & CI Gates |
+| 11 | LangGraph 1.x | 23 | AI Frontends (SSE UI, Gradio, Streamlit, HF Spaces) |
 
 ## 📊 Status
 
@@ -141,7 +141,9 @@ par verify karo (process: [Part 07](docs/nvidia-nim/nvidia-setup.md)).
 | `projects/07-mcp-server` pytest | **3 passed** (MCP 2.3.0 `MCPServer` + guards) |
 | `projects/08-ai-engineering-capstone` pytest | **3 passed** (Capstone end-to-end) |
 | SQL chapter solutions (SQLite) | **51/51 execute** |
-| `mkdocs build --strict` | **zero warnings (76 pages)** |
+| `mkdocs build --strict` | **zero warnings (177 Markdown pages / 178 HTML files)** |
+| `scripts/generate_platform_data.py` | **177 graph nodes, 687 edges, 322 flashcards** |
+| NumPy cosine demo (`linear-algebra-essentials.md`) | **executed cleanly (`numpy==2.5.5`)** |
 
 ## 💡 Philosophy
 

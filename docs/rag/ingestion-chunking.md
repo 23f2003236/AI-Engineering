@@ -292,6 +292,38 @@ failed) + retryable failures.
 - Metadata + status tracking + dedup = ingestion engineering ke non-negotiables.
 - Size tuning golden-set metrics se hota hai.
 
+<div class="atlas-quiz" data-title="Quick Quiz — RAG Ingestion & Chunking">
+<div class="atlas-quiz-body"></div>
+<script type="application/json">
+{
+  "questions": [
+    {
+      "q": "Recursive character chunking me chunk overlap kyun rakha jaata hai (e.g., 10-20%)?",
+      "options": [
+        "Vector DB storage cost double karne ke liye",
+        "Taaki chunk boundary par katne wale sentences aur context continuity preserve rahein",
+        "Embeddings ko integer me convert karne ke liye",
+        "Duplicate rows bypass karne ke liye"
+      ],
+      "answer": 1,
+      "explain": "Overlap ensures ki agar important statement chunk edge par aaye, to agle chunk me bhi uska context retained rahe."
+    },
+    {
+      "q": "Chunking se pehle har chunk me `source`, `page`, `section` metadata attach karne ka sabse bada fayda kya hai?",
+      "options": [
+        "Exact citations dikhana aur retrieval ke dauran metadata pre-filtering (e.g., tenant/date filter) enable karna",
+        "Tokenizer ko disable karna",
+        "SQL joins hata dena",
+        "BM25 ko neural network banana"
+      ],
+      "answer": 0,
+      "explain": "Rich metadata reliable citations, access-control filtering, aur targeted sub-collection search ke liye essential hota hai."
+    }
+  ]
+}
+</script>
+</div>
+
 ## 18. Related Chapters
 
 - [Embeddings & Vector Stores](embeddings-vector-stores.md) — chunks ka index

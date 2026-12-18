@@ -176,6 +176,38 @@ consumer-side concurrency caps, bulkhead isolation per dependency, autoscale on 
 - Idempotency keys + at-least-once consumers = correctness combo.
 - Backpressure: bounded queues + bulkheads + admission control.
 
+<div class="atlas-quiz" data-title="Quick Quiz — Distributed Systems">
+<div class="atlas-quiz-body"></div>
+<script type="application/json">
+{
+  "questions": [
+    {
+      "q": "CAP theorem ke mutabik network partition (`P`) hone par distributed system ko kin do properties ke beech choose karna padta hai?",
+      "options": [
+        "CPU vs RAM",
+        "Consistency (`C`) aur Availability (`A`)",
+        "SQL vs Python",
+        "GET vs POST"
+      ],
+      "answer": 1,
+      "explain": "Partition tolerance mandatory hai kyunki real networks fail hote hain; partition hone par ya to stale read reject karke C chuno ya stale/available response dekar A."
+    },
+    {
+      "q": "Payment ya LLM credit-deduction webhook retries me duplicate side-effects rokne ke liye kaunsa mechanism use hota hai?",
+      "options": [
+        "Idempotency key (client-generated unique request key ko DB me check/store karna)",
+        "DNS cache flush",
+        "Large font rendering",
+        "Infinite timeout"
+      ],
+      "answer": 0,
+      "explain": "Idempotency key ensure karti hai ki network retry se same operation do baar execute hone par bhi effect sirf ek baar apply ho."
+    }
+  ]
+}
+</script>
+</div>
+
 ## 12. Related Chapters & References
 
 - [AI System Designs](ai-system-designs.md) — distributed patterns ka application

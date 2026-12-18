@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {% set og_title = page.title ~ " — " ~ config.site_name if page and page.title else config.site_name %}
+  {% set og_desc = (page.meta.description if page and page.meta and page.meta.description else config.site_description) | striptags | trim %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ og_title }}">
+  <meta property="og:description" content="{{ og_desc }}">
+  <meta property="og:url" content="{{ page.canonical_url if page and page.canonical_url else config.site_url }}">
+  <meta property="og:image" content="{{ config.site_url }}assets/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ og_title }}">
+  <meta name="twitter:description" content="{{ og_desc }}">
+  {% if page and page.is_homepage %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "AI Engineering Atlas",
+    "description": "Free beginner-to-advanced Hinglish AI Engineering learning platform covering Python, Maths, SQL, Transformers, RAG, NVIDIA NIM, FastAPI, LangChain, LangGraph, MCP, Agents, DSA, and AI System Design.",
+    "provider": {
+      "@type": "Organization",
+      "name": "AI Engineering Atlas",
+      "url": "https://23f2003236.github.io/AI-Engineering/"
+    },
+    "inLanguage": ["hi-Latn", "en"],
+    "isAccessibleForFree": true
+  }
+  </script>
+  {% endif %}
+{% endblock %}
+
+{% block announce %}
+  <span>
+    🚀 <strong>ATLAS v2</strong>: Digital Garden · <a href="{{ 'atlas-graph/' | url }}">Knowledge Graph</a> ·
+    <a href="{{ 'flashcards/' | url }}">Flashcards</a> · <a href="{{ 'cheatsheets/' | url }}">Cheatsheets</a> ·
+    <a href="{{ 'feed_rss_created.xml' | url }}">RSS Feed</a>
+  </span>
+{% endblock %}
+
+{% block content %}
+  {% if page and page.meta and not page.is_homepage %}
+    {% set has_meta = page.meta.difficulty or page.meta.status or page.meta.colab %}
+    {% if has_meta %}
+      <div class="atlas-meta-strip">
+        {% if page.meta.status %}
+          <span class="atlas-pill atlas-pill--status">{{ page.meta.status }}</span>
+        {% endif %}
+        {% if page.meta.difficulty %}
+          <span class="atlas-pill atlas-pill--diff">{{ page.meta.difficulty }}</span>
+        {% endif %}
+        {% if page.meta.colab %}
+          <a class="atlas-pill atlas-pill--colab" href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/{{ page.meta.colab }}" target="_blank" rel="noopener">
+            🚀 Open in Colab
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+  {% endif %}
+
+  {{ super() }}
+
+  {# Optional Giscus Comments (disabled by default until GitHub Discussions is enabled on 23f2003236/AI-Engineering) #}
+  {% if config.extra and config.extra.giscus and config.extra.giscus.enabled and page and not page.is_homepage %}
+    <div class="atlas-giscus">
+      <script src="https://giscus.app/client.js"
+        data-repo="23f2003236/AI-Engineering"
+        data-repo-id="{{ config.extra.giscus.repo_id }}"
+        data-category="General"
+        data-category-id="{{ config.extra.giscus.category_id }}"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async></script>
+    </div>
+  {% endif %}
+{% endblock %}

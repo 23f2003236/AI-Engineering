@@ -1,6 +1,6 @@
 name: deploy
 
-# Deploys the book to GitHub Pages on every push to main.
+# Deploys AI Engineering Atlas to GitHub Pages on every push to main.
 # Setup requirement: repo Settings → Pages → Source = "GitHub Actions".
 # No secrets are needed for this static website deployment.
 
@@ -23,8 +23,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout repository (full history for git dates & RSS)
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -34,6 +36,9 @@ jobs:
 
       - name: Install dependencies (pinned versions)
         run: pip install -r requirements.txt
+
+      - name: Generate Knowledge Graph, Flashcards, llms.txt & robots.txt
+        run: python scripts/generate_platform_data.py
 
       - name: Build documentation (strict — warnings fail the build)
         run: mkdocs build --strict

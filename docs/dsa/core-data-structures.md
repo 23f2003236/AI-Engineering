@@ -237,6 +237,38 @@ of dictionary size.
 - Graphs: adjacency list + BFS/DFS + topological + Dijkstra (heap).
 - Trie = prefix; Union-Find = connectivity.
 
+<div class="atlas-quiz" data-title="Quick Quiz — Core Data Structures">
+<div class="atlas-quiz-body"></div>
+<script type="application/json">
+{
+  "questions": [
+    {
+      "q": "Average case me Python `dict` lookup aur Stack/Deque push-pop operations ki time complexity kya hoti hai?",
+      "options": [
+        "O(n log n)",
+        "O(1)",
+        "O(n^2)",
+        "O(log n)"
+      ],
+      "answer": 1,
+      "explain": "Hash table (`dict`/`set`) average lookup aur `collections.deque` ke `append`/`popleft` operations amortized O(1) me chalte hain."
+    },
+    {
+      "q": "Graph BFS traversal implement karte waqt queue ke liye `list.pop(0)` ki jagah `collections.deque.popleft()` kyun prefer kiya jaata hai?",
+      "options": [
+        "Kyunki `list.pop(0)` har baar elements shift karke O(n) leta hai jabki `deque.popleft()` O(1) hai",
+        "Kyunki `deque` automatically sort kar deta hai",
+        "Kyunki `list` integers store nahi kar sakta",
+        "Kyunki `deque` bina memory ke chalta hai"
+      ],
+      "answer": 0,
+      "explain": "`list.pop(0)` baaki saare elements left shift karta hai (O(n)), isliye large graphs par BFS quadratic ban sakta hai; `deque.popleft()` O(1) hai."
+    }
+  ]
+}
+</script>
+</div>
+
 ## 12. Related Chapters & References
 
 - [Practice Problems](practice-problems.md) — ab real problems

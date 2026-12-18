@@ -311,6 +311,38 @@ final answer. Selection accuracy tool descriptions par depend karti hai.
   decisions, execution tumhare paas.
 - Prompt lifecycle: versioning + golden set + eval gates + canary.
 
+<div class="atlas-quiz" data-title="Quick Quiz — Prompt Engineering">
+<div class="atlas-quiz-body"></div>
+<script type="application/json">
+{
+  "questions": [
+    {
+      "q": "Few-shot prompting me hum prompt ke andar kya include karte hain?",
+      "options": [
+        "Poore training dataset ke weights",
+        "2-5 input-output examples jo model ko exact format aur task pattern dikhate hain",
+        "Sirf ek system temperature value",
+        "Database SQL schema binary format me"
+      ],
+      "answer": 1,
+      "explain": "Few-shot prompting me hum representative input-output demonstrations dete hain taaki model pattern aur output style follow kare."
+    },
+    {
+      "q": "Production backend me untrusted user text ke saath prompt banate waqt prompt injection risk kam karne ka sabse accha tareeka kya hai?",
+      "options": [
+        "System instructions aur untrusted user content ko clear delimiters aur separate message roles me isolate karna + output validate karna",
+        "User input ko lowercase kar dena",
+        "Temperature 2.0 rakhna",
+        "Saara prompt ek string me concatenate kar dena"
+      ],
+      "answer": 0,
+      "explain": "Clear role separation, explicit delimiters, aur strict schema/output validation injection attack surface ko significantly reduce karte hain."
+    }
+  ]
+}
+</script>
+</div>
+
 ## 18. Related Chapters
 
 - [RAG Introduction](../rag/rag-introduction.md) — grounded generation

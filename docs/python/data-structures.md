@@ -335,6 +335,22 @@ conditions, side effects) → loop/function. Performance similar hoti hai; reada
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — Python Data Structures">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "100,000 IDs me `x in container` check sabse fast kis structure par hota hai?",
+        "options": ["`set` / `dict` — O(1) average hash lookup", "`list` — O(1) lookup", "`tuple` — O(log n)"],
+        "answer": 0,
+        "explain": "Lists/tuples do O(n) linear scan; sets and dicts use hash tables for O(1) average membership checks."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [OOP](oop.md) — dataclasses in structures ko model banate hain
 - [NLP & Embeddings](../deep-learning/nlp-embeddings.md) — text structures ka ML use
 - [Ingestion & Chunking](../rag/ingestion-chunking.md) — yahi utilities RAG me chalti hain

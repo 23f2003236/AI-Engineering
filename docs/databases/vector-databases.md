@@ -278,6 +278,22 @@ change = naya column/index, not in-place edit.
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — Vector Databases">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "HNSW index me `ef_search` badhane par kya tradeoff hota hai?",
+        "options": ["Recall badhta hai, lekin query latency thodi badhti hai", "Storage disk double hoti hai", "Vectors delete ho jaate hain"],
+        "answer": 0,
+        "explain": "Higher ef_search explores more candidate neighbors in the graph, trading latency for higher recall."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [Embeddings & Vector Stores (RAG)](../rag/embeddings-vector-stores.md) — RAG context
 - [Advanced Retrieval](../rag/advanced-retrieval.md) — hybrid + reranking
 - [AI System Designs](../system-design/ai-system-designs.md) — scale decisions

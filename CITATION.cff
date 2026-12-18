@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use AI Engineering Atlas in your curriculum or research, please cite it as below."
+title: "AI Engineering Atlas"
+authors:
+  - alias: "23f2003236"
+    name: "AI Engineering Atlas Contributors"
+repository-code: "https://github.com/23f2003236/AI-Engineering"
+url: "https://23f2003236.github.io/AI-Engineering/"
+license: MIT
+keywords:
+  - ai-engineering
+  - rag
+  - langchain
+  - langgraph
+  - mcp
+  - fastapi
+  - hinglish

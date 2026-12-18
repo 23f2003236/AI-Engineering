@@ -314,6 +314,38 @@ tested).
 - SQLAlchemy async + Alembic migrations; repository pattern.
 - App factory + pydantic-settings + layered folders = production shape.
 
+<div class="atlas-quiz" data-title="Quick Quiz — FastAPI Architecture & Auth">
+<div class="atlas-quiz-body"></div>
+<script type="application/json">
+{
+  "questions": [
+    {
+      "q": "Production FastAPI app me route handlers ko thin rakh kar business logic kahan rakhna chahiye?",
+      "options": [
+        "Global variables me",
+        "Service layer me (with repository/DB abstraction aur clean dependency injection)",
+        "HTML templates ke andar",
+        "`.gitignore` file me"
+      ],
+      "answer": 1,
+      "explain": "Clean architecture me routers HTTP validation/serialization handle karte hain, jabki core business rules service aur repository layers me rehte hain."
+    },
+    {
+      "q": "CORS middleware browser-based frontend aur FastAPI backend ke beech kab zaroori hota hai?",
+      "options": [
+        "Jab browser ek origin (domain/port) se dusre origin par API requests bhej raha ho",
+        "Sirf curl commands chalate waqt",
+        "Sirf SQLite file read karte waqt",
+        "Jab server-to-server Python script chal rahi ho"
+      ],
+      "answer": 0,
+      "explain": "Same-Origin Policy browsers par apply hoti hai; cross-origin frontend requests allow karne ke liye explicit `allow_origins` configure karna hota hai."
+    }
+  ]
+}
+</script>
+</div>
+
 ## 18. Related Chapters
 
 - [AI APIs with FastAPI](ai-apis-fastapi.md) — next

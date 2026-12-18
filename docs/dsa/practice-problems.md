@@ -278,6 +278,38 @@ Negative weights → Bellman-Ford (concept).
 - Heap = top-k; sliding window = contiguous; DP = min/max/count choices.
 - Edge cases: empty/single/duplicates/overflow-analogues.
 
+<div class="atlas-quiz" data-title="Quick Quiz — DSA Interview Patterns">
+<div class="atlas-quiz-body"></div>
+<script type="application/json">
+{
+  "questions": [
+    {
+      "q": "Unsorted array me 'Two Sum' problem ko O(n^2) brute force se O(n) optimize karne ke liye kaunsa structure use hota hai?",
+      "options": [
+        "Hash Map (seen value -> index track karke complement lookup)",
+        "Recursion tree",
+        "Adjacency matrix",
+        "Bubble sort"
+      ],
+      "answer": 0,
+      "explain": "Hash map me `target - num` complement check O(1) average time me ho jaata hai, jisse poora solution O(n) time aur O(n) space me solve hota hai."
+    },
+    {
+      "q": "Binary tree level-order traversal aur Top-K frequent elements ke liye kaunse standard DSA structures use hote hain?",
+      "options": [
+        "Respectively Queue (BFS) aur Min-Heap (`heapq`)",
+        "Single integer aur string slice",
+        "Circular linked list only",
+        "Regex engine"
+      ],
+      "answer": 0,
+      "explain": "Level-order traversal BFS queue se cleanly hota hai, aur Top-K tracking `O(n log k)` me size-K min-heap se implement hota hai."
+    }
+  ]
+}
+</script>
+</div>
+
 ## 8. Related Chapters & References
 
 - [Complexity](complexity-and-patterns.md) · [Structures](core-data-structures.md) ·

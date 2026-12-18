@@ -272,6 +272,22 @@ hai — serving hardware ka design isi pe based hai.
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — Neural Networks">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "Activation functions (ReLU/GELU) hata kar sirf linear layers stack karne se kya hoga?",
+        "options": ["100 layers bhi ek single linear transformation me collapse ho jayengi", "Model 100x zyada non-linear patterns seekhega", "Backpropagation ruk jayegi"],
+        "answer": 0,
+        "explain": "Composition of linear functions is always linear — non-linear activations give neural networks expressive power."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [NLP & Embeddings](nlp-embeddings.md) — text in, vectors out
 - [Transformers](transformers.md) — architecture of modern LLMs
 - [LLM Fundamentals](llm-fundamentals.md) — lifecycle

@@ -279,6 +279,22 @@ requirements. Model change = re-embed migration.
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — NLP & Embeddings">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "Static Word2Vec embeddings aur Transformer embeddings me main farq kya hai?",
+        "options": ["Transformer embeddings context ke hisaab se word ka vector dynamically compute karte hain", "Word2Vec GPUs par nahi chalta", "Transformer embeddings sirf integers hote hain"],
+        "answer": 0,
+        "explain": "Contextual embeddings distinguish polysemous words like 'river bank' vs 'bank account'."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [Transformers](transformers.md) — next chapter, attention ka core
 - [LLM Fundamentals](llm-fundamentals.md) — lifecycle
 - [Embeddings & Vector Stores (RAG)](../rag/embeddings-vector-stores.md) — engineering use

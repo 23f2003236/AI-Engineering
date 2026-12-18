@@ -334,6 +334,38 @@ retry guidance, correlation request_id, aur fallback response jab ho to.
 - Ingestion: 202 + status polling; RAG: answer + citations + meta.
 - Rate limit (Redis) + usage logs + graceful fallbacks = AI gateway discipline.
 
+<div class="atlas-quiz" data-title="Quick Quiz — AI APIs with FastAPI">
+<div class="atlas-quiz-body"></div>
+<script type="application/json">
+{
+  "questions": [
+    {
+      "q": "FastAPI me LLM token streaming endpoint expose karne ke liye kaunsi response class use hoti hai?",
+      "options": [
+        "RedirectResponse",
+        "StreamingResponse (`text/event-stream` / async generator ke saath)",
+        "FileResponse",
+        "PlainTextResponse with sleep"
+      ],
+      "answer": 1,
+      "explain": "`StreamingResponse` async generator se yield hone wale Server-Sent Events (SSE) chunks ko client tak incrementally bhejta hai."
+    },
+    {
+      "q": "Slow PDF ingestion ya embedding generation jobs ko chat request thread se alag kaise handle karna chahiye?",
+      "options": [
+        "Har request par server restart karke",
+        "Async job queue / BackgroundTasks / worker (jaise Celery/ARQ + status endpoint) use karke",
+        "Pydantic schema hata kar",
+        "Synchronous `time.sleep(300)` inside route"
+      ],
+      "answer": 1,
+      "explain": "Heavy ingestion tasks asynchronous workers/queues ko offload karne se API worker threads block nahi hote aur timeouts avoid hote hain."
+    }
+  ]
+}
+</script>
+</div>
+
 ## 18. Related Chapters
 
 - [Reliability & Observability](../production-ai/reliability-observability.md)

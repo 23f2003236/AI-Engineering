@@ -259,6 +259,22 @@ chahiye nahi (public repo + Pages).
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — Git & GitHub">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "Shared `main` branch par already-pushed public commits ko `git push --force` karna dangerous kyun hota hai?",
+        "options": ["Teammates ki local git history rewrite/conflict ho jaati hai", "GitHub `.gitignore` delete kar deta hai", "Python syntax change hota hai"],
+        "answer": 0,
+        "explain": "Rewriting shared public history breaks collaborators' clones; use `git revert` on shared branches."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [Docker & CI/CD](../devops/docker-cicd.md) — Actions ka full engineering use
 - [Part 18 Projects](../projects/index.md) — real repos me yeh workflow apply karna
 

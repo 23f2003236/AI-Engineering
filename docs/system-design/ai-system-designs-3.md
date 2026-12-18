@@ -283,6 +283,38 @@ flowchart TB
 - **Semantic Search:** Sharded BM25 + HNSW (int8/fp16) + bitmap-filtered traversal + RRF + cross-encoder rerank.
 - **Multi-Tenant SaaS:** Server-derived `tenant_id`, Postgres RLS, tenant-prefixed cache keys, fair queues, tiered enterprise isolation.
 
+<div class="atlas-quiz" data-title="Quick Quiz — AI System Designs III">
+<div class="atlas-quiz-body"></div>
+<script type="application/json">
+{
+  "questions": [
+    {
+      "q": "LLM Inference Gateway / Model Router query complexity dekh kar simple requests ko fast small model par aur hard tasks ko frontier model par bhejta hai — isse kya achieve hota hai?",
+      "options": [
+        "Cost aur median latency me dramatic reduction bina complex-task quality lose kiye",
+        "Har request ki latency 10x badh jaati hai",
+        "Security keys expose ho jaati hain",
+        "Embeddings delete ho jaati hain"
+      ],
+      "answer": 0,
+      "explain": "Cascaded/classifier-based model routing easy queries saste low-latency model se handle karke overall unit economics aur TTFT optimize karta hai."
+    },
+    {
+      "q": "Multi-tenant AI SaaS platform me customer A ka vector data customer B ko kabhi leak na ho, iske liye kaunsa combination essential hai?",
+      "options": [
+        "System prompt me warning likhna",
+        "Per-tenant isolation (namespace/partition key + mandatory server-side auth middleware filter + audit logs)",
+        "Browser dark mode on rakhna",
+        "Same cache key bina tenant_id ke share karna"
+      ],
+      "answer": 1,
+      "explain": "Vector queries, semantic caches, aur SQL tables har jagah `tenant_id` key/partitioning aur server-side auth enforcement non-negotiable hai."
+    }
+  ]
+}
+</script>
+</div>
+
 ## 9. Related Chapters & References
 
 - **Previous:** [AI System Designs (Designs 1–2)](ai-system-designs.md) · [AI System Designs II (Designs 3–6)](ai-system-designs-2.md)

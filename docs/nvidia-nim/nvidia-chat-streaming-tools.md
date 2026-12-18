@@ -276,6 +276,38 @@ staging me scheduled/optional — live integration verification ke liye.
   support in catalog.
 - Embeddings batch + dimension checks; errors transient-only retry.
 
+<div class="atlas-quiz" data-title="Quick Quiz — NVIDIA API & NIM">
+<div class="atlas-quiz-body"></div>
+<script type="application/json">
+{
+  "questions": [
+    {
+      "q": "NVIDIA hosted NIM APIs ke liye `NVIDIA_API_KEY` aur model config store karne ka safe tareeka kya hai?",
+      "options": [
+        "Git-committed Python files aur client-side JS me hardcode karna",
+        "Environment variables / untracked `.env` file me rakhna aur `.env.example` template commit karna",
+        "URL query parameter me bhejna",
+        "Markdown chapter me paste kar dena"
+      ],
+      "answer": 1,
+      "explain": "Secrets kabhi Git ya browser JS me nahi jaane chahiye; `.env` ko `.gitignore` me rakho aur server-side env vars load karo."
+    },
+    {
+      "q": "Streaming chat completions (`stream=True`) use karne ka sabse bada UX benefit kya hai?",
+      "options": [
+        "Total billing cost 0 ho jaati hai",
+        "Time-to-First-Token (TTFT) low lagta hai kyunki tokens SSE chunks me turant display hote rehte hain",
+        "Model training automatic ho jaati hai",
+        "401 authentication bypass ho jaata hai"
+      ],
+      "answer": 1,
+      "explain": "SSE streaming me user ko poore response generate hone ka wait nahi karna padta, perceived latency dramatically improve hoti hai."
+    }
+  ]
+}
+</script>
+</div>
+
 ## 18. Related Chapters
 
 - [NVIDIA Setup](nvidia-setup.md) — config foundation

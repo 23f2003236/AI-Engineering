@@ -398,6 +398,22 @@ ek file, sab tools. setup.py/setup.cfg ko replace karta hai (modern packaging).
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — Python Engineering">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "Project-specific dependencies globally system Python ke bajaye `.venv` me install karna kyun zaroori hai?",
+        "options": ["Har project ke pinned package versions isolate rakhne aur conflict rokne ke liye", "Python code binary compile karne ke liye", "Internet speed badhane ke liye"],
+        "answer": 0,
+        "explain": "Virtual environments prevent version clashes between projects."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [Async & Concurrency](async-concurrency.md) — is part ka last chapter
 - [Docker & CI/CD](../devops/docker-cicd.md) — yahi checks containers me
 - [Project 01](../projects/index.md) — complete implementation in practice

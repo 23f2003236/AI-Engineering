@@ -64,3 +64,15 @@ Har verified technical source ka record — version, verification date, aur note
 
 - **GitHub Pages live workflow run** — pushing to `https://github.com/23f2003236/AI-Engineering` triggers `.github/workflows/deploy.yml`; enabling repo Settings → Pages → Source = GitHub Actions publishes the live URL.
 - **pgvector/Chroma/FAISS server code & Docker Compose** — syntax verified against docs; Docker Desktop was intentionally not installed by user to save local disk space.
+
+## ATLAS v2 Verified Additions (2026-12-18)
+
+| Topic | Source | Version | Verification Date | Notes |
+|---|---|---|---|---|
+| **mkdocs-rss-plugin** | PyPI / GitHub (`Guts/mkdocs-rss-plugin`) | `1.20.0` | 2026-12-18 | Generates `feed_rss_created.xml` + `feed_rss_updated.xml` cleanly inside `mkdocs build --strict` |
+| **mkdocs-git-revision-date-localized-plugin** | PyPI / GitHub (`timvink/mkdocs-git-revision-date-localized-plugin`) | `1.8.0` | 2026-12-18 | Configured with `strict: false` + `fetch-depth: 0` in Actions |
+| **mkdocs-redirects** | PyPI (`mkdocs/mkdocs-redirects`) | `1.2.3` | 2026-12-18 | Legacy URL alias map configured cleanly |
+| **mkdocs-minify-plugin** | PyPI (`byrnereese/mkdocs-minify-plugin`) | `0.8.0` | 2026-12-18 | HTML/CSS/JS minification enabled in `mkdocs.yml` |
+| **Material Tags (`material/tags`)** | Material for MkDocs built-in | `9.8.3` | 2026-12-18 | Verified `<!-- material/tags -->` index on `docs/tags.md` without deprecated `tags_file` key |
+| **NumPy Vector Similarity Demo** | `docs/mathematics/linear-algebra-essentials.md` | `numpy==2.5.5` | 2026-12-18 | Executed locally (`cos(q, d1) = 0.5000`, `top-k: [1]`) |
+| **Static Graph & Flashcards Extractor** | `scripts/generate_platform_data.py` | Python `3.12.3` | 2026-12-18 | Deterministic build outputs: 177 nodes, 687 edges, 322 flashcards, `llms.txt`, `llms-full.txt`, `robots.txt` |

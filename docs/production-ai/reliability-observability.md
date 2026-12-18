@@ -266,6 +266,38 @@ provider updates ke liye.
 - Golden-set regression gates + nightly drift = quality safety net.
 - Observability: logs (redacted), metrics (latency/cost/errors/quality), traces.
 
+<div class="atlas-quiz" data-title="Quick Quiz — Production AI & LLMOps">
+<div class="atlas-quiz-body"></div>
+<script type="application/json">
+{
+  "questions": [
+    {
+      "q": "LLM API gateway me Circuit Breaker pattern kis problem ko prevent karta hai?",
+      "options": [
+        "Tokenization mistakes ko",
+        "Downstream provider outage ke dauran failing requests ko continuously send karke cascading failures aur latency spikes rokna",
+        "CSS theme reset ko",
+        "Git merge conflicts ko"
+      ],
+      "answer": 1,
+      "explain": "Circuit breaker repeated upstream failures ke baad temporarily fail-fast karta hai (ya fallback route trigger karta hai) taaki threadsexhaust na hon."
+    },
+    {
+      "q": "Production AI observability me ek single user request ke saare steps (retrieval -> rerank -> LLM -> tool call) ko correlate karne ke liye kya attach kiya jaata hai?",
+      "options": [
+        "Random font size",
+        "Request ID / Trace ID aur structured span metrics (latency, token usage, cost)",
+        "User ka plaintext password",
+        "Whole vector database dump"
+      ],
+      "answer": 1,
+      "explain": "Distributed tracing (Trace ID + Spans) har stage ki exact latency, token consumption, aur failure root-cause pinpoint karti hai."
+    }
+  ]
+}
+</script>
+</div>
+
 ## 18. Related Chapters & References
 
 - [AI Security](ai-security.md) — next · [RAG Evaluation](../rag/evaluation-production.md) ·

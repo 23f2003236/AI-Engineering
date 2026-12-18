@@ -369,6 +369,22 @@ inheritance.
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — Python OOP">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "Swappable `MockLLM` aur `NvidiaChatLLM` classes likhne ke liye static duck-typing ka clean Python tool kaunsa hai?",
+        "options": ["`typing.Protocol`", "Multiple nested `if isinstance()` checks", "Global mutable flags"],
+        "answer": 0,
+        "explain": "Protocol lets independent classes satisfy the same interface without forced inheritance."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [Advanced Python](advanced-python.md) — dunders aur magic methods ki poori depth
 - [FastAPI Foundations](../fastapi/fastapi-foundations.md) — Pydantic models in action
 - [Agent Fundamentals](../agentic-ai/agent-fundamentals.md) — tool classes ka design

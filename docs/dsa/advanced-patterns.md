@@ -592,4 +592,88 @@ worst case (strictly increasing/decreasing array).
 - `min`/`max` ya height subtract karne me galti — area me `height` popped bar ki hai,
   kisi wall ki nahi.
 
-<!-- APPEND-1 -->
+### 5.6 Intervals (Sort + Sweep / Min-Heap)
+
+**Recognition signals:** `[start, end]` ranges, "merge overlapping", "insert interval", "minimum meeting rooms / GPUs needed".
+**Template:** Start time par sort karo; overlap check: `curr_start <= prev_end`. Room count ke liye min-heap of active `end` times rakho!
+
+```python
+import heapq
+
+def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
+    intervals.sort()
+    merged = [intervals[0]]
+    for s, e in intervals[1:]:
+        if s <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], e)
+        else:
+            merged.append([s, e])
+    return merged
+
+def min_meeting_rooms(intervals: list[list[int]]) -> int:
+    intervals.sort()
+    ends: list[int] = []
+    for s, e in intervals:
+        if ends and ends[0] <= s:
+            heapq.heappop(ends)
+        heapq.heappush(ends, e)
+    return len(ends)
+```
+
+### 5.7 Binary Search on Answer
+
+**Recognition signals:** "minimum speed / capacity / days such that feasible", monotone boolean predicate `feasible(x)`.
+**Template:** `lo, hi = min_possible, max_possible`; jab `feasible(mid)` True ho to `ans = mid; hi = mid - 1` (minimize) else `lo = mid + 1`. **Complexity:** `O(n log R)`.
+
+### 5.8 Greedy Algorithms
+
+**Recognition signals:** Activity selection, jump game (track `farthest` reachable index), gas station. **Rule:** hamesha quick counterexample try karo — agar local best choice future options permanently kharab kare (jaise coin change with `[1, 3, 4]` target `6`), to Greedy fail hota hai aur DP chahiye!
+
+### 5.9 Dynamic Programming (1D / 2D)
+
+**Recognition signals:** Count ways, min/max cost with overlapping subproblems (0/1 Knapsack, LIS, Edit Distance).
+**Template:** State define karo (`dp[i][j]`), recurrence likho, base cases set karo, aur space optimize karo jab row `i` sirf row `i-1` par depend kare!
+
+```python
+def edit_distance(a: str, b: str) -> int:
+    m, n = len(a), len(b)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(m + 1): dp[i][0] = i
+    for j in range(n + 1): dp[0][j] = j
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            cost = 0 if a[i - 1] == b[j - 1] else 1
+            dp[i][j] = min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost)
+    return dp[m][n]
+
+assert edit_distance("kitten", "sitting") == 3
+```
+
+### 5.10 Fast & Slow Pointers + 5.11 Prefix Sums
+
+- **Fast & Slow (Floyd):** `slow = slow.next`, `fast = fast.next.next` — cycle detect `O(n)` time, `O(1)` space; middle node of linked list.
+- **Prefix Sum + Hash Map (`subarray_sum == k`):** `seen = {0: 1}`, running `pref += x`, `count += seen.get(pref - k, 0)`, `seen[pref] += 1` (`O(n)`).
+
+## 6. Quick Revision & Cheat-Sheet
+
+- Heap → top-k (`O(n log k)`). BFS → unweighted shortest path. Kahn → DAG topological order. Union-Find → undirected components. Monotonic stack → next greater/histogram (`O(n)`). DP → overlapping subproblems.
+
+<div class="atlas-quiz" data-title="Quick Knowledge Check — Advanced DSA Patterns">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "Overlapping intervals me minimum meeting rooms / GPU slots nikalne ke liye optimal pattern kya hai?",
+        "options": ["Start time par sort + min-heap of active end times — O(n log n)", "Nested O(n²) check", "Topological sort"],
+        "answer": 0,
+        "explain": "Min-heap root earliest-finishing meeting deta hai; agar naya start >= earliest end, room reuse hota hai."
+      }
+    ]
+  }
+  </script>
+</div>
+
+## 7. Related Chapters
+
+- [Complexity & Patterns](complexity-and-patterns.md) · [Practice Problems](practice-problems.md) · [Top 50 DSA for AI](dsa-top-50-for-ai-companies.md)

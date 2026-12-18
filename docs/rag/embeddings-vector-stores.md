@@ -245,6 +245,38 @@ FAISS/managed services.
 - Chroma prototype, pgvector production, FAISS scale/speed.
 - Latency decomposition: embed + search + rerank + LLM — har stage measurable.
 
+<div class="atlas-quiz" data-title="Quick Quiz — Embeddings & Vector Stores">
+<div class="atlas-quiz-body"></div>
+<script type="application/json">
+{
+  "questions": [
+    {
+      "q": "L2-normalized embeddings par cosine similarity compute karna kis mathematical operation ke barabar hota hai?",
+      "options": [
+        "Cross product",
+        "Dot product (inner product)",
+        "Matrix inverse",
+        "Determinant"
+      ],
+      "answer": 1,
+      "explain": "Jab dono vectors ki L2 norm 1 ho jaati hai, tab `cos(theta) = dot(a, b) / (1 * 1) = dot(a, b)` — isliye inner product fast ho jaata hai."
+    },
+    {
+      "q": "Hybrid retrieval (Dense vector search + Sparse BM25) pure dense search se aksar behtar kyun perform karta hai?",
+      "options": [
+        "Dense semantic meaning pakadta hai aur BM25 exact keywords, IDs, aur error codes miss nahi hone deta",
+        "Hybrid search me chunking ki zaroorat nahi hoti",
+        "BM25 GPU memory free karta hai",
+        "Dense vectors sirf numbers store karte hain, text nahi"
+      ],
+      "answer": 0,
+      "explain": "Dense search synonyms/paraphrases samajhta hai, jabki BM25 exact model numbers, acronyms, aur proper nouns par strong recall deta hai."
+    }
+  ]
+}
+</script>
+</div>
+
 ## 18. Related Chapters
 
 - [Advanced Retrieval](advanced-retrieval.md) — hybrid + rerank

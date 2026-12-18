@@ -285,6 +285,22 @@ resort.
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — Terminal Basics">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "Unix/Linux shell me ek command ka stdout doosri command ke stdin me bhejne ke liye kya use hota hai?",
+        "options": ["Pipe (`|`)", "Semicolon (`;`)", "Hash (`#`)"],
+        "answer": 0,
+        "explain": "Pipe (`|`) streams stdout of one command into stdin of the next."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [Computer Fundamentals](computer-fundamentals.md)
 - [Git & GitHub](git-github.md) — terminal ka sabse bada real use
 

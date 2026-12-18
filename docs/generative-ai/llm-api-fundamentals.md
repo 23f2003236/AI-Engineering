@@ -279,6 +279,38 @@ eval pipeline me.
 - Errors: 401 fail-fast; 429/5xx/network → backoff+jitter+max attempts.
 - Usage tracking → cost control; truncation (`length`) explicit handle.
 
+<div class="atlas-quiz" data-title="Quick Quiz — LLM API Fundamentals">
+<div class="atlas-quiz-body"></div>
+<script type="application/json">
+{
+  "questions": [
+    {
+      "q": "OpenAI-compatible Chat Completions API me messages array me standard three roles kaunse hote hain?",
+      "options": [
+        "admin, guest, bot",
+        "system, user, assistant",
+        "input, output, error",
+        "prompt, response, memory"
+      ],
+      "answer": 1,
+      "explain": "Chat APIs system (behavior instructions), user (query/input), aur assistant (model reply / few-shot examples) roles use karti hain."
+    },
+    {
+      "q": "Agar LLM API se HTTP 429 (Too Many Requests) error aaye, to production client ko kya karna chahiye?",
+      "options": [
+        "Infinite tight while loop me bina delay ke retry karna chahiye",
+        "Exponential backoff with jitter aur Retry-After header respect karke bounded retries karne chahiye",
+        "API key frontend JavaScript me move kar deni chahiye",
+        "Timeout 0 second set kar dena chahiye"
+      ],
+      "answer": 1,
+      "explain": "Rate-limit (429) errors par bounded retries + exponential backoff + jitter server overload aur thundering herd se bachate hain."
+    }
+  ]
+}
+</script>
+</div>
+
 ## 18. Related Chapters
 
 - [Prompt Engineering](prompt-engineering.md) — message content design

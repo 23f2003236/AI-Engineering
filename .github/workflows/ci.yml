@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install docs + test dependencies
+        run: |
+          pip install -r requirements.txt pytest
+          pip install -e ./projects/01-python-foundations
+          pip install -e ./projects/02-fastapi-nvidia-llm
+          pip install -e ./projects/03-document-rag
+          pip install -e ./projects/04-production-rag
+          pip install -e ./projects/05-langchain-application
+          pip install -e ./projects/06-langgraph-agent
+          pip install -e ./projects/07-mcp-server
+          pip install -e ./projects/08-ai-engineering-capstone
+
+      - name: Run all 8 project pytest suites (CI-safe mock mode)
+        run: |
+          for dir in projects/*/; do
+            echo "=== Testing $dir ==="
+            pytest -c "${dir}pyproject.toml" "${dir}tests" -q
+          done
+
+      - name: Generate platform data & strict MkDocs build
+        run: |
+          python scripts/generate_platform_data.py
+          mkdocs build --strict

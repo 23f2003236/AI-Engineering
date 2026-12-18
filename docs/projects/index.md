@@ -1,59 +1,38 @@
 ---
 title: Part 18 — Industry Projects
+description: Eight runnable, test-verified AI Engineering projects with walkthroughs, resume bullets, interview Q&A, and deployment guides.
+tags: [projects]
 ---
 
-# Part 18 — Industry-Level Projects
+# 🛠️ Part 18 — Industry-Level Projects (01–08)
 
-**Is part ka mission:** Book ke **aatho (01–08) projects** `projects/` directory me actual runnable codebases ke roop me implemented hain — README, architecture diagrams, `.env.example`, Windows/Linux commands, mock mode (no API key required), aur verified `pytest` suites ke saath.
+Book ke **aatho (01–08) projects** `projects/` directory me runnable codebases ke roop me implemented hain — har project ka apna `README.md`, Mermaid architecture diagram, `.env.example`, offline mock mode (`ATLAS_MOCK=1`), aur `pytest` suite hai (**total 103 passing tests**).
 
-## Project catalog
-
-| # | Project | Skills | Status |
+| # | Project & Walkthrough | Core Stack | Tests |
 |---|---|---|---|
-| 01 | `projects/01-python-foundations` — Python Engineering Toolkit (`atlas_textkit`) | OOP, typing, packaging, CLI, pytest | ✅ Implemented + 19 tests passed |
-| 02 | `projects/02-fastapi-nvidia-llm` — NVIDIA LLM API Gateway | FastAPI, Pydantic, NVIDIA API, SSE streaming, retries | ✅ Implemented + 9 tests passed |
-| 03 | `projects/03-document-rag` — Document RAG Assistant (`doc_rag`) | Chunking, embeddings, SQLite vectors, tenant isolation | ✅ Implemented + 51 tests passed |
-| 04 | `projects/04-production-rag` — Production-Ready Hybrid RAG (`prod_rag`) | BM25 + dense + RRF, rerank, MMR, LRU/TTL cache, eval | ✅ Implemented + 8 tests passed |
-| 05 | `projects/05-langchain-application` — LangChain 1.x App (`atlas_langchain`) | `create_agent`, `@tool` Literal validation, LCEL, callbacks | ✅ Implemented + 6 tests passed |
-| 06 | `projects/06-langgraph-agent` — LangGraph Research Agent (`atlas_langgraph`) | `StateGraph`, reducers, retry/fallback, checkpoints, HITL `interrupt()` | ✅ Implemented + 4 tests passed |
-| 07 | `projects/07-mcp-server` — MCP 2.x Server & Client (`atlas_mcp`) | `MCPServer`, `Client`, path sandbox, read-only SQL, admin token | ✅ Implemented + 3 tests passed |
-| 08 | `projects/08-ai-engineering-capstone` — AI Knowledge Assistant (`atlas_capstone`) | FastAPI, auth, rate-limit, Hybrid RAG, LangGraph, MCP, Docker | ✅ Implemented + 3 tests passed |
+| 01 | [Python Engineering Toolkit](01-python-toolkit.md) (`projects/01-python-foundations`) | OOP, typing, CLI, pytest | ✅ 19 passed |
+| 02 | [NVIDIA LLM API Gateway](02-nvidia-gateway.md) (`projects/02-fastapi-nvidia-llm`) | FastAPI, NVIDIA NIM, SSE, retries | ✅ 9 passed |
+| 03 | [Document RAG Assistant](03-document-rag.md) (`projects/03-document-rag`) | Chunking, embeddings, SQLite vectors, HF Spaces | ✅ 51 passed |
+| 04 | [Production Hybrid RAG](04-production-rag.md) (`projects/04-production-rag`) | BM25 + Dense RRF, MMR, cache, golden eval | ✅ 8 passed |
+| 05 | [LangChain 1.x App](05-langchain-app.md) (`projects/05-langchain-application`) | `create_agent`, `@tool` Literal, callbacks | ✅ 6 passed |
+| 06 | [LangGraph Research Agent](06-langgraph-agent.md) (`projects/06-langgraph-agent`) | `StateGraph`, checkpoints, retry/fallback, `interrupt()` | ✅ 4 passed |
+| 07 | [MCP 2.x Server & Client](07-mcp-server.md) (`projects/07-mcp-server`) | `MCPServer`, `Client`, path/SQL/token guards | ✅ 3 passed |
+| 08 | [AI Engineering Capstone](08-ai-capstone.md) (`projects/08-ai-engineering-capstone`) | Auth, 429 rate-limit, Hybrid RAG, LangGraph+MCP, Docker | ✅ 3 passed |
 
-## Quick start (koi bhi project run karne ke liye)
+## Quick Run Commands
 
 === "Windows PowerShell"
-
     ```powershell
-    cd projects\04-production-rag   # ya 01..08 me se koi bhi project folder
-    py -3 -m venv .venv
-    .\.venv\Scripts\Activate.ps1
+    cd projects\08-ai-engineering-capstone
+    py -3 -m venv .venv; .\.venv\Scripts\Activate.ps1
     pip install -e ".[dev]"
-    pytest
+    pytest -v
     ```
 
 === "Linux / Bash"
-
     ```bash
-    cd projects/04-production-rag   # ya 01..08 me se koi bhi project folder
-    python3 -m venv .venv
-    source .venv/bin/activate
+    cd projects/08-ai-engineering-capstone
+    python3 -m venv .venv && source .venv/bin/activate
     pip install -e ".[dev]"
-    pytest
+    pytest -v
     ```
-
-## Har project ka standard checklist
-
-- [x] Clear structure (`src/` + `tests/`) + `README.md` (Mermaid architecture diagram ke saath)
-- [x] `.env.example` (no real secrets) + `.gitignore` (where env/DB used)
-- [x] Windows PowerShell + Linux Bash commands dono
-- [x] Sample input + expected output documented
-- [x] Automated `pytest` suite (mocked, CI-safe, executed)
-- [x] Troubleshooting + security notes + improvement ideas
-- [x] Offline mock mode (`ATLAS_MOCK=1`) + NVIDIA real-mode config (`ATLAS_MOCK=0`)
-
-## Learning loop for each project
-
-1. Project ka `README.md` + architecture diagram padho
-2. `pytest` chalakar sab green verify karo
-3. Mock mode (`ATLAS_MOCK=1`) me CLI / FastAPI server run karo
-4. Apna ek feature ya test extend karo — phir GitHub portfolio par push karo

@@ -352,6 +352,22 @@ singletons ke liye idiomatically use hota hai.
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — Python Fundamentals">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "Function ke andar `x = 10` likhne se bahar wala global `x` kyun nahi badalta?",
+        "options": ["Assignment function ke local scope me naya binding banata hai", "Python integers immutable hote hain isliye assignment error deta hai", "Functions global variables read nahi kar sakte"],
+        "answer": 0,
+        "explain": "LEGB rule: local assignment creates a local name unless `global` is explicitly declared."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [Data Structures](data-structures.md) — structures ki depth
 - [Advanced Python](advanced-python.md) — closures ka real power
 - [Python Engineering](python-engineering.md) — testing culture

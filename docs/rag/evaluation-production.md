@@ -229,6 +229,38 @@ audit, token cost/day, stale-document age. Alerts on thresholds.
 - Golden set = eval ka foundation; production feedback se grow karo.
 - Ops: incremental versioned ingestion, tenant ACLs, latency/cost dashboards.
 
+<div class="atlas-quiz" data-title="Quick Quiz — RAG Evaluation & Production">
+<div class="atlas-quiz-body"></div>
+<script type="application/json">
+{
+  "questions": [
+    {
+      "q": "RAG evaluation me 'Faithfulness' metric kya check karti hai?",
+      "options": [
+        "User interface ka color contrast",
+        "Kya generated answer sirf retrieved context par grounded hai bina unsupported claims fabricate kiye",
+        "Embedding dimension size",
+        "Database backup schedule"
+      ],
+      "answer": 1,
+      "explain": "Faithfulness (groundedness) measure karta hai ki answer ke claims retrieved evidence se logically supported hain ya model ne hallucinate kiya."
+    },
+    {
+      "q": "Multi-tenant production RAG system me cross-tenant data leak rokne ke liye access control kahan enforce hona chahiye?",
+      "options": [
+        "Sirf LLM system prompt me likh kar ('please dusre tenant ka data mat dikhana')",
+        "Retrieval query layer par strict metadata/ACL filter ke saath context LLM tak pahunchne se pehle",
+        "Client-side CSS me hide karke",
+        "Response truncate karke"
+      ],
+      "answer": 1,
+      "explain": "LLM prompts security boundary nahi hote; authorization filters retrieval query aur DB layer par enforce karna mandatory hai."
+    }
+  ]
+}
+</script>
+</div>
+
 ## 18. Related Chapters
 
 - [Advanced Retrieval](advanced-retrieval.md) — ablation target

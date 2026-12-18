@@ -270,6 +270,22 @@ responses.
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — LLM Fundamentals">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "RAG aur structured outputs me deterministic behavior ke liye temperature typically kya rakhte hain?",
+        "options": ["0.0 – 0.2", "1.5 – 2.0", "5.0"],
+        "answer": 0,
+        "explain": "Low temperature sharpens logits toward the highest-probability grounded tokens."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [Generative AI Engineering](../generative-ai/index.md) — APIs me ye concepts
 - [NVIDIA NIM](../nvidia-nim/index.md) — hosted inference hands-on
 - [RAG Introduction](../rag/rag-introduction.md) — knowledge grounding deep-dive

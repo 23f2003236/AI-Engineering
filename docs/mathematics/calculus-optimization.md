@@ -240,6 +240,22 @@ statistically stable gradients + regularization effect (noise).
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — Calculus & Optimization">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "Gradient descent me learning rate bahut bada rakhne par kya hota hai?",
+        "options": ["Loss minimum ke upar overshoot / diverge kar jaata hai", "Model fast converge hota hai bina oscillation ke", "Gradients zero ho jaate hain"],
+        "answer": 0,
+        "explain": "Oversized steps overshoot the valley and cause exploding/oscillating loss."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [ML Foundations](../machine-learning/ml-foundations.md) — evaluation aur overfitting
 - [Neural Networks](../deep-learning/neural-networks.md) — isi loop ko networks pe
 - [LLM Fundamentals](../deep-learning/llm-fundamentals.md) — pretraining/fine-tuning lifecycle

@@ -406,6 +406,22 @@ ka deterministic guarantee (RAII-style). Async resources ke liye `async with`.
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — Advanced Python">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "Gigabyte-scale log files ya streaming SSE tokens process karne ke liye list ke bajaye generator (`yield`) kyun better hai?",
+        "options": ["O(1) memory footprint — ek item at a time produce hota hai", "Generators JSON encrypt karte hain", "Generators CPU threads skip karte hain"],
+        "answer": 0,
+        "explain": "Generators compute values lazily without loading the entire sequence into RAM."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [Python Engineering](python-engineering.md) — tests in patterns ko validate karte hain
 - [Async & Concurrency](async-concurrency.md) — async generators aur streams
 - [LLM API Fundamentals](../generative-ai/llm-api-fundamentals.md) — streaming ka real use

@@ -1,99 +1,70 @@
 ---
 title: AI Engineering Atlas
-description: First principles se production-grade AI systems tak — ek complete Hinglish AI Engineering book.
+description: Complete beginner-to-advanced Hinglish AI Engineering learning platform — Python, Maths, SQL, Transformers, RAG, NVIDIA NIM, FastAPI, LangChain, LangGraph, MCP, Agents, Local LLMs, Fine-Tuning, DSA & System Design.
 ---
 
 <div class="atlas-hero" markdown="1">
 
-# 🧭 AI Engineering Atlas
+# 🧭 AI Engineering Atlas v2
 
-**A Complete Beginner-to-Advanced, Production-Ready and Interview-Focused AI Engineering Book**
+**Learn AI Engineering from First Principles. Build Real Systems. Crack Interviews.**
 
-> *Learn AI Engineering from First Principles. Build Real Systems. Understand Everything.*
-
-Yeh book ek self-contained learning platform hai — jise padhkar ek beginner, bina YouTube ke,
-bina paid courses ke, bina scattered documentation ke — production-oriented AI applications
-banana, debug karna, test karna aur interview me discuss karna seekh sakta hai.
+> *Zero se Production-Grade AI Systems — bilkul natural Hinglish me, bina scattered tutorials ya fake hype ke.*
 
 </div>
 
----
+<div class="atlas-stats-bar">
+  <div class="atlas-stat"><strong>24 Parts</strong><span>CS to Local LLMs &amp; Career</span></div>
+  <div class="atlas-stat"><strong>177 Pages</strong><span>First Principles + Diagrams</span></div>
+  <div class="atlas-stat"><strong>8 Projects</strong><span>103/103 Passing Tests</span></div>
+  <div class="atlas-stat"><strong>322 Cards</strong><span>Flashcards &amp; Mock Rounds</span></div>
+</div>
 
-## 🎯 Yeh book kaise alag hai
-
-Zyada tar content ya to library-documentation hota hai (jo assume karta hai ki aap foundations jaante ho),
-ya shallow tutorials (jo sirf "copy-paste" sikhaate hain). AI Engineering Atlas ka approach different hai:
-
-1. **Pehle problem, phir solution** — har technology ko wahan se introduce karte hain jahan wo
-   actually zindagi me problem solve karti hai. RAG ko samajhne se pehle samjhenge ki LLM ke
-   private knowledge ka problem hi kya hai.
-2. **Internals tak utarna** — kya hai, kyun hai, andar kaise chalta hai, aur production me
-   kaise chalana hai — sab kuch included hai.
-3. **Real, runnable engineering** — har project ek actual working codebase hai (repositories me),
-   tests ke saath. Sirf snippets nahi.
-4. **Natural Hinglish** — technical terminology English me hi rahegi (kyunki industry me wahi
-   bolte hain), lekin explanation bilkul natural Indian Hinglish me — jaise ek senior engineer
-   aapko personally sikha raha ho.
-5. **Interview-ready** — har major chapter me interview questions + answers included hain.
-
-!!! note "Honesty policy"
-    Yeh book koi job guarantee nahi deta. Focus sirf ek cheez par hai: **actual engineering
-    ability**. Aur jab tak kisi technology ka version verify nahi hota, hum woh claim nahi
-    karte — [SOURCE_REGISTER.md](https://github.com/YOUR_GITHUB_USERNAME/AI-Engineering-Atlas/blob/main/SOURCE_REGISTER.md)
-    me har verified source ka record hai.
+<div id="atlas-wizard" class="atlas-card-box"></div>
 
 ---
 
-## 🗺️ Curriculum ka naksha
+## 🚀 Quick Launchpads
 
-| Part | Kya seekhoge | Flagship outcome |
+| Hub | Kya milega | Link |
 |---|---|---|
-| **00** | How to use this book + complete roadmap | Setup + learning plan ready |
-| **01** | Computer science foundations, networking, Git | Request-response lifecycle samajhna |
-| **02** | Python zero se advanced (OOP, async, testing) | Production-grade Python packages likhna |
-| **03** | Maths + Machine Learning essentials | Embeddings aur gradients ke peeche ka maths |
-| **04** | Databases, DBMS, SQL + vector databases | 50+ SQL exercises, ACID, indexing |
-| **05** | Neural networks, transformers, LLM internals | Attention se lekar inference tak |
-| **06** | Generative AI: LLM APIs, prompt engineering | Robust LLM integrations likhna |
-| **07** | NVIDIA API / NIM engineering | Hosted LLM calls, streaming, tool calling |
-| **08** | FastAPI aur backend engineering | Chat/streaming/RAG APIs banana |
-| **09** | RAG — book ka sabse deep module | Production-grade RAG with evaluation |
-| **10–13** | LangChain, LangGraph, MCP, Agentic AI | Agents aur tool ecosystems |
-| **14–15** | Production AI, LLMOps, DevOps, Docker | Reliable, secure, deployable systems |
-| **16–17** | DSA + AI System Design | Interview rounds clear karna |
-| **18–19** | 8 industry projects + interview guide | Portfolio-ready codebases |
-
-Pura detailed roadmap dekhne ke liye: [Roadmap chapter](roadmap.md) aur
-[How to use this book](how-to-use-this-book.md).
+| **⚡ Printable Cheatsheets** | 10 one-page interview revision sheets (Print / PDF ready) | [Open Cheatsheets](cheatsheets/index.md) |
+| **🃏 Spaced-Repetition Flashcards** | Auto-synced interview Q&A deck + Daily 10-card drill | [Open Flashcards](flashcards.md) |
+| **🕸️ Interactive Knowledge Graph** | Pure Atlas ke chapters aur connections ka live visual map | [Explore Graph](atlas-graph.md) |
+| **📖 A–Z Hinglish Glossary** | 50+ core AI/RAG/Systems terms with quick filter | [Open Glossary](glossary.md) |
+| **🌱 Digital Garden & Updates** | Engineering TILs, Changelog, Reading List & Tools | [Visit Garden](garden/index.md) |
+| **🎤 Mock Interview Simulator** | Timed 2-minute random interview drill | [Start Mock](interview-preparation/mock-interview.md) |
 
 ---
 
-## 🖥️ Website kaise use karein
+## 🗺️ Complete Curriculum (Parts 00–23)
 
-Yeh site Blue Book-style **three-column reading experience** deta hai:
+| Part | Topic | Flagship Outcome |
+|---|---|---|
+| **00** | Platform Hubs, Progress, Tags, Verified Sources | Personalized study plan + local XP tracking |
+| **01** | CS Foundations, Linux/Bash, Regex, Networking, Git | HTTP, DNS, shell & text-cleaning mastery |
+| **02** | Python Zero→Advanced, Pydantic v2, Pytest, Async | Typed, testable async Python packages |
+| **03** | Linear Algebra, Prob/Stats, Calculus, Info Theory, Data Toolkit | Vector math + NumPy/Pandas/scikit-learn fluency |
+| **04** | DBMS, SQL (51 Exercises), EXPLAIN, `pgvector`, Redis | Production relational + vector + cache architecture |
+| **05** | Neural Nets, BPE Tokenization, Transformers, Inference, MoE | Attention, KV-cache & scaling intuition |
+| **06** | GenAI APIs, Prompts, Structured Outputs, Multimodal & Routing | Reliable LLM integrations & cost engineering |
+| **07** | NVIDIA API/NIM & Provider-Agnostic Adapters | Live NIM calls (`integrate.api.nvidia.com/v1`) + Ollama |
+| **08** | FastAPI, SQLAlchemy, JWT/OAuth2, WebSockets, SSE APIs | Production async AI backends |
+| **09** | RAG (Deepest Module — 9 Chapters) | Hybrid BM25+Dense RRF, Contextual, GraphRAG & Evals |
+| **10–13** | LangChain 1.x, LangGraph 1.x, MCP 2.x, Agentic AI | Stateful graphs, HITL `interrupt()`, secure MCP servers |
+| **14–15** | Production LLMOps, Security, Evals, DevOps & Cloud | Retries, prompt-injection defense, Docker, Nginx SSE |
+| **16–17** | DSA Top 50 + 17 Full AI System Designs + Capacity Drills | Coding + System Design interview mastery |
+| **18** | 8 Industry Codebases + Walkthroughs (`projects/01..08`) | Portfolio-ready codebases with `pytest` |
+| **19** | Career Hub (Role Map, 100+ Q&As, Resume, 90-Day Plan) | Honest, structured job-hunt execution |
+| **20–23** | Local LLMs (Ollama/vLLM), LoRA/QLoRA, Evals CI, AI Frontends | Open-weights serving, PEFT & Gradio/SSE UIs |
 
-- **Left sidebar** — pura curriculum, nested sections ke saath. Jitne bade ho jayenge,
-  utna organised rahega.
-- **Main area** — reading content: typography, code blocks (copy button ke saath), diagrams,
-  math formulas, callouts, aur har chapter ka prev/next navigation.
-- **Right sidebar** — current chapter ka table of contents, sticky aur smooth-scroll ke saath.
-- **Search** (top-right) — pura book search karein, `s` ya `/` keyboard shortcut bhi kaam karta hai.
-- **Theme toggle** — dark/light, system preference follow karta hai, aur aapka choice save hota hai.
-- **🧠 Quizzes aur progress** — knowledge checks browser-local hain (localStorage), koi fake
-  login nahi, koi backend nahi. Progress [My Progress page](progress.md) par dikhti hai.
-
-!!! tip "Mobile pe bhi"
-    Narrow screens par left sidebar ek drawer ban jaata hai aur right TOC collapsible ho
-    jaata hai — phone se padhne me bhi aaram hai.
+!!! note "Honesty Policy"
+    Yeh platform koi fake job guarantee nahi deta. Focus sirf **real engineering ability** par hai. Har version-sensitive claim [Verified Sources](verified-sources.md) aur [SOURCE_REGISTER.md](https://github.com/23f2003236/AI-Engineering/blob/main/SOURCE_REGISTER.md) me checked & dated hai.
 
 ---
 
-## 💡 Philosophy
+## ❓ Honest FAQ
 
-> **"Don't just teach someone how to use AI libraries. Teach them how AI systems work,
-> why they work, how to engineer them, how to debug them, and how to build
-> production-grade systems from scratch."**
-
-The objective is understanding, implementation and engineering maturity.
-
-**Shuru karein:** [How to Use This Book](how-to-use-this-book.md) → [Learning Roadmap](roadmap.md) → [Part 01](computer-science/index.md)
+- **Kya progress server par save hoti hai?** Nahi — zero fake login, zero backend. Saari XP, streaks, quizzes, flashcards, aur completed chapters browser ke `localStorage` me store hoti hain ([My Progress](progress.md) par JSON Export/Import se backup le sakte ho!).
+- **Kya paid NVIDIA/OpenAI keys ke bina padh sakte hain?** Haan! Sabhi 8 projects me offline `ATLAS_MOCK=1` mode + local tests hain, aur local open-weights inference ke liye [Part 20 (Ollama/vLLM)](local-llms/index.md) bhi covered hai.
+- **GitHub par pasand aaye to?** [23f2003236/AI-Engineering](https://github.com/23f2003236/AI-Engineering) par ⭐ Star do aur doston ke saath share karo!

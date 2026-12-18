@@ -7,12 +7,14 @@ window.MathJax = {
     processEnvironments: true
   },
   options: {
-    ignoreHtmlClass: ".*|tex2jax_ignore",
-    processHtmlClass: "tex2jax_ignore"
+    ignoreHtmlClass: ".*|",
+    processHtmlClass: "arithmatex"
   }
 };
 
 document$.subscribe(() => {
-  MathJax.startup.output.clearCache();
-  MathJax.typesetPromise();
+  if (window.MathJax && window.MathJax.startup && window.MathJax.typesetPromise) {
+    window.MathJax.startup.output.clearCache();
+    window.MathJax.typesetPromise();
+  }
 });

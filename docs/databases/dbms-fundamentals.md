@@ -319,6 +319,22 @@ Latency multiplier hota hai (n round-trips).
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — DBMS Fundamentals">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "Database transactions me ACID ke 'A' (Atomicity) ka matlab kya hai?",
+        "options": ["Ya to transaction ke saare operations commit honge, ya failure par poora rollback (all-or-nothing)", "Sab queries alphabetically run hongi", "Data sirf RAM me rahega"],
+        "answer": 0,
+        "explain": "Atomicity guarantees partial writes never leave the DB in an inconsistent half-done state."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [SQL Essentials](sql-essentials.md) — hands-on queries
 - [Vector Databases](vector-databases.md) — embedding stores
 - [FastAPI Advanced](../fastapi/fastapi-advanced.md) — SQLAlchemy integration

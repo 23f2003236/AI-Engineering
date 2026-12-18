@@ -1636,6 +1636,38 @@ often same quality at lower cost), early stop, budget caps, batch/offline tier.
   bounded handoffs; per-agent context views; idempotent tools; lease + fencing;
   offline trajectory/outcome evals + online sampling; single-agent baseline pehle.
 
+<div class="atlas-quiz" data-title="Quick Quiz — AI System Designs II">
+<div class="atlas-quiz-body"></div>
+<script type="application/json">
+{
+  "questions": [
+    {
+      "q": "Large-scale document ingestion pipeline me PDF upload aur chunking/embedding steps ko decouple karne ke liye kaunsa pattern use hota hai?",
+      "options": [
+        "Synchronous single-request blocking upload",
+        "Object storage (S3/MinIO) + Message queue (Kafka/SQS/Redis Streams) + async worker pool",
+        "Inline HTML base64 string",
+        "Single-threaded Flask dev server"
+      ],
+      "answer": 1,
+      "explain": "Raw file object store me jaati hai aur queue event workers ko trigger karti hai — isse spikes buffer hote hain aur failed docs cleanly retry/DLQ ho sakte hain."
+    },
+    {
+      "q": "Scalable RAG architecture me vector DB index corruption ya downtime hone par kya help karta hai?",
+      "options": [
+        "Original raw docs + metadata object store me rakhna aur idempotent re-indexing pipeline + read replicas maintain karna",
+        "Raw documents turant delete kar dena",
+        "Prompt temperature 0.99 rakhna",
+        "CORS disable karna"
+      ],
+      "answer": 0,
+      "explain": "Source-of-truth documents object store/DB me safe rehte hain taaki vector index rebuild, model migration, ya shard recovery safely ho sake."
+    }
+  ]
+}
+</script>
+</div>
+
 ## 7. Related Chapters & References
 
 - **Previous:** [AI System Designs (Designs 1–2)](ai-system-designs.md) ·

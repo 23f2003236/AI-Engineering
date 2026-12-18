@@ -220,6 +220,38 @@ embeddings, geo/ACL filters.
 - RAG: async ingestion + ACL-aware hybrid retrieval + rerank + grounded streaming.
 - Har design: estimate → architecture → data model → APIs → bottlenecks → tradeoffs.
 
+<div class="atlas-quiz" data-title="Quick Quiz — AI System Designs I">
+<div class="atlas-quiz-body"></div>
+<script type="application/json">
+{
+  "questions": [
+    {
+      "q": "ChatGPT-style multi-turn web app me token streaming (SSE) ke dauran horizontal scaling ke saath conversation state kahan store honi chahiye?",
+      "options": [
+        "Sirf ek worker process ki local RAM list me",
+        "External durable store (PostgreSQL + Redis cache) me taaki koi bhi stateless API pod request handle kar sake",
+        "PNG file ke andar",
+        "Static CSS file me"
+      ],
+      "answer": 1,
+      "explain": "Stateless API servers ko external DB/Redis store ke saath pair karne se load balancing, failover, aur multi-worker scaling seamless ho jaati hai."
+    },
+    {
+      "q": "High-throughput streaming LLM API me per-user abuse rokne ke liye token bucket / sliding-window rate limiter kahan lagaya jaata hai?",
+      "options": [
+        "API Gateway / middleware layer par Redis counters ke saath (RPM + TPM dono track karke)",
+        "LLM generation complete hone ke 1 ghante baad",
+        "Sirf browser localStorage me",
+        "Vector index build step par"
+      ],
+      "answer": 0,
+      "explain": "Edge/gateway par Redis-backed RPM aur TPM rate limits downstream GPU inference capacity ko exhaust hone se bachate hain."
+    }
+  ]
+}
+</script>
+</div>
+
 ## 7. Related Chapters & References
 
 - [Fundamentals](fundamentals.md) · [Distributed Systems](distributed-systems.md) ·

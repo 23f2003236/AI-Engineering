@@ -239,6 +239,22 @@ expensive LLM calls.
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — Essential ML Algorithms">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "Tabular classification/regression datasets par Gradient Boosting (XGBoost/LightGBM) Random Forest se aksar better kyun perform karta hai?",
+        "options": ["Har sequential tree pichle trees ke residual errors ko fix karta hai", "Wo sirf 1 tree banata hai", "Wo labels use nahi karta"],
+        "answer": 0,
+        "explain": "Boosting reduces bias sequentially by fitting residuals, while Random Forest reduces variance by averaging."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [Neural Networks](../deep-learning/neural-networks.md) — deep dive into nets
 - [Vector Databases](../databases/vector-databases.md) — embeddings storage/search
 - [Prompt Engineering](../generative-ai/prompt-engineering.md) — LLM-era "features"

@@ -255,6 +255,22 @@ ke liye zyada. Power analysis formal tarika hai.
 
 ## 18. Related Chapters
 
+<div class="atlas-quiz" data-title="Quick Knowledge Check — Probability & Stats">
+  <div class="atlas-quiz-body"></div>
+  <script type="application/json">
+  {
+    "questions": [
+      {
+        "q": "LLM decoding me `temperature = 0` ke near jaane par next-token distribution kaisi ho jaati hai?",
+        "options": ["Sharp / peaked (highest logit token almost always picked)", "Uniform random over vocab", "Negative probabilities"],
+        "answer": 0,
+        "explain": "Dividing logits by tiny temperature amplifies differences before softmax."
+      }
+    ]
+  }
+  </script>
+</div>
+
 - [Calculus & Optimization](calculus-optimization.md) — training ki maths
 - [LLM Fundamentals](../deep-learning/llm-fundamentals.md) — decoding ka engineering view
 - [RAG Evaluation](../rag/evaluation-production.md) — statistics ka evaluation use
