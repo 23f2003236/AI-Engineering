@@ -120,30 +120,32 @@ Har mahine ek naya agent framework viral hota hai. Senior AI engineer hype dekh 
 
 *Note: Always verify exact installed package version and release notes before production adoption ([SOURCE_REGISTER](../verified-sources.md)).*
 
-## 3. Interview Q&A
+## 3. Side-by-Side Runnable Code (Same Task in 3 Approaches)
+Task: ek user query ko `billing` vs `technical` route karke formatted response banana — pehle **Raw Python**, phir **LangChain 1.7.0**, aur phir **LangGraph 1.3.4** me:
 
-**Q1. Interview me "Kaunsa agent framework best hai?" poochein to kya bologe?**
-*Answer:* "No silver bullet. Simple linear flows ke liye zero-framework Python/`httpx`; complex stateful retries aur human approvals ke liye explicit state machines (LangGraph); aur document-heavy indexing pipelines me modular RAG."
+```python
+from typing import Any, Literal, TypedDict
+from langchain.agents import create_agent
+from langchain_core.language_models.chat_models import BaseChatModel
+from langchain_core.messages import AIMessage, BaseMessage
+from langchain_core.outputs import ChatGeneration, ChatResult
+from langchain_core.tools import tool
+from langgraph.graph import END, START, StateGraph
 
-## 4. Interactive Quiz
+# 1) Approach A: Raw Typed Python (fastest, zero dependencies)
+def raw_triage(query: str) -> dict[str, str]:
+    route = "billing" if "invoice" in query.lower() else "technical"
+    return {"route": route, "reply": f"[{route}] Handled: {query}"}
 
-<div class="atlas-quiz" data-title="Agent Frameworks Check">
-  <div class="atlas-quiz-body"></div>
-  <script type="application/json">
-  {
-    "questions": [
-      {
-        "q": "Ek simple 2-step summarize-and-classify endpoint ke liye best engineering choice kya hai?",
-        "options": ["Direct typed Python + httpx/Pydantic", "5-agent hierarchical Crew", "Custom Kubernetes operator"],
-        "answer": 0,
-        "explain": "Minimal direct code simple tasks me fastest, cheapest, aur easiest to debug hota hai."
-      }
-    ]
-  }
-  </script>
-</div>
+# 2) Approach B: LangChain 1.7.0 tool-calling agent (offline mock BaseChatModel)
+@tool
+def lookup_policy(topic: Literal["billing", "technical"]) -> str:
+    """Lookup support policy by category."""
+    return f"Policy({topic}): SLA 24h"
 
-**Related:** [Agent Design Patterns](agent-design-patterns.md) · [LangGraph Fundamentals](../langgraph/graph-fundamentals.md)
+class TinyMockLLM(BaseChatModel):
+    @property
+    def _llm_type(self) -> str:
 
 ---
 ## Agent Fundamentals (https://23f2003236.github.io/AI-Engineering/agentic-ai/agent-fundamentals/)
@@ -295,28 +297,41 @@ if __name__ == "__main__":
 ---
 ## Part 13 — Agentic AI Engineering (https://23f2003236.github.io/AI-Engineering/agentic-ai/)
 
-# Part 13 — Agentic AI Engineering
+# 🤖 Part 13 — Agentic AI Engineering
 
-**Is part ka mission:** Agent = LLM jo **loop me decisions leta hai** (plan → act →
-observe → repeat) tools/state ke saath. Yeh chapter framework-agnostic patterns sikhaata
-hai — kyunki agent quality framework se nahi, design decisions se aati hai: kab agent
-banana hi nahi chahiye, state/memory kaise manage karein, guardrails kaise lagayein,
-failure recovery kaise design karein.
+## Why This Part Matters
+Har problem ko autonomous AI agent bana dena junior mistake hai — unbounded loops latency 5x aur token bill 10x badha sakte hain! Senior AI Engineer jaanta hai **kab simple deterministic workflow jeetta hai aur kab autonomous tool-loop zaroori hai**, memory aur guardrails kaise design hote hain, trajectory evals kaise measure karte hain, aur kaunsa framework kis constraint me fit baith-ta hai.
 
-## Chapter
+## Prerequisites & Time Estimate
+- **Prerequisites:** [Part 06 — Tool Calling & Structured Outputs](../generative-ai/structured-outputs-and-function-calling.md), [Part 10 — LangChain](../langchain/index.md), [Part 11 — LangGraph](../langgraph/index.md).
+- **Estimated Study Time:** 9–12 hours (7 comprehensive chapters + runnable multi-framework code).
 
-[Agent Fundamentals](agent-fundamentals.md) — agent vs workflow, architecture, tool
-calling loop, planning/execution, memory (short/long-term), multi-agent patterns,
-ReAct-style decisions, human approval, guardrails, budget constraints, evaluation,
-security.
+## Complete Chapter Map
 
-## Is part ke baad tumhe kya hona chahiye
+| Chapter | Kya Seekhoge | Core Takeaway |
+|---|---|---|
+| [Agent Fundamentals](agent-fundamentals.md) | Workflow vs Agent spectrum, tool loop internals, budgets & safety stop criteria | Knowing when *not* to use agents |
+| [Agent Design Patterns](agent-design-patterns.md) | ReAct, Plan-and-Execute, Reflection/Critic, Router patterns | Choosing loop topology per task |
+| [Agent Memory Architectures](agent-memory.md) | Working context window, episodic/semantic vector stores, procedural rules | Cross-turn & cross-session recall |
+| [Multi-Agent Architectures](multi-agent-architectures.md) | Supervisor, Swarm/Handoff, Hierarchical delegation, context isolation | Avoiding multi-agent chaos |
+| [Evaluating AI Agents](agent-evals.md) | Final outcome vs trajectory/tool-call accuracy, step efficiency, cost-per-success | Regression testing dynamic loops |
+| [Computer-Use & Browser Agents](computer-use-and-browser-agents.md) | DOM vs vision screenshot actions, sandboxing, confirmation prompts | Safe GUI & web automation |
+| [Agent Framework Comparison](agent-framework-comparison.md) | Raw Python vs LangGraph vs LangChain vs OpenAI SDK/PydanticAI + side-by-side runnable code | Unbiased stack selection |
 
-1. Agent vs deterministic workflow ka decision **justify** karna (cost/reliability).
-2. Tool loop + state management khud likhna (framework ke bina bhi).
-3. Memory design: conversation window vs summarization vs vector store.
-4. Guardrails: allowlists, budgets, approval gates, output validation.
-5. Agent evaluation karna (task success rate, cost per task).
+## Projects This Part Feeds
+- [Project 05 — LangChain App](../projects/05-langchain-app.md) & [Project 06 — LangGraph Agent](../projects/06-langgraph-agent.md): Tool calling, retry recovery, aur HITL approval loops.
+
+## Common Mistakes Beginners Make
+1. **Simple 2-step ETL ko 4-agent swarm banana:** Deterministic Python pipeline $0.001 aur 300ms me chalega jabki autonomous multi-agent 15s aur 20x cost lega.
+2. **Max iterations & dollar budgets miss karna:** Runaway tool-call retries ek hi night me provider quota exhaust kar sakte hain!
+3. **Destructive tools par confirmation gate na lagana:** Prompt-injected email/PDF model ko `delete` ya `send_email` tool trigger karne par force kar sakta hai without HITL approval.
+
+## 5-Question Self-Check
+1. Anthropic ke taxonomy ke hisaab se "Workflow" aur "Agent" me fundamental architectural difference kya hai?
+2. ReAct pattern vs Plan-and-Execute latency aur token cost me kab aur kyun differ karte hain?
+3. Agent evaluation me sirf final answer check karne ke bajay tool-call **trajectory** evaluate karna kyun zaroori hai?
+4. Multi-agent systems me context isolation (`subagent summary`) context-window bloat kaise rokta hai?
+5. Ek user-facing agent me **cost cap**, **step cap**, aur **HITL approval** teenon kaise enforce hote hain?
 
 **Shuru karo:** [Agent Fundamentals →](agent-fundamentals.md)
 
@@ -423,10 +438,37 @@ print(echo_stream_bot("Explain RAG", []))
 
 # 🖥️ Part 23 — Frontends & Live Demos for AI Apps
 
-Ek great backend bina clickable demo ke recruiters ko kam dikhta hai! Is part me: (1) 20-line **Gradio/Streamlit** demos for Hugging Face Spaces, aur (2) production **SSE Streaming Chat UI** in pure browser JavaScript!
+## Why This Part Matters
+Recruiters aur hiring managers sirf GitHub par Python folders nahi dekhte — jab tum apne RAG system, agent, ya API gateway ka **clickable live demo** share karte ho, tumhara portfolio turant 90% applicants se aage nikal jaata hai. Saath hi, production AI web apps me smooth **token-by-token streaming (SSE)**, markdown/code rendering, citation chips, abort button (`AbortController`), aur XSS sanitization build karna har full-stack AI engineer ki real daily skill hai.
 
-- [Gradio, Streamlit & Hugging Face Spaces](gradio-streamlit-hf-spaces.md)
-- [Streaming Chat UI (`fetch` + SSE Parser)](streaming-chat-ui-js.md)
+## Prerequisites & Time Estimate
+- **Prerequisites:** [Part 08 — FastAPI AI APIs](../fastapi/ai-apis-fastapi.md) aur basic HTML/CSS/JavaScript familiarity.
+- **Estimated Study Time:** 5–7 hours (Gradio/Streamlit Space demo + Vanilla JS SSE client wiring).
+
+## Complete Chapter Map
+
+| Chapter | Kya Seekhoge | Core Outcome |
+|---|---|---|
+| [Gradio, Streamlit & Hugging Face Spaces](gradio-streamlit-hf-spaces.md) | 20-line chat/RAG prototypes, file upload UIs, Space secrets (`HF Spaces`), `ATLAS_MOCK` fallback | Free live hosted demo link for resume & GitHub |
+| [Streaming Chat UI (`fetch` + SSE Parser)](streaming-chat-ui-js.md) | `ReadableStream` + `TextDecoder` chunk buffering, `AbortController`, auto-scroll, safe DOM rendering | Production-grade zero-framework chat frontend |
+
+## Projects This Part Feeds
+- [Project 02 — NVIDIA Gateway](../projects/02-nvidia-gateway.md) & [Project 03 — Document RAG Assistant](../projects/03-document-rag.md): Backend `/v1/chat/stream` aur `/v1/ask` endpoints ko live browser UI aur Gradio/HF Spaces demo se connect karna.
+- [Project 08 — Capstone](../projects/08-ai-capstone.md): End-to-end user-facing assistant with citations aur stream stop control.
+
+## Common Mistakes Beginners Make
+1. **`EventSource` ko POST endpoints par use karna:** Browser ka native `EventSource` sirf `GET` requests aur no custom headers support karta hai! Auth headers (`X-API-Key` / `Bearer`) aur JSON chat history ke liye `fetch()` + `response.body.getReader()` mandatory hai.
+2. **LLM output `innerHTML` me blindly inject karna:** Agar untrusted PDF ya web search se `<script>` / `onerror=` markup aaya aur tumne unsanitized `innerHTML` chalaya, to **Stored/Reflected XSS** ho jaata hai!
+3. **Partial SSE frames handle na karna:** Network TCP packet ek JSON line ko do `read()` chunks me kaat sakta hai — line buffer (`\n\n`) split parsing ke bina `JSON.parse` crash hota hai.
+
+## 5-Question Self-Check
+1. LLM token streaming ke liye `fetch().body.getReader()` native `EventSource` se kab aur kyun better hota hai?
+2. Agar TCP chunk me `data: {"delta": "hel` aur agle chunk me `lo"}\n\n` aaye, to SSE parser ko buffer kaise rakhna chahiye?
+3. Stop Generation button dabane par frontend aur FastAPI backend dono resources kaise bachate hain (`AbortController`)?
+4. Portfolio showcase ke liye Gradio vs Streamlit vs Vanilla JS/React kab choose karte hain?
+5. Hugging Face Spaces deploy karte waqt `NVIDIA_API_KEY` kahan aur kaise store karte hain?
+
+**Shuru karo:** [Gradio, Streamlit & HF Spaces →](gradio-streamlit-hf-spaces.md)
 
 ---
 ## Streaming Chat UI in Vanilla JavaScript (SSE) (https://23f2003236.github.io/AI-Engineering/ai-frontends/streaming-chat-ui-js/)
@@ -1992,28 +2034,40 @@ WORKDIR /app
 COPY --from=builder /install /usr/local
 
 ---
-## Part 15 — DevOps & Deployment (https://23f2003236.github.io/AI-Engineering/devops/)
+## Part 15 — DevOps & Deployment for AI Engineers (https://23f2003236.github.io/AI-Engineering/devops/)
 
-# Part 15 — DevOps & Deployment for AI Engineers
+# 🚢 Part 15 — DevOps & Deployment for AI Engineers
 
-**Is part ka mission:** Code likhna aadha kaam hai; reliably chalana doosra aadha. Yeh
-part Docker, CI/CD (GitHub Actions), environment management, aur economical deployment
-cover karta hai — specifically AI apps ke context me (GPU-less API apps, background
-workers, secrets, health checks).
+## Why This Part Matters
+Laptop par `localhost:8000` chalana sirf 50% engineering hai. Real production AI apps ko **reproducible Docker builds, automated CI test/build pipelines, zero-downtime cloud deploys, unbuffered Nginx SSE streaming, structured health checks, aur air-tight secret management** chahiye hota hai — bina unnecessary Kubernetes complexity ya bloated cloud bills ke.
 
-## Chapter
+## Prerequisites & Time Estimate
+- **Prerequisites:** [Part 01 — Linux/Bash & Networking](../computer-science/bash-scripting-and-linux.md), [Part 08 — FastAPI Backend](../fastapi/fastapi-foundations.md).
+- **Estimated Study Time:** 6–8 hours (3 deep chapters + GitHub Actions CI inspect).
 
-[Docker & CI/CD](docker-cicd.md) — Dockerfile best practices (multi-stage, layers),
-Docker Compose (app + postgres + redis), environment variables/volumes/secrets, GitHub
-Actions CI (lint+type+test) + Pages deploy, health checks, production deployment paths,
-economical hosting patterns.
+## Complete Chapter Map
 
-## Is part ke baad tumhe kya hona chahiye
+| Chapter | Kya Seekhoge | Production Outcome |
+|---|---|---|
+| [Docker & CI/CD](docker-cicd.md) | Multi-stage slim Python `Dockerfile`, non-root user, Compose (`FastAPI + Postgres + Redis`), GitHub Actions CI & Pages | Reproducible containers & strict CI |
+| [Cloud Deployment Hands-On](cloud-deployment-hands-on.md) | Economical VPS (`Ubuntu + Docker`), PaaS tradeoffs (Render/Fly/Cloud Run), cold starts, health checks, rollback strategy | Shipping AI APIs publicly on budget |
+| [Nginx, SSE Buffering, Monitoring & Secrets](nginx-monitoring-and-secrets.md) | `proxy_buffering off` for LLM token streams, HTTPS TLS, Prometheus/JSON metrics, `.env`/secret rotation | Unbroken streaming & observability |
 
-1. AI service ka production Dockerfile likhna (multi-stage, non-root, healthcheck).
-2. Compose stack chalana: API + Postgres + Redis locally.
-3. CI pipeline: lint → type-check → tests → build → deploy.
-4. Deployment path choose karna (VM + compose / managed container / serverless tradeoffs).
+## Projects This Part Feeds
+- [Project 02 — NVIDIA Gateway](../projects/02-nvidia-gateway.md) & [Project 08 — AI Engineering Capstone](../projects/08-ai-capstone.md): Capstone includes complete `Dockerfile`, `docker-compose.yml`, `/healthz`, `/v1/metrics`, aur automated CI workflow checks.
+- *(Note: Local testing runs cleanly without Docker Desktop if storage-constrained; Docker manifests remain CI/cloud-ready.)*
+
+## Common Mistakes Beginners Make
+1. **Docker image me `.env` ya `.venv` COPY kar dena:** Missing `.dockerignore` build context bloat karta hai aur secret keys container image layers me forever bake ho jaati hain!
+2. **Root user par container run karna:** Security compromise par container escape blast radius badhta hai — `useradd` non-root user standard hai.
+3. **Default Nginx settings par `/v1/chat/stream` deploy karna:** `proxy_buffering on` (default) saare SSE tokens end tak buffer karke UX freeze kar deta hai!
+
+## 5-Question Self-Check
+1. Multi-stage `Dockerfile` final runtime image size aur attack surface kaise kam karta hai?
+2. `.dockerignore` me `.git`, `.venv`, aur `.env` include karna kyun non-negotiable hai?
+3. FastAPI SSE streaming reverse proxy Nginx ke peeche smooth kaise chalti hai?
+4. Healthcheck (`/healthz`) vs Readiness check (`/readyz`) me database dependencies kaise handle karte hain?
+5. GitHub Actions me `pytest` aur `mkdocs build --strict` ko fork PRs par secrets expose kiye bina kaise run karte hain?
 
 **Shuru karo:** [Docker & CI/CD →](docker-cicd.md)
 
@@ -2399,11 +2453,37 @@ if __name__ == "__main__":
 
 # 🧪 Part 22 — LLM Evaluation & Testing
 
-Evaluation AI Engineering ka safety net hai — iske bina har prompt edit ek blind gamble hai. Is part me golden dataset curation, mathematical metrics (`hit@k`, `MRR`, `nDCG`, `faithfulness`), aur CI regression gates deeply seekhte hain.
+## Why This Part Matters
+Traditional software me `assert fn(2) == 4` kaam karta hai, lekin LLM apps non-deterministic hain. Bina systematic evaluations ke ek chhota prompt edit ya chunk-size tweak production accuracy silently 18% gira sakta hai aur kisi ko pata bhi nahi chalta. **Evals** AI engineering ka true safety net aur senior-level differentiator hain — interviews me *"How did you measure your RAG/Agent didn't regress?"* sabse decisive question hota hai.
 
-- [Golden Datasets & Retrieval/Generation Metrics](golden-datasets-and-metrics.md)
-- [LLM-as-Judge & Automated CI Gates](llm-as-judge-and-ci-gates.md)
-- Related deep dives: [Evals-Driven Development](../production-ai/evals-driven-development.md) · [Project 04 Eval Harness](../projects/04-production-rag.md)
+## Prerequisites & Time Estimate
+- **Prerequisites:** [Part 02 — Pytest & Mocking](../python/testing-with-pytest-and-mocking.md), [Part 09 — RAG Evaluation & Production](../rag/evaluation-production.md).
+- **Estimated Study Time:** 6–8 hours (metrics math + golden JSONL dataset + CI regression gate design).
+
+## Complete Chapter Map
+
+| Chapter | Kya Seekhoge | Core Skill |
+|---|---|---|
+| [Golden Datasets & Metrics](golden-datasets-and-metrics.md) | Stratified golden Q&A curation, `Recall@k`, `MRR`, `nDCG`, exact-match vs semantic grading | Quantitative retrieval + answer benchmarks |
+| [LLM-as-Judge & CI Gates](llm-as-judge-and-ci-gates.md) | Pairwise vs rubric scoring, position/verbosity bias control, GitHub Actions eval gates | Automated PR regression protection |
+
+## Projects & Related Chapters This Part Feeds
+- [Project 04 — Production Hybrid RAG](../projects/04-production-rag.md) & [Project 08 — AI Capstone](../projects/08-ai-capstone.md): Offline `eval` runner jisme `Recall@k`, `MRR`, aur groundedness score threshold se neeche jaane par build fail hota hai.
+- Deep companion: [Evals-Driven Development (Part 14)](../production-ai/evals-driven-development.md) · [Agent Evals (Part 13)](../agentic-ai/agent-evals.md).
+
+## Common Mistakes Beginners Make
+1. **Judge aur Generator same weak prompt me mix karna:** Clear rubric (1–5 anchored definitions) aur calibration human labels ke bina LLM judge sirf verbose answers ko favor karta hai!
+2. **Sirf end-to-end answer grade karna:** Jab answer galat ho, alag **Retrieval Eval** (`Recall@k`) aur **Generation Eval** (`Faithfulness`) na hone se pata hi nahi chalta ki bug vector search me tha ya LLM prompt me.
+3. **Golden dataset freeze na karna:** Production failures ko golden test set me add na karne se wahi edge cases baar-baar regress hote hain.
+
+## 5-Question Self-Check
+1. `Recall@5` aur `MRR` (Mean Reciprocal Rank) me kya difference hai aur kab dono track karne chahiye?
+2. Pairwise LLM-as-a-Judge me position bias kaise detect aur eliminate kiya jaata hai?
+3. Retrieval `Recall@5` high ho par `Faithfulness` low ho — iska root cause aur fix kya hoga?
+4. CI pipeline me expensive live LLM evals vs fast deterministic offline evals kaise split karte hain?
+5. Golden dataset build karte waqt unanswerable ("I don't know") queries include karna kyun zaroori hai?
+
+**Shuru karo:** [Golden Datasets & Metrics →](golden-datasets-and-metrics.md)
 
 ---
 ## LLM-as-Judge & CI Regression Gates (https://23f2003236.github.io/AI-Engineering/evals/llm-as-judge-and-ci-gates/)
@@ -2888,11 +2968,38 @@ if __name__ == "__main__":
 
 # 🎛️ Part 21 — Fine-Tuning, LoRA & Alignment
 
-Har problem fine-tuning se solve nahi hoti — aur har problem RAG se bhi nahi! Is part me hum seekhenge kab fine-tune karna hai, high-quality instruction datasets kaise curate hote hain, **LoRA / QLoRA** 16 GB free Colab GPU par kaise fit hota hai, aur **DPO** alignment kaise kaam karta hai.
+## Why This Part Matters
+Beginners aksar sochte hain *"company documents yaad karane ke liye model fine-tune kar dete hain"* — jo aksar sabse mehenga aur galat choice hota hai! Lekin jab tumhe **consistent niche JSON/SQL style, domain reasoning patterns, strict latency distillation (70B → 8B), ya behavior alignment** chahiye, tab SFT, LoRA, QLoRA, aur DPO pure prompting aur RAG se kahin better results dete hain. Is Part me hum full theory + Colab T4 runnable LoRA workflow build karte hain.
 
-- [Dataset Prep & Supervised Fine-Tuning (SFT)](dataset-prep-and-sft.md)
-- [LoRA & QLoRA with PEFT](lora-qlora-peft.md)
-- [DPO, RLHF & Alignment Basics](dpo-and-alignment.md)
+## Prerequisites & Time Estimate
+- **Prerequisites:** [Part 05 — Neural Networks & LLM Fundamentals](../deep-learning/llm-fundamentals.md), [Part 09 — RAG Introduction](../rag/rag-introduction.md).
+- **Estimated Study Time:** 7–10 hours (decision tradeoffs + dataset cleaning + LoRA notebook).
+
+## Complete Chapter Map
+
+| Chapter | Kya Seekhoge | Core Outcome |
+|---|---|---|
+| [Dataset Prep & Supervised Fine-Tuning (SFT)](dataset-prep-and-sft.md) | Prompting vs RAG vs SFT decision matrix, ChatML formatting, deduplication, assistant-only loss masking | High-signal training datasets without overfitting |
+| [LoRA & QLoRA with PEFT](lora-qlora-peft.md) | Low-rank `W + BA` math, rank `r`/`alpha` tuning, 4-bit NF4 + double quant (`QLoRA`), Colab notebook | Fine-tuning 8B models on free 16 GB T4 GPU |
+| [DPO, RLHF & Alignment Basics](dpo-and-alignment.md) | Why SFT isn't enough for tone/safety, preference pairs (`chosen` vs `rejected`), DPO loss intuition | Practical alignment without PPO instability |
+
+## Related Labs & Chapters
+- Interactive Colab Lab: [`notebooks/21_lora_qlora_peft.ipynb`](https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/21_lora_qlora_peft.ipynb)
+- Connects with: [Quantization & VRAM Math](../local-llms/quantization-and-vram-math.md) · [Evals CI Gates](../evals/llm-as-judge-and-ci-gates.md).
+
+## Common Mistakes Beginners Make
+1. **Dynamic knowledge ke liye fine-tuning karna:** Prices, policies, aur daily docs RAG me jaate hain; model weights badalne ke baad bhi hallucinations zero nahi hote!
+2. **Garbage dataset volume par focus karna:** 50,000 noisy synthetic rows se 1,000 human-verified diverse examples **hamesha** better model banate hain (LIMA / SFT insight).
+3. **Train aur Eval contamination:** Validation prompts ya near-duplicates training split me leak ho jaane se fake high accuracy dikhti hai.
+
+## 5-Question Self-Check
+1. Kab tum Prompting → RAG → LoRA Fine-Tuning choose karoge? Ek concrete example do har case ka.
+2. LoRA me `r=16, lora_alpha=32` ka actual matrix shapes aur scaling par kya effect padta hai?
+3. QLoRA me base weights `NF4` me hote hue bhi gradients aur adapter updates kis precision (`BF16`/`FP16`) me compute hote hain?
+4. SFT loss masking (sirf assistant response tokens par cross-entropy compute karna) kyun zaroori hai?
+5. DPO classic RLHF (Reward Model + PPO) ke muqable engineers ke liye zyada simple aur stable kyun hai?
+
+**Shuru karo:** [Dataset Prep & SFT →](dataset-prep-and-sft.md)
 
 ---
 ## LoRA & QLoRA Fine-Tuning (https://23f2003236.github.io/AI-Engineering/fine-tuning/lora-qlora-peft/)
@@ -4771,27 +4878,40 @@ done = app.invoke(Command(resume={"approved": True}), cfg)
 ---
 ## Part 11 — LangGraph (https://23f2003236.github.io/AI-Engineering/langgraph/)
 
-# Part 11 — LangGraph
+# 🕸️ Part 11 — LangGraph (`1.3.4` Verified)
 
-**Is part ka mission:** LangGraph AI workflows ke liye graph-based orchestration hai —
-state, nodes, edges, conditional branching, checkpointing, human-in-the-loop. Jab workflow
-simple linear chain se aage badhta hai (loops, retries, approvals, multi-agent), LangGraph
-wahan ka standard tool ban chuka hai — aur `create_agent` bhi andar LangGraph use karta
-hai.
+## Why This Part Matters
+Linear chains (`Prompt → LLM → Output`) tab fail ho jaate hain jab real AI workflows ko **loops, retry-with-feedback, tool execution branching, durable crash recovery, aur human approval pauses** chahiye hoti hain. LangGraph Python ecosystem ka standard **explicit state-machine orchestrator** hai — even LangChain `1.x` ka `create_agent` bhi internally LangGraph runtime par chalta hai!
 
-## Chapter
+## Prerequisites & Time Estimate
+- **Prerequisites:** [Part 02 — TypedDict, Pydantic & Async](../python/pydantic-and-data-validation.md), [Part 10 — LangChain Core Concepts](../langchain/core-concepts.md).
+- **Estimated Study Time:** 8–10 hours (5 chapters + Project 06 implementation + Colab notebook).
 
-[LangGraph Fundamentals](graph-fundamentals.md) — state/reducers, nodes/edges/conditional
-edges, tool nodes, checkpointing/persistence, interrupts (human approval), streaming,
-subgraphs, multi-agent patterns, error recovery, testing.
+## Complete Chapter Map
 
-## Is part ke baad tumhe kya hona chahiye
+| Chapter | Kya Seekhoge | Core Construct |
+|---|---|---|
+| [LangGraph Fundamentals](graph-fundamentals.md) | Why graphs beat hidden loops, `StateGraph`, `START`/`END`, nodes, conditional edges | Core graph wiring |
+| [State, Reducers & Persistence](state-and-persistence.md) | `TypedDict` vs Pydantic state, `Annotated` `operator.add`/`add_messages` reducers, `InMemorySaver`/Postgres checkpointer | Thread-scoped durable memory |
+| [Human-in-the-Loop (HITL) with `interrupt()`](human-in-the-loop.md) | Risky actions par execution pause karna aur `Command(resume=...)` se approve/edit/reject karna | Production safety gates |
+| [Multi-Agent Patterns](multi-agent-patterns.md) | Supervisor router, Subgraphs, handoffs, bounded iteration counters (`max_steps`) | Controlled specialist teams |
+| [Streaming, Error Recovery & Deployment](streaming-and-deployment.md) | `stream_mode="updates"`/`"messages"`, `RetryPolicy`, fallback branches, graph testing | Production durability & observability |
 
-1. State schema + reducers ka design samajhna (append vs overwrite).
-2. Conditional edges se branching + loops banana.
-3. Checkpointer + thread IDs se durable execution samajhna.
-4. Human-in-the-loop interrupts implement karna.
-5. Deterministic workflow vs agent ka decision justify karna.
+## Project This Part Feeds
+- [Project 06 — LangGraph Research Agent](../projects/06-langgraph-agent.md): Complete stateful research graph with retry/fallback branches, checkpoint persistence, aur `interrupt()` human approval loop.
+- [Project 08 — AI Engineering Capstone](../projects/08-ai-capstone.md): End-to-end knowledge assistant orchestration.
+
+## Common Mistakes Beginners Make
+1. **List reducer bhool kar state overwrite kar dena:** Default state update key ko overwrite karta hai — `messages` ya `trace_log` append rakhne ke liye `Annotated[list, operator.add]` ya `add_messages` zaroori hai.
+2. **Unbounded loop bina `steps` guard ke:** Critic ↔ Researcher cycle ko `max_steps` condition ke bina chhodne par `GraphRecursionError` ya infinite token drain hota hai.
+3. **Production me `InMemorySaver` deploy kar dena:** Process restart hote hi saare threads aur paused HITL checkpoints ud jaate hain — production me SQLite/PostgresSaver chahiye!
+
+## 5-Question Self-Check
+1. Ek normal deterministic workflow (linear/DAG) vs LangGraph cyclic agent graph kab choose karna chahiye?
+2. `interrupt()` hit hone par node resume karte waqt `Command(resume=...)` me graph execution kahan se restart hota hai?
+3. State reducer `operator.add` vs default overwrite me kya difference hai?
+4. `thread_id` checkpointer config me pass karna kyun mandatory hai?
+5. Retry exhaustion aur fallback node transition ko unit tests me mock mode se kaise verify karte hain?
 
 **Shuru karo:** [LangGraph Fundamentals →](graph-fundamentals.md)
 
@@ -4996,11 +5116,37 @@ flowchart LR
 
 # 🦙 Part 20 — Open-Source LLMs & Local Inference
 
-Hosted APIs (NVIDIA NIM, etc.) start karne ke liye best hain, lekin strict data privacy, zero per-token API bill, ya offline development ke liye **open-weights models** ko locally ya self-hosted GPU par chalana aana chahiye.
+## Why This Part Matters
+Hosted APIs (`integrate.api.nvidia.com/v1`, OpenAI, Anthropic) fast prototyping ke liye zabardast hain, lekin real enterprise AI engineering me kai baar strict requirements aati hain: **zero external data egress (healthcare/banking privacy)**, **zero per-token API bill at high volume**, ya **offline laptop/edge deployment**. Is Part ko master karne ke baad tum Hugging Face licenses audit kar paoge, exact GPU VRAM budget calculate kar paoge, aur **Ollama / llama.cpp / vLLM** ke beech architectural tradeoffs confidently choose karoge.
 
-- [Hugging Face Ecosystem & Model Licenses](huggingface-ecosystem.md)
-- [Ollama, llama.cpp & vLLM Runtimes](ollama-vllm-llamacpp.md)
-- [Quantization (GGUF/AWQ) & Interactive VRAM Calculator](quantization-and-vram-math.md)
+## Prerequisites & Time Estimate
+- **Prerequisites:** [Part 05 — Inference Optimization & LLM Fundamentals](../deep-learning/inference-optimization.md), [Part 06 — GenAI APIs](../generative-ai/llm-api-fundamentals.md), aur basic terminal comfort.
+- **Estimated Study Time:** 6–8 hours (theory + local Ollama pull + Python VRAM math verification + quiz).
+
+## Complete Chapter Map
+
+| Chapter | Kya Seekhoge | Core Skill |
+|---|---|---|
+| [Hugging Face Ecosystem & Licenses](huggingface-ecosystem.md) | Model cards, Apache 2.0 vs Llama Community licenses, safetensors security, chat templates | Picking safe open-weights models |
+| [Ollama, llama.cpp & vLLM Runtimes](ollama-vllm-llamacpp.md) | Consumer GGUF inference vs production PagedAttention continuous batching (`vLLM`) | Laptop dev vs multi-user GPU serving |
+| [Quantization (GGUF/AWQ) & VRAM Math](quantization-and-vram-math.md) | FP16/INT8/4-bit formats, KV-cache OOM formula, interactive JS + runnable Python calculator | Sizing GPUs accurately (`RTX 4060` vs `A100`) |
+
+## Project This Part Feeds
+- [Project 02 — NVIDIA Gateway](../projects/02-nvidia-gateway.md) & [Part 07 — Provider-Agnostic Adapters](../nvidia-nim/provider-agnostic-and-local-models.md): OpenAI-compatible `base_url` swap karke ek hi FastAPI service ko NVIDIA NIM ya local Ollama/vLLM par chalana.
+
+## Common Mistakes Beginners Make
+1. **Model weights se hi VRAM maanna:** 8B 4-bit model sirf `~4.5 GB` weights leta hai, par 32k context + 16 concurrent users par **KV-cache VRAM** easily weights se double hokar CUDA OOM crash kara deta hai.
+2. **Weights license check skip karna:** Har "open-weights" model Apache 2.0 nahi hota — commercial usage caps ya attribution clauses check karna production deploy se pehle mandatory hai.
+3. **Production traffic par Ollama single-thread benchmark kar lena:** High concurrency (50+ QPS) par continuous batching aur PagedAttention chahiye — jahan `vLLM` / TensorRT-LLM shines karte hain.
+
+## 5-Question Self-Check
+1. `safetenors` format purane `.bin` / PyTorch pickle checkpoints se security ke maamle me safe kyun maana jaata hai?
+2. Grouped-Query Attention (GQA) `num_kv_heads` kam rakh kar 32k context ke KV-cache VRAM par kya asar daalta hai?
+3. `GGUF Q4_K_M` aur `AWQ 4-bit` me hardware deployment target ka difference kya hai?
+4. Ek `Qwen/Llama 8B` FP16 model aur 4-bit quantized variant ke weights approx kitna VRAM lete hain?
+5. Continuous batching + PagedAttention `vLLM` ki throughput utilization kaise badhate hain?
+
+**Shuru karo:** [Hugging Face Ecosystem →](huggingface-ecosystem.md)
 
 ---
 ## Ollama, llama.cpp & vLLM Runtimes (https://23f2003236.github.io/AI-Engineering/local-llms/ollama-vllm-llamacpp/)
@@ -5066,39 +5212,39 @@ Ek 8B parameter model `FP16` (2 bytes/param) me **16 GB** sirf weights ke liye l
 
 <div id="atlas-vram-calc" class="atlas-card-box"></div>
 
-## 3. Interview Q&A
+### Runnable Python VRAM + KV-Cache Estimator
 
-**Q1. `Q4_K_M` vs `FP16` me kya tradeoff hota hai?**
-*Answer:* `Q4_K_M` (~0.5–0.6 B/param) VRAM footprint ~3× kam aur memory-bandwidth decode fast karta hai, with slight perplexity increase (coding/exact reasoning me `Q6_K`/`Q8_0` ya `FP16` better rehta hai).
+```python
+from dataclasses import dataclass
 
-## 4. Interactive Quiz
+@dataclass(frozen=True)
+class ModelConfig:
+    name: str
+    params_b: float
+    layers: int
+    kv_heads: int
+    head_dim: int = 128
 
-<div class="atlas-quiz" data-title="Quantization Check">
-  <div class="atlas-quiz-body"></div>
-  <script type="application/json">
-  {
-    "questions": [
-      {
-        "q": "4-bit quantization (`0.5 B/param`) me 14B model ke sirf weights approx kitna VRAM lenge?",
-        "options": ["~7 GB (+ KV-cache overhead)", "~28 GB", "~56 GB"],
-        "answer": 0,
-        "explain": "14B × 0.5 bytes = 7 GB base weight storage."
-      }
-    ]
-  }
-  </script>
-</div>
+def estimate_vram_gb(
+    cfg: ModelConfig,
+    bytes_per_weight: float = 0.5,  # 4-bit GGUF/AWQ
+    seq_len: int = 8192,
+    batch_size: int = 8,
+    kv_bytes: float = 2.0,          # FP16 KV cache
+) -> dict[str, float]:
+    weights_gb = (cfg.params_b * 1e9 * bytes_per_weight) / (1024**3)
+    # KV cache = 2 (K & V) * layers * kv_heads * head_dim * seq_len * batch * dtype_bytes
+    kv_elements = 2 * cfg.layers * cfg.kv_heads * cfg.head_dim * seq_len * batch_size
+    kv_gb = (kv_elements * kv_bytes) / (1024**3)
+    cuda_overhead_gb = 1.2
+    total_gb = weights_gb + kv_gb + cuda_overhead_gb
+    return {
+        "weights_gb": round(weights_gb, 2),
+        "kv_gb": round(kv_gb, 2),
+        "total_gb": round(total_gb, 2),
+    }
 
-**Related:** [Inference Optimization](../deep-learning/inference-optimization.md) · [Ollama & vLLM](ollama-vllm-llamacpp.md)
-
-## Flashcard Interview Q&As (Deep Review)
-
-**Q2. Inference VRAM sizing me model weights ke alawa KV Cache aur activation memory formula kyun calculate karna padta hai?**
-*Answer:* Sirf `params * bytes_per_weight` nikalna trap hai — 32k context aur 16 concurrent requests par KV cache (`2 * layers * kv_heads * head_dim * seq_len * batch * dtype`) weights se zyada VRAM khakar OOM crash kara sakta hai. `[tags: local-llms, vram]`
-
-**Q3. Weight quantization (`AWQ`/`GPTQ` INT4) vs KV-Cache quantization (`FP8` KV) me alag bottlenecks kya hain?**
-*Answer:* 4-bit weight quantization static GPU footprint aur memory-bandwidth decode latency cut karta hai, jabki FP8 KV-cache quantization long-context concurrency double karne deta hai bina quality collapse kiye. `[tags: local-llms, quantization]`
-
+llama8b = ModelConfig(name="Llama-8B-GQA", params_b=8.0, layers=32, kv_heads=8)
 
 ---
 ## Essential Algorithms (https://23f2003236.github.io/AI-Engineering/machine-learning/essential-algorithms/)
@@ -7038,51 +7184,51 @@ ki nahi, **object ki** hoti hai. Isliye ise **dynamic typing** kehte hain.
 ---
 ## Python Interview 50 Q&A (https://23f2003236.github.io/AI-Engineering/python/python-interview-50/)
 
-# 🎯 Python Backend & AI Engineering — Top Interview Q&A
+# 🎯 Python Backend & AI Engineering — 50 Interview Q&A + Runnable Code Answers
 
-Yeh high-frequency Python questions backend + AI Engineer rounds me baar-baar poochhe jaate hain (har Q&A flashcard deck me bhi auto-sync hota hai!).
+Yeh high-frequency **50 Python questions** backend + AI Engineer rounds me baar-baar poochhe jaate hain (har Q&A flashcard deck me bhi auto-sync hota hai!). Core traps aur coding prompts ke liye neeche verified runnable snippets diye hain.
 
-**Q1. Mutable default argument trap kya hai (`def f(x=[])`)?**
-*Answer:* Default list function definition time par ek baar create hoti hai aur saari calls me share hoti hai. Fix: `x: list | None = None` aur andar `x = [] if x is None else x`.
+## Runnable Coding Solutions (Core Traps & Patterns)
 
-**Q2. `is` vs `==` me kya difference hai?**
-*Answer:* `==` value equality check karta hai; `is` object identity (memory address) check karta hai — `None` ke liye hamesha `is None` use karo. Singleton sentinels (`None`, `_MISSING = object()`) ke liye `is` faster aur exact hota hai jabki custom classes `__eq__` override kar sakti hain.
+```python
+import asyncio
+from collections import OrderedDict
+from collections.abc import Generator
+from contextlib import contextmanager
+from dataclasses import dataclass
+from functools import wraps
+from typing import Protocol, runtime_checkable
 
-**Q3. List vs Tuple vs Generator memory difference?**
-*Answer:* List mutable dynamic array (`O(n)` memory); Tuple immutable fixed-size (hashable if elements hashable); Generator lazy iterator (`O(1)` memory, streams one item at a time — SSE streaming me ideal).
+# 1. Mutable default fix + sentinel object() identity check
+_MISSING = object()
+def append_safe(item: str, target: list[str] | None = None) -> list[str]:
+    out = [] if target is None else target
+    out.append(item)
+    return out
+assert append_safe("a") == ["a"] and append_safe("b") == ["b"]
 
-**Q4. `@dataclass(frozen=True, slots=True)` kab use karte hain?**
-*Answer:* Immutable value objects (chunks, configs, citations) ke liye — `__slots__` per-instance `__dict__` hata kar memory bachata hai aur `frozen=True` accidental mutation rokta hai. Note: `frozen=True` sirf shallow field reassignment rokta hai; agar andar mutable `list` ho toh `tuple` use karo taaki deep immutability aur hashability rahe.
+# 2. Frozen + slotted value object (zero __dict__, safe hashing)
+@dataclass(frozen=True, slots=True)
+class ChunkMeta:
+    doc_id: str
+    page: int
 
-**Q5. Python GIL kya hai aur AI apps me kab impact karta hai?**
-*Answer:* CPython Global Interpreter Lock ek process me ek thread ko Python bytecode chalane deta hai. LLM HTTP/DB I/O calls me GIL release hota hai (`asyncio`/threads fast rehte hain); pure Python CPU tokenization/loops me `multiprocessing` chahiye.
+# 3. Memory-O(1) Generator pipeline vs O(n) list
+def stream_batches(items: list[int], size: int) -> Generator[list[int], None, None]:
+    for idx in range(0, len(items), size):
+        yield items[idx : idx + size]
+assert list(stream_batches([1, 2, 3, 4, 5], 2)) == [[1, 2], [3, 4], [5]]
 
-**Q6. Deep copy vs Shallow copy?**
-*Answer:* Shallow copy (`list.copy()`) sirf outer container copy karta hai, nested dicts shared rehte hain; `copy.deepcopy()` poora nested object tree clone karta hai. LangGraph state reducers ya config overrides me shallow copy nested `messages` list mutate kar sakti hai — immutable appends ya `deepcopy` bugs bachate hain.
+# 4. Decorator preserving __name__ and __wrapped__ via functools.wraps
+def traced(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        return fn(*args, **kwargs)
+    return wrapper
 
-**Q7. Context manager (`with`) internally kaise kaam karta hai?**
-*Answer:* `__enter__()` resource acquire aur `__exit__(exc_type, exc_val, tb)` exception aane par bhi guaranteed cleanup (DB connection/file close) karta hai. Multiple dynamic locks/streams manage karne ke liye `contextlib.ExitStack` / `AsyncExitStack` nested `with` pyramids hata kar clean deterministic cleanup deta hai.
-
-**Q8. Decorators aur `functools.wraps` kyun zaroori hai?**
-*Answer:* `@wraps(fn)` wrapped function ka `__name__` aur docstring preserve karta hai — FastAPI routes aur LangChain `@tool` introspection me critical hai. `@wraps` `__wrapped__` attribute bhi set karta hai jisse pytest fixtures, `inspect.signature`, aur OpenTelemetry auto-instrumentation sahi parameters read kar paate hain.
-
-**Q9. `asyncio.gather(..., return_exceptions=True)` ka fayda?**
-*Answer:* Batch LLM calls me ek call fail hone par baaki concurrent tasks abort hone se bachta hai aur exception objects list me return karta hai inspect karne ke liye.
-
-**Q10. `Protocol` (structural subtyping) vs `ABC`?**
-*Answer:* `ABC` explicit inheritance require karta hai; `Protocol` duck-typing static check deta hai (`Embedder` / `LLM` interfaces bina inheritance coupling ke mock/swap ho sakte hain). Runtime check ke liye `@runtime_checkable` lagaya jaa sakta hai, par static type checking (`mypy`/`pyright`) zero runtime cost par interfaces verify karta hai.
-
-**Q11. Python `dict` O(1) lookup aur insertion order kaise maintain karta hai?**
-*Answer:* Compact hash table + dense insertion-ordered array (Python 3.7+ guaranteed). Key hash SipHash se randomized hoti hai collision attacks rokne ke liye. Jab load factor ~2/3 paar hota hai toh table resize O(N) spike kar sakta hai aur keys hashable (`str`, `int`, frozen tuple) hona mandatory hai.
-
-**Q12. `__new__` vs `__init__`?**
-*Answer:* `__new__` instance create/return karta hai (immutable subclassing/singletons me use hota hai); `__init__` already-created instance ko initialize karta hai. Normal domain classes me sirf `__init__` ya `@classmethod` factories use karo; `__new__` rare metaclasses/immutable subclasses ke liye reserve rakho.
-
-<div class="atlas-quiz" data-title="Python Interview Check">
-  <div class="atlas-quiz-body"></div>
-  <script type="application/json">
-  {
-    "questions": [
+@traced
+def score(x: int) -> int:
+    """Multiply by two."""
 
 ---
 ## Testing with Pytest & Mocking (https://23f2003236.github.io/AI-Engineering/python/testing-with-pytest-and-mocking/)
@@ -7838,25 +7984,35 @@ System design rounds me interviewer *"10M users ke liye kitni vector RAM aur kit
 3. **Chat Ledger Storage:** `10M msgs/day × 1 KB = 10 GB/day ≈ 3.65 TB/year`.
 4. **Embedding Ingestion Throughput:** `100k PDFs × 20 chunks = 2M chunks`; at `2,000 chunks/sec` batch embedding → `~1,000 s ≈ 17 min`!
 
-## 4. Interactive Quiz
+### Runnable Python Capacity Estimator
 
-<div class="atlas-quiz" data-title="Capacity Math Check">
-  <div class="atlas-quiz-body"></div>
-  <script type="application/json">
-  {
-    "questions": [
-      {
-        "q": "10 Million chunks with 1024-dim float16 embeddings ka raw vector size kitna hoga (HNSW overhead se pehle)?",
-        "options": ["~20 GB (10M × 1024 × 2 bytes)", "~200 MB", "~2 TB"],
-        "answer": 0,
-        "explain": "1024 × 2 bytes ≈ 2 KB per vector; 10M × 2 KB ≈ 20 GB."
-      }
-    ]
-  }
-  </script>
-</div>
+```python
+def estimate_ai_system(
+    daily_requests: int = 2_000_000,
+    peak_multiplier: float = 3.0,
+    avg_input_tokens: int = 1200,
+    avg_output_tokens: int = 300,
+    num_chunks: int = 20_000_000,
+    embed_dim: int = 1024,
+    bytes_per_float: int = 2,      # fp16
+    hnsw_overhead: float = 1.5,
+) -> dict[str, float]:
+    avg_qps = daily_requests / 86_400
+    peak_qps = avg_qps * peak_multiplier
+    peak_tps = peak_qps * (avg_input_tokens + avg_output_tokens)
+    peak_tpm = peak_tps * 60
+    vector_raw_gb = (num_chunks * embed_dim * bytes_per_float) / (1024**3)
+    vector_ram_gb = vector_raw_gb * hnsw_overhead
+    yearly_chat_tb = (daily_requests * 1024 * 365) / (1024**4)
+    return {
+        "avg_qps": round(avg_qps, 2),
+        "peak_qps": round(peak_qps, 2),
+        "peak_tpm_millions": round(peak_tpm / 1e6, 2),
+        "vector_raw_gb": round(vector_raw_gb, 2),
+        "vector_ram_with_hnsw_gb": round(vector_ram_gb, 2),
+        "yearly_ledger_tb": round(yearly_chat_tb, 2),
+    }
 
-**Related:** [System Design Fundamentals](fundamentals.md) · [AI System Designs III](ai-system-designs-3.md) · [AI System Designs IV](ai-system-designs-4.md)
 
 ---
 ## Distributed Systems (https://23f2003236.github.io/AI-Engineering/system-design/distributed-systems/)

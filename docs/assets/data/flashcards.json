@@ -1,5 +1,5 @@
 {
-  "count": 637,
+  "count": 675,
   "cards": [
     {
       "id": "agentic-ai:1",
@@ -8287,7 +8287,8 @@
       "difficulty": "intermediate",
       "tags": [
         "python",
-        "interview"
+        "interview",
+        "fundamentals"
       ],
       "question": "Mutable default argument trap kya hai (`def f(x=[])`)?",
       "answer": "Default list function definition time par ek baar create hoti hai aur saari calls me share hoti hai. Fix: `x: list | None = None` aur andar `x = [] if x is None else x`."
@@ -8300,7 +8301,8 @@
       "difficulty": "intermediate",
       "tags": [
         "python",
-        "interview"
+        "interview",
+        "fundamentals"
       ],
       "question": "`is` vs `==` me kya difference hai?",
       "answer": "`==` value equality check karta hai; `is` object identity (memory address) check karta hai \u2014 `None` ke liye hamesha `is None` use karo. Singleton sentinels (`None`, `_MISSING = object()`) ke liye `is` faster aur exact hota hai jabki custom classes `__eq__` override kar sakti hain."
@@ -8313,7 +8315,8 @@
       "difficulty": "intermediate",
       "tags": [
         "python",
-        "interview"
+        "interview",
+        "memory"
       ],
       "question": "List vs Tuple vs Generator memory difference?",
       "answer": "List mutable dynamic array (`O(n)` memory); Tuple immutable fixed-size (hashable if elements hashable); Generator lazy iterator (`O(1)` memory, streams one item at a time \u2014 SSE streaming me ideal)."
@@ -8326,7 +8329,8 @@
       "difficulty": "intermediate",
       "tags": [
         "python",
-        "interview"
+        "interview",
+        "oop"
       ],
       "question": "`@dataclass(frozen=True, slots=True)` kab use karte hain?",
       "answer": "Immutable value objects (chunks, configs, citations) ke liye \u2014 `__slots__` per-instance `__dict__` hata kar memory bachata hai aur `frozen=True` accidental mutation rokta hai. Note: `frozen=True` sirf shallow field reassignment rokta hai; agar andar mutable `list` ho toh `tuple` use karo taaki deep immutability aur hashability rahe."
@@ -8339,7 +8343,8 @@
       "difficulty": "intermediate",
       "tags": [
         "python",
-        "interview"
+        "interview",
+        "concurrency"
       ],
       "question": "Python GIL kya hai aur AI apps me kab impact karta hai?",
       "answer": "CPython Global Interpreter Lock ek process me ek thread ko Python bytecode chalane deta hai. LLM HTTP/DB I/O calls me GIL release hota hai (`asyncio`/threads fast rehte hain); pure Python CPU tokenization/loops me `multiprocessing` chahiye."
@@ -8352,7 +8357,8 @@
       "difficulty": "intermediate",
       "tags": [
         "python",
-        "interview"
+        "interview",
+        "memory"
       ],
       "question": "Deep copy vs Shallow copy?",
       "answer": "Shallow copy (`list.copy()`) sirf outer container copy karta hai, nested dicts shared rehte hain; `copy.deepcopy()` poora nested object tree clone karta hai. LangGraph state reducers ya config overrides me shallow copy nested `messages` list mutate kar sakti hai \u2014 immutable appends ya `deepcopy` bugs bachate hain."
@@ -8365,7 +8371,8 @@
       "difficulty": "intermediate",
       "tags": [
         "python",
-        "interview"
+        "interview",
+        "context-manager"
       ],
       "question": "Context manager (`with`) internally kaise kaam karta hai?",
       "answer": "`__enter__()` resource acquire aur `__exit__(exc_type, exc_val, tb)` exception aane par bhi guaranteed cleanup (DB connection/file close) karta hai. Multiple dynamic locks/streams manage karne ke liye `contextlib.ExitStack` / `AsyncExitStack` nested `with` pyramids hata kar clean deterministic cleanup deta hai."
@@ -8378,7 +8385,8 @@
       "difficulty": "intermediate",
       "tags": [
         "python",
-        "interview"
+        "interview",
+        "decorators"
       ],
       "question": "Decorators aur `functools.wraps` kyun zaroori hai?",
       "answer": "`@wraps(fn)` wrapped function ka `__name__` aur docstring preserve karta hai \u2014 FastAPI routes aur LangChain `@tool` introspection me critical hai. `@wraps` `__wrapped__` attribute bhi set karta hai jisse pytest fixtures, `inspect.signature`, aur OpenTelemetry auto-instrumentation sahi parameters read kar paate hain."
@@ -8391,10 +8399,11 @@
       "difficulty": "intermediate",
       "tags": [
         "python",
-        "interview"
+        "interview",
+        "asyncio"
       ],
       "question": "`asyncio.gather(..., return_exceptions=True)` ka fayda?",
-      "answer": "Batch LLM calls me ek call fail hone par baaki concurrent tasks abort hone se bachta hai aur exception objects list me return karta hai inspect karne ke liye."
+      "answer": "Batch LLM calls me ek call fail hone par baaki concurrent tasks abort hone se bachta hai aur exception objects list me return karta hai inspect karne ke liye. Graceful partial degradation ke saath failed shards log aur retry kiye jaa sakte hain."
     },
     {
       "id": "python:590",
@@ -8404,7 +8413,8 @@
       "difficulty": "intermediate",
       "tags": [
         "python",
-        "interview"
+        "interview",
+        "typing"
       ],
       "question": "`Protocol` (structural subtyping) vs `ABC`?",
       "answer": "`ABC` explicit inheritance require karta hai; `Protocol` duck-typing static check deta hai (`Embedder` / `LLM` interfaces bina inheritance coupling ke mock/swap ho sakte hain). Runtime check ke liye `@runtime_checkable` lagaya jaa sakta hai, par static type checking (`mypy`/`pyright`) zero runtime cost par interfaces verify karta hai."
@@ -8417,7 +8427,8 @@
       "difficulty": "intermediate",
       "tags": [
         "python",
-        "interview"
+        "interview",
+        "data-structures"
       ],
       "question": "Python `dict` O(1) lookup aur insertion order kaise maintain karta hai?",
       "answer": "Compact hash table + dense insertion-ordered array (Python 3.7+ guaranteed). Key hash SipHash se randomized hoti hai collision attacks rokne ke liye. Jab load factor ~2/3 paar hota hai toh table resize O(N) spike kar sakta hai aur keys hashable (`str`, `int`, frozen tuple) hona mandatory hai."
@@ -8430,13 +8441,546 @@
       "difficulty": "intermediate",
       "tags": [
         "python",
-        "interview"
+        "interview",
+        "oop"
       ],
       "question": "`__new__` vs `__init__`?",
       "answer": "`__new__` instance create/return karta hai (immutable subclassing/singletons me use hota hai); `__init__` already-created instance ko initialize karta hai. Normal domain classes me sirf `__init__` ya `@classmethod` factories use karo; `__new__` rare metaclasses/immutable subclasses ke liye reserve rakho."
     },
     {
       "id": "python:593",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "concurrency"
+      ],
+      "question": "`asyncio` vs `threading` vs `multiprocessing` me AI workloads ke liye kab kaunsa choose karte hain?",
+      "answer": "Network-bound LLM APIs, vector queries, aur FastAPI routes ke liye `asyncio` lightweight coroutines best hain. Legacy blocking SDKs (sync SQL/file I/O) ke liye `ThreadPoolExecutor` (`asyncio.to_thread`), aur CPU-heavy local embeddings/PDF parsing ke liye `ProcessPoolExecutor` GIL bypass karta hai."
+    },
+    {
+      "id": "python:594",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "generators"
+      ],
+      "question": "`yield` vs `yield from` vs `async for` me kya farq hai?",
+      "answer": "`yield` single lazy generator values emit karta hai; `yield from` sub-generator ko delegate karke nested iteration flatten karta hai; `async for` asynchronous iterators (jaise `httpx` ya OpenAI SSE chunk streams) ko event loop block kiye bina consume karta hai."
+    },
+    {
+      "id": "python:595",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "closures"
+      ],
+      "question": "Late binding closure bug in loops kya hota hai?",
+      "answer": "Loop me `lambda: i` banate waqt lambda variable `i` ko capture karta hai, current value ko nahi \u2014 isliye saare lambdas final value return karte hain. Fix: default argument bind karo (`lambda val=i: val`) ya `functools.partial` use karo."
+    },
+    {
+      "id": "python:596",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "oop"
+      ],
+      "question": "Python MRO (Method Resolution Order) C3 linearization kaise resolve karta hai?",
+      "answer": "Multiple inheritance me Python left-to-right depth-first order follow karta hai par kisi parent class ko uske subclasses se pehle visit nahi karta (`Class.__mro__`). `super()` blindly parent call nahi karta, balki MRO chain me next class delegate karta hai."
+    },
+    {
+      "id": "python:597",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "pydantic"
+      ],
+      "question": "`Pydantic BaseModel` vs standard `@dataclass` API boundaries par kyun different hain?",
+      "answer": "`dataclass` sirf constructor generate karta hai bina runtime type coercion ya JSON validation ke. Pydantic v2 `BaseModel` incoming untrusted dicts/JSON ko Rust core se validate, coerce, serialize (`model_dump`), aur OpenAPI schemas emit karta hai."
+    },
+    {
+      "id": "python:598",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "oop"
+      ],
+      "question": "`__str__` vs `__repr__` production logging me kaise design karne chahiye?",
+      "answer": "`__str__` end-user readable formatting deta hai, jabki `__repr__` unambiguous developer debugging output (e.g. `Chunk(id='c1', tokens=120)`) deta hai \u2014 aur API keys/passwords ko `__repr__` me hamesha redact (`***`) karna chahiye taaki logs me secrets leak na hon."
+    },
+    {
+      "id": "python:599",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "memory"
+      ],
+      "question": "Weak references (`weakref`) long-running FastAPI cache memory leaks kaise rokti hain?",
+      "answer": "Regular dict references objects ko garbage collect hone se rokti hain even after owner delete ho jaaye. `WeakValueDictionary` ya `weakref` objects ko tab release karne deti hai jab koi active caller reference hold na kare."
+    },
+    {
+      "id": "python:600",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "internals"
+      ],
+      "question": "`sys.getsizeof` aur reference counting vs cyclic garbage collector kaise kaam karte hain?",
+      "answer": "CPython primary memory management reference counting se turant free karta hai jab refcount zero ho jaaye. Reference cycles (`a.next = b; b.next = a`) refcount zero nahi hone dete, jise periodic generational cyclic `gc` clean karta hai."
+    },
+    {
+      "id": "python:601",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "data-structures"
+      ],
+      "question": "`collections.defaultdict` vs `dict.setdefault` vs `collections.Counter` tradeoffs?",
+      "answer": "`defaultdict` lookups par bhi missing keys insert kar deta hai agar carefully handle na ho; simple read fallback ke liye `.get(k, 0)` safe hai. Frequency counting/Top-K analytics ke liye C-optimized `Counter` sabse clean aur fast readable pattern hai."
+    },
+    {
+      "id": "python:602",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "caching"
+      ],
+      "question": "`functools.lru_cache` server services me kab dangerous ban sakta hai?",
+      "answer": "Method par `@lru_cache` lagane se `self` cache key me capture hota hai aur instance kabhi garbage-collect nahi hota (memory leak), plus shared multi-tenant app me tenant-scoped auth check missing hone par cross-tenant data leak ho sakta hai."
+    },
+    {
+      "id": "python:603",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "typing"
+      ],
+      "question": "TypeVar / Generics (`def first(items: Sequence[T]) -> T`) kab use karte hain?",
+      "answer": "Jab helper functions ya repository classes input aur return types ke beech relationship preserve karni ho without losing static autocomplete (`mypy`/`pyright`), jaise `Repository[Document]` generic CRUD layer jo har model ke saath type-safe rehta hai."
+    },
+    {
+      "id": "python:604",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "fundamentals"
+      ],
+      "question": "`*args` aur `**kwargs` packing vs unpacking ka practical use?",
+      "answer": "Wrapper decorators, middleware hooks, aur OpenAI/NIM client adapters arbitrary optional vendor arguments (`temperature`, `top_p`) forward karne ke liye `*args/**kwargs` use karte hain; public domain APIs me explicit typed parameters prefer karo maintainability ke liye."
+    },
+    {
+      "id": "python:605",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "filesystem"
+      ],
+      "question": "`pathlib.Path` old `os.path` string manipulation se better kyun hai?",
+      "answer": "`pathlib.Path` Windows backslash aur Linux forward-slash cross-platform abstract karta hai, `/` operator se readable paths banata hai, aur `.resolve().is_relative_to(root)` ke zariye secure path-traversal checks easy aur bug-free banata hai."
+    },
+    {
+      "id": "python:606",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "asyncio"
+      ],
+      "question": "ContextVars (`contextvars.ContextVar`) async APIs me `threading.local` ko kyun replace karti hain?",
+      "answer": "Single asyncio thread par thousands of concurrent coroutines execute hote hain, isliye `threading.local` sab coroutines ke beech collide ho jaayega. `ContextVar` har async task ke liye isolated request `trace_id` aur `tenant_id` safely preserve karta hai."
+    },
+    {
+      "id": "python:607",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "exceptions"
+      ],
+      "question": "Exceptions catching (`except Exception` vs bare `except`) aur custom exception hierarchies?",
+      "answer": "Bare `except:` `KeyboardInterrupt` aur `SystemExit` bhi nigal jaata hai (process kill nahi hota!). Always catch explicit exception subclasses (`httpx.TimeoutException`), aur domain errors (`UpstreamRateLimitError`) define karke HTTP `429`/`502` mapping clean rakho."
+    },
+    {
+      "id": "python:608",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "debugging"
+      ],
+      "question": "`raise NewError(...) from err` (exception chaining) debugging me kaise help karta hai?",
+      "answer": "Lower-level `sqlite3.OperationalError` ya `httpx.ConnectError` ko high-level `RetrievalError` me wrap karte waqt `from err` original traceback aur root cause preserve rakhta hai, warna production logs me \u0905\u0938\u0932\u0940 network stacktrace gayab ho jaata hai."
+    },
+    {
+      "id": "python:609",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "fastapi"
+      ],
+      "question": "Async generator (`async def stream()`) FastAPI `StreamingResponse` ke saath close cleanup kaise karta hai?",
+      "answer": "Client disconnect hone par `StreamingResponse` async generator par `aclose()` / `GeneratorExit` throw karta hai; generator ke andar `try ... finally:` wrap karne se upstream NVIDIA NIM HTTP stream turant close ho jaati hai aur idle cost bachti hai."
+    },
+    {
+      "id": "python:610",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "testing"
+      ],
+      "question": "`pytest` fixtures `scope=\"function\"` vs `\"session\"` aur `monkeypatch` isolation?",
+      "answer": "Expensive read-only setup (SQLite schema template, deterministic model weights) `\"session\"` scope me fast chalta hai, jabki mutable DB states `\"function\"` scope me isolate hone chahiye. `monkeypatch.setenv` test exit par automatically env vars restore kar deta hai."
+    },
+    {
+      "id": "python:611",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "testing"
+      ],
+      "question": "`unittest.mock.patch` target path trap (\"patch where looked up, not where defined\") kya hai?",
+      "answer": "Agar `service.py` ne `from client import fetch` import kiya hai, to `client.fetch` patch karne se `service.py` ki bound reference nahi badlegi. Always import-site (`service.fetch`) patch karo, ya best: constructor dependency injection pass karo bina monkeypatching ke!"
+    },
+    {
+      "id": "python:612",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "billing"
+      ],
+      "question": "`decimal.Decimal` vs binary `float` financial aur LLM cost billing me kyun zaroori hai?",
+      "answer": "IEEE-754 binary `float` me `0.1 + 0.2 == 0.30000000000000004` hota hai, jo lakhon token micro-billing records sum karne par penny drift laata hai. Token dollar totals aur invoice ledgers ke liye `Decimal` exact arithmetic use karo."
+    },
+    {
+      "id": "python:613",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "json"
+      ],
+      "question": "`json.dumps` custom objects (`datetime`, `UUID`, `Path`) par kyun fail hota hai?",
+      "answer": "Standard `json` sirf primitives serialize karta hai. Solution: `pydantic` ka `.model_dump_json()` use karo ya custom `default=str` / explicit serializer function pass karo taaki structured logs kabhi crash na karein."
+    },
+    {
+      "id": "python:614",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "dsa"
+      ],
+      "question": "`bisect` module RAG timestamps ya rate-limit sliding windows me kaise kaam aata hai?",
+      "answer": "Sorted timestamps list par `bisect.bisect_left` O(log N) me cutoff index nikalta hai bina linear scan kiye, aur fixed-size `collections.deque` ke saath milkar fast in-memory sliding-window throttling ya checkpoint range queries build karta hai."
+    },
+    {
+      "id": "python:615",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "dsa"
+      ],
+      "question": "`heapq` (`nlargest` / min-heap) Top-K vector search me sorting se fast kyun hai?",
+      "answer": "Poora 1M scores sort karne me `O(N log N)` lagta hai, jabki `O(N log k)` size-k min-heap (`heapq.nlargest(k, candidates)`) sirf top `k=10` candidates track karke memory aur CPU dono drastically bachata hai."
+    },
+    {
+      "id": "python:616",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "memory"
+      ],
+      "question": "Python `__slots__` memory bachata kaise hai aur iska constraint kya hai?",
+      "answer": "Normal instances per-object hash dict (`__dict__`) rakhte hain; `__slots__ = (\"id\", \"score\")` fixed C-struct array reserve karke millions of chunk objects par ~40-60% RAM bachata hai \u2014 tradeoff yeh hai ki arbitrary dynamic attributes assign nahi ho sakte."
+    },
+    {
+      "id": "python:617",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "oop"
+      ],
+      "question": "`abc.ABC` `@abstractmethod` class instantiation ko kaise block karta hai?",
+      "answer": "Agar subclass sabhi `@abstractmethod` implementations define na kare, Python instantiation time par hi `TypeError: Can't instantiate abstract class` throw karta hai \u2014 missing interface implementations deployment se pehle pakad me aa jaati hain."
+    },
+    {
+      "id": "python:618",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "generators"
+      ],
+      "question": "List comprehension vs Generator expression (`[x for ...]` vs `(x for ...)`)?",
+      "answer": "Brackets poori list RAM me allocate karte hain, jabki parentheses lazy generator banate hain jo `sum(...)`, `any(...)`, ya `max(...)` ke saath milkar zero intermediate list memory use karta hai \u2014 especially jab large logs stream karne hon."
+    },
+    {
+      "id": "python:619",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "performance"
+      ],
+      "question": "`any()` aur `all()` short-circuiting kaise karte hain aur guardrails me kaise use hote hain?",
+      "answer": "`any()` pehle `True` aur `all()` pehle `False` par evaluation rok dete hain. Prompt-injection ya PII regex guardrails me generator expressions ke saath `any(pat.search(text) for pat in RULES)` first match par turant return kar deta hai."
+    },
+    {
+      "id": "python:620",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "typing"
+      ],
+      "question": "`enum.StrEnum` (Python 3.11+) API contracts me plain strings se better kyun hai?",
+      "answer": "`StrEnum` strict allowed-values validation + JSON string serialization dono bina `.value` boilerplate ke deta hai (jaise `class Role(StrEnum): SYSTEM = \"system\"; USER = \"user\"`), jisse typos static type checks me turant pakde jaate hain."
+    },
+    {
+      "id": "python:621",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "asyncio"
+      ],
+      "question": "`asyncio.wait_for` aur `asyncio.timeout` (3.11+) dangling tasks kaise handle karte hain?",
+      "answer": "Jab upstream LLM response timeout exceed kare, `asyncio.timeout(10)` inner coroutine ko cleanly `CancelledError` bhej kar cancel karta hai aur socket leak hone se bachata hai \u2014 bina timeout wrappers ke coroutines forever hang reh sakti hain."
+    },
+    {
+      "id": "python:622",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "architecture"
+      ],
+      "question": "Global mutable state (`SINGLETON = {}`) FastAPI workers me bugs kyun laata hai?",
+      "answer": "Multi-worker Uvicorn (`--workers 4`) har worker ke liye alag OS process chalata hai, isliye in-memory global rate-limits aur caches workers ke beech share nahi hote! Production shared state hamesha Redis ya PostgreSQL me rehni chahiye."
+    },
+    {
+      "id": "python:623",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "security"
+      ],
+      "question": "`hmac.compare_digest` plain `==` string equality se security me alag kyun hai?",
+      "answer": "Regular `==` pehle mismatched byte par turant `False` return karta hai, jisse attackers response nanoseconds naap kar API keys brute-force kar sakte hain (timing side-channel). `compare_digest` hamesha constant time me comparison poora karta hai."
+    },
+    {
+      "id": "python:624",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "observability"
+      ],
+      "question": "`logging.getLogger(__name__)` vs `print()` production services me kyun zaroori hai?",
+      "answer": "`print()` log levels (`INFO`/`ERROR`), structured JSON formatting, timestamps, request correlation IDs, aur log rotation miss karta hai \u2014 aur MCP STDIO servers me `stdout` JSON-RPC framing corrupt kar deta hai! Structured `logging` to `stderr` safe standard hai."
+    },
+    {
+      "id": "python:625",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "regex"
+      ],
+      "question": "`re.compile` pre-compilation aur catastrophic backtracking (ReDoS) se kaise bachte hain?",
+      "answer": "Hot loops (text cleaning/PII scanning) me `re.compile()` baar-baar regex AST parse karne se bachata hai. Nested quantifiers `(a+)+$` evil inputs par CPU hang (ReDoS) kara sakte hain \u2014 linear-time patterns, length caps, ya `regex` timeouts use karo."
+    },
+    {
+      "id": "python:626",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "packaging"
+      ],
+      "question": "`__init__.py` aur `src/` package layout (`projects/01..08`) imports cleanly kaise isolate karte hain?",
+      "answer": "Flat root layout me accidental local folder imports installed wheel tests ko shadow kar dete hain. `src/<pkg>/` layout + `pyproject.toml` ensure karta hai ki tests installed/configured package boundary hi import karein, hidden import bugs zero rahein."
+    },
+    {
+      "id": "python:627",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "packaging"
+      ],
+      "question": "`pyproject.toml` modern Python ecosystem me `setup.py` aur `requirements.txt` ko kaise improve karta hai?",
+      "answer": "PEP 621 `pyproject.toml` declarative metadata, `[project.optional-dependencies]`, `pytest` config, aur `ruff`/`mypy` tool settings ek single file me rakhta hai instead of executing arbitrary `setup.py` scripts during package build."
+    },
+    {
+      "id": "python:628",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "security"
+      ],
+      "question": "`subprocess.run(..., shell=False)` argument list command injection kaise rokti hai?",
+      "answer": "`shell=True` user string ko `/bin/sh` ko deta hai jahan `; rm -rf /` execute ho sakta hai. Passing explicit argv list `[\"git\", \"status\", user_arg]` with `shell=False` arguments ko OS `execve` tak safely pass karta hai without shell metacharacter expansion."
+    },
+    {
+      "id": "python:629",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "asyncio"
+      ],
+      "question": "`asyncio.Queue` AI streaming ya document ingestion workers me backpressure kaise control karti hai?",
+      "answer": "Bounded `asyncio.Queue(maxsize=100)` producers (`await queue.put(item)`) ko automatically pause karti hai jab embedding/LLM consumers slow hon \u2014 unbounded queues OOM crash kara deti hain jab upload spike aaye."
+    },
+    {
+      "id": "python:630",
+      "part": "python",
+      "chapter": "Python Interview 50 Q&A",
+      "url": "python/python-interview-50/",
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "interview",
+        "profiling"
+      ],
+      "question": "Production Python service profile karne ke liye `cProfile` / `py-spy` kab choose karte hain?",
+      "answer": "Unit benchmarking aur hotspot call trees ke liye deterministic `cProfile` best hai, jabki live async FastAPI production workers ko zero-restart sampling karne ke liye external low-overhead `py-spy` flamegraphs exact blocking CPU functions dikha dete hain."
+    },
+    {
+      "id": "python:631",
       "part": "python",
       "chapter": "Testing with Pytest & Mocking",
       "url": "python/testing-with-pytest-and-mocking/",
@@ -8450,7 +8994,7 @@
       "answer": "LLM transport ko mock karke business logic, retry/circuit-breaker, RAG retrieval, aur JSON parsers test karte hain; real model quality separate golden-set evaluation suite se measure hoti hai."
     },
     {
-      "id": "python:594",
+      "id": "python:632",
       "part": "python",
       "chapter": "Testing with Pytest & Mocking",
       "url": "python/testing-with-pytest-and-mocking/",
@@ -8464,7 +9008,7 @@
       "answer": "Dependency injection (Protocol + factory) clean architecture aur explicit testability deta hai; `monkeypatch` env vars (`ATLAS_MOCK`) override karne me best hai. Overusing `monkeypatch` tests ko internal module import paths se tightly couple kar deta hai; DI boundaries refactor-safe aur explicit contracts enforce karti hain."
     },
     {
-      "id": "rag:595",
+      "id": "rag:633",
       "part": "rag",
       "chapter": "Advanced Retrieval",
       "url": "rag/advanced-retrieval/",
@@ -8476,7 +9020,7 @@
       "answer": "Dense (semantic) + sparse (BM25 keyword) retrieval ka fusion (RRF se) \u2014 synonym/paraphrase (dense) + exact terms/IDs (sparse) dono cover. Single-technique gap cases production me common failure source hain."
     },
     {
-      "id": "rag:596",
+      "id": "rag:634",
       "part": "rag",
       "chapter": "Advanced Retrieval",
       "url": "rag/advanced-retrieval/",
@@ -8488,7 +9032,7 @@
       "answer": "Retriever = bi-encoder, fast, separately-encoded, recall-oriented (top-50). Reranker = cross-encoder, query+doc jointly encoded, slower, precision-oriented (top-5). Two-stage design: recall pehle, precision baad me. Cross-encoder top-25 ya top-40 shortlist par chalane se precision dramatically badhti hai, jabki top-200 par chalana TTFT latency budget tod dega."
     },
     {
-      "id": "rag:597",
+      "id": "rag:635",
       "part": "rag",
       "chapter": "Advanced Retrieval",
       "url": "rag/advanced-retrieval/",
@@ -8500,7 +9044,7 @@
       "answer": "Multi-part questions (decomposition), poor phrasings (expansion), recall gaps (multi-query). Cost/latency justify karo \u2014 routing: simple queries direct, complex transformed. Multi-turn chat follow-ups (iska limit kya hai?) ke liye history-aware query rewrite mandatory hai, jabki HyDE optional precision vs latency trade-off hai."
     },
     {
-      "id": "rag:598",
+      "id": "rag:636",
       "part": "rag",
       "chapter": "Advanced Retrieval",
       "url": "rag/advanced-retrieval/",
@@ -8512,7 +9056,7 @@
       "answer": "Child chunks se precise vector matching, parent chunk se complete LLM context \u2014 \"precision + context\" dono. Fragmented context (chhote chunks ke saath) ka problem solve."
     },
     {
-      "id": "rag:599",
+      "id": "rag:637",
       "part": "rag",
       "chapter": "Contextual Retrieval & Reranking Deep Dive",
       "url": "rag/contextual-retrieval-and-reranking/",
@@ -8525,7 +9069,7 @@
       "answer": "Kyunki product/service naam (`Gateway`, `Acme`) aksar heading me hote hain body paragraph me nahi \u2014 prefix daalne se BM25 exact-term match bhi recover ho jaata hai."
     },
     {
-      "id": "rag:600",
+      "id": "rag:638",
       "part": "rag",
       "chapter": "Embeddings & Vector Stores (RAG)",
       "url": "rag/embeddings-vector-stores/",
@@ -8537,7 +9081,7 @@
       "answer": "Golden set pe candidates evaluate (precision/recall/MRR), language/domain fit, dimension/latency/cost tradeoff, licence/self-host option. Model change = full re-embed migration plan. Yaad rakho public MTEB leaderboards domain jargon (legal/code/Hinglish) par misrank kar sakte hain, isliye apne 50+ golden queries par eval run karna decisive hai."
     },
     {
-      "id": "rag:601",
+      "id": "rag:639",
       "part": "rag",
       "chapter": "Embeddings & Vector Stores (RAG)",
       "url": "rag/embeddings-vector-stores/",
@@ -8549,7 +9093,7 @@
       "answer": "Document-order sorting, token budget guard, dedupe overlap artifacts, citation IDs preserve, aur prompt me clear delimiters. Quality > volume. Overlapping sibling chunks ko merge/dedupe karne aur top retrieved chunks ko edges par rakhne se lost-in-the-middle degradation kam hota hai."
     },
     {
-      "id": "rag:602",
+      "id": "rag:640",
       "part": "rag",
       "chapter": "Embeddings & Vector Stores (RAG)",
       "url": "rag/embeddings-vector-stores/",
@@ -8561,7 +9105,7 @@
       "answer": "Measure per-stage (embed/search/rerank). Optimise: query embedding cache, ANN index params, batch ops, rerank sirf shortlist pe, streaming generation for perceived latency. Embedding API calls aksar biggest slice (`50\u2013150ms`) leti hain, isliye normalized query cache aur local fast bi-encoders immediate p95 win dete hain."
     },
     {
-      "id": "rag:603",
+      "id": "rag:641",
       "part": "rag",
       "chapter": "Embeddings & Vector Stores (RAG)",
       "url": "rag/embeddings-vector-stores/",
@@ -8573,7 +9117,7 @@
       "answer": "Prototype/solo \u2192 Chroma (zero infra). Production with Postgres + complex metadata/joins/transactions \u2192 pgvector (one DB, SQL filters, backups). Scale/GPU ANN \u2192 FAISS/managed services. Dual-DB sync bugs avoid karne ke liye agar app pehle se PostgreSQL par hai toh `pgvector` HNSW SQL transactions + ACL joins ek saath clean rakhta hai."
     },
     {
-      "id": "rag:604",
+      "id": "rag:642",
       "part": "rag",
       "chapter": "RAG Evaluation & Production",
       "url": "rag/evaluation-production/",
@@ -8585,7 +9129,7 @@
       "answer": "Two layers: retrieval (precision@k, recall@k, MRR on golden set) + generation (faithfulness, answer relevance, citation accuracy \u2014 RAGAS-style LLM-judge with human audit). Regression gates in CI; production feedback loop."
     },
     {
-      "id": "rag:605",
+      "id": "rag:643",
       "part": "rag",
       "chapter": "RAG Evaluation & Production",
       "url": "rag/evaluation-production/",
@@ -8597,7 +9141,7 @@
       "answer": "Bias (verbosity, position), variance, self-preference. Mitigations: rubric + few-shot calibration, structured verdicts, sampled human review, trend-based decisions. Cost aur nondeterminism kam karne ke liye schema/citation checks deterministic code me rakho aur judge ko sirf semantic nuance slice par lagao."
     },
     {
-      "id": "rag:606",
+      "id": "rag:644",
       "part": "rag",
       "chapter": "RAG Evaluation & Production",
       "url": "rag/evaluation-production/",
@@ -8609,7 +9153,7 @@
       "answer": "Versioned incremental ingestion \u2014 new version verify \u2192 atomic swap \u2192 old purge; delete tombstones; status tracking; re-embed migration on model change. Content SHA-256 hash skip unchanged documents ko re-embed karne se bachata hai aur ingestion API cost ~80\u201395% tak reduce kar sakta hai."
     },
     {
-      "id": "rag:607",
+      "id": "rag:645",
       "part": "rag",
       "chapter": "RAG Evaluation & Production",
       "url": "rag/evaluation-production/",
@@ -8621,7 +9165,7 @@
       "answer": "Retrieval latency p95, zero-result rate, refusal rate, faithfulness sample audit, token cost/day, stale-document age. Alerts on thresholds. Sudden refusal-rate spike usually broken ingestion/embedding mismatch dikhata hai, jabki gradual score decay corpus staleness signal karta hai."
     },
     {
-      "id": "rag:608",
+      "id": "rag:646",
       "part": "rag",
       "chapter": "GraphRAG & Agentic RAG",
       "url": "rag/graphrag-and-agentic-rag/",
@@ -8635,7 +9179,7 @@
       "answer": "Graph extraction (LLM entity/edge extraction on every chunk) ingestion cost, latency, aur maintenance complexity 5\u201310\u00d7 badha deta hai. Pehle Hybrid BM25+Dense+Rerank maximize karo; GraphRAG sirf multi-hop/global corpus questions par lagao."
     },
     {
-      "id": "rag:609",
+      "id": "rag:647",
       "part": "rag",
       "chapter": "GraphRAG & Agentic RAG",
       "url": "rag/graphrag-and-agentic-rag/",
@@ -8649,7 +9193,7 @@
       "answer": "Jab user comparative ya multi-hop sawal puche ('Project 04 vs 07 auth differences') jisme ek single vector search dono documents simultaneously na la paaye; simple factual lookups direct hybrid retrieval par faster aur cheaper rehte hain."
     },
     {
-      "id": "rag:610",
+      "id": "rag:648",
       "part": "rag",
       "chapter": "GraphRAG & Agentic RAG",
       "url": "rag/graphrag-and-agentic-rag/",
@@ -8664,7 +9208,7 @@
       "answer": "Generation se pehle lightweight grader retrieved chunks ko `relevant/ambiguous/irrelevant` score deta hai; irrelevant hone par query rewrite ya web/secondary index fallback trigger hota hai aur totally unsupported claims block hote hain."
     },
     {
-      "id": "rag:611",
+      "id": "rag:649",
       "part": "rag",
       "chapter": "GraphRAG & Agentic RAG",
       "url": "rag/graphrag-and-agentic-rag/",
@@ -8679,7 +9223,7 @@
       "answer": "Standard top-K vector RAG poore corpus ke sirf 5 local snippets dekhta hai aur global themes miss karta hai; GraphRAG entity communities banakar hierarchical community summaries aggregate karta hai, though indexing cost significantly higher hoti hai."
     },
     {
-      "id": "rag:612",
+      "id": "rag:650",
       "part": "rag",
       "chapter": "GraphRAG & Agentic RAG",
       "url": "rag/graphrag-and-agentic-rag/",
@@ -8694,7 +9238,7 @@
       "answer": "Document delete ya update hone par chunk-level provenance edge IDs track karni padti hain warna orphan graph entities deleted policy facts survive kar leti hain \u2014 transactional chunk-entity lineage store zaroori hai."
     },
     {
-      "id": "rag:613",
+      "id": "rag:651",
       "part": "rag",
       "chapter": "Ingestion & Chunking",
       "url": "rag/ingestion-chunking/",
@@ -8706,7 +9250,7 @@
       "answer": "Fixed-size (simple, cuts sentences), recursive (paragraph/sentence priority \u2014 default), sentence-aware (clean semantics), semantic (embedding-distance boundaries \u2014 quality/cost tradeoff), parent-child (small-to-big: precise retrieval + full context). Tuning: golden-set metrics se, vibes se nahi."
     },
     {
-      "id": "rag:614",
+      "id": "rag:652",
       "part": "rag",
       "chapter": "Ingestion & Chunking",
       "url": "rag/ingestion-chunking/",
@@ -8718,7 +9262,7 @@
       "answer": "Boundary-crossing answers dono chunks me split ho jaate hain; overlap (10\u201320%) se continuity. Cost: duplication storage + potential duplicate retrieval (dedupe in context assembly). Bahut zyada overlap (40%+) chunk count, vector RAM, aur duplicate context waste badhata hai \u2014 10\u201315% ya parent-child retrieval balanced rehta hai."
     },
     {
-      "id": "rag:615",
+      "id": "rag:653",
       "part": "rag",
       "chapter": "Ingestion & Chunking",
       "url": "rag/ingestion-chunking/",
@@ -8730,7 +9274,7 @@
       "answer": "Multi-column reading order, tables flattened, scanned pages need OCR, rotated text, headers/footers noise. Parsing quality directly retrieval quality define karta hai. Layout-aware parsers (PyMuPDF blocks, Docling) ya table-to-Markdown serialization ke bina numeric table Q&As RAG me silently wrong answers dete hain."
     },
     {
-      "id": "rag:616",
+      "id": "rag:654",
       "part": "rag",
       "chapter": "Ingestion & Chunking",
       "url": "rag/ingestion-chunking/",
@@ -8742,7 +9286,7 @@
       "answer": "Version-based ingestion: naya version parse/chunk/embed \u2192 verify \u2192 atomic swap of doc pointer \u2192 old chunks delete. Status tracking (pending/processing/ready/ failed) + retryable failures. Crash recovery ke liye indexing jobs idempotent honi chahiye taaki duplicate queue retries duplicate vector rows create na karein."
     },
     {
-      "id": "rag:617",
+      "id": "rag:655",
       "part": "rag",
       "chapter": "Multimodal & Text-to-SQL RAG",
       "url": "rag/multimodal-and-sql-rag/",
@@ -8756,7 +9300,7 @@
       "answer": "Layered defense: (1) DB connection strictly read-only role (`SELECT` only), (2) AST/regex single-statement `SELECT`/`WITH` validator + forced `LIMIT`, (3) tenant `WHERE` filter enforced server-side. Schema RAG me bhi sirf non-PII allowlisted views/tables expose karo taaki SQL injection ke bina bhi valid `SELECT` sensitive columns leak na kare."
     },
     {
-      "id": "rag:618",
+      "id": "rag:656",
       "part": "rag",
       "chapter": "RAG Introduction",
       "url": "rag/rag-introduction/",
@@ -8768,7 +9312,7 @@
       "answer": "Retrieval-Augmented Generation \u2014 relevant private/fresh documents retrieve karke LLM context me dena, grounded + cited answers ke liye. Solves: knowledge cutoff, private data access, hallucination reduction, provenance \u2014 bina training ke."
     },
     {
-      "id": "rag:619",
+      "id": "rag:657",
       "part": "rag",
       "chapter": "RAG Introduction",
       "url": "rag/rag-introduction/",
@@ -8780,7 +9324,7 @@
       "answer": "Knowledge (private, changing) \u2192 RAG (fast updates, citations). Behaviour (style/format/domain tone) \u2192 fine-tuning. Common: combo. Fine-tuning se new facts reliably inject nahi hote. Real production systems dono combine kar sakte hain: behavior/tool format fine-tune karke live factual citations RAG index se serve karo."
     },
     {
-      "id": "rag:620",
+      "id": "rag:658",
       "part": "rag",
       "chapter": "RAG Introduction",
       "url": "rag/rag-introduction/",
@@ -8792,7 +9336,7 @@
       "answer": "Ingestion (parse \u2192 clean \u2192 chunk \u2192 embed \u2192 index) + query (embed \u2192 retrieve \u2192 rerank \u2192 context assembly \u2192 grounded generation \u2192 citations). Har component measurable retrieval/eval metrics se."
     },
     {
-      "id": "rag:621",
+      "id": "rag:659",
       "part": "rag",
       "chapter": "RAG Introduction",
       "url": "rag/rag-introduction/",
@@ -8804,7 +9348,7 @@
       "answer": "Golden set (questions \u2192 relevant chunks) pe precision@k/recall@k/MRR ([evaluation chapter](evaluation-production.md)); generation pe faithfulness/answer relevance. Both layers measured separately. Agar `hit@5` low hai toh LLM prompt tweak karne se kuch nahi hoga \u2014 pehle chunking, BM25 fusion, ya query rewriting fix karo."
     },
     {
-      "id": "system-design:622",
+      "id": "system-design:660",
       "part": "system-design",
       "chapter": "Distributed Systems",
       "url": "system-design/distributed-systems/",
@@ -8817,7 +9361,7 @@
       "answer": "Ek single incoming `trace_id` child spans me Gateway auth, BM25 query, Embedding API, Reranker, MCP SQL call, aur LLM TTFT ko waterfall chart me dikhata hai taaki exact p99 culprit optimize ho sake."
     },
     {
-      "id": "system-design:623",
+      "id": "system-design:661",
       "part": "system-design",
       "chapter": "Distributed Systems",
       "url": "system-design/distributed-systems/",
@@ -8830,7 +9374,7 @@
       "answer": "DB commit ke baad broker publish fail hone par orphan state banti hai; same ACID DB transaction me `outbox` table row likh kar background relay reliable at-least-once event delivery guarantee karta hai."
     },
     {
-      "id": "system-design:624",
+      "id": "system-design:662",
       "part": "system-design",
       "chapter": "Distributed Systems",
       "url": "system-design/distributed-systems/",
@@ -8843,7 +9387,7 @@
       "answer": "Multiple app replicas ek hi cron schedule chalane par duplicate embedding bills banate hain; Redis/DB lease with fencing token + TTL ensure karta hai ki sirf ek active leader batch run kare."
     },
     {
-      "id": "system-design:625",
+      "id": "system-design:663",
       "part": "system-design",
       "chapter": "Distributed Systems",
       "url": "system-design/distributed-systems/",
@@ -8856,7 +9400,7 @@
       "answer": "Hedged request sirf tab backup provider par parallel duplicate call bhejta hai jab primary P95 wait cross kar chuka ho \u2014 rare tail latency cut hoti hai (~5% extra calls) jabki blind retries sab slow requests double karti hain."
     },
     {
-      "id": "system-design:626",
+      "id": "system-design:664",
       "part": "system-design",
       "chapter": "Distributed Systems",
       "url": "system-design/distributed-systems/",
@@ -8869,7 +9413,7 @@
       "answer": "User PDF upload karte hi turant chat puchta hai jabki async embedding worker ko 3 seconds lagte hain; indexing `status=ready` polling, synchronous small-doc fast path, ya UI progress banner confusion rokta hai."
     },
     {
-      "id": "system-design:627",
+      "id": "system-design:665",
       "part": "system-design",
       "chapter": "Distributed Systems",
       "url": "system-design/distributed-systems/",
@@ -8882,7 +9426,7 @@
       "answer": "Cross-region synchronous Redis check har call me 50\u2013150ms WAN RTT add karta hai; regional local token buckets async periodic quota reconciliation ke saath ultra-fast enforcement dete hain with minor burst tolerance."
     },
     {
-      "id": "system-design:628",
+      "id": "system-design:666",
       "part": "system-design",
       "chapter": "Distributed Systems",
       "url": "system-design/distributed-systems/",
@@ -8895,7 +9439,7 @@
       "answer": "Live table me mixed old aur new vector dimensions/models overwrite karne se search scores garbage ho jaate hain; naya `v2` index shadow backfill aur eval pass hone ke baad atomic pointer flip seamless swap deta hai."
     },
     {
-      "id": "system-design:629",
+      "id": "system-design:667",
       "part": "system-design",
       "chapter": "Distributed Systems",
       "url": "system-design/distributed-systems/",
@@ -8908,7 +9452,7 @@
       "answer": "Har tenant ke chunks ek Data Encryption Key (DEK) se encrypt hote hain aur woh DEK customer-controlled KMS Key Encryption Key (KEK) se wrap hota hai \u2014 key revoke karte hi tenant data instantly unreadable ho jaata hai."
     },
     {
-      "id": "system-design:630",
+      "id": "system-design:668",
       "part": "system-design",
       "chapter": "System Design Fundamentals",
       "url": "system-design/fundamentals/",
@@ -8921,7 +9465,7 @@
       "answer": "Stateless FastAPI gateways load balancer ke peeche horizontally auto-scale ho jaate hain jab rate-limit/session state Redis me ho, jabki single-node HNSW vector DBs pehle vertical RAM/GPU scaling aur phir sharding maangte hain."
     },
     {
-      "id": "system-design:631",
+      "id": "system-design:669",
       "part": "system-design",
       "chapter": "System Design Fundamentals",
       "url": "system-design/fundamentals/",
@@ -8934,7 +9478,7 @@
       "answer": "Naive `hash(key) % N` N badalte hi ~90%+ keys remap karke massive cache miss wave bhejta hai; hash ring with virtual nodes sirf `1/N` keys adjacent nodes par shift karta hai."
     },
     {
-      "id": "system-design:632",
+      "id": "system-design:670",
       "part": "system-design",
       "chapter": "System Design Fundamentals",
       "url": "system-design/fundamentals/",
@@ -8947,7 +9491,7 @@
       "answer": "Billing ledger aur auth revocation strict Consistency (CP) maangte hain taaki double-spend ya revoked key na chale, jabki edge rate-limiting brief partition me slight local over-admission tolerate karke high Availability (AP) chun sakti hai."
     },
     {
-      "id": "system-design:633",
+      "id": "system-design:671",
       "part": "system-design",
       "chapter": "System Design Fundamentals",
       "url": "system-design/fundamentals/",
@@ -8960,7 +9504,7 @@
       "answer": "Write-Through cache aur DB dono synchronously update karke strong consistency deta hai par write latency badhata hai; Write-Behind fast async telemetry buffering ke liye great hai at risk of un-flushed node crash loss."
     },
     {
-      "id": "system-design:634",
+      "id": "system-design:672",
       "part": "system-design",
       "chapter": "System Design Fundamentals",
       "url": "system-design/fundamentals/",
@@ -8973,7 +9517,7 @@
       "answer": "Heavy PDF OCR aur embedding jobs async decouple hone se HTTP uploads instant `202 Accepted` return karti hain, aur corrupt PDFs retries exhaust karke DLQ me quarantine hokar healthy worker pool block nahi kartin."
     },
     {
-      "id": "system-design:635",
+      "id": "system-design:673",
       "part": "system-design",
       "chapter": "System Design Fundamentals",
       "url": "system-design/fundamentals/",
@@ -8986,7 +9530,7 @@
       "answer": "Jab queue depth ya KV cache utilization threshold cross kare toh bina bounded timeout wait kiye naye low-priority requests `429`/`503` par turant shed karne se active requests healthy SLA me finish ho paati hain."
     },
     {
-      "id": "system-design:636",
+      "id": "system-design:674",
       "part": "system-design",
       "chapter": "System Design Fundamentals",
       "url": "system-design/fundamentals/",
@@ -8999,7 +9543,7 @@
       "answer": "Normal calls `CLOSED` rehte hain; consecutive failures/timeouts threshold hit karne par `OPEN` turant primary skip kar secondary provider use karta hai; cooldown ke baad `HALF_OPEN` ek probe call se recovery verify karta hai."
     },
     {
-      "id": "system-design:637",
+      "id": "system-design:675",
       "part": "system-design",
       "chapter": "System Design Fundamentals",
       "url": "system-design/fundamentals/",

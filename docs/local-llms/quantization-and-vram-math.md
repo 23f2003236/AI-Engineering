@@ -18,6 +18,46 @@ Ek 8B parameter model `FP16` (2 bytes/param) me **16 GB** sirf weights ke liye l
 
 <div id="atlas-vram-calc" class="atlas-card-box"></div>
 
+### Runnable Python VRAM + KV-Cache Estimator
+
+```python
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class ModelConfig:
+    name: str
+    params_b: float
+    layers: int
+    kv_heads: int
+    head_dim: int = 128
+
+def estimate_vram_gb(
+    cfg: ModelConfig,
+    bytes_per_weight: float = 0.5,  # 4-bit GGUF/AWQ
+    seq_len: int = 8192,
+    batch_size: int = 8,
+    kv_bytes: float = 2.0,          # FP16 KV cache
+) -> dict[str, float]:
+    weights_gb = (cfg.params_b * 1e9 * bytes_per_weight) / (1024**3)
+    # KV cache = 2 (K & V) * layers * kv_heads * head_dim * seq_len * batch * dtype_bytes
+    kv_elements = 2 * cfg.layers * cfg.kv_heads * cfg.head_dim * seq_len * batch_size
+    kv_gb = (kv_elements * kv_bytes) / (1024**3)
+    cuda_overhead_gb = 1.2
+    total_gb = weights_gb + kv_gb + cuda_overhead_gb
+    return {
+        "weights_gb": round(weights_gb, 2),
+        "kv_gb": round(kv_gb, 2),
+        "total_gb": round(total_gb, 2),
+    }
+
+llama8b = ModelConfig(name="Llama-8B-GQA", params_b=8.0, layers=32, kv_heads=8)
+res_int4 = estimate_vram_gb(llama8b, bytes_per_weight=0.5, seq_len=8192, batch_size=8)
+res_fp16 = estimate_vram_gb(llama8b, bytes_per_weight=2.0, seq_len=8192, batch_size=8)
+print("4-bit (8k ctx, batch 8):", res_int4)
+print("FP16  (8k ctx, batch 8):", res_fp16)
+assert res_int4["total_gb"] < 16.0
+```
+
 ## 3. Interview Q&A
 
 **Q1. `Q4_K_M` vs `FP16` me kya tradeoff hota hai?**

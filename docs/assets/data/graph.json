@@ -35,8 +35,8 @@
       "path": "agentic-ai/agent-framework-comparison.md",
       "title": "Agent Framework Comparison (2026 Landscape)",
       "part": "agentic-ai",
-      "words": 364,
-      "reading_min": 2,
+      "words": 646,
+      "reading_min": 4,
       "tags": [
         "agents",
         "langgraph",
@@ -91,9 +91,12 @@
       "path": "agentic-ai/index.md",
       "title": "Part 13 \u2014 Agentic AI Engineering",
       "part": "agentic-ai",
-      "words": 156,
-      "reading_min": 1,
-      "tags": [],
+      "words": 452,
+      "reading_min": 3,
+      "tags": [
+        "agents",
+        "architecture"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -131,8 +134,8 @@
       "path": "ai-frontends/index.md",
       "title": "Part 23 \u2014 AI Frontends & Interactive Demos",
       "part": "ai-frontends",
-      "words": 61,
-      "reading_min": 1,
+      "words": 438,
+      "reading_min": 2,
       "tags": [
         "ai-frontends",
         "fastapi",
@@ -655,11 +658,15 @@
     {
       "url": "devops/",
       "path": "devops/index.md",
-      "title": "Part 15 \u2014 DevOps & Deployment",
+      "title": "Part 15 \u2014 DevOps & Deployment for AI Engineers",
       "part": "devops",
-      "words": 148,
-      "reading_min": 1,
-      "tags": [],
+      "words": 399,
+      "reading_min": 2,
+      "tags": [
+        "devops",
+        "docker",
+        "ci-cd"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -768,8 +775,8 @@
       "path": "evals/index.md",
       "title": "Part 22 \u2014 LLM Evaluation & Testing",
       "part": "evals",
-      "words": 68,
-      "reading_min": 1,
+      "words": 414,
+      "reading_min": 2,
       "tags": [
         "evals",
         "testing",
@@ -914,8 +921,8 @@
       "path": "fine-tuning/index.md",
       "title": "Part 21 \u2014 Fine-Tuning & Alignment",
       "part": "fine-tuning",
-      "words": 79,
-      "reading_min": 1,
+      "words": 425,
+      "reading_min": 2,
       "tags": [
         "fine-tuning",
         "deep-learning"
@@ -1502,9 +1509,12 @@
       "path": "langgraph/index.md",
       "title": "Part 11 \u2014 LangGraph",
       "part": "langgraph",
-      "words": 132,
-      "reading_min": 1,
-      "tags": [],
+      "words": 416,
+      "reading_min": 2,
+      "tags": [
+        "langgraph",
+        "agents"
+      ],
       "difficulty": "",
       "status": ""
     },
@@ -1571,8 +1581,8 @@
       "path": "local-llms/index.md",
       "title": "Part 20 \u2014 Open-Source LLMs & Local Inference",
       "part": "local-llms",
-      "words": 65,
-      "reading_min": 1,
+      "words": 440,
+      "reading_min": 2,
       "tags": [
         "local-llm",
         "deep-learning"
@@ -1599,8 +1609,8 @@
       "path": "local-llms/quantization-and-vram-math.md",
       "title": "Quantization (GGUF / AWQ / GPTQ) & VRAM Math",
       "part": "local-llms",
-      "words": 616,
-      "reading_min": 3,
+      "words": 780,
+      "reading_min": 4,
       "tags": [
         "local-llm",
         "mathematics"
@@ -2131,8 +2141,8 @@
       "path": "python/python-interview-50.md",
       "title": "Python Interview 50 Q&A",
       "part": "python",
-      "words": 689,
-      "reading_min": 4,
+      "words": 3150,
+      "reading_min": 18,
       "tags": [
         "python",
         "interview"
@@ -2329,8 +2339,8 @@
       "path": "system-design/capacity-estimation-drills.md",
       "title": "Capacity Estimation Drills for AI System Design",
       "part": "system-design",
-      "words": 269,
-      "reading_min": 1,
+      "words": 395,
+      "reading_min": 2,
       "tags": [
         "system-design",
         "interview",
@@ -2481,7 +2491,51 @@
     },
     {
       "source": "agentic-ai/",
+      "target": "generative-ai/structured-outputs-and-function-calling/"
+    },
+    {
+      "source": "agentic-ai/",
+      "target": "langchain/"
+    },
+    {
+      "source": "agentic-ai/",
+      "target": "langgraph/"
+    },
+    {
+      "source": "agentic-ai/",
       "target": "agentic-ai/agent-fundamentals/"
+    },
+    {
+      "source": "agentic-ai/",
+      "target": "agentic-ai/agent-design-patterns/"
+    },
+    {
+      "source": "agentic-ai/",
+      "target": "agentic-ai/agent-memory/"
+    },
+    {
+      "source": "agentic-ai/",
+      "target": "agentic-ai/multi-agent-architectures/"
+    },
+    {
+      "source": "agentic-ai/",
+      "target": "agentic-ai/agent-evals/"
+    },
+    {
+      "source": "agentic-ai/",
+      "target": "agentic-ai/computer-use-and-browser-agents/"
+    },
+    {
+      "source": "agentic-ai/",
+      "target": "agentic-ai/agent-framework-comparison/"
+    },
+    {
+      "source": "agentic-ai/",
+      "target": "projects/05-langchain-app/"
+    },
+    {
+      "source": "agentic-ai/",
+      "target": "projects/06-langgraph-agent/"
     },
     {
       "source": "agentic-ai/multi-agent-architectures/",
@@ -2505,11 +2559,27 @@
     },
     {
       "source": "ai-frontends/",
+      "target": "fastapi/ai-apis-fastapi/"
+    },
+    {
+      "source": "ai-frontends/",
       "target": "ai-frontends/gradio-streamlit-hf-spaces/"
     },
     {
       "source": "ai-frontends/",
       "target": "ai-frontends/streaming-chat-ui-js/"
+    },
+    {
+      "source": "ai-frontends/",
+      "target": "projects/02-nvidia-gateway/"
+    },
+    {
+      "source": "ai-frontends/",
+      "target": "projects/03-document-rag/"
+    },
+    {
+      "source": "ai-frontends/",
+      "target": "projects/08-ai-capstone/"
     },
     {
       "source": "ai-frontends/streaming-chat-ui-js/",
@@ -3021,7 +3091,31 @@
     },
     {
       "source": "devops/",
+      "target": "computer-science/bash-scripting-and-linux/"
+    },
+    {
+      "source": "devops/",
+      "target": "fastapi/fastapi-foundations/"
+    },
+    {
+      "source": "devops/",
       "target": "devops/docker-cicd/"
+    },
+    {
+      "source": "devops/",
+      "target": "devops/cloud-deployment-hands-on/"
+    },
+    {
+      "source": "devops/",
+      "target": "devops/nginx-monitoring-and-secrets/"
+    },
+    {
+      "source": "devops/",
+      "target": "projects/02-nvidia-gateway/"
+    },
+    {
+      "source": "devops/",
+      "target": "projects/08-ai-capstone/"
     },
     {
       "source": "devops/nginx-monitoring-and-secrets/",
@@ -3125,6 +3219,14 @@
     },
     {
       "source": "evals/",
+      "target": "python/testing-with-pytest-and-mocking/"
+    },
+    {
+      "source": "evals/",
+      "target": "rag/evaluation-production/"
+    },
+    {
+      "source": "evals/",
       "target": "evals/golden-datasets-and-metrics/"
     },
     {
@@ -3133,11 +3235,19 @@
     },
     {
       "source": "evals/",
+      "target": "projects/04-production-rag/"
+    },
+    {
+      "source": "evals/",
+      "target": "projects/08-ai-capstone/"
+    },
+    {
+      "source": "evals/",
       "target": "production-ai/evals-driven-development/"
     },
     {
       "source": "evals/",
-      "target": "projects/04-production-rag/"
+      "target": "agentic-ai/agent-evals/"
     },
     {
       "source": "evals/llm-as-judge-and-ci-gates/",
@@ -3301,6 +3411,14 @@
     },
     {
       "source": "fine-tuning/",
+      "target": "deep-learning/llm-fundamentals/"
+    },
+    {
+      "source": "fine-tuning/",
+      "target": "rag/rag-introduction/"
+    },
+    {
+      "source": "fine-tuning/",
       "target": "fine-tuning/dataset-prep-and-sft/"
     },
     {
@@ -3310,6 +3428,14 @@
     {
       "source": "fine-tuning/",
       "target": "fine-tuning/dpo-and-alignment/"
+    },
+    {
+      "source": "fine-tuning/",
+      "target": "local-llms/quantization-and-vram-math/"
+    },
+    {
+      "source": "fine-tuning/",
+      "target": "evals/llm-as-judge-and-ci-gates/"
     },
     {
       "source": "fine-tuning/lora-qlora-peft/",
@@ -4421,7 +4547,39 @@
     },
     {
       "source": "langgraph/",
+      "target": "python/pydantic-and-data-validation/"
+    },
+    {
+      "source": "langgraph/",
+      "target": "langchain/core-concepts/"
+    },
+    {
+      "source": "langgraph/",
       "target": "langgraph/graph-fundamentals/"
+    },
+    {
+      "source": "langgraph/",
+      "target": "langgraph/state-and-persistence/"
+    },
+    {
+      "source": "langgraph/",
+      "target": "langgraph/human-in-the-loop/"
+    },
+    {
+      "source": "langgraph/",
+      "target": "langgraph/multi-agent-patterns/"
+    },
+    {
+      "source": "langgraph/",
+      "target": "langgraph/streaming-and-deployment/"
+    },
+    {
+      "source": "langgraph/",
+      "target": "projects/06-langgraph-agent/"
+    },
+    {
+      "source": "langgraph/",
+      "target": "projects/08-ai-capstone/"
     },
     {
       "source": "langgraph/multi-agent-patterns/",
@@ -4461,6 +4619,14 @@
     },
     {
       "source": "local-llms/",
+      "target": "deep-learning/inference-optimization/"
+    },
+    {
+      "source": "local-llms/",
+      "target": "generative-ai/llm-api-fundamentals/"
+    },
+    {
+      "source": "local-llms/",
       "target": "local-llms/huggingface-ecosystem/"
     },
     {
@@ -4470,6 +4636,14 @@
     {
       "source": "local-llms/",
       "target": "local-llms/quantization-and-vram-math/"
+    },
+    {
+      "source": "local-llms/",
+      "target": "projects/02-nvidia-gateway/"
+    },
+    {
+      "source": "local-llms/",
+      "target": "nvidia-nim/provider-agnostic-and-local-models/"
     },
     {
       "source": "local-llms/ollama-vllm-llamacpp/",
@@ -5707,8 +5881,52 @@
     ],
     "agentic-ai/": [
       {
+        "url": "generative-ai/structured-outputs-and-function-calling/",
+        "title": "Structured Outputs & Function Calling"
+      },
+      {
+        "url": "langchain/",
+        "title": "Part 10 \u2014 LangChain"
+      },
+      {
+        "url": "langgraph/",
+        "title": "Part 11 \u2014 LangGraph"
+      },
+      {
         "url": "agentic-ai/agent-fundamentals/",
         "title": "Agent Fundamentals"
+      },
+      {
+        "url": "agentic-ai/agent-design-patterns/",
+        "title": "Agent Design Patterns (ReAct, Plan-Execute, Reflection)"
+      },
+      {
+        "url": "agentic-ai/agent-memory/",
+        "title": "Agent Memory Architectures"
+      },
+      {
+        "url": "agentic-ai/multi-agent-architectures/",
+        "title": "Multi-Agent Architectures & Coordination"
+      },
+      {
+        "url": "agentic-ai/agent-evals/",
+        "title": "Evaluating AI Agents (Trajectory & Outcome)"
+      },
+      {
+        "url": "agentic-ai/computer-use-and-browser-agents/",
+        "title": "Computer-Use & Browser Agents"
+      },
+      {
+        "url": "agentic-ai/agent-framework-comparison/",
+        "title": "Agent Framework Comparison (2026 Landscape)"
+      },
+      {
+        "url": "projects/05-langchain-app/",
+        "title": "Project 05 \u2014 LangChain 1.x Application"
+      },
+      {
+        "url": "projects/06-langgraph-agent/",
+        "title": "Project 06 \u2014 LangGraph Research Agent"
       }
     ],
     "agentic-ai/multi-agent-architectures/": [
@@ -5737,12 +5955,28 @@
     ],
     "ai-frontends/": [
       {
+        "url": "fastapi/ai-apis-fastapi/",
+        "title": "AI APIs with FastAPI"
+      },
+      {
         "url": "ai-frontends/gradio-streamlit-hf-spaces/",
         "title": "Gradio, Streamlit & Hugging Face Spaces"
       },
       {
         "url": "ai-frontends/streaming-chat-ui-js/",
         "title": "Streaming Chat UI in Vanilla JavaScript (SSE)"
+      },
+      {
+        "url": "projects/02-nvidia-gateway/",
+        "title": "Project 02 \u2014 NVIDIA LLM API Gateway"
+      },
+      {
+        "url": "projects/03-document-rag/",
+        "title": "Project 03 \u2014 Document RAG Assistant"
+      },
+      {
+        "url": "projects/08-ai-capstone/",
+        "title": "Project 08 \u2014 AI Engineering Capstone"
       }
     ],
     "ai-frontends/streaming-chat-ui-js/": [
@@ -6321,8 +6555,32 @@
     ],
     "devops/": [
       {
+        "url": "computer-science/bash-scripting-and-linux/",
+        "title": "Bash Scripting & Linux Essentials"
+      },
+      {
+        "url": "fastapi/fastapi-foundations/",
+        "title": "FastAPI Foundations"
+      },
+      {
         "url": "devops/docker-cicd/",
         "title": "Docker & CI/CD"
+      },
+      {
+        "url": "devops/cloud-deployment-hands-on/",
+        "title": "Cloud Deployment Hands-On (VMs, Containers & PaaS)"
+      },
+      {
+        "url": "devops/nginx-monitoring-and-secrets/",
+        "title": "Nginx Reverse Proxy, SSE Buffering, Monitoring & Secrets"
+      },
+      {
+        "url": "projects/02-nvidia-gateway/",
+        "title": "Project 02 \u2014 NVIDIA LLM API Gateway"
+      },
+      {
+        "url": "projects/08-ai-capstone/",
+        "title": "Project 08 \u2014 AI Engineering Capstone"
       }
     ],
     "devops/nginx-monitoring-and-secrets/": [
@@ -6443,6 +6701,14 @@
     ],
     "evals/": [
       {
+        "url": "python/testing-with-pytest-and-mocking/",
+        "title": "Testing with Pytest & Mocking"
+      },
+      {
+        "url": "rag/evaluation-production/",
+        "title": "RAG Evaluation & Production"
+      },
+      {
         "url": "evals/golden-datasets-and-metrics/",
         "title": "Golden Datasets & RAG Metrics"
       },
@@ -6451,12 +6717,20 @@
         "title": "LLM-as-Judge & CI Regression Gates"
       },
       {
+        "url": "projects/04-production-rag/",
+        "title": "Project 04 \u2014 Production-Ready Hybrid RAG"
+      },
+      {
+        "url": "projects/08-ai-capstone/",
+        "title": "Project 08 \u2014 AI Engineering Capstone"
+      },
+      {
         "url": "production-ai/evals-driven-development/",
         "title": "Evals-Driven Development (EDD)"
       },
       {
-        "url": "projects/04-production-rag/",
-        "title": "Project 04 \u2014 Production-Ready Hybrid RAG"
+        "url": "agentic-ai/agent-evals/",
+        "title": "Evaluating AI Agents (Trajectory & Outcome)"
       }
     ],
     "evals/llm-as-judge-and-ci-gates/": [
@@ -6641,6 +6915,14 @@
     ],
     "fine-tuning/": [
       {
+        "url": "deep-learning/llm-fundamentals/",
+        "title": "LLM Fundamentals"
+      },
+      {
+        "url": "rag/rag-introduction/",
+        "title": "RAG Introduction"
+      },
+      {
         "url": "fine-tuning/dataset-prep-and-sft/",
         "title": "Dataset Prep & Supervised Fine-Tuning (SFT)"
       },
@@ -6651,6 +6933,14 @@
       {
         "url": "fine-tuning/dpo-and-alignment/",
         "title": "DPO & Alignment Basics"
+      },
+      {
+        "url": "local-llms/quantization-and-vram-math/",
+        "title": "Quantization (GGUF / AWQ / GPTQ) & VRAM Math"
+      },
+      {
+        "url": "evals/llm-as-judge-and-ci-gates/",
+        "title": "LLM-as-Judge & CI Regression Gates"
       }
     ],
     "fine-tuning/lora-qlora-peft/": [
@@ -7495,7 +7785,7 @@
       },
       {
         "url": "devops/",
-        "title": "Part 15 \u2014 DevOps & Deployment"
+        "title": "Part 15 \u2014 DevOps & Deployment for AI Engineers"
       },
       {
         "url": "interview-preparation/resume-portfolio-templates/",
@@ -7700,7 +7990,7 @@
       },
       {
         "url": "devops/",
-        "title": "Part 15 \u2014 DevOps & Deployment"
+        "title": "Part 15 \u2014 DevOps & Deployment for AI Engineers"
       },
       {
         "url": "dsa/",
@@ -7841,8 +8131,40 @@
     ],
     "langgraph/": [
       {
+        "url": "python/pydantic-and-data-validation/",
+        "title": "Pydantic v2 & Data Validation"
+      },
+      {
+        "url": "langchain/core-concepts/",
+        "title": "LangChain Core Concepts"
+      },
+      {
         "url": "langgraph/graph-fundamentals/",
         "title": "LangGraph Fundamentals"
+      },
+      {
+        "url": "langgraph/state-and-persistence/",
+        "title": "LangGraph State, Reducers & Persistence"
+      },
+      {
+        "url": "langgraph/human-in-the-loop/",
+        "title": "Human-in-the-Loop (HITL) with interrupt()"
+      },
+      {
+        "url": "langgraph/multi-agent-patterns/",
+        "title": "Multi-Agent Patterns in LangGraph"
+      },
+      {
+        "url": "langgraph/streaming-and-deployment/",
+        "title": "LangGraph Streaming, Error Recovery & Deployment"
+      },
+      {
+        "url": "projects/06-langgraph-agent/",
+        "title": "Project 06 \u2014 LangGraph Research Agent"
+      },
+      {
+        "url": "projects/08-ai-capstone/",
+        "title": "Project 08 \u2014 AI Engineering Capstone"
       }
     ],
     "langgraph/multi-agent-patterns/": [
@@ -7891,6 +8213,14 @@
     ],
     "local-llms/": [
       {
+        "url": "deep-learning/inference-optimization/",
+        "title": "LLM Inference Optimization"
+      },
+      {
+        "url": "generative-ai/llm-api-fundamentals/",
+        "title": "LLM API Fundamentals"
+      },
+      {
         "url": "local-llms/huggingface-ecosystem/",
         "title": "Hugging Face Ecosystem & Model Selection"
       },
@@ -7901,6 +8231,14 @@
       {
         "url": "local-llms/quantization-and-vram-math/",
         "title": "Quantization (GGUF / AWQ / GPTQ) & VRAM Math"
+      },
+      {
+        "url": "projects/02-nvidia-gateway/",
+        "title": "Project 02 \u2014 NVIDIA LLM API Gateway"
+      },
+      {
+        "url": "nvidia-nim/provider-agnostic-and-local-models/",
+        "title": "Provider-Agnostic Adapters & Local Models (Ollama)"
       }
     ],
     "local-llms/ollama-vllm-llamacpp/": [
@@ -9294,6 +9632,10 @@
         "title": "Agent Design Patterns (ReAct, Plan-Execute, Reflection)"
       },
       {
+        "url": "agentic-ai/",
+        "title": "Part 13 \u2014 Agentic AI Engineering"
+      },
+      {
         "url": "glossary/",
         "title": "A-Z Glossary"
       },
@@ -9334,6 +9676,10 @@
         "title": "Evaluating AI Agents (Trajectory & Outcome)"
       },
       {
+        "url": "agentic-ai/",
+        "title": "Part 13 \u2014 Agentic AI Engineering"
+      },
+      {
         "url": "interview-preparation/resume-portfolio-templates/",
         "title": "Resume & Portfolio Templates"
       },
@@ -9360,12 +9706,20 @@
         "title": "Evaluating AI Agents (Trajectory & Outcome)"
       },
       {
+        "url": "agentic-ai/",
+        "title": "Part 13 \u2014 Agentic AI Engineering"
+      },
+      {
         "url": "interview-preparation/resume-portfolio-templates/",
         "title": "Resume & Portfolio Templates"
       },
       {
         "url": "langgraph/human-in-the-loop/",
         "title": "Human-in-the-Loop (HITL) with interrupt()"
+      },
+      {
+        "url": "langgraph/",
+        "title": "Part 11 \u2014 LangGraph"
       },
       {
         "url": "langgraph/state-and-persistence/",
@@ -9402,6 +9756,10 @@
       {
         "url": "agentic-ai/agent-framework-comparison/",
         "title": "Agent Framework Comparison (2026 Landscape)"
+      },
+      {
+        "url": "agentic-ai/",
+        "title": "Part 13 \u2014 Agentic AI Engineering"
       },
       {
         "url": "glossary/",
@@ -9628,6 +9986,10 @@
       {
         "url": "evals/golden-datasets-and-metrics/",
         "title": "Golden Datasets & RAG Metrics"
+      },
+      {
+        "url": "evals/",
+        "title": "Part 22 \u2014 LLM Evaluation & Testing"
       },
       {
         "url": "fastapi/ai-apis-fastapi/",
@@ -9904,6 +10266,10 @@
       {
         "url": "langgraph/human-in-the-loop/",
         "title": "Human-in-the-Loop (HITL) with interrupt()"
+      },
+      {
+        "url": "langgraph/",
+        "title": "Part 11 \u2014 LangGraph"
       }
     ],
     "langgraph/human-in-the-loop/": [
@@ -9916,8 +10282,90 @@
         "title": "A-Z Glossary"
       },
       {
+        "url": "langgraph/",
+        "title": "Part 11 \u2014 LangGraph"
+      },
+      {
         "url": "projects/06-langgraph-agent/",
         "title": "Project 06 \u2014 LangGraph Research Agent"
+      }
+    ],
+    "generative-ai/structured-outputs-and-function-calling/": [
+      {
+        "url": "agentic-ai/",
+        "title": "Part 13 \u2014 Agentic AI Engineering"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
+        "url": "langchain/tools-and-structured-output/",
+        "title": "Tools & Structured Output in LangChain 1.x"
+      },
+      {
+        "url": "python/pydantic-and-data-validation/",
+        "title": "Pydantic v2 & Data Validation"
+      }
+    ],
+    "langchain/": [
+      {
+        "url": "agentic-ai/",
+        "title": "Part 13 \u2014 Agentic AI Engineering"
+      },
+      {
+        "url": "interview-preparation/ai-engineer-interview-guide/",
+        "title": "AI Engineer Interview Guide"
+      },
+      {
+        "url": "interview-preparation/fresher-90-day-job-plan/",
+        "title": "90-Day India Job Plan & Cold Outreach Templates"
+      }
+    ],
+    "langgraph/": [
+      {
+        "url": "agentic-ai/",
+        "title": "Part 13 \u2014 Agentic AI Engineering"
+      },
+      {
+        "url": "interview-preparation/fresher-90-day-job-plan/",
+        "title": "90-Day India Job Plan & Cold Outreach Templates"
+      },
+      {
+        "url": "langchain/core-concepts/",
+        "title": "LangChain Core Concepts"
+      }
+    ],
+    "agentic-ai/agent-memory/": [
+      {
+        "url": "agentic-ai/",
+        "title": "Part 13 \u2014 Agentic AI Engineering"
+      }
+    ],
+    "agentic-ai/agent-evals/": [
+      {
+        "url": "agentic-ai/",
+        "title": "Part 13 \u2014 Agentic AI Engineering"
+      },
+      {
+        "url": "evals/",
+        "title": "Part 22 \u2014 LLM Evaluation & Testing"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "agentic-ai/computer-use-and-browser-agents/": [
+      {
+        "url": "agentic-ai/",
+        "title": "Part 13 \u2014 Agentic AI Engineering"
+      }
+    ],
+    "agentic-ai/agent-framework-comparison/": [
+      {
+        "url": "agentic-ai/",
+        "title": "Part 13 \u2014 Agentic AI Engineering"
       }
     ],
     "langgraph/multi-agent-patterns/": [
@@ -9928,6 +10376,10 @@
       {
         "url": "glossary/",
         "title": "A-Z Glossary"
+      },
+      {
+        "url": "langgraph/",
+        "title": "Part 11 \u2014 LangGraph"
       }
     ],
     "system-design/ai-system-designs-2/": [
@@ -9966,6 +10418,10 @@
         "title": "Gradio, Streamlit & Hugging Face Spaces"
       },
       {
+        "url": "ai-frontends/",
+        "title": "Part 23 \u2014 AI Frontends & Interactive Demos"
+      },
+      {
         "url": "interview-preparation/resume-portfolio-templates/",
         "title": "Resume & Portfolio Templates"
       },
@@ -9980,6 +10436,10 @@
         "title": "Gradio, Streamlit & Hugging Face Spaces"
       },
       {
+        "url": "ai-frontends/",
+        "title": "Part 23 \u2014 AI Frontends & Interactive Demos"
+      },
+      {
         "url": "databases/nosql-and-caching/",
         "title": "NoSQL, Redis & Caching Patterns"
       },
@@ -9988,12 +10448,24 @@
         "title": "Cloud Deployment Hands-On (VMs, Containers & PaaS)"
       },
       {
+        "url": "devops/",
+        "title": "Part 15 \u2014 DevOps & Deployment for AI Engineers"
+      },
+      {
+        "url": "evals/",
+        "title": "Part 22 \u2014 LLM Evaluation & Testing"
+      },
+      {
         "url": "fastapi/auth-jwt-and-oauth2/",
         "title": "Authentication \u2014 JWT, API Keys & OAuth2"
       },
       {
         "url": "interview-preparation/resume-portfolio-templates/",
         "title": "Resume & Portfolio Templates"
+      },
+      {
+        "url": "langgraph/",
+        "title": "Part 11 \u2014 LangGraph"
       },
       {
         "url": "langgraph/streaming-and-deployment/",
@@ -10018,17 +10490,11 @@
         "title": "Nginx SSE Buffering Fix for Streaming LLM APIs"
       }
     ],
-    "ai-frontends/gradio-streamlit-hf-spaces/": [
+    "fastapi/ai-apis-fastapi/": [
       {
         "url": "ai-frontends/",
         "title": "Part 23 \u2014 AI Frontends & Interactive Demos"
       },
-      {
-        "url": "projects/03-document-rag/",
-        "title": "Project 03 \u2014 Document RAG Assistant"
-      }
-    ],
-    "fastapi/ai-apis-fastapi/": [
       {
         "url": "ai-frontends/streaming-chat-ui-js/",
         "title": "Streaming Chat UI in Vanilla JavaScript (SSE)"
@@ -10066,14 +10532,36 @@
         "title": "Project 02 \u2014 NVIDIA LLM API Gateway"
       }
     ],
+    "ai-frontends/gradio-streamlit-hf-spaces/": [
+      {
+        "url": "ai-frontends/",
+        "title": "Part 23 \u2014 AI Frontends & Interactive Demos"
+      },
+      {
+        "url": "projects/03-document-rag/",
+        "title": "Project 03 \u2014 Document RAG Assistant"
+      }
+    ],
     "projects/02-nvidia-gateway/": [
+      {
+        "url": "ai-frontends/",
+        "title": "Part 23 \u2014 AI Frontends & Interactive Demos"
+      },
       {
         "url": "ai-frontends/streaming-chat-ui-js/",
         "title": "Streaming Chat UI in Vanilla JavaScript (SSE)"
       },
       {
+        "url": "devops/",
+        "title": "Part 15 \u2014 DevOps & Deployment for AI Engineers"
+      },
+      {
         "url": "interview-preparation/resume-portfolio-templates/",
         "title": "Resume & Portfolio Templates"
+      },
+      {
+        "url": "local-llms/",
+        "title": "Part 20 \u2014 Open-Source LLMs & Local Inference"
       },
       {
         "url": "nvidia-nim/provider-agnostic-and-local-models/",
@@ -10193,7 +10681,7 @@
       },
       {
         "url": "devops/",
-        "title": "Part 15 \u2014 DevOps & Deployment"
+        "title": "Part 15 \u2014 DevOps & Deployment for AI Engineers"
       },
       {
         "url": "devops/nginx-monitoring-and-secrets/",
@@ -10228,6 +10716,10 @@
       {
         "url": "computer-science/bash-scripting-and-linux/",
         "title": "Bash Scripting & Linux Essentials"
+      },
+      {
+        "url": "devops/",
+        "title": "Part 15 \u2014 DevOps & Deployment for AI Engineers"
       },
       {
         "url": "glossary/",
@@ -10500,6 +10992,10 @@
         "title": "Dataset Prep & Supervised Fine-Tuning (SFT)"
       },
       {
+        "url": "fine-tuning/",
+        "title": "Part 21 \u2014 Fine-Tuning & Alignment"
+      },
+      {
         "url": "generative-ai/prompt-engineering/",
         "title": "Prompt Engineering"
       },
@@ -10584,6 +11080,10 @@
         "title": "AI Engineer Interview Guide"
       },
       {
+        "url": "local-llms/",
+        "title": "Part 20 \u2014 Open-Source LLMs & Local Inference"
+      },
+      {
         "url": "nvidia-nim/nvidia-chat-streaming-tools/",
         "title": "NVIDIA Chat, Streaming & Tools"
       },
@@ -10608,6 +11108,10 @@
       {
         "url": "computer-science/networking-web/",
         "title": "Networking & Web"
+      },
+      {
+        "url": "devops/",
+        "title": "Part 15 \u2014 DevOps & Deployment for AI Engineers"
       },
       {
         "url": "fastapi/fastapi-advanced/",
@@ -11300,6 +11804,10 @@
         "title": "Transformers"
       },
       {
+        "url": "fine-tuning/",
+        "title": "Part 21 \u2014 Fine-Tuning & Alignment"
+      },
+      {
         "url": "generative-ai/llm-api-fundamentals/",
         "title": "LLM API Fundamentals"
       },
@@ -11340,6 +11848,10 @@
       {
         "url": "deep-learning/inference-optimization/",
         "title": "LLM Inference Optimization"
+      },
+      {
+        "url": "fine-tuning/",
+        "title": "Part 21 \u2014 Fine-Tuning & Alignment"
       },
       {
         "url": "fine-tuning/lora-qlora-peft/",
@@ -11528,6 +12040,10 @@
         "title": "A-Z Glossary"
       },
       {
+        "url": "local-llms/",
+        "title": "Part 20 \u2014 Open-Source LLMs & Local Inference"
+      },
+      {
         "url": "local-llms/ollama-vllm-llamacpp/",
         "title": "Ollama, llama.cpp & vLLM Runtimes"
       },
@@ -11578,6 +12094,10 @@
         "title": "Cloud Deployment Hands-On (VMs, Containers & PaaS)"
       },
       {
+        "url": "devops/",
+        "title": "Part 15 \u2014 DevOps & Deployment for AI Engineers"
+      },
+      {
         "url": "garden/notes/sse-nginx-proxy-buffering/",
         "title": "Nginx SSE Buffering Fix for Streaming LLM APIs"
       },
@@ -11614,6 +12134,12 @@
       {
         "url": "python/testing-with-pytest-and-mocking/",
         "title": "Testing with Pytest & Mocking"
+      }
+    ],
+    "computer-science/bash-scripting-and-linux/": [
+      {
+        "url": "devops/",
+        "title": "Part 15 \u2014 DevOps & Deployment for AI Engineers"
       }
     ],
     "dsa/complexity-and-patterns/": [
@@ -11766,6 +12292,20 @@
         "title": "Contextual Retrieval & Reranking Deep Dive"
       }
     ],
+    "python/testing-with-pytest-and-mocking/": [
+      {
+        "url": "evals/",
+        "title": "Part 22 \u2014 LLM Evaluation & Testing"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
+        "url": "projects/01-python-toolkit/",
+        "title": "Project 01 \u2014 Python Engineering Toolkit"
+      }
+    ],
     "evals/golden-datasets-and-metrics/": [
       {
         "url": "evals/",
@@ -11784,6 +12324,10 @@
       {
         "url": "evals/",
         "title": "Part 22 \u2014 LLM Evaluation & Testing"
+      },
+      {
+        "url": "fine-tuning/",
+        "title": "Part 21 \u2014 Fine-Tuning & Alignment"
       },
       {
         "url": "glossary/",
@@ -12148,6 +12692,10 @@
       {
         "url": "glossary/",
         "title": "A-Z Glossary"
+      },
+      {
+        "url": "langgraph/",
+        "title": "Part 11 \u2014 LangGraph"
       }
     ],
     "rag/graphrag-and-agentic-rag/": [
@@ -12182,20 +12730,6 @@
       {
         "url": "glossary/",
         "title": "A-Z Glossary"
-      }
-    ],
-    "generative-ai/structured-outputs-and-function-calling/": [
-      {
-        "url": "glossary/",
-        "title": "A-Z Glossary"
-      },
-      {
-        "url": "langchain/tools-and-structured-output/",
-        "title": "Tools & Structured Output in LangChain 1.x"
-      },
-      {
-        "url": "python/pydantic-and-data-validation/",
-        "title": "Pydantic v2 & Data Validation"
       }
     ],
     "generative-ai/context-engineering-and-cost-optimization/": [
@@ -12262,6 +12796,10 @@
         "title": "LangGraph Fundamentals"
       },
       {
+        "url": "langgraph/",
+        "title": "Part 11 \u2014 LangGraph"
+      },
+      {
         "url": "mcp/mcp-fundamentals/",
         "title": "MCP Fundamentals"
       },
@@ -12291,22 +12829,6 @@
       }
     ],
     "deep-learning/scaling-moe-and-reasoning/": [
-      {
-        "url": "glossary/",
-        "title": "A-Z Glossary"
-      }
-    ],
-    "python/testing-with-pytest-and-mocking/": [
-      {
-        "url": "glossary/",
-        "title": "A-Z Glossary"
-      },
-      {
-        "url": "projects/01-python-toolkit/",
-        "title": "Project 01 \u2014 Python Engineering Toolkit"
-      }
-    ],
-    "agentic-ai/agent-evals/": [
       {
         "url": "glossary/",
         "title": "A-Z Glossary"
@@ -12502,16 +13024,6 @@
         "title": "Machine Learning \u2014 Landing Page"
       }
     ],
-    "langchain/": [
-      {
-        "url": "interview-preparation/ai-engineer-interview-guide/",
-        "title": "AI Engineer Interview Guide"
-      },
-      {
-        "url": "interview-preparation/fresher-90-day-job-plan/",
-        "title": "90-Day India Job Plan & Cold Outreach Templates"
-      }
-    ],
     "evals/": [
       {
         "url": "interview-preparation/fresher-90-day-job-plan/",
@@ -12524,16 +13036,6 @@
       {
         "url": "production-ai/evals-driven-development/",
         "title": "Evals-Driven Development (EDD)"
-      }
-    ],
-    "langgraph/": [
-      {
-        "url": "interview-preparation/fresher-90-day-job-plan/",
-        "title": "90-Day India Job Plan & Cold Outreach Templates"
-      },
-      {
-        "url": "langchain/core-concepts/",
-        "title": "LangChain Core Concepts"
       }
     ],
     "mcp/": [
@@ -12692,7 +13194,17 @@
         "title": "AI Career Role Map"
       }
     ],
+    "langgraph/streaming-and-deployment/": [
+      {
+        "url": "langgraph/",
+        "title": "Part 11 \u2014 LangGraph"
+      }
+    ],
     "nvidia-nim/provider-agnostic-and-local-models/": [
+      {
+        "url": "local-llms/",
+        "title": "Part 20 \u2014 Open-Source LLMs & Local Inference"
+      },
       {
         "url": "local-llms/ollama-vllm-llamacpp/",
         "title": "Ollama, llama.cpp & vLLM Runtimes"
