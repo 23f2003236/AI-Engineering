@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0"]
 
 [project.scripts]
 atlas-langchain = "atlas_langchain.cli:main"
@@ -32,3 +32,13 @@ where = ["src"]
 testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "-q"
+markers = [
+    "live: live smoke test hitting NVIDIA NIM (requires NVIDIA_API_KEY)",
+]
+
+[tool.coverage.run]
+source = ["atlas_langchain"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true

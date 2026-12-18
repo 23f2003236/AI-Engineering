@@ -82,11 +82,8 @@ class RealTransport:
                         event = json.loads(data)
                     except json.JSONDecodeError:
                         continue
-                    delta = (
-                        event.get("choices", [{}])[0]
-                        .get("delta", {})
-                        .get("content", "")
-                    )
+                    choices = event.get("choices") or []
+                    delta = (choices[0].get("delta") or {}).get("content", "") if choices else ""
                     if delta:
                         yield delta
 

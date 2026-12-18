@@ -118,20 +118,21 @@ class NvidiaEmbedder:
         self.name = f"nvidia:{model}"
         self.dim: int | None = None
         self._model = model
+        self._base_url = base_url.rstrip("/")
         self._batch_size = batch_size
         self._client = httpx.Client(
-            base_url=base_url.rstrip("/"),
+            base_url=self._base_url,
             headers={"Authorization": f"Bearer {api_key}"},
             timeout=httpx.Timeout(timeout_s, connect=10.0),
             transport=transport,
         )
 
-    def _request(self, inputs: list[str]) -> list[list[float]]:
+    def _request(self, inputs: list[str], *, input_type: str | None = None) -> list[list[float]]:
+        payload: dict = {"model": self._model, "input": inputs, "encoding_format": "float"}
+        if input_type and ("nvidia" in self._base_url or "nvidia/" in self._model):
+            payload["input_type"] = input_type
         try:
-            response = self._client.post(
-                "/embeddings",
-                json={"model": self._model, "input": inputs, "encoding_format": "float"},
-            )
+            response = self._client.post("/embeddings", json=payload)
         except httpx.TimeoutException as exc:
             raise ProviderTimeoutError(f"embedding request timed out: {exc}") from exc
         except httpx.HTTPError as exc:
@@ -176,8 +177,8 @@ class NvidiaEmbedder:
             return []
         vectors: list[list[float]] = []
         for start in range(0, len(texts), self._batch_size):
-            vectors.extend(self._request(list(texts[start : start + self._batch_size])))
+            vectors.extend(self._request(list(texts[start : start + self._batch_size]), input_type="passage"))
         return vectors
 
     def embed_query(self, text: str) -> list[float]:
-        return self._request([text])[0]
+        return self._request([text], input_type="query")[0]

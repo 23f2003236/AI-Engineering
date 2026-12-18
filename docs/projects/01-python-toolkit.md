@@ -125,10 +125,14 @@ asciinema rec p01-demo.cast -c "python -m atlas_textkit chunk --size 80 --overla
 Actual `pytest` execution output recorded on `projects/01-python-foundations`:
 
 ```text
-$ pytest -c projects/01-python-foundations/pyproject.toml projects/01-python-foundations/tests -ra --no-header
-...................                                                      [100%]
-19 passed in 0.03s
+$ pytest -c projects/01-python-foundations/pyproject.toml projects/01-python-foundations/tests --cov=atlas_textkit -ra --no-header
+..................s.....                                                 [100%]
+TOTAL                                                             103      1    99%
+Required test coverage of 80% reached. Total coverage: 99.03%
+23 passed, 1 skipped in 0.13s
 ```
+
+*(Note: 1 `@pytest.mark.live` smoke test skips unless `NVIDIA_API_KEY` is set; locally live-verified on 2026-12-18.)*
 
 Parameterized test sizes (`10, 25, 60, 120`), overlap invariants (`prev.split()[-1] == nxt.split()[0]`), overflow zero-headroom checks, aur malformed citation rejections sab verify hote hain.
 

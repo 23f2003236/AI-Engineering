@@ -150,10 +150,14 @@ asciinema rec p04-eval-demo.cast -c "python -m prod_rag ingest sample_docs && py
 Actual `pytest` output on `projects/04-production-rag`:
 
 ```text
-$ pytest -c projects/04-production-rag/pyproject.toml projects/04-production-rag/tests -ra --no-header
-........                                                                 [100%]
-8 passed in 0.82s
+$ pytest -c projects/04-production-rag/pyproject.toml projects/04-production-rag/tests --cov=prod_rag -ra --no-header
+..........s.................                                             [100%]
+TOTAL                                                    1512     69    95%
+Required test coverage of 80% reached. Total coverage: 95.44%
+27 passed, 1 skipped in 2.02s
 ```
+
+*(Note: 1 `@pytest.mark.live` smoke test skips unless `NVIDIA_API_KEY` is set; live hybrid ingest + grounded ask verified on NVIDIA NIM 2026-12-18.)*
 
 Tests verify BM25 identifier preference, LRU+TTL cache expiry & write invalidation, incremental `sync()` add/update/skip/delete, hybrid+MMR+metadata filters, refusal gate, golden-set `hit@4` + `refusal_accuracy`, aur FastAPI endpoints.
 

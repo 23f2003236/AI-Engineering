@@ -134,10 +134,14 @@ asciinema rec p06-langgraph-demo.cast -c "python -m atlas_research 'Hybrid RAG e
 Actual `pytest` run on `projects/06-langgraph-agent` (`langgraph==1.3.4`):
 
 ```text
-$ pytest -c projects/06-langgraph-agent/pyproject.toml projects/06-langgraph-agent/tests -ra --no-header
-....                                                                     [100%]
-4 passed in 0.78s
+$ pytest -c projects/06-langgraph-agent/pyproject.toml projects/06-langgraph-agent/tests --cov=atlas_langgraph -ra --no-header
+.............s                                                           [100%]
+TOTAL                                                           244     10    96%
+Required test coverage of 80% reached. Total coverage: 95.90%
+13 passed, 1 skipped in 1.68s
 ```
+
+*(Note: 1 `@pytest.mark.live` smoke test skips unless `NVIDIA_API_KEY` is set; live `NvidiaSynthesizer` HITL graph verified on NVIDIA NIM 2026-12-18.)*
 
 Tests verify `InMemorySaver` checkpoint inspection at pause (`snapshot.next == ('human_approval',)`), HITL approve/revise/reject transitions, single-failure retry recovery, aur retry-exhaustion `fallback_draft` degradation.
 

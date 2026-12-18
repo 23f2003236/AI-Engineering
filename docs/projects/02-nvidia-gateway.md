@@ -68,7 +68,7 @@ Config layer decide karta hai ki gateway offline mock chalega ya live NVIDIA hos
 HTTP errors ko domain exceptions me translate karne se retry layer ko raw `httpx` details jaanne ki zaroorat nahi padti. `RealTransport.stream()` chunked TCP packets ko newline buffer par parse karta hai taaki partial JSON lines drop na hon:
 
 ```python
---8<-- "projects/02-fastapi-nvidia-llm/src/app/transport.py:11:92"
+--8<-- "projects/02-fastapi-nvidia-llm/src/app/transport.py:11:89"
 ```
 
 ### Step 3: Exponential Backoff with Jitter
@@ -142,10 +142,14 @@ asciinema rec p02-sse-demo.cast -c "curl -N -X POST http://127.0.0.1:8000/v1/cha
 Actual `pytest` output on `projects/02-fastapi-nvidia-llm`:
 
 ```text
-$ pytest -c projects/02-fastapi-nvidia-llm/pyproject.toml projects/02-fastapi-nvidia-llm/tests -ra --no-header
-.........                                                                [100%]
-9 passed in 0.52s
+$ pytest -c projects/02-fastapi-nvidia-llm/pyproject.toml projects/02-fastapi-nvidia-llm/tests --cov=app -ra --no-header
+.................s                                                       [100%]
+TOTAL                                                    200      7    96%
+Required test coverage of 80% reached. Total coverage: 96.50%
+17 passed, 1 skipped in 17.74s
 ```
+
+*(Note: 1 `@pytest.mark.live` smoke test skips unless `NVIDIA_API_KEY` is set; live chat + SSE stream with empty-`choices[]` usage frame verified on NVIDIA NIM 2026-12-18.)*
 
 Tests verify `/health`, mock `/v1/chat`, Pydantic `422` boundaries (empty string, `temperature=99`, `8001` chars), retry recovery on `MockTransport(fail_first_n=1)`, SSE delta reconstruction, `X-Accel-Buffering: no`, aur local 429 rate limiting.
 

@@ -23,7 +23,7 @@ jobs:
 
       - name: Install docs + test dependencies
         run: |
-          pip install -r requirements.txt pytest
+          pip install -r requirements.txt -r requirements-dev.txt
           pip install -e ./projects/01-python-foundations
           pip install -e ./projects/02-fastapi-nvidia-llm
           pip install -e ./projects/03-document-rag
@@ -33,11 +33,11 @@ jobs:
           pip install -e ./projects/07-mcp-server
           pip install -e ./projects/08-ai-engineering-capstone
 
-      - name: Run all 8 project pytest suites (CI-safe mock mode)
+      - name: Run all 8 project pytest suites with >=80% coverage gate (CI-safe mock mode)
         run: |
           for dir in projects/*/; do
             echo "=== Testing $dir ==="
-            pytest -c "${dir}pyproject.toml" "${dir}tests" -q
+            (cd "$dir" && pytest --cov --cov-fail-under=80 --cov-report=term-missing -ra)
           done
 
       - name: Generate platform data & strict MkDocs build

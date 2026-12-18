@@ -47,16 +47,16 @@ Har verified technical source ka record — version, verification date, aur note
 | What | How verified | Result |
 |---|---|---|
 | Site build | `mkdocs build --strict` | 0 warnings (77 Markdown pages + custom 404 + 3 original SVGs) |
-| Live NVIDIA NIM calls | `https://integrate.api.nvidia.com/v1` (`ATLAS_MOCK=0`, env-only key) | Chat (`nemotron-3.5-bolt-e4b`) 200 OK, Embed (`nvidia/nemotron-3.5-embed-1b`) 200 OK, Project 02 & 08 live calls 200 OK |
+| Live NVIDIA NIM calls | `https://integrate.api.nvidia.com/v1` (`ATLAS_MOCK=0` + `-m live`) | All 8 `@pytest.mark.live` smoke tests pass (`nemotron-3.5-bolt-e4b` chat + SSE stream, `nvidia/nemotron-3.5-embed-1b` with `input_type="passage"/"query"`) |
 | Interactive features | localStorage completion + progress dashboard + 19 chapter quizzes + themes + snowfall | wired & active |
-| Project 01 (`atlas_textkit`) | `pytest` | 19 passed |
-| Project 02 (`fastapi-nvidia-llm`) | `pytest` + uvicorn mock demo | 9 passed |
-| Project 03 (`doc_rag`) | `pytest` | 51 passed |
-| Project 04 (`prod_rag`) | `pytest` (incl. golden eval + FastAPI TestClient) | 8 passed |
-| Project 05 (`atlas_langchain`) | `pytest` (LangChain 1.7.0 `create_agent`, `@tool`, callbacks) | 6 passed |
-| Project 06 (`atlas_langgraph`) | `pytest` (LangGraph 1.3.4 `StateGraph`, retries, `interrupt()`) | 4 passed |
-| Project 07 (`atlas_mcp`) | `pytest` (MCP 2.3.0 `MCPServer` + `Client` + security guards) | 3 passed |
-| Project 08 (`atlas_capstone`) | `pytest` (Auth, rate-limit, tenant RAG, LangGraph+MCP, eval) | 3 passed |
+| Project 01 (`atlas_textkit`) | `pytest --cov=atlas_textkit` (`>=80%` gate) | 23 passed, 1 live passed (99.03% cov) |
+| Project 02 (`fastapi-nvidia-llm`) | `pytest --cov=app` (`>=80%` gate) | 17 passed, 1 live passed (96.50% cov; handles empty SSE `choices: []` frames) |
+| Project 03 (`doc_rag`) | `pytest --cov=doc_rag` (`>=80%` gate) | 52 passed, 1 live passed (92.29% cov; passes `input_type` for NVIDIA NIM embeddings) |
+| Project 04 (`prod_rag`) | `pytest --cov=prod_rag` (`>=80%` gate) | 27 passed, 1 live passed (95.44% cov; passes `input_type` for NVIDIA NIM embeddings) |
+| Project 05 (`atlas_langchain`) | `pytest --cov=atlas_langchain` (`>=80%` gate) | 13 passed, 1 live passed (96.31% cov) |
+| Project 06 (`atlas_langgraph`) | `pytest --cov=atlas_langgraph` (`>=80%` gate) | 13 passed, 1 live passed (95.90% cov) |
+| Project 07 (`atlas_mcp`) | `pytest --cov=atlas_mcp` (`>=80%` gate) | 28 passed, 1 live passed (97.76% cov) |
+| Project 08 (`atlas_capstone`) | `pytest --cov=atlas_capstone` (`>=80%` gate) | 22 passed, 1 live passed (97.03% cov) |
 | Chapter Python demos | automated extraction + execution script | 26 passed / 0 failed / 4 skipped (external deps) |
 | SQL chapter solutions | SQLite in-memory execution script | all 51 exercises execute |
 
@@ -77,3 +77,5 @@ Har verified technical source ka record — version, verification date, aur note
 | **NumPy Vector Similarity Demo** | `docs/mathematics/linear-algebra-essentials.md` | `numpy==2.5.5` | 2026-12-18 | Executed locally (`cos(q, d1) = 0.5000`, `top-k: [1]`) |
 | **Static Graph & Flashcards Extractor** | `scripts/generate_platform_data.py` | Python `3.12.3` | 2026-12-18 | Deterministic build outputs: 177 nodes, 687 edges, 322 flashcards, `llms.txt`, `llms-full.txt`, `robots.txt` |
 | **Pillow (OG PNG generator)** | [python-pillow.org](https://python-pillow.org/) | `13.0.0` (pinned) | 2026-12-18 | Generates `docs/assets/og-card.png` + 27 per-Part 1200×630 social cards (<300 KB) |
+| **pytest-cov** | [pytest-cov.readthedocs.io](https://pytest-cov.readthedocs.io/) | `7.1.0` (pinned in `requirements-dev.txt`) | 2026-12-18 | Per-project >=80% line coverage gate across all 8 project suites |
+| **NVIDIA NIM SSE & Embed Quirks** | [docs.api.nvidia.com](https://docs.api.nvidia.com/nim/reference/llm-apis) | live-verified 2026-12-18 | 2026-12-18 | NIM streams final usage chunk with `choices: []`; asymmetric embed models require `input_type="passage"/"query"` |

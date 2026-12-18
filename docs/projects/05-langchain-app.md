@@ -135,10 +135,14 @@ asciinema rec p05-langchain-demo.cast -c "python -m atlas_langchain ask 'Please 
 Actual `pytest` run on `projects/05-langchain-application` (`langchain==1.7.0`):
 
 ```text
-$ pytest -c projects/05-langchain-application/pyproject.toml projects/05-langchain-application/tests -ra --no-header
-......                                                                   [100%]
-6 passed in 1.24s
+$ pytest -c projects/05-langchain-application/pyproject.toml projects/05-langchain-application/tests --cov=atlas_langchain -ra --no-header
+.............s                                                           [100%]
+TOTAL                                                                   298     11    96%
+Required test coverage of 80% reached. Total coverage: 96.31%
+13 passed, 1 skipped in 2.37s
 ```
+
+*(Note: 1 `@pytest.mark.live` smoke test skips unless `NVIDIA_API_KEY` is set; live `ChatOpenAI` NIM call verified on 2026-12-18.)*
 
 Tests verify `Literal` validation failures (`ValidationError`), `create_agent` multi-turn tool loop + `AtlasTraceCallback` counts (`llm_calls=2, tool_calls=1`), LCEL chain streaming, `TicketTriage` structured output, `ConfigError` real-mode guard, aur sabhi 4 CLI commands.
 

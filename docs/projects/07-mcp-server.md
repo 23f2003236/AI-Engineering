@@ -123,10 +123,14 @@ asciinema rec p07-mcp-demo.cast -c "python -m atlas_mcp demo && python -m atlas_
 Actual `pytest` output on `projects/07-mcp-server` (`mcp==2.3.0`):
 
 ```text
-$ pytest -c projects/07-mcp-server/pyproject.toml projects/07-mcp-server/tests -ra --no-header
-...                                                                      [100%]
-3 passed in 1.03s
+$ pytest -c projects/07-mcp-server/pyproject.toml projects/07-mcp-server/tests --cov=atlas_mcp -ra --no-header
+............s................s                                           [100%]
+TOTAL                                                 223      5    98%
+Required test coverage of 80% reached. Total coverage: 97.76%
+28 passed, 2 skipped in 3.04s
 ```
+
+*(Note: symlink test skips on non-elevated Windows hosts; 1 `@pytest.mark.live` test skips unless `NVIDIA_API_KEY` is set — live summary verified on 2026-12-18.)*
 
 Tests verify path traversal & SQL DDL rejection (`SecurityError`), protocol-level `CallToolResult.is_error is True` on unauthorized calls, authorized `set_service_fallback` audit logging, resources, prompts, and CLI execution.
 

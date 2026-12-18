@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0"]
 
 [project.scripts]
 prod-rag = "prod_rag.cli:main"
@@ -31,4 +31,15 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 addopts = "-q"
+markers = [
+    "live: live smoke test hitting NVIDIA NIM (requires NVIDIA_API_KEY)",
+]
+
+[tool.coverage.run]
+source = ["prod_rag"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true

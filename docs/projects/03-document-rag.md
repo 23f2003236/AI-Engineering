@@ -153,10 +153,14 @@ asciinema rec p03-rag-demo.cast -c "python -m doc_rag ingest sample_docs && pyth
 Actual `pytest` run on `projects/03-document-rag`:
 
 ```text
-$ pytest -c projects/03-document-rag/pyproject.toml projects/03-document-rag/tests -ra --no-header
-...................................................                      [100%]
-51 passed in 0.66s
+$ pytest -c projects/03-document-rag/pyproject.toml projects/03-document-rag/tests --cov=doc_rag -ra --no-header
+................................s....................                    [100%]
+TOTAL                                                  973     75    92%
+Required test coverage of 80% reached. Total coverage: 92.29%
+52 passed, 1 skipped in 1.51s
 ```
+
+*(Note: 1 `@pytest.mark.live` smoke test skips unless `NVIDIA_API_KEY` is set; live `NvidiaEmbedder` `input_type="passage"/"query"` + `NvidiaChatLLM` verified on NVIDIA NIM 2026-12-18.)*
 
 Saare 51 tests ingest parsers, recursive chunking invariants, L2 normalization, SQLite CRUD + metadata filters, `MockLLM` citation scoring, aur FastAPI multi-tenant endpoints cover karte hain.
 

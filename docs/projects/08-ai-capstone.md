@@ -144,10 +144,14 @@ asciinema rec p08-capstone-demo.cast -c "python -m atlas_capstone demo"
 Actual `pytest` output on `projects/08-ai-engineering-capstone`:
 
 ```text
-$ pytest -c projects/08-ai-engineering-capstone/pyproject.toml projects/08-ai-engineering-capstone/tests -ra --no-header
-...                                                                      [100%]
-3 passed in 1.70s
+$ pytest -c projects/08-ai-engineering-capstone/pyproject.toml projects/08-ai-engineering-capstone/tests --cov=atlas_capstone -ra --no-header
+......................s                                                  [100%]
+TOTAL                                                                   572     17    97%
+Required test coverage of 80% reached. Total coverage: 97.03%
+22 passed, 1 skipped in 5.57s
 ```
+
+*(Note: 1 `@pytest.mark.live` smoke test skips unless `NVIDIA_API_KEY` is set; live capstone multi-tenant NIM call verified on 2026-12-18.)*
 
 Tests verify `401` auth rejection, strict Tenant A vs Tenant B isolation (Tenant B cannot retrieve or hit Tenant A's cached answers), `mcp_tool` execution inside LangGraph, `/v1/eval` pass & refusal rates, `429` rate limiting, `X-Request-ID`, and live-mode placeholder config guards. (Live NVIDIA NIM smoke calls were also verified on 2026-12-18 via env-only key.)
 
