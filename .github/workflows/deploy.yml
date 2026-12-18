@@ -37,8 +37,10 @@ jobs:
       - name: Install dependencies (pinned versions)
         run: pip install -r requirements.txt
 
-      - name: Generate Knowledge Graph, Flashcards, llms.txt & robots.txt
-        run: python scripts/generate_platform_data.py
+      - name: Generate Knowledge Graph, Flashcards, OG Cards, llms.txt & robots.txt
+        run: |
+          python scripts/generate_og_cards.py
+          python scripts/generate_platform_data.py
 
       - name: Build documentation (strict — warnings fail the build)
         run: mkdocs build --strict

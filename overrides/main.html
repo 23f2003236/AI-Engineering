@@ -3,14 +3,35 @@
 {% block extrahead %}
   {% set og_title = page.title ~ " — " ~ config.site_name if page and page.title else config.site_name %}
   {% set og_desc = (page.meta.description if page and page.meta and page.meta.description else config.site_description) | striptags | trim %}
+  {% set og_parts = [
+    "agentic-ai", "ai-frontends", "cheatsheets", "computer-science", "contributing",
+    "databases", "deep-learning", "devops", "dsa", "evals", "fastapi", "fine-tuning",
+    "garden", "generative-ai", "interview-preparation", "langchain", "langgraph",
+    "local-llms", "machine-learning", "mathematics", "mcp", "nvidia-nim",
+    "production-ai", "projects", "python", "rag", "system-design"
+  ] %}
+  {% set src_part = page.file.src_path.replace("\\", "/").split("/")[0] if page and page.file and page.file.src_path and "/" in page.file.src_path.replace("\\", "/") else "" %}
+  {% if src_part in og_parts %}
+    {% set og_image = config.site_url ~ "assets/og/" ~ src_part ~ ".png" %}
+  {% else %}
+    {% set og_image = config.site_url ~ "assets/og-card.png" %}
+  {% endif %}
+  {% set og_alt = og_title ~ " — Hinglish AI Engineering Book" %}
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="{{ og_title }}">
   <meta property="og:description" content="{{ og_desc }}">
   <meta property="og:url" content="{{ page.canonical_url if page and page.canonical_url else config.site_url }}">
-  <meta property="og:image" content="{{ config.site_url }}assets/og-card.svg">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ og_alt }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ og_title }}">
   <meta name="twitter:description" content="{{ og_desc }}">
+  <meta name="twitter:image" content="{{ og_image }}">
+  <meta name="twitter:image:alt" content="{{ og_alt }}">
   {% if page and page.is_homepage %}
   <script type="application/ld+json">
   {

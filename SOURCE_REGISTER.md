@@ -76,3 +76,4 @@ Har verified technical source ka record — version, verification date, aur note
 | **Material Tags (`material/tags`)** | Material for MkDocs built-in | `9.8.3` | 2026-12-18 | Verified `<!-- material/tags -->` index on `docs/tags.md` without deprecated `tags_file` key |
 | **NumPy Vector Similarity Demo** | `docs/mathematics/linear-algebra-essentials.md` | `numpy==2.5.5` | 2026-12-18 | Executed locally (`cos(q, d1) = 0.5000`, `top-k: [1]`) |
 | **Static Graph & Flashcards Extractor** | `scripts/generate_platform_data.py` | Python `3.12.3` | 2026-12-18 | Deterministic build outputs: 177 nodes, 687 edges, 322 flashcards, `llms.txt`, `llms-full.txt`, `robots.txt` |
+| **Pillow (OG PNG generator)** | [python-pillow.org](https://python-pillow.org/) | `13.0.0` (pinned) | 2026-12-18 | Generates `docs/assets/og-card.png` + 27 per-Part 1200×630 social cards (<300 KB) |
