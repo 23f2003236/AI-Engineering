@@ -3509,11 +3509,11 @@ Is book ko systematically padhne ke baad tum ye kar paoge:
 
 </div>
 
-<div class="atlas-stats-bar">
-  <div class="atlas-stat"><strong>24 Parts</strong><span>CS to Local LLMs &amp; Career</span></div>
-  <div class="atlas-stat"><strong>177 Pages</strong><span>First Principles + Diagrams</span></div>
-  <div class="atlas-stat"><strong>8 Projects</strong><span>103/103 Passing Tests</span></div>
-  <div class="atlas-stat"><strong>322 Cards</strong><span>Flashcards &amp; Mock Rounds</span></div>
+<div class="atlas-stats-bar" id="atlas-stats-bar">
+  <div class="atlas-stat"><strong data-atlas-stat="parts">All Parts</strong><span>CS to Local LLMs &amp; Career</span></div>
+  <div class="atlas-stat"><strong data-atlas-stat="pages">All Chapters</strong><span>First Principles + Diagrams</span></div>
+  <div class="atlas-stat"><strong data-atlas-stat="projects_tests">Industry Projects</strong><span>Pytest + Mock &amp; Live Modes</span></div>
+  <div class="atlas-stat"><strong data-atlas-stat="cards_notebooks">Active Recall</strong><span>Flashcards, Quizzes &amp; Notebooks</span></div>
 </div>
 
 <div id="atlas-wizard" class="atlas-card-box"></div>
@@ -3524,16 +3524,16 @@ Is book ko systematically padhne ke baad tum ye kar paoge:
 
 | Hub | Kya milega | Link |
 |---|---|---|
-| **⚡ Printable Cheatsheets** | 10 one-page interview revision sheets (Print / PDF ready) | [Open Cheatsheets](cheatsheets/index.md) |
-| **🃏 Spaced-Repetition Flashcards** | Auto-synced interview Q&A deck + Daily 10-card drill | [Open Flashcards](flashcards.md) |
+| **⚡ Printable Cheatsheets** | <span data-atlas-stat="cheatsheets_desc">One-page interview revision sheets (Print / PDF ready)</span> | [Open Cheatsheets](cheatsheets/index.md) |
+| **🃏 Spaced-Repetition Flashcards** | <span data-atlas-stat="flashcards_desc">Auto-synced interview Q&amp;A deck + Daily drill</span> | [Open Flashcards](flashcards.md) |
 | **🕸️ Interactive Knowledge Graph** | Pure Atlas ke chapters aur connections ka live visual map | [Explore Graph](atlas-graph.md) |
-| **📖 A–Z Hinglish Glossary** | 50+ core AI/RAG/Systems terms with quick filter | [Open Glossary](glossary.md) |
-| **🌱 Digital Garden & Updates** | Engineering TILs, Changelog, Reading List & Tools | [Visit Garden](garden/index.md) |
-| **🎤 Mock Interview Simulator** | Timed 2-minute random interview drill | [Start Mock](interview-preparation/mock-interview.md) |
+| **📖 A–Z Hinglish Glossary** | <span data-atlas-stat="glossary_desc">Core AI/RAG/Systems terms with quick filter &amp; tooltips</span> | [Open Glossary](glossary.md) |
+| **🌱 Digital Garden & Updates** | Engineering TILs, Changelog, Reading List &amp; Tools | [Visit Garden](garden/index.md) |
+| **🎤 Mock Interview Simulator** | Timed 2-minute interview drill + Weak Topics tracker | [Start Mock](interview-preparation/mock-interview.md) |
 
 ---
 
-## 🗺️ Complete Curriculum (Parts 00–23)
+## 🗺️ Complete Curriculum
 
 | Part | Topic | Flagship Outcome |
 |---|---|---|
@@ -3541,7 +3541,7 @@ Is book ko systematically padhne ke baad tum ye kar paoge:
 | **01** | CS Foundations, Linux/Bash, Regex, Networking, Git | HTTP, DNS, shell & text-cleaning mastery |
 | **02** | Python Zero→Advanced, Pydantic v2, Pytest, Async | Typed, testable async Python packages |
 | **03** | Linear Algebra, Prob/Stats, Calculus, Info Theory, Data Toolkit | Vector math + NumPy/Pandas/scikit-learn fluency |
-| **04** | DBMS, SQL (51 Exercises), EXPLAIN, `pgvector`, Redis | Production relational + vector + cache architecture |
+| **04** | DBMS, SQL (<span data-atlas-stat="sql_desc">Exercises</span>), EXPLAIN, `pgvector`, Redis | Production relational + vector + cache architecture |
 | **05** | Neural Nets, BPE Tokenization, Transformers, Inference, MoE | Attention, KV-cache & scaling intuition |
 | **06** | GenAI APIs, Prompts, Structured Outputs, Multimodal & Routing | Reliable LLM integrations & cost engineering |
 
@@ -6232,16 +6232,16 @@ Book ke **aatho (01–08) projects** `projects/` directory me runnable codebases
 
 <div id="atlas-projects-table" markdown="1">
 
-| # | Project & Walkthrough | Core Stack | Tests |
+| # | Project & Walkthrough | Core Stack | Verification Scope |
 |---|---|---|---|
-| 01 | [Python Engineering Toolkit](01-python-toolkit.md) (`projects/01-python-foundations`) | OOP, typing, CLI, pytest | ✅ 23 passed (99% cov) |
-| 02 | [NVIDIA LLM API Gateway](02-nvidia-gateway.md) (`projects/02-fastapi-nvidia-llm`) | FastAPI, NVIDIA NIM, SSE, retries | ✅ 17 passed (96% cov) |
-| 03 | [Document RAG Assistant](03-document-rag.md) (`projects/03-document-rag`) | Chunking, embeddings, SQLite vectors, HF Spaces | ✅ 52 passed (92% cov) |
-| 04 | [Production Hybrid RAG](04-production-rag.md) (`projects/04-production-rag`) | BM25 + Dense RRF, MMR, cache, golden eval | ✅ 27 passed (95% cov) |
-| 05 | [LangChain 1.x App](05-langchain-app.md) (`projects/05-langchain-application`) | `create_agent`, `@tool` Literal, callbacks | ✅ 13 passed (96% cov) |
-| 06 | [LangGraph Research Agent](06-langgraph-agent.md) (`projects/06-langgraph-agent`) | `StateGraph`, checkpoints, retry/fallback, `interrupt()` | ✅ 13 passed (96% cov) |
-| 07 | [MCP 2.x Server & Client](07-mcp-server.md) (`projects/07-mcp-server`) | `MCPServer`, `Client`, path/SQL/token guards | ✅ 28 passed (98% cov) |
-| 08 | [AI Engineering Capstone](08-ai-capstone.md) (`projects/08-ai-engineering-capstone`) | Auth, 429 rate-limit, Hybrid RAG, LangGraph+MCP, Docker | ✅ 22 passed (97% cov) |
+| 01 | [Python Engineering Toolkit](01-python-toolkit.md) (`projects/01-python-foundations`) | OOP, typing, CLI, pytest | Verified mock + live NIM suite |
+| 02 | [NVIDIA LLM API Gateway](02-nvidia-gateway.md) (`projects/02-fastapi-nvidia-llm`) | FastAPI, NVIDIA NIM, SSE, retries | Verified mock + live NIM suite |
+| 03 | [Document RAG Assistant](03-document-rag.md) (`projects/03-document-rag`) | Chunking, embeddings, SQLite vectors, HF Spaces | Verified mock + live NIM suite |
+| 04 | [Production Hybrid RAG](04-production-rag.md) (`projects/04-production-rag`) | BM25 + Dense RRF, MMR, cache, golden eval | Verified mock + live NIM suite |
+| 05 | [LangChain 1.x App](05-langchain-app.md) (`projects/05-langchain-application`) | `create_agent`, `@tool` Literal, callbacks | Verified mock + live NIM suite |
+| 06 | [LangGraph Research Agent](06-langgraph-agent.md) (`projects/06-langgraph-agent`) | `StateGraph`, checkpoints, retry/fallback, `interrupt()` | Verified mock + live NIM suite |
+| 07 | [MCP 2.x Server & Client](07-mcp-server.md) (`projects/07-mcp-server`) | `MCPServer`, `Client`, path/SQL/token guards | Verified mock + live NIM suite |
+| 08 | [AI Engineering Capstone](08-ai-capstone.md) (`projects/08-ai-engineering-capstone`) | Auth, 429 rate-limit, Hybrid RAG, LangGraph+MCP, Docker | Verified mock + live NIM suite |
 
 </div>
 

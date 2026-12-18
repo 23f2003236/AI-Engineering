@@ -124,6 +124,18 @@
       .catch(function () { return null; });
   }
 
+  var _statsCache = null;
+  var _statsPromise = null;
+  function loadStatsData() {
+    if (_statsCache) return Promise.resolve(_statsCache);
+    if (_statsPromise) return _statsPromise;
+    _statsPromise = fetch(assetUrl("assets/data/stats.json"))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { _statsCache = d; return d; })
+      .catch(function () { return null; });
+    return _statsPromise;
+  }
+
   function relSiteUrlFromCurrent(nodeUrl) {
     return new URL(nodeUrl || "", siteScopeUrl()).href;
   }
@@ -1022,6 +1034,55 @@
      8. Glossary Filter + VRAM Calculator + Mock Interview Simulator
   ------------------------------------------------------------------ */
   function initPageWidgets() {
+    var statEls = document.querySelectorAll("[data-atlas-stat]");
+    var projBox = document.getElementById("atlas-projects-table");
+    if (statEls.length || (projBox && !projBox.dataset.hydrated)) {
+      loadStatsData().then(function (st) {
+        if (!st) return;
+        var map = {
+          parts: st.parts + " Parts",
+          pages: st.pages + " Pages",
+          projects_tests: st.projects + " Projects",
+          cards_notebooks: st.flashcards + " Cards",
+          cheatsheets_desc: st.cheatsheets + " one-page interview revision sheets (Print / PDF ready)",
+          flashcards_desc: st.flashcards + " auto-synced Q&A cards + " + st.notebooks + " executable notebooks",
+          glossary_desc: st.glossary_terms + " core AI/RAG/Systems terms with quick filter & tooltips",
+          sql_desc: st.sql_exercises + " Exercises",
+          rag_desc: "Deepest Module — " + st.rag_chapters + " Chapters",
+          career_desc: "Role Map, " + st.interview_qas + " Q&As, Resume (.docx), 90-Day Plan"
+        };
+        document.querySelectorAll("[data-atlas-stat]").forEach(function (el) {
+          var k = el.getAttribute("data-atlas-stat");
+          if (Object.prototype.hasOwnProperty.call(map, k)) {
+            el.textContent = map[k];
+          }
+        });
+        var barProj = document.querySelector('[data-atlas-stat="projects_tests"]');
+        if (barProj && barProj.nextElementSibling) {
+          barProj.nextElementSibling.textContent = st.tests + " CI Tests (" + st.tests_total_including_live + " incl. Live NIM)";
+        }
+        var barCards = document.querySelector('[data-atlas-stat="cards_notebooks"]');
+        if (barCards && barCards.nextElementSibling) {
+          barCards.nextElementSibling.textContent = st.quizzes + " Quizzes · " + st.notebooks + " Notebooks";
+        }
+        if (projBox && !projBox.dataset.hydrated && Array.isArray(st.project_details)) {
+          projBox.dataset.hydrated = "1";
+          var rows = st.project_details.map(function (p) {
+            return "<tr>" +
+              "<td>" + p.num + "</td>" +
+              "<td><a href='" + relSiteUrlFromCurrent("projects/" + p.walkthrough) + "'>" + p.name + "</a> (<code>projects/" + p.folder + "</code>)</td>" +
+              "<td>" + p.stack + "</td>" +
+              "<td><strong>" + p.tests_ci_mock + "</strong> CI mock · <strong>" + p.tests_total + "</strong> total (+ " + p.live_smoke + " live)</td>" +
+              "</tr>";
+          }).join("");
+          projBox.innerHTML =
+            "<table><thead><tr><th>#</th><th>Project &amp; Walkthrough</th><th>Core Stack</th><th>Collected Tests (Total: " +
+            st.tests + " CI / " + st.tests_total_including_live + " total)</th></tr></thead><tbody>" +
+            rows + "</tbody></table>";
+        }
+      });
+    }
+
     var glosIn = document.getElementById("atlas-glossary-filter");
     if (glosIn && !glosIn.dataset.ready) {
       glosIn.dataset.ready = "1";

@@ -1,16 +1,22 @@
 """Generate static platform artifacts for AI Engineering Atlas:
 - docs/assets/data/graph.json      (nodes, reading times, outgoing links, backlinks)
 - docs/assets/data/flashcards.json (interview Q&As extracted across chapters)
+- docs/assets/data/stats.json      (measured site, notebook, project, test, glossary & Q&A metrics)
 - docs/llms.txt                    (LLM-readable book index)
 - docs/llms-full.txt               (compact combined Markdown digest)
 - docs/robots.txt                  (crawler rules + sitemap pointer)
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import unquote
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -27,6 +33,32 @@ Q_NUM_RE = re.compile(
     r"^\d+\.\s+\*\*(.+?\?)\*\*\s*\n+\s*\*Answer:\*\s*(.+?)(?=\n\n|\n\d+\.|\Z)",
     re.M | re.S,
 )
+
+PROJECT_META = [
+    ("01-python-foundations", "01", "Python Engineering Toolkit", "01-python-toolkit/", "OOP, typing, CLI, pytest"),
+    ("02-fastapi-nvidia-llm", "02", "NVIDIA LLM API Gateway", "02-nvidia-gateway/", "FastAPI, NVIDIA NIM, SSE, retries"),
+    ("03-document-rag", "03", "Document RAG Assistant", "03-document-rag/", "Chunking, embeddings, SQLite vectors, HF Spaces"),
+    ("04-production-rag", "04", "Production Hybrid RAG", "04-production-rag/", "BM25 + Dense RRF, MMR, cache, golden eval"),
+    ("05-langchain-application", "05", "LangChain 1.x App", "05-langchain-app/", "create_agent, @tool Literal, callbacks"),
+    ("06-langgraph-agent", "06", "LangGraph Research Agent", "06-langgraph-agent/", "StateGraph, checkpoints, retry/fallback, interrupt()"),
+    ("07-mcp-server", "07", "MCP 2.x Server & Client", "07-mcp-server/", "MCPServer, Client, path/SQL/token guards"),
+    ("08-ai-engineering-capstone", "08", "AI Engineering Capstone", "08-ai-capstone/", "Auth, 429 rate-limit, Hybrid RAG, LangGraph+MCP, Docker"),
+]
+
+
+class _MkDocsIgnoreLoader(yaml.SafeLoader):
+    pass
+
+
+_MkDocsIgnoreLoader.add_multi_constructor(
+    "tag:yaml.org,2002:python/",
+    lambda loader, suffix, node: None,
+)
+
+
+def _write_lf(path: Path, text: str) -> None:
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
 
 
 def parse_frontmatter(text: str) -> tuple[dict, str]:
@@ -79,7 +111,90 @@ def resolve_link(src_md: Path, target_rel: str) -> str | None:
     return None
 
 
+def _parse_pytest_collect(output: str) -> int:
+    counts = [int(m.group(1)) for m in re.finditer(r"(?m)^tests/[^:\n]+:\s*(\d+)\s*$", output)]
+    if counts:
+        return sum(counts)
+    node_lines = [ln for ln in output.splitlines() if "::test_" in ln]
+    if node_lines:
+        return len(node_lines)
+    m_sum = re.search(r"(\d+)\s+tests?\s+collected", output)
+    return int(m_sum.group(1)) if m_sum else 0
+
+
+def collect_project_tests(reuse_existing: bool = False) -> list[dict]:
+    stats_path = DATA_DIR / "stats.json"
+    if reuse_existing and stats_path.is_file():
+        existing = json.loads(stats_path.read_text(encoding="utf-8"))
+        if isinstance(existing.get("project_details"), list) and len(existing["project_details"]) == len(PROJECT_META):
+            return existing["project_details"]
+
+    details: list[dict] = []
+    for folder, num, name, walkthrough, stack in PROJECT_META:
+        proj_dir = ROOT / "projects" / folder
+        res_mock = subprocess.run(
+            [sys.executable, "-m", "pytest", "-m", "not live", "--collect-only", "-q"],
+            cwd=str(proj_dir),
+            capture_output=True,
+            text=True,
+        )
+        res_all = subprocess.run(
+            [sys.executable, "-m", "pytest", "--collect-only", "-q"],
+            cwd=str(proj_dir),
+            capture_output=True,
+            text=True,
+        )
+        if res_mock.returncode not in (0, 5) or res_all.returncode not in (0, 5):
+            raise RuntimeError(
+                f"pytest --collect-only failed for {folder}:\n{res_mock.stderr or res_all.stderr}"
+            )
+        mock_count = _parse_pytest_collect(res_mock.stdout)
+        total_count = _parse_pytest_collect(res_all.stdout)
+        details.append(
+            {
+                "num": num,
+                "folder": folder,
+                "name": name,
+                "walkthrough": walkthrough,
+                "stack": stack,
+                "tests_ci_mock": mock_count,
+                "tests_total": total_count,
+                "live_smoke": max(0, total_count - mock_count),
+            }
+        )
+    return details
+
+
+def count_parts_in_nav() -> int:
+    cfg = yaml.load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"), Loader=_MkDocsIgnoreLoader)
+    nav = cfg.get("nav", [])
+    keys = [list(item.keys())[0] for item in nav if isinstance(item, dict)]
+    return sum(1 for k in keys if str(k).startswith("Part "))
+
+
+def count_glossary_terms() -> int:
+    yml_path = DOCS / "data" / "glossary.yml"
+    if yml_path.is_file():
+        data = yaml.safe_load(yml_path.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and isinstance(data.get("terms"), list):
+            return len(data["terms"])
+        if isinstance(data, list):
+            return len(data)
+    gl_md = DOCS / "glossary.md"
+    if gl_md.is_file():
+        return len(re.findall(r"(?m)^\|\s*\*\*[^|]+\*\*\s*\|", gl_md.read_text(encoding="utf-8")))
+    return 0
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate Atlas static data & measured stats.")
+    parser.add_argument(
+        "--reuse-test-counts",
+        action="store_true",
+        help="Reuse existing stats.json project test counts (for docs-only deploys without pytest/project deps).",
+    )
+    args = parser.parse_args()
+
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     pages: dict[str, dict] = {}
     edges: list[dict[str, str]] = []
@@ -99,8 +214,12 @@ def main() -> None:
         p for p in DOCS.rglob("*.md") if not p.relative_to(DOCS).as_posix().startswith(("assets/",))
     )
 
-    # First pass: collect nodes
+    quiz_count = 0
+    interview_qas = 0
+    sql_exercises = 0
+    cheatsheets_count = 0
     raw_cache: dict[Path, tuple[dict, str, str, str]] = {}
+
     for p in md_files:
         rel = p.relative_to(DOCS).as_posix()
         raw = p.read_text(encoding="utf-8")
@@ -111,6 +230,15 @@ def main() -> None:
         read_min = max(1, round(words / 180))
         part = rel.split("/")[0] if "/" in rel else "root"
         tags = meta.get("tags", []) if isinstance(meta.get("tags"), list) else []
+
+        quiz_count += len(re.findall(r'<div\s+class="atlas-quiz"', body))
+        if rel.startswith("interview-preparation/"):
+            interview_qas += len(re.findall(r"(?m)^\*\*Q\d+\.", body))
+        if rel == "databases/sql-exercises.md":
+            sql_exercises = len(re.findall(r"(?m)^\*\*E\d+\.", body))
+        if rel.startswith("cheatsheets/") and rel != "cheatsheets/index.md":
+            cheatsheets_count += 1
+
         pages[url] = {
             "url": url,
             "path": rel,
@@ -170,7 +298,7 @@ def main() -> None:
         "outgoing": outgoing,
         "backlinks": backlinks,
     }
-    (DATA_DIR / "graph.json").write_text(json.dumps(graph_payload, indent=2), encoding="utf-8")
+    _write_lf(DATA_DIR / "graph.json", json.dumps(graph_payload, indent=2) + "\n")
 
     # Deduplicate flashcards by question text
     unique_cards: list[dict[str, str]] = []
@@ -181,17 +309,47 @@ def main() -> None:
             seen_q.add(key)
             unique_cards.append(card)
 
-    (DATA_DIR / "flashcards.json").write_text(
-        json.dumps({"count": len(unique_cards), "cards": unique_cards}, indent=2),
-        encoding="utf-8",
+    _write_lf(
+        DATA_DIR / "flashcards.json",
+        json.dumps({"count": len(unique_cards), "cards": unique_cards}, indent=2) + "\n",
     )
-    (DOCS / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
-    (DOCS / "llms-full.txt").write_text("\n".join(full_chunks) + "\n", encoding="utf-8")
-    (DOCS / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n",
-        encoding="utf-8",
+
+    project_details = collect_project_tests(reuse_existing=args.reuse_test_counts)
+    tests_ci_mock = sum(d["tests_ci_mock"] for d in project_details)
+    tests_total = sum(d["tests_total"] for d in project_details)
+
+    stats_payload = {
+        "parts": count_parts_in_nav(),
+        "pages": len(pages),
+        "words": sum(n["words"] for n in pages.values()),
+        "quizzes": quiz_count,
+        "flashcards": len(unique_cards),
+        "notebooks": len(list((ROOT / "notebooks").glob("*.ipynb"))),
+        "projects": len(project_details),
+        "tests": tests_ci_mock,
+        "tests_total_including_live": tests_total,
+        "glossary_terms": count_glossary_terms(),
+        "interview_qas": interview_qas,
+        "sql_exercises": sql_exercises,
+        "cheatsheets": cheatsheets_count,
+        "rag_chapters": sum(
+            1 for n in pages.values() if n["part"] == "rag" and not n["path"].endswith("/index.md")
+        ),
+        "project_details": project_details,
+    }
+    _write_lf(DATA_DIR / "stats.json", json.dumps(stats_payload, indent=2) + "\n")
+    _write_lf(DOCS / "llms.txt", "\n".join(llms_lines) + "\n")
+    _write_lf(DOCS / "llms-full.txt", "\n".join(full_chunks) + "\n")
+    _write_lf(DOCS / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
+
+    print(
+        f"Generated graph.json ({len(pages)} nodes, {len(edges)} edges), "
+        f"flashcards.json ({len(unique_cards)} cards), "
+        f"stats.json ({stats_payload['parts']} parts, {stats_payload['pages']} pages, "
+        f"{stats_payload['words']} words, {tests_ci_mock} CI mock / {tests_total} total tests, "
+        f"{stats_payload['notebooks']} notebooks, {stats_payload['glossary_terms']} glossary terms, "
+        f"{stats_payload['interview_qas']} career Q&As), llms.txt, robots.txt"
     )
-    print(f"Generated graph.json ({len(pages)} nodes, {len(edges)} edges), flashcards.json ({len(unique_cards)} cards), llms.txt, robots.txt")
 
 
 if __name__ == "__main__":

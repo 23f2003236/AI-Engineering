@@ -40,7 +40,7 @@ jobs:
       - name: Generate Knowledge Graph, Flashcards, OG Cards, llms.txt & robots.txt
         run: |
           python scripts/generate_og_cards.py
-          python scripts/generate_platform_data.py
+          python scripts/generate_platform_data.py --reuse-test-counts
 
       - name: Build documentation (strict — warnings fail the build)
         run: mkdocs build --strict

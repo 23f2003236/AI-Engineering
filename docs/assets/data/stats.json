@@ -1,0 +1,98 @@
+{
+  "parts": 24,
+  "pages": 177,
+  "words": 183813,
+  "quizzes": 117,
+  "flashcards": 452,
+  "notebooks": 14,
+  "projects": 8,
+  "tests": 196,
+  "tests_total_including_live": 204,
+  "glossary_terms": 58,
+  "interview_qas": 125,
+  "sql_exercises": 51,
+  "cheatsheets": 10,
+  "rag_chapters": 8,
+  "project_details": [
+    {
+      "num": "01",
+      "folder": "01-python-foundations",
+      "name": "Python Engineering Toolkit",
+      "walkthrough": "01-python-toolkit/",
+      "stack": "OOP, typing, CLI, pytest",
+      "tests_ci_mock": 23,
+      "tests_total": 24,
+      "live_smoke": 1
+    },
+    {
+      "num": "02",
+      "folder": "02-fastapi-nvidia-llm",
+      "name": "NVIDIA LLM API Gateway",
+      "walkthrough": "02-nvidia-gateway/",
+      "stack": "FastAPI, NVIDIA NIM, SSE, retries",
+      "tests_ci_mock": 17,
+      "tests_total": 18,
+      "live_smoke": 1
+    },
+    {
+      "num": "03",
+      "folder": "03-document-rag",
+      "name": "Document RAG Assistant",
+      "walkthrough": "03-document-rag/",
+      "stack": "Chunking, embeddings, SQLite vectors, HF Spaces",
+      "tests_ci_mock": 52,
+      "tests_total": 53,
+      "live_smoke": 1
+    },
+    {
+      "num": "04",
+      "folder": "04-production-rag",
+      "name": "Production Hybrid RAG",
+      "walkthrough": "04-production-rag/",
+      "stack": "BM25 + Dense RRF, MMR, cache, golden eval",
+      "tests_ci_mock": 27,
+      "tests_total": 28,
+      "live_smoke": 1
+    },
+    {
+      "num": "05",
+      "folder": "05-langchain-application",
+      "name": "LangChain 1.x App",
+      "walkthrough": "05-langchain-app/",
+      "stack": "create_agent, @tool Literal, callbacks",
+      "tests_ci_mock": 13,
+      "tests_total": 14,
+      "live_smoke": 1
+    },
+    {
+      "num": "06",
+      "folder": "06-langgraph-agent",
+      "name": "LangGraph Research Agent",
+      "walkthrough": "06-langgraph-agent/",
+      "stack": "StateGraph, checkpoints, retry/fallback, interrupt()",
+      "tests_ci_mock": 13,
+      "tests_total": 14,
+      "live_smoke": 1
+    },
+    {
+      "num": "07",
+      "folder": "07-mcp-server",
+      "name": "MCP 2.x Server & Client",
+      "walkthrough": "07-mcp-server/",
+      "stack": "MCPServer, Client, path/SQL/token guards",
+      "tests_ci_mock": 29,
+      "tests_total": 30,
+      "live_smoke": 1
+    },
+    {
+      "num": "08",
+      "folder": "08-ai-engineering-capstone",
+      "name": "AI Engineering Capstone",
+      "walkthrough": "08-ai-capstone/",
+      "stack": "Auth, 429 rate-limit, Hybrid RAG, LangGraph+MCP, Docker",
+      "tests_ci_mock": 22,
+      "tests_total": 23,
+      "live_smoke": 1
+    }
+  ]
+}
