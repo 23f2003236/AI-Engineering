@@ -42,7 +42,7 @@
     <a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/21_lora_qlora_peft.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
     <a href="../../">Back to Atlas Home</a>
   </div>
-  <div class="cell border-box-sizing text_cell rendered" id="cell-id=1ce3e294"><div class="prompt input_prompt">
+  <div class="cell border-box-sizing text_cell rendered" id="cell-id=0"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h1 id="21.-LoRA-Low-Rank-Decomposition-&amp;-Quantization-VRAM-Calculator">21. LoRA Low-Rank Decomposition &amp; Quantization VRAM Calculator<a class="anchor-link" href="#21.-LoRA-Low-Rank-Decomposition-&amp;-Quantization-VRAM-Calculator">¶</a></h1><p><a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/21_lora_qlora_peft.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a> <a href="https://23f2003236.github.io/AI-Engineering/fine-tuning/lora-qlora-peft/">Read Chapter</a> · <a href="https://23f2003236.github.io/AI-Engineering/assets/notebooks/21_lora_qlora_peft.html">Static Executed Preview</a></p>
@@ -58,7 +58,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=79f7ad89">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=1">
 <div class="input">
 <div class="prompt input_prompt">In [1]:</div>
 <div class="inner_cell">
@@ -86,7 +86,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=36b364bc">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=2">
 <div class="input">
 <div class="prompt input_prompt">In [2]:</div>
 <div class="inner_cell">
@@ -125,14 +125,14 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=18959e5c"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=3"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-1-%E2%80%94-LoRA-Mathematics-in-Pure-NumPy-(W-+-(alpha/r)-*-B-@-A)">Step 1 — LoRA Mathematics in Pure NumPy (<code>W + (alpha/r) * B @ A</code>)<a class="anchor-link" href="#Step-1-%E2%80%94-LoRA-Mathematics-in-Pure-NumPy-(W-+-(alpha/r)-*-B-@-A)">¶</a></h2><p>Base model weight $W_0 \in \mathbb{R}^{d \times k}$ frozen rehta hai; sirf do chhote matrices $B \in \mathbb{R}^{d \times r}$ (zero-initialized taaki step 0 par output exact base model rahe) aur $A \in \mathbb{R}^{r \times k}$ train hote hain.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=41241e51">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=4">
 <div class="input">
 <div class="prompt input_prompt">In [3]:</div>
 <div class="inner_cell">
@@ -172,14 +172,14 @@ Step-0 output exact equivalence verified!
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=75556df0"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=5"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-2-%E2%80%94-Full-FT-vs-LoRA-vs-QLoRA-(4-bit)-Memory-Estimator">Step 2 — Full FT vs LoRA vs QLoRA (4-bit) Memory Estimator<a class="anchor-link" href="#Step-2-%E2%80%94-Full-FT-vs-LoRA-vs-QLoRA-(4-bit)-Memory-Estimator">¶</a></h2><p>AdamW optimizer states + gradients FP32 me har trainable parameter ke liye ~12–16 bytes khate hain, isliye trainable params shrink karna sabse bada VRAM lever hai.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=1422a3ae">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=6">
 <div class="input">
 <div class="prompt input_prompt">In [4]:</div>
 <div class="inner_cell">
@@ -228,7 +228,7 @@ Step-0 output exact equivalence verified!
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=b3653d96"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=7"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Hands-On-Exercises">Hands-On Exercises<a class="anchor-link" href="#Hands-On-Exercises">¶</a></h2><ol>
@@ -238,7 +238,7 @@ Step-0 output exact equivalence verified!
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=374a470a">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=8">
 <div class="input">
 <div class="prompt input_prompt">In [5]:</div>
 <div class="inner_cell">
@@ -265,7 +265,7 @@ Step-0 output exact equivalence verified!
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=65fb4c53"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=9"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="What-to-Try-Next">What to Try Next<a class="anchor-link" href="#What-to-Try-Next">¶</a></h2><ul>

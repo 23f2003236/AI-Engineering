@@ -39,6 +39,10 @@ jobs:
             --accept 200..299,403,429
             --exclude "^http://127\.0\.0\.1"
             --exclude "^http://localhost"
+            --exclude "^http://169\.254\.169\.254"
+            --exclude "your-gpu-host"
+            --exclude "atlas\.example"
+            --exclude "^https://integrate\.api\.nvidia\.com/v1/?$"
             --exclude "colab\.research\.google\.com"
             site/**/*.html README.md docs/**/*.md
           fail: true

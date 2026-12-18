@@ -304,6 +304,6 @@ transformed. Multi-turn chat follow-ups (iska limit kya hai?) ke liye history-aw
 
 - BM25 ( Robertson & Zaragoza) overview — [en.wikipedia.org/wiki/Okapi_BM25](https://en.wikipedia.org/wiki/Okapi_BM25) (verified 2026-12-18)
 - rank_bm25 — [github.com/dorianbrown/rank_bm25](https://github.com/dorianbrown/rank_bm25) (verified 2026-12-18)
-- RRF (Cormack et al.) — [plg.uwaterloo.ca/~gvcormac/cormack_sigir09.pdf](https://plg.uwaterloo.ca/~gvcormac/cormack_sigir09.pdf) (verified 2026-12-18)
+- RRF (Cormack et al.) — [dl.acm.org/doi/10.1145/1571941.1572114](https://dl.acm.org/doi/10.1145/1571941.1572114) (verified 2026-12-18)
 - sentence-transformers cross-encoders — [sbert.net/examples/cross_encoder](https://sbert.net/examples/applications/cross-encoder/README.html) (verified 2026-12-18)
 - Anthropic contextual retrieval — [anthropic.com/news/contextual-retrieval](https://www.anthropic.com/news/contextual-retrieval) (verified 2026-12-18)

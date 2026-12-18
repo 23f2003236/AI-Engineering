@@ -42,7 +42,7 @@
     <a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/05_bpe_tokenization.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
     <a href="../../">Back to Atlas Home</a>
   </div>
-  <div class="cell border-box-sizing text_cell rendered" id="cell-id=55126b1e"><div class="prompt input_prompt">
+  <div class="cell border-box-sizing text_cell rendered" id="cell-id=0"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h1 id="05.-BPE-Tokenization-from-Scratch-&amp;-Token-Cost-Accounting">05. BPE Tokenization from Scratch &amp; Token Cost Accounting<a class="anchor-link" href="#05.-BPE-Tokenization-from-Scratch-&amp;-Token-Cost-Accounting">¶</a></h1><p><a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/05_bpe_tokenization.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a> <a href="https://23f2003236.github.io/AI-Engineering/deep-learning/tokenization-deep-dive/">Read Chapter</a> · <a href="https://23f2003236.github.io/AI-Engineering/assets/notebooks/05_bpe_tokenization.html">Static Executed Preview</a></p>
@@ -58,7 +58,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=a1217026">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=1">
 <div class="input">
 <div class="prompt input_prompt">In [1]:</div>
 <div class="inner_cell">
@@ -81,7 +81,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=c390b83b">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=2">
 <div class="input">
 <div class="prompt input_prompt">In [2]:</div>
 <div class="inner_cell">
@@ -120,14 +120,14 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=012fa557"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=3"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-1-%E2%80%94-Training-Mini-BPE-Merges-on-UTF-8-Bytes">Step 1 — Training Mini BPE Merges on UTF-8 Bytes<a class="anchor-link" href="#Step-1-%E2%80%94-Training-Mini-BPE-Merges-on-UTF-8-Bytes">¶</a></h2><p>Modern tokenizers (<code>cl100k_base</code>, <code>o200k_base</code>) raw Unicode characters par nahi balki UTF-8 byte sequence (<code>0..255</code>) par frequent pairs merge karke vocabulary banate hain taaki koi <code>&lt;UNK&gt;</code> token na bache.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=5907df93">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=4">
 <div class="input">
 <div class="prompt input_prompt">In [3]:</div>
 <div class="inner_cell">
@@ -180,14 +180,14 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=353be9f8"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=5"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-2-%E2%80%94-Encoding-&amp;-Decoding-New-Text-with-Learned-Merges">Step 2 — Encoding &amp; Decoding New Text with Learned Merges<a class="anchor-link" href="#Step-2-%E2%80%94-Encoding-&amp;-Decoding-New-Text-with-Learned-Merges">¶</a></h2><p>Inference time par lowest merge-rank pair ko iteratively replace karke exact lossless text encode/decode hota hai.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=d4d9b330">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=6">
 <div class="input">
 <div class="prompt input_prompt">In [4]:</div>
 <div class="inner_cell">
@@ -231,14 +231,14 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=aaa7c3a3"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=7"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-3-%E2%80%94-Comparing-English-vs-Hinglish-vs-Hindi-vs-JSON-Cost-(Offline-BPE-vs-UTF-8-Bytes)">Step 3 — Comparing English vs Hinglish vs Hindi vs JSON Cost (Offline BPE vs UTF-8 Bytes)<a class="anchor-link" href="#Step-3-%E2%80%94-Comparing-English-vs-Hinglish-vs-Hindi-vs-JSON-Cost-(Offline-BPE-vs-UTF-8-Bytes)">¶</a></h2><p>Non-English scripts aur heavy punctuation JSON structures kitne zyada tokens/bytes consume karte hain yeh seedha API bill aur latency decide karta hai.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=c67b22f0">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=8">
 <div class="input">
 <div class="prompt input_prompt">In [5]:</div>
 <div class="inner_cell">
@@ -273,7 +273,7 @@ CompactJSON  | chars= 43 | utf8_bytes= 43 | our_bpe_tokens= 41 | bytes/char=1.00
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=6f7cd1f5"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=9"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Hands-On-Exercises">Hands-On Exercises<a class="anchor-link" href="#Hands-On-Exercises">¶</a></h2><ol>
@@ -283,7 +283,7 @@ CompactJSON  | chars= 43 | utf8_bytes= 43 | our_bpe_tokens= 41 | bytes/char=1.00
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=a5742349">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=10">
 <div class="input">
 <div class="prompt input_prompt">In [6]:</div>
 <div class="inner_cell">
@@ -307,7 +307,7 @@ CompactJSON  | chars= 43 | utf8_bytes= 43 | our_bpe_tokens= 41 | bytes/char=1.00
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=97e73bd3"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=11"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="What-to-Try-Next">What to Try Next<a class="anchor-link" href="#What-to-Try-Next">¶</a></h2><ul>

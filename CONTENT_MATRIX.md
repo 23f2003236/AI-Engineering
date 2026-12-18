@@ -178,36 +178,36 @@ Har planned chapter ka tracked status. **Legend:**
 ## Expansion backlog (optional future enhancements)
 
 1. DSA practice problems: 15 standalone + 11 advanced pattern templates done — optional extra 15 standalone problems in `practice-problems.md`.
-2. ~~Additional quizzes: 9 core chapters have embedded quizzes~~ — **Completed in v2.0:** 108 chapters now include embedded `.atlas-quiz` interactive knowledge checks.
-3. ~~Live NVIDIA API integration smoke log~~ — **Completed:** verified locally with `NVIDIA_API_KEY` in env only (`nvidia/nemotron-3.5-bolt-e4b` chat 200 OK, `nvidia/nemotron-3.5-embed-1b` embed 200 OK; never committed).
+2. ~~Additional quizzes: 9 core chapters have embedded quizzes~~ — **Completed:** 117 embedded `.atlas-quiz` interactive knowledge checks across the book.
+3. ~~Live NVIDIA API integration smoke log~~ — **Completed:** all 8 project suites include `@pytest.mark.live` smoke tests verified locally with env-only `NVIDIA_API_KEY`.
 
-## ATLAS v2.0 Additions & Upgrades (2026-12-18 — 177 Total Pages)
+## ATLAS v2.0.0 Hardened Release (2026-12-18 — 183 Pages, 217K+ Words)
 
 | Area / Part | Pages Added / Upgraded | Quiz | Diagram / Tool | Status |
 |---|---|---|---|---|
-| **Platform Hubs (Part 00)** | `verified-sources.md`, `tags.md`, `atlas-graph.md`, `flashcards.md`, `glossary.md`, `contributing/style-guide.md`, updated `index.md` & `progress.md` (128 chapters) | Hub UIs | Force Graph (177 nodes / 687 edges), 322 SM-2 Flashcards, Start Here Wizard | Published |
-| **Digital Garden (`garden/`)** | `index.md`, `updates.md`, `til.md`, `reading-list.md`, `tools.md`, `history.md` | N/A | RSS Feed link + TIL notes | Published |
+| **Platform Hubs (Part 00)** | `verified-sources.md`, `tags.md`, `atlas-graph.md` (with WCAG a11y list), `flashcards.md`, `glossary.md` (`docs/data/glossary.yml`, 256 terms + tooltips), `contributing/style-guide.md`, `index.md` & `progress.md` | Hub UIs | Force Graph (183 nodes / 844 edges), 675 Deep Flashcards, Start Here Wizard | Published |
+| **Digital Garden (`garden/`)** | `index.md`, `updates.md`, `til.md` (10 runnable TILs), `release-notes.md`, `reading-list.md` (32 sources), `tools.md`, `history.md`, + 5 standalone dated `notes/*.md` | N/A | 12 dated RSS feed items (`feed_rss_created.xml`) | Published |
 | **Cheatsheets (`cheatsheets/`)** | `index.md` + 10 printable 1-pagers (`python`, `sql`, `fastapi`, `rag`, `langgraph-langchain`, `mcp`, `prompts-evals`, `docker-git`, `dsa-bigo`, `system-design`) | N/A | Print/PDF CSS `@media print` | Published |
 | **Part 01 CS Extensions** | `regex-and-text-processing.md`, `bash-scripting-and-linux.md` + quizzes across earlier P01 chapters | Yes | Dual PowerShell / Bash tabs | Published |
-| **Part 02 Python Extensions** | `pydantic-and-data-validation.md`, `testing-with-pytest-and-mocking.md`, `python-interview-50.md` + quizzes across all P02 chapters | Yes | Runnable snippets & 50 Q&A | Published |
+| **Part 02 Python Extensions** | `pydantic-and-data-validation.md`, `testing-with-pytest-and-mocking.md`, `python-interview-50.md` (8 runnable snippets + 50 Q&A) | Yes | `notebooks/02_python_async.ipynb` + pytest | Code Verified |
 | **Part 03 Maths & Data Toolkit** | `information-theory.md`, `numpy-pandas-essentials.md`, `linear-algebra-essentials.md` (NumPy demo executed), quizzes | Yes | `notebooks/03_numpy_pandas_toolkit.ipynb` | Code Verified |
 | **Part 04 Databases Extensions** | `sql-performance-and-explain.md`, `pgvector-hands-on.md`, `nosql-and-caching.md` | Yes | SQLite 51/51 executed + EXPLAIN plans | Code Verified |
-| **Part 05 Deep Learning & LLMs** | `tokenization-deep-dive.md`, `inference-optimization.md`, `scaling-moe-and-reasoning.md` + quizzes | Yes | `notebooks/05_bpe_tokenization.ipynb` + SVG | Published |
-| **Part 06 GenAI Extensions** | `structured-outputs-and-function-calling.md`, `advanced-prompt-patterns.md`, `context-engineering-and-cost-optimization.md` + quizzes | Yes | Mermaid + JSON schemas | Published |
-| **Part 07 NVIDIA NIM** | `provider-agnostic-and-local-models.md` + quiz on `nvidia-chat-streaming-tools.md` | Yes | Adapter pattern + `ATLAS_MOCK` | Published |
-| **Part 08 FastAPI Backend** | `fastapi-with-sqlalchemy-postgres.md`, `websockets-and-background-jobs.md`, `auth-jwt-and-oauth2.md` + quizzes | Yes | Auth / WS flow diagrams | Published |
-| **Part 09 RAG Deep Dive** | `contextual-retrieval-and-reranking.md`, `graphrag-and-agentic-rag.md`, `multimodal-and-sql-rag.md` + quizzes across all P09 pages | Yes | `notebooks/09_hybrid_rag_lab.ipynb` + SVG | Published |
-| **Part 10 LangChain 1.x** | `lcel-chains.md`, `tools-and-structured-output.md`, `memory-and-callbacks.md`, `langchain-rag-agents.md` | Yes | Verified against `langchain==1.7.0` | Code Verified |
-| **Part 11 LangGraph 1.x** | `state-and-persistence.md`, `human-in-the-loop.md`, `multi-agent-patterns.md`, `streaming-and-deployment.md` | Yes | Verified against `langgraph==1.3.4` | Code Verified |
-| **Part 12 MCP 2.x** | `building-mcp-servers.md`, `mcp-security-and-oauth.md`, `mcp-testing-and-ecosystem.md` | Yes | Verified against `mcp==2.3.0` (`MCPServer`) | Code Verified |
-| **Part 13 Agentic AI** | `agent-design-patterns.md`, `agent-memory.md`, `multi-agent-architectures.md`, `agent-evals.md`, `computer-use-and-browser-agents.md`, `agent-framework-comparison.md` | Yes | Pattern comparison + Mermaid | Published |
+| **Part 05 Deep Learning & LLMs** | `tokenization-deep-dive.md`, `inference-optimization.md`, `scaling-moe-and-reasoning.md` + quizzes | Yes | `05_bpe_tokenization.ipynb` + `05_embeddings_cosine_search.ipynb` | Code Verified |
+| **Part 06 GenAI Extensions** | `structured-outputs-and-function-calling.md`, `advanced-prompt-patterns.md`, `context-engineering-and-cost-optimization.md` | Yes | `notebooks/06_prompting_structured_output.ipynb` | Code Verified |
+| **Part 07 NVIDIA NIM** | `provider-agnostic-and-local-models.md` + quiz on `nvidia-chat-streaming-tools.md` | Yes | Adapter pattern + `@pytest.mark.live` NIM verified | Code Verified |
+| **Part 08 FastAPI Backend** | `fastapi-with-sqlalchemy-postgres.md`, `websockets-and-background-jobs.md`, `auth-jwt-and-oauth2.md` | Yes | `notebooks/08_fastapi_client_calls.ipynb` | Code Verified |
+| **Part 09 RAG Deep Dive** | `contextual-retrieval-and-reranking.md`, `graphrag-and-agentic-rag.md`, `multimodal-and-sql-rag.md` | Yes | `09_chunking_strategies.ipynb`, `09_hybrid_rag_lab.ipynb`, `09_rag_evaluation.ipynb` | Code Verified |
+| **Part 10 LangChain 1.x** | `lcel-chains.md`, `tools-and-structured-output.md`, `memory-and-callbacks.md`, `langchain-rag-agents.md` | Yes | `10_langchain_lcel.ipynb` (`langchain==1.7.0`) | Code Verified |
+| **Part 11 LangGraph 1.x** | `state-and-persistence.md`, `human-in-the-loop.md`, `multi-agent-patterns.md`, `streaming-and-deployment.md`, expanded `index.md` | Yes | `11_langgraph_state_hitl.ipynb` (`langgraph==1.3.4`) | Code Verified |
+| **Part 12 MCP 2.x** | `building-mcp-servers.md`, `mcp-security-and-oauth.md`, `mcp-testing-and-ecosystem.md` | Yes | `12_mcp_client.ipynb` (`mcp==2.3.0`) | Code Verified |
+| **Part 13 Agentic AI** | `agent-design-patterns.md`, `agent-memory.md`, `multi-agent-architectures.md`, `agent-evals.md`, `computer-use-and-browser-agents.md`, `agent-framework-comparison.md` (with runnable 3-approach code), expanded `index.md` | Yes | Multi-framework verified code + Mermaid | Code Verified |
 | **Part 14 Production & LLMOps** | `evals-driven-development.md`, `cost-latency-optimization.md` + quiz on `reliability-observability.md` | Yes | Cost/latency breakdowns | Published |
-| **Part 15 DevOps & Cloud** | `cloud-deployment-hands-on.md`, `nginx-monitoring-and-secrets.md` | Yes | SSE `proxy_buffering off` config | Published |
+| **Part 15 DevOps & Cloud** | `cloud-deployment-hands-on.md`, `nginx-monitoring-and-secrets.md`, expanded `index.md` | Yes | SSE `proxy_buffering off` config | Published |
 | **Part 16 DSA Interviews** | Completed `advanced-patterns.md`, added `dsa-top-50-for-ai-companies.md` + quizzes on all DSA chapters | Yes | Dry runs + Big-O tables | Published |
-| **Part 17 System Design** | `capacity-estimation-drills.md`, `ai-system-designs-4.md` (Designs 13–17) + quizzes on all SD chapters | Yes | Mermaid architectures (17 systems) | Published |
-| **Part 18 Projects Showcase** | 8 full walkthrough pages (`01-python-toolkit.md` .. `08-ai-capstone.md`) + updated `projects/index.md` | Yes | `103/103` pytest passing (`projects/01..08`) | Code Verified |
-| **Part 19 Career Hub** | `role-map.md`, `question-bank-llm-rag-agents.md`, `question-bank-python-sql-ml.md`, `ml-system-design-questions.md`, `behavioral-star-answers-hinglish.md`, `resume-portfolio-templates.md`, `fresher-90-day-job-plan.md`, `mock-interview.md` | Interactive | `#atlas-mock-interview` timer widget | Published |
-| **Part 20 Local LLMs** | `huggingface-ecosystem.md`, `quantization-and-vram-math.md`, `ollama-vllm-llamacpp.md`, `index.md` | Yes | Interactive `#atlas-vram-calc` | Published |
-| **Part 21 Fine-Tuning** | `dataset-prep-and-sft.md`, `lora-qlora-peft.md`, `dpo-and-alignment.md`, `index.md` | Yes | `notebooks/21_lora_qlora_peft.ipynb` | Published |
-| **Part 22 LLM Evals** | `golden-datasets-and-metrics.md`, `llm-as-judge-and-ci-gates.md`, `index.md` | Yes | CI gate workflows | Published |
-| **Part 23 AI Frontends** | `streaming-chat-ui-js.md`, `gradio-streamlit-hf-spaces.md`, `index.md` | Yes | Vanilla SSE UI patterns | Published |
+| **Part 17 System Design** | `capacity-estimation-drills.md` (with runnable Python estimator), `ai-system-designs-4.md` (Designs 13–17) + quizzes | Yes | Mermaid architectures (17 systems) | Code Verified |
+| **Part 18 Projects Showcase** | Rewrote all 8 walkthroughs (`>= 1,200` words, `pymdownx.snippets`, Mermaid, 5+ Q&As) + dynamic `stats.json` test table | Yes | 196 CI mock / 204 total tests (`>= 80%` cov gates, 92–99% actual) | Code Verified |
+| **Part 19 Career Hub** | `role-map.md`, `question-bank-llm-rag-agents.md`, `question-bank-python-sql-ml.md`, `ml-system-design-questions.md` (15 Qs), `behavioral-star-answers-hinglish.md` (8 STARs), `resume-portfolio-templates.md` (+ `.docx`), `fresher-90-day-job-plan.md`, `mock-interview.md` (static + JS + weak topics) | Interactive | 125 Career Q&As + `#atlas-mock-interview` | Published |
+| **Part 20 Local LLMs** | `huggingface-ecosystem.md`, `quantization-and-vram-math.md` (Python + JS calc), `ollama-vllm-llamacpp.md`, expanded `index.md` | Yes | Interactive `#atlas-vram-calc` + executed code | Code Verified |
+| **Part 21 Fine-Tuning** | `dataset-prep-and-sft.md`, `lora-qlora-peft.md`, `dpo-and-alignment.md`, expanded `index.md` | Yes | `notebooks/21_lora_qlora_peft.ipynb` | Code Verified |
+| **Part 22 LLM Evals** | `golden-datasets-and-metrics.md`, `llm-as-judge-and-ci-gates.md`, expanded `index.md` | Yes | `notebooks/22_llm_as_judge.ipynb` | Code Verified |
+| **Part 23 AI Frontends** | `streaming-chat-ui-js.md`, `gradio-streamlit-hf-spaces.md`, expanded `index.md` | Yes | Vanilla SSE UI patterns | Published |

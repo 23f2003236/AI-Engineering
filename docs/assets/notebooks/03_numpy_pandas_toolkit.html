@@ -42,7 +42,7 @@
     <a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/03_numpy_pandas_toolkit.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
     <a href="../../">Back to Atlas Home</a>
   </div>
-  <div class="cell border-box-sizing text_cell rendered" id="cell-id=b74d22cb"><div class="prompt input_prompt">
+  <div class="cell border-box-sizing text_cell rendered" id="cell-id=0"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h1 id="03.-NumPy-Vectorization-&amp;-Pandas-Data-Cleaning-for-AI-Pipelines">03. NumPy Vectorization &amp; Pandas Data Cleaning for AI Pipelines<a class="anchor-link" href="#03.-NumPy-Vectorization-&amp;-Pandas-Data-Cleaning-for-AI-Pipelines">¶</a></h1><p><a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/03_numpy_pandas_toolkit.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a> <a href="https://23f2003236.github.io/AI-Engineering/machine-learning/numpy-pandas-essentials/">Read Chapter</a> · <a href="https://23f2003236.github.io/AI-Engineering/assets/notebooks/03_numpy_pandas_toolkit.html">Static Executed Preview</a></p>
@@ -58,7 +58,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=19e3d41b">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=1">
 <div class="input">
 <div class="prompt input_prompt">In [1]:</div>
 <div class="inner_cell">
@@ -86,7 +86,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=90c4298c">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=2">
 <div class="input">
 <div class="prompt input_prompt">In [2]:</div>
 <div class="inner_cell">
@@ -125,14 +125,14 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=158600b8"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=3"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-1-%E2%80%94-Vectorized-Cosine-Similarity-with-NumPy">Step 1 — Vectorized Cosine Similarity with NumPy<a class="anchor-link" href="#Step-1-%E2%80%94-Vectorized-Cosine-Similarity-with-NumPy">¶</a></h2><p>Embedding search ka core operation matrix multiplication hai (<code>E_norm @ q_norm</code>). Python <code>for</code> loops se 50x–100x faster aur cleanly scalable!</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=1e648c7d">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=4">
 <div class="input">
 <div class="prompt input_prompt">In [3]:</div>
 <div class="inner_cell">
@@ -166,14 +166,14 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=e4fb5c24"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=5"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-2-%E2%80%94-Cleaning-Noisy-AI-Telemetry-Logs-in-Pandas">Step 2 — Cleaning Noisy AI Telemetry Logs in Pandas<a class="anchor-link" href="#Step-2-%E2%80%94-Cleaning-Noisy-AI-Telemetry-Logs-in-Pandas">¶</a></h2><p>Real production AI logs me missing tenant IDs, duplicate retries, aur string latencies aati hain. Evaluation ya billing dashboard banane se pehle strict cleaning mandatory hoti hai.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=7f422cd4">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=6">
 <div class="input">
 <div class="prompt input_prompt">In [4]:</div>
 <div class="inner_cell">
@@ -218,14 +218,14 @@ unknown         1        890.0           900
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=f3a7bd84"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=7"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-3-%E2%80%94-Top-K-via-argpartition-(O(N)-vs-O(N-log-N)-Sort)">Step 3 — Top-K via <code>argpartition</code> (O(N) vs O(N log N) Sort)<a class="anchor-link" href="#Step-3-%E2%80%94-Top-K-via-argpartition-(O(N)-vs-O(N-log-N)-Sort)">¶</a></h2><p>Million vectors par poora array sort karne ke bajay <code>np.argpartition</code> sirf top-K subset isolate karta hai.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=0929111c">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=8">
 <div class="input">
 <div class="prompt input_prompt">In [5]:</div>
 <div class="inner_cell">
@@ -250,7 +250,7 @@ unknown         1        890.0           900
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=ff792be6"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=9"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Hands-On-Exercises">Hands-On Exercises<a class="anchor-link" href="#Hands-On-Exercises">¶</a></h2><ol>
@@ -260,7 +260,7 @@ unknown         1        890.0           900
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=e53b4126">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=10">
 <div class="input">
 <div class="prompt input_prompt">In [6]:</div>
 <div class="inner_cell">
@@ -290,7 +290,7 @@ OK avg tokens: 460.0
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=ac429595"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=11"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="What-to-Try-Next">What to Try Next<a class="anchor-link" href="#What-to-Try-Next">¶</a></h2><ul>

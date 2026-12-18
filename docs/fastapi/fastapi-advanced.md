@@ -357,4 +357,4 @@ tested). Zero-downtime rule: pehle nullable new column add karo, code deploy kar
 - FastAPI security docs — [fastapi.tiangolo.com/tutorial/security](https://fastapi.tiangolo.com/tutorial/security/) (verified 2026-12-18)
 - SQLAlchemy 2.x — [docs.sqlalchemy.org](https://docs.sqlalchemy.org/en/20/) (verified 2026-12-18)
 - Alembic — [alembic.sqlalchemy.org](https://alembic.sqlalchemy.org/) (verified 2026-12-18)
-- pydantic-settings — [docs.pydantic.dev/2.x/concepts/pydantic_settings](https://docs.pydantic.dev/2.x/concepts/pydantic_settings/) (verified 2026-12-18)
+- pydantic-settings — [docs.pydantic.dev/latest/concepts/pydantic_settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) (verified 2026-12-18)

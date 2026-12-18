@@ -16,7 +16,35 @@
 
 [data-md-color-scheme="default"] {
   --md-typeset-a-color: #0369a1;
+  --md-accent-fg-color: #0369a1;
   --atlas-accent: #0369a1;
+}
+
+.md-banner a {
+  color: #7dd3fc !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.md-typeset :is(p, li, td, th, blockquote, details, .admonition) a:not(.md-button):not(.atlas-pill),
+.md-copyright a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.md-copyright,
+.md-copyright a {
+  color: #e2e8f0;
+}
+
+[data-md-color-scheme="default"] .highlight .c,
+[data-md-color-scheme="default"] .highlight .ch,
+[data-md-color-scheme="default"] .highlight .cm,
+[data-md-color-scheme="default"] .highlight .cp,
+[data-md-color-scheme="default"] .highlight .cs,
+[data-md-color-scheme="default"] .highlight .c1,
+[data-md-color-scheme="default"] .highlight .ow {
+  color: #4b5563;
 }
 
 /* ---------- Typography & reading comfort ---------- */

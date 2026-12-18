@@ -42,7 +42,7 @@
     <a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/09_hybrid_rag_lab.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
     <a href="../../">Back to Atlas Home</a>
   </div>
-  <div class="cell border-box-sizing text_cell rendered" id="cell-id=1ab00eb7"><div class="prompt input_prompt">
+  <div class="cell border-box-sizing text_cell rendered" id="cell-id=0"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h1 id="09b.-Hybrid-RAG-Lab-%E2%80%94-Okapi-BM25-+-Dense-Cosine-+-RRF-(k=60)-+-MMR">09b. Hybrid RAG Lab — Okapi BM25 + Dense Cosine + RRF (k=60) + MMR<a class="anchor-link" href="#09b.-Hybrid-RAG-Lab-%E2%80%94-Okapi-BM25-+-Dense-Cosine-+-RRF-(k=60)-+-MMR">¶</a></h1><p><a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/09_hybrid_rag_lab.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a> <a href="https://23f2003236.github.io/AI-Engineering/rag/advanced-retrieval/">Read Chapter</a> · <a href="https://23f2003236.github.io/AI-Engineering/assets/notebooks/09_hybrid_rag_lab.html">Static Executed Preview</a></p>
@@ -58,7 +58,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=5ac7822a">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=1">
 <div class="input">
 <div class="prompt input_prompt">In [1]:</div>
 <div class="inner_cell">
@@ -86,7 +86,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=5ac072b1">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=2">
 <div class="input">
 <div class="prompt input_prompt">In [2]:</div>
 <div class="inner_cell">
@@ -125,14 +125,14 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=b0843152"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=3"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-1-%E2%80%94-Corpus-Where-Pure-Dense-Misses-Exact-Codes">Step 1 — Corpus Where Pure Dense Misses Exact Codes<a class="anchor-link" href="#Step-1-%E2%80%94-Corpus-Where-Pure-Dense-Misses-Exact-Codes">¶</a></h2><p>Exact error strings (<code>ERR_NIM_429_BURST</code>) par BM25 sharp rank #1 laata hai jabki paraphrase queries par dense cosine jeet-ta hai.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=28be120f">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=4">
 <div class="input">
 <div class="prompt input_prompt">In [3]:</div>
 <div class="inner_cell">
@@ -192,14 +192,14 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=ac5374bb"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=5"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-2-%E2%80%94-Reciprocal-Rank-Fusion-(RRF,-k=60)-&amp;-MMR-Diversity-Selection">Step 2 — Reciprocal Rank Fusion (RRF, <code>k=60</code>) &amp; MMR Diversity Selection<a class="anchor-link" href="#Step-2-%E2%80%94-Reciprocal-Rank-Fusion-(RRF,-k=60)-&amp;-MMR-Diversity-Selection">¶</a></h2><p>RRF raw scores ki jagah ranks (<code>1 / (60 + rank)</code>) combine karta hai, phir MMR redundant <code>d2</code>/<code>d3</code> duplicates filter karta hai.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=db3c3ffd">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=6">
 <div class="input">
 <div class="prompt input_prompt">In [4]:</div>
 <div class="inner_cell">
@@ -262,7 +262,7 @@ MMR diverse top-2: ['d2', 'd1']
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=41953dab"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=7"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Hands-On-Exercises">Hands-On Exercises<a class="anchor-link" href="#Hands-On-Exercises">¶</a></h2><ol>
@@ -272,7 +272,7 @@ MMR diverse top-2: ['d2', 'd1']
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=cc7a6044">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=8">
 <div class="input">
 <div class="prompt input_prompt">In [5]:</div>
 <div class="inner_cell">
@@ -303,7 +303,7 @@ MMR diverse top-2: ['d2', 'd1']
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=489960fc"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=9"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="What-to-Try-Next">What to Try Next<a class="anchor-link" href="#What-to-Try-Next">¶</a></h2><ul>

@@ -1,43 +1,33 @@
 # PROJECT STATUS
 
-**Last updated:** 2026-12-18 (ATLAS v2.0 — Learning Platform, Digital Garden, Parts 20–23, Career Hub, 108 Quizzes, Chrome QA Verified)
+**Last updated:** 2026-12-18 (ATLAS v2.0.0 — Full P0/P1/P2 Defect Pass, Trust, Hardening & Chrome WCAG QA Complete)
 **Live URL:** https://23f2003236.github.io/AI-Engineering/
 
-## ✅ Completed work
+## ✅ Verified Platform Summary (`docs/assets/data/stats.json`)
 
-### Phase 0–1 — Audit, Governance, Plugins & Platform Generator
-- Audited full baseline in `AUDIT.md` (resolved `YOUR_GITHUB_USERNAME` placeholder, confirmed Hindi "तोड़ो" vs unfinished marker, expanded thin Parts, added Part 03 toolkit + Parts 20–23).
-- Added community & governance files: `CODE_OF_CONDUCT.md`, `CITATION.cff`, `docs/contributing/style-guide.md`, `docs/verified-sources.md`, `docs/tags.md`, `.pre-commit-config.yaml`, `CHANGELOG.md`, GitHub issue/PR templates, and `.github/workflows/ci.yml`.
-- Installed and pinned MkDocs plugins in `requirements.txt`: `mkdocs-rss-plugin==1.20.0`, `mkdocs-git-revision-date-localized-plugin==1.8.0`, `mkdocs-redirects==1.2.3`, `mkdocs-minify-plugin==0.8.0`.
-- Added `overrides/main.html` (OpenGraph/Twitter cards, homepage `Course` JSON-LD, RSS announce banner, chapter metadata strip) + `docs/assets/og-card.svg`.
-- Built `scripts/generate_platform_data.py` generating `docs/assets/data/graph.json` (**177 nodes, 687 edges**), `docs/assets/data/flashcards.json` (**322 cards**), `docs/llms.txt`, `docs/llms-full.txt`, and `docs/robots.txt`.
+- **Parts & Navigation:** **24 Parts** (`Part 00` – `Part 23`), **183 Markdown pages** (`217,735` words, `198` built HTML files incl. `404.html` and notebook previews), **10** printable Cheatsheets, **12** Digital Garden entries (RSS feed verified).
+- **Interactive Learning:** **117 embedded quizzes**, **675 spaced-repetition flashcards** (`>= 25w` answers, `>= 15` per Part / `>= 25` for Parts 09–15, `0` under 20 words), **256 YAML glossary terms** (`docs/data/glossary.yml` + site-wide hover tooltips), **14 executed Jupyter/Colab notebooks** (`nbconvert` + HTML previews).
+- **Career Hub:** **125 Q&As** across Career Hub, **8 full STAR stories**, **15 ML/AI System Design guides**, downloadable ATS `.docx` resume, role skills matrix, week-by-week 90-day plan, and Mock Interview simulator (weak topics + no-JS fallback).
+- **Self-Hosted & PNG Assets:** **1200×630 `docs/assets/og-card.png`** + **27 per-Part PNGs**, pinned **MathJax `3.2.2`** (`tex-svg.js`) and **Mermaid `11.17.2`** self-hosted under `docs/assets/vendor/` (0 CDN script dependencies).
+- **Accessibility & Hardening:** `lang="en-IN"`, `glightbox`, per-Part `verified_badges.json`, WCAG-AA contrast across all 4 themes (`0` critical/serious `axe-core` violations across 20 theme-page combinations), keyboard-accessible Knowledge Graph list, `prefers-reduced-motion` + wired Snow toggle, `scripts/check_claims.py`, `scripts/check_site_links.py`, Hinglish `cspell` (0 issues), `lychee` + `lighthouse` CI workflows.
 
-### Phase 2–4 — Complete Hinglish Curriculum (24 Parts, 177 Markdown Pages, ~154K Words)
-- **Digital Garden & Learning Tools:** `docs/garden/` (index, updates, TILs, reading-list, tools, history), `docs/atlas-graph.md`, `docs/flashcards.md`, `docs/glossary.md`, and 11 `docs/cheatsheets/` pages (10 printable sheets + hub).
-- **Curriculum Expansion (Parts 00–17):** Added Python Pydantic/Pytest/50-Q&A, Linux Bash & Regex, Information Theory & NumPy/Pandas/Scikit-Learn Toolkit, SQL EXPLAIN & `pgvector` & NoSQL/Redis, BPE Tokenization & MoE/Inference Optimization, Structured Outputs & Context Engineering, FastAPI SQLAlchemy/Auth/WebSockets, Contextual/GraphRAG/Multimodal RAG, 4-5 deep chapters each for LangChain 1.x / LangGraph 1.x / MCP 2.x / Agentic AI, Production Evals/Cost, Cloud/Nginx SSE, Top 50 DSA + completed `advanced-patterns.md`, Capacity Drills + AI System Designs IV (Designs 13–17).
-- **Industry Showcase & New Parts (Parts 18–23):** Added 8 project walkthrough pages (`docs/projects/01..08`), rebuilt Part 19 Career Hub (Role Map, Question Banks, ML System Design, STAR answers, Resume templates, 90-Day Plan, Interactive Mock Interview timer), and added Parts 20–23 (`local-llms` with interactive `#atlas-vram-calc`, `fine-tuning`, `evals`, `ai-frontends`) plus 4 Jupyter/Colab notebooks (`notebooks/`).
-- **Interactive Learning Engine (`extra.js` + `extra.css` + `mathjax.js`):**
-  - 4 reading themes (**Dark Black**, **Blue Book Slate**, **Midnight Emerald**, **Daylight Light**) + toggleable snowfall + keyboard shortcuts (`?`, `🎲`/`r`).
-  - Preserved `localStorage` compatibility (`atlas-progress-completed`, `atlas-quiz:*`), added streaks/XP/badges, Continue card, JSON Export/Import, Start Here 3-track wizard, Reading time pill, Related/Backlinks footer, and feedback widget.
-  - Embedded `.atlas-quiz` across **108 chapters**; updated `docs/progress.md` registry to **128 tracked chapters**.
+## 🧪 Executed Verification Results (Post-Final-Edit, 2026-12-18)
 
-### Phase 5 — Verification Results (Post-Final-Edit, 2026-12-18)
-- **All 8 Industry Project `pytest` Suites (`103/103 passed`):**
-  - `01-python-foundations` (19), `02-fastapi-nvidia-llm` (9), `03-document-rag` (51), `04-production-rag` (8), `05-langchain-application` (6), `06-langgraph-agent` (4), `07-mcp-server` (3), `08-ai-engineering-capstone` (3).
-- **Additional Code Execution:**
-  - `docs/mathematics/linear-algebra-essentials.md` NumPy cosine/norm snippet executed cleanly (`numpy==2.5.5`).
-  - `docs/databases/sql-exercises.md` 51/51 SQL queries verified in SQLite.
-  - Live NVIDIA NIM (`https://integrate.api.nvidia.com/v1`) smoke calls verified earlier with env-only key (`nvidia/nemotron-3.5-bolt-e4b` chat 200 OK, `nvidia/nemotron-3.5-embed-1b` embed 200 OK).
-- **MkDocs Strict Build:** `scripts/generate_platform_data.py` + `python -m mkdocs build --strict` -> **0 warnings, 0 errors** (`177` Markdown files, `178` built HTML files in `54.34s`).
-- **Real Chrome Browser QA (`chrome-devtools-mcp` at Desktop 1440×900 & Mobile 390×844):**
-  - Caught & fixed 3 real frontend issues: MathJax `processHtmlClass: "arithmatex"` (now typesetting 66 containers on linear algebra page), Mermaid double-render guard (eliminated `Mermaid render failed` console errors on `/rag/rag-introduction/` & math pages), and Knowledge Graph central gravity (eliminated border clamping across 177 nodes / 687 edges).
-  - Verified `/`, `/atlas-graph/`, `/flashcards/` (322 cards), `/progress/` (`0/128` chapters, XP, streak), `/rag/rag-introduction/` (SVG loaded + Mermaid clean), `/mathematics/linear-algebra-essentials/` (LaTeX + `Blue Book Slate` theme switch), `/local-llms/quantization-and-vram-math/` (`#atlas-vram-calc` + quiz), and Mobile viewport (`0px` horizontal overflow).
+- **All 8 Industry Project `pytest` Suites (`>= 80%` `pytest-cov` gate on `src/`):**
+  - `01-python-foundations`: `23 passed, 1 live skipped` (**99.03%** coverage)
+  - `02-fastapi-nvidia-llm`: `17 passed, 1 live skipped` (**96.50%** coverage)
+  - `03-document-rag`: `52 passed, 1 live skipped` (**92.29%** coverage)
+  - `04-production-rag`: `27 passed, 1 live skipped` (**95.44%** coverage)
+  - `05-langchain-application`: `13 passed, 1 live skipped` (**96.31%** coverage)
+  - `06-langgraph-agent`: `13 passed, 1 live skipped` (**95.90%** coverage)
+  - `07-mcp-server`: `28 passed, 2 skipped` (`1` unprivileged Windows symlink skip + `1` live NIM; `29` non-live collected; **97.76%** coverage)
+  - `08-ai-engineering-capstone`: `22 passed, 1 live skipped` (**97.03%** coverage)
+  - *(Note: all 8 `@pytest.mark.live` smoke tests pass when `NVIDIA_API_KEY` is exported in env.)*
+- **Notebooks:** `python scripts/execute_notebooks.py` -> **14/14 passed** (`executed=14, skipped=0, failed=0`).
+- **Site Build & Integrity:** `scripts/generate_og_cards.py`, `scripts/generate_platform_data.py`, `scripts/check_claims.py`, `mkdocs build --strict` (**0 warnings/errors**), `scripts/check_site_links.py` (**55,077** internal links/assets/anchors across **198** HTML pages -> **0 broken**), `properdocs 1.6.7` dry-run branch **exit 0**.
+- **Real Chrome QA (`390×844` & `1440×900`, all 4 themes):** **56/56 matrix checks passed**, **10/10 glossary tooltip chapters verified**, **offline third-party-blocked check passed (`js_errors: 0`)**, **`axe-core` WCAG 2.0 A/AA -> `0` critical/serious violations across all 4 themes**.
 
-## ⚠️ Honest limitations
-1. **Docker Desktop:** Intentionally not installed by user to save disk space; `projects/08-ai-engineering-capstone/` Dockerfiles are validated by syntax/review for server/CI environments rather than locally built containers.
-2. **GitHub API `/releases/latest` 404:** Material's repository badge pings `/releases/latest` on GitHub (`404` until a GitHub release tag is created — repo stars/forks metadata still loads 200 OK).
-3. **Browser-local state:** Zero login/backend by design; learners should use the Progress Dashboard JSON Export/Import button before switching devices.
-
-## 🎯 Exact next steps
-1. Push `main` -> confirm GitHub Actions (`deploy.yml` and `ci.yml`) complete green on `https://github.com/23f2003236/AI-Engineering/actions`.
-2. Re-verify live deployed site at `https://23f2003236.github.io/AI-Engineering/`.
+## ⚠️ Honest remaining notes
+1. **Material `offline` plugin:** Intentionally NOT enabled after source inspection showed it sets `use_directory_urls = False` and injects an unpinned `unpkg.com/iframe-worker/shim` script.
+2. **Giscus discussions:** Scaffolded disabled (`enabled: false`) in `mkdocs.yml` until repository Discussions + IDs are configured by the owner.
+3. **GitHub Release UI / tag `v2.0.0`:** Annotated tag `v2.0.0` pushed to GitHub; publishing a formal Release entry on the Releases UI (or via GitHub token) resolves the `/releases/latest` 404 from Material's repo badge.

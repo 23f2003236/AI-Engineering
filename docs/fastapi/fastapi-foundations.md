@@ -315,5 +315,5 @@ async def = loop freeze bug.
 ## 19. References
 
 - FastAPI docs — [fastapi.tiangolo.com](https://fastapi.tiangolo.com/) (verified 2026-12-18)
-- Pydantic v2 — [docs.pydantic.dev](https://docs.pydantic.dev/2.x/) (verified 2026-12-18)
-- Uvicorn — [uvicorn.org](https://www.uvicorn.org/) (verified 2026-12-18)
+- Pydantic v2 — [docs.pydantic.dev/latest](https://docs.pydantic.dev/latest/) (verified 2026-12-18)
+- Uvicorn — [uvicorn.dev](https://uvicorn.dev/) (verified 2026-12-18)

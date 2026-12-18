@@ -1040,7 +1040,7 @@
 
       app.innerHTML =
         "<div class='atlas-flashcard__controls'>" +
-        "<select id='fc-part'><option value='all'>All Parts (" + cards.length + " cards)</option>" +
+        "<select id='fc-part' aria-label='Filter flashcards by Part'><option value='all'>All Parts (" + cards.length + " cards)</option>" +
         parts.map(function (p) { return "<option value='" + p + "'>" + p + "</option>"; }).join("") +
         "</select>" +
         "<button type='button' id='fc-weak' class='atlas-complete' style='margin-top:0'>Weak Cards First</button>" +
@@ -1382,6 +1382,10 @@
   }
 
   function initThemeAndGlobalUI() {
+    var topProg = document.querySelector(".md-progress");
+    if (topProg && !topProg.getAttribute("aria-label")) {
+      topProg.setAttribute("aria-label", "Page loading progress");
+    }
     if (document.querySelector(".atlas-theme-bar")) return;
 
     var currentScheme = document.body.getAttribute("data-md-color-scheme") || "slate";

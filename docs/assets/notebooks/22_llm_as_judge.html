@@ -42,7 +42,7 @@
     <a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/22_llm_as_judge.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
     <a href="../../">Back to Atlas Home</a>
   </div>
-  <div class="cell border-box-sizing text_cell rendered" id="cell-id=560f23f6"><div class="prompt input_prompt">
+  <div class="cell border-box-sizing text_cell rendered" id="cell-id=0"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h1 id="22.-LLM-as-Judge-Calibration,-Position-Bias-Swap-&amp;-CI-Gates">22. LLM-as-Judge Calibration, Position-Bias Swap &amp; CI Gates<a class="anchor-link" href="#22.-LLM-as-Judge-Calibration,-Position-Bias-Swap-&amp;-CI-Gates">¶</a></h1><p><a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/22_llm_as_judge.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a> <a href="https://23f2003236.github.io/AI-Engineering/evals/llm-as-judge-and-ci-gates/">Read Chapter</a> · <a href="https://23f2003236.github.io/AI-Engineering/assets/notebooks/22_llm_as_judge.html">Static Executed Preview</a></p>
@@ -58,7 +58,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=43968841">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=1">
 <div class="input">
 <div class="prompt input_prompt">In [1]:</div>
 <div class="inner_cell">
@@ -86,7 +86,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=f2b8356c">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=2">
 <div class="input">
 <div class="prompt input_prompt">In [2]:</div>
 <div class="inner_cell">
@@ -125,14 +125,14 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=67992fa5"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=3"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-1-%E2%80%94-Deterministic-Checks-Before-Expensive-LLM-Judges">Step 1 — Deterministic Checks Before Expensive LLM Judges<a class="anchor-link" href="#Step-1-%E2%80%94-Deterministic-Checks-Before-Expensive-LLM-Judges">¶</a></h2><p>Schema format, required citations (<code>[doc1]</code>), aur max length jaise checks zero-cost deterministic rules se check hone chahiye; semantic faithfulness par rubric judge chale.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=ae47a10b">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=4">
 <div class="input">
 <div class="prompt input_prompt">In [3]:</div>
 <div class="inner_cell">
@@ -174,14 +174,14 @@ Broken answer issues: ["hallucinated_citation:['doc99']"]
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=8cf54859"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=5"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-2-%E2%80%94-Position-Bias-Swapped-Pairwise-Comparison">Step 2 — Position-Bias Swapped Pairwise Comparison<a class="anchor-link" href="#Step-2-%E2%80%94-Position-Bias-Swapped-Pairwise-Comparison">¶</a></h2><p>Agar biased judge hamesha first slot (<code>pos=0</code>) pick kare toh <code>(A,B)</code> aur <code>(B,A)</code> swap karne par contradiction pakad me aa jaata hai aur verdict safely <code>TIE / NEEDS_REVIEW</code> ban jaata hai.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=b865d941">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=6">
 <div class="input">
 <div class="prompt input_prompt">In [4]:</div>
 <div class="inner_cell">
@@ -223,7 +223,7 @@ Biased near-tie: TIE_POSITION_CONFLICT
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=f6ba73cc"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=7"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Hands-On-Exercises">Hands-On Exercises<a class="anchor-link" href="#Hands-On-Exercises">¶</a></h2><ol>
@@ -233,7 +233,7 @@ Biased near-tie: TIE_POSITION_CONFLICT
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=34d9c1d2">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=8">
 <div class="input">
 <div class="prompt input_prompt">In [5]:</div>
 <div class="inner_cell">
@@ -259,7 +259,7 @@ Biased near-tie: TIE_POSITION_CONFLICT
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=255026e6"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=9"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="What-to-Try-Next">What to Try Next<a class="anchor-link" href="#What-to-Try-Next">¶</a></h2><ul>

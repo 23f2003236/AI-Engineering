@@ -42,7 +42,7 @@
     <a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/12_mcp_client.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
     <a href="../../">Back to Atlas Home</a>
   </div>
-  <div class="cell border-box-sizing text_cell rendered" id="cell-id=08a22c36"><div class="prompt input_prompt">
+  <div class="cell border-box-sizing text_cell rendered" id="cell-id=0"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h1 id="12.-Hardened-MCP-2.x-Server,-Path-Traversal-&amp;-SQL-Safety-Lab">12. Hardened MCP 2.x Server, Path Traversal &amp; SQL Safety Lab<a class="anchor-link" href="#12.-Hardened-MCP-2.x-Server,-Path-Traversal-&amp;-SQL-Safety-Lab">¶</a></h1><p><a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/12_mcp_client.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a> <a href="https://23f2003236.github.io/AI-Engineering/mcp/building-mcp-servers/">Read Chapter</a> · <a href="https://23f2003236.github.io/AI-Engineering/assets/notebooks/12_mcp_client.html">Static Executed Preview</a></p>
@@ -58,7 +58,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=3c81bd68">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=1">
 <div class="input">
 <div class="prompt input_prompt">In [1]:</div>
 <div class="inner_cell">
@@ -86,7 +86,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=4bda67eb">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=2">
 <div class="input">
 <div class="prompt input_prompt">In [2]:</div>
 <div class="inner_cell">
@@ -125,14 +125,14 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=9407fe05"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=3"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-1-%E2%80%94-Path-Sandboxing-Invariants-(relative_to-vs-Broken-startswith)">Step 1 — Path Sandboxing Invariants (<code>relative_to</code> vs Broken <code>startswith</code>)<a class="anchor-link" href="#Step-1-%E2%80%94-Path-Sandboxing-Invariants-(relative_to-vs-Broken-startswith)">¶</a></h2><p>Naive string prefix checks <code>/tmp/safe_evil</code> jaisi sibling directory ko allow kar dete hain aur null bytes crashes ya truncation tricks create karte hain.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=b8e514e7">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=4">
 <div class="input">
 <div class="prompt input_prompt">In [3]:</div>
 <div class="inner_cell">
@@ -187,14 +187,14 @@ Blocked: notes.txt .png -&gt; Null byte blocked
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=c57fb2d1"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=5"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-2-%E2%80%94-Building-an-MCP-2.x-Server-&amp;-Inspecting-ASGI-Transport-/-Tools">Step 2 — Building an MCP 2.x Server &amp; Inspecting ASGI Transport / Tools<a class="anchor-link" href="#Step-2-%E2%80%94-Building-an-MCP-2.x-Server-&amp;-Inspecting-ASGI-Transport-/-Tools">¶</a></h2><p>Modern <code>mcp 2.3</code> SDK <code>MCPServer</code> expose karta hai jise in-process ya Streamable HTTP ASGI client se bina subprocess flakiness ke test kiya ja sakta hai.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=b9995c4f">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=6">
 <div class="input">
 <div class="prompt input_prompt">In [4]:</div>
 <div class="inner_cell">
@@ -245,7 +245,7 @@ Blocked SQL: INSERT INTO items VALUES (9,'x') -&gt; Only single SELECT statement
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=fe0de6f7"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=7"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Hands-On-Exercises">Hands-On Exercises<a class="anchor-link" href="#Hands-On-Exercises">¶</a></h2><ol>
@@ -255,7 +255,7 @@ Blocked SQL: INSERT INTO items VALUES (9,'x') -&gt; Only single SELECT statement
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=d4add40d">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=8">
 <div class="input">
 <div class="prompt input_prompt">In [5]:</div>
 <div class="inner_cell">
@@ -284,7 +284,7 @@ Exercise 2 PASS — Comment-prefixed write blocked: Only single SELECT statement
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=37ab8e95"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=9"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="What-to-Try-Next">What to Try Next<a class="anchor-link" href="#What-to-Try-Next">¶</a></h2><ul>

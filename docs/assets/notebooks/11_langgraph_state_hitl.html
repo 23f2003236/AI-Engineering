@@ -42,7 +42,7 @@
     <a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/11_langgraph_state_hitl.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
     <a href="../../">Back to Atlas Home</a>
   </div>
-  <div class="cell border-box-sizing text_cell rendered" id="cell-id=bbbda6f5"><div class="prompt input_prompt">
+  <div class="cell border-box-sizing text_cell rendered" id="cell-id=0"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h1 id="11.-LangGraph-State-Graphs,-Checkpoints,-Retries-&amp;-HITL-interrupt()">11. LangGraph State Graphs, Checkpoints, Retries &amp; HITL interrupt()<a class="anchor-link" href="#11.-LangGraph-State-Graphs,-Checkpoints,-Retries-&amp;-HITL-interrupt()">¶</a></h1><p><a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/11_langgraph_state_hitl.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a> <a href="https://23f2003236.github.io/AI-Engineering/langgraph/human-in-the-loop/">Read Chapter</a> · <a href="https://23f2003236.github.io/AI-Engineering/assets/notebooks/11_langgraph_state_hitl.html">Static Executed Preview</a></p>
@@ -58,7 +58,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=e87f9132">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=1">
 <div class="input">
 <div class="prompt input_prompt">In [1]:</div>
 <div class="inner_cell">
@@ -86,7 +86,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=96e87cc7">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=2">
 <div class="input">
 <div class="prompt input_prompt">In [2]:</div>
 <div class="inner_cell">
@@ -125,14 +125,14 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=d673348a"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=3"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-1-%E2%80%94-Cyclic-Graph-with-Bounded-Retries-&amp;-Fallback">Step 1 — Cyclic Graph with Bounded Retries &amp; Fallback<a class="anchor-link" href="#Step-1-%E2%80%94-Cyclic-Graph-with-Bounded-Retries-&amp;-Fallback">¶</a></h2><p>Sequential chains me fail hone par seedha crash aata hai; LangGraph me conditional edges bounded retries ke baad safe fallback path route karti hain.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=43a13a5f">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=4">
 <div class="input">
 <div class="prompt input_prompt">In [3]:</div>
 <div class="inner_cell">
@@ -187,14 +187,14 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=91085fc2"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=5"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-2-%E2%80%94-Running-Checkpointed-Pause-(interrupt)-&amp;-Command(resume=...)">Step 2 — Running Checkpointed Pause (<code>interrupt</code>) &amp; <code>Command(resume=...)</code><a class="anchor-link" href="#Step-2-%E2%80%94-Running-Checkpointed-Pause-(interrupt)-&amp;-Command(resume=...)">¶</a></h2><p>Same <code>thread_id</code> par graph exactly checkpointed state se resume hota hai aur duplicate retry loop dubara nahi chalta.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=38e003f4">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=6">
 <div class="input">
 <div class="prompt input_prompt">In [4]:</div>
 <div class="inner_cell">
@@ -229,7 +229,7 @@ Retry exhaustion state: Safe degraded response: upstream retries exhausted. ['at
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=dae54d45"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=7"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Hands-On-Exercises">Hands-On Exercises<a class="anchor-link" href="#Hands-On-Exercises">¶</a></h2><ol>
@@ -239,7 +239,7 @@ Retry exhaustion state: Safe degraded response: upstream retries exhausted. ['at
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=2073a520">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=8">
 <div class="input">
 <div class="prompt input_prompt">In [5]:</div>
 <div class="inner_cell">
@@ -263,7 +263,7 @@ Retry exhaustion state: Safe degraded response: upstream retries exhausted. ['at
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=4ae43f97"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=9"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="What-to-Try-Next">What to Try Next<a class="anchor-link" href="#What-to-Try-Next">¶</a></h2><ul>

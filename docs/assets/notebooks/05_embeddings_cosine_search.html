@@ -42,7 +42,7 @@
     <a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/05_embeddings_cosine_search.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
     <a href="../../">Back to Atlas Home</a>
   </div>
-  <div class="cell border-box-sizing text_cell rendered" id="cell-id=0368bd46"><div class="prompt input_prompt">
+  <div class="cell border-box-sizing text_cell rendered" id="cell-id=0"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h1 id="05.-Semantic-Embeddings-&amp;-Cosine-Search-Index-from-Scratch">05. Semantic Embeddings &amp; Cosine Search Index from Scratch<a class="anchor-link" href="#05.-Semantic-Embeddings-&amp;-Cosine-Search-Index-from-Scratch">¶</a></h1><p><a href="https://colab.research.google.com/github/23f2003236/AI-Engineering/blob/main/notebooks/05_embeddings_cosine_search.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a> <a href="https://23f2003236.github.io/AI-Engineering/deep-learning/nlp-embeddings/">Read Chapter</a> · <a href="https://23f2003236.github.io/AI-Engineering/assets/notebooks/05_embeddings_cosine_search.html">Static Executed Preview</a></p>
@@ -58,7 +58,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=68fc25e4">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=1">
 <div class="input">
 <div class="prompt input_prompt">In [1]:</div>
 <div class="inner_cell">
@@ -86,7 +86,7 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=ae40de44">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=2">
 <div class="input">
 <div class="prompt input_prompt">In [2]:</div>
 <div class="inner_cell">
@@ -125,14 +125,14 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=3d884605"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=3"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-1-%E2%80%94-Deterministic-Embedding-Space-(TF-IDF-+-Normalization)-vs-Live-NIM">Step 1 — Deterministic Embedding Space (TF-IDF + Normalization) vs Live NIM<a class="anchor-link" href="#Step-1-%E2%80%94-Deterministic-Embedding-Space-(TF-IDF-+-Normalization)-vs-Live-NIM">¶</a></h2><p>Offline reproducibility ke liye <code>TfidfVectorizer</code> + <code>L2 norm</code> fast vector space banata hai; jab <code>NVIDIA_API_KEY</code> set ho toh <code>nvidia/nv-embedqa-e5-v5</code> (<code>input_type='passage'</code> / <code>'query'</code>) drop-in swap ho sakta hai.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=a3b441d1">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=4">
 <div class="input">
 <div class="prompt input_prompt">In [3]:</div>
 <div class="inner_cell">
@@ -169,14 +169,14 @@
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=ea22d019"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=5"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-2-%E2%80%94-Cosine-Search-+-Refusal-Threshold-Gate">Step 2 — Cosine Search + Refusal Threshold Gate<a class="anchor-link" href="#Step-2-%E2%80%94-Cosine-Search-+-Refusal-Threshold-Gate">¶</a></h2><p>Sirf top match dikhana risky hai agar top cosine score near-zero ho (out-of-domain query). Minimum threshold gating false RAG synthesis rokta hai.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=eeb537bc">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=6">
 <div class="input">
 <div class="prompt input_prompt">In [4]:</div>
 <div class="inner_cell">
@@ -211,14 +211,14 @@ Out-of-domain 'chocolate cake recipe': []
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=566322e1"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=7"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Step-3-%E2%80%94-Why-L2-Normalization-Matters-Before-Dot-Product">Step 3 — Why L2 Normalization Matters Before Dot Product<a class="anchor-link" href="#Step-3-%E2%80%94-Why-L2-Normalization-Matters-Before-Dot-Product">¶</a></h2><p>Unnormalized vectors par lamba duplicate paragraph chhote precise paragraph ko raw dot product me hara sakta hai.</p>
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=77ac832f">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=8">
 <div class="input">
 <div class="prompt input_prompt">In [5]:</div>
 <div class="inner_cell">
@@ -248,7 +248,7 @@ Cosine similarities (short vs long): 1.0 vs 0.774
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=2422521e"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=9"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Hands-On-Exercises">Hands-On Exercises<a class="anchor-link" href="#Hands-On-Exercises">¶</a></h2><ol>
@@ -258,7 +258,7 @@ Cosine similarities (short vs long): 1.0 vs 0.774
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=bb8ceb9a">
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=10">
 <div class="input">
 <div class="prompt input_prompt">In [6]:</div>
 <div class="inner_cell">
@@ -288,7 +288,7 @@ Cosine similarities (short vs long): 1.0 vs 0.774
 </div>
 </div>
 </div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=8bf32544"><div class="prompt input_prompt">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=11"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="What-to-Try-Next">What to Try Next<a class="anchor-link" href="#What-to-Try-Next">¶</a></h2><ul>
