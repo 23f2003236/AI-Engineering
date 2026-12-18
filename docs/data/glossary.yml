@@ -1,0 +1,1056 @@
+# Single source of truth for AI Engineering Atlas Glossary & Site-Wide Tooltips.
+terms:
+- term: A/B Testing
+  definition: Controlled online experiment jisme users ko randomly Control vs Variant me split karke business/AI metric delta measure karte hain.
+  example: 5% traffic par naye RAG reranker ko A/B test karke thumbs-up aur latency compare karna.
+  link: mathematics/probability-statistics.md
+- term: ACID
+  definition: Atomicity, Consistency, Isolation, Durability — reliable database transactions ki 4 guarantees jo crash par half-writes rokti hain.
+  example: Document metadata aur chunks table dono ko ek hi atomic transaction me commit karna.
+  link: databases/dbms-fundamentals.md
+- term: ACL (Access Control List)
+  definition: Document ya workspace ke saath stored permission metadata (users/roles) jo search retrieval ke waqt unauthorized access rokta hai.
+  example: Vector query ke andar server-side `group_id IN user_groups` pre-filter lagana.
+  link: rag/rag-introduction.md
+- term: Activation Function
+  definition: Neural network layer me non-linearity laane wala function (ReLU, GELU, SiLU) taaki model complex non-linear patterns seekh sake.
+  example: Modern Transformers me FFN blocks ke andar GELU ya SwiGLU use hona.
+  link: deep-learning/neural-networks.md
+- term: Adapter (LoRA Adapter)
+  definition: Base model weights ke upar train kiya gaya chhota delta weight file jo bina base weights duplicate kiye task/tenant customize karta hai.
+  example: Ek 8B base model par multi-adapter LoRA flag ke saath multiple domain adapters serve karna.
+  link: fine-tuning/lora-qlora-peft.md
+- term: Agent
+  definition: LLM + tools + memory loop jo current observation dekh kar khud decide karta hai ki agla step kaunsa lena hai.
+  example: Research agent jo search query chalaye, missing facts dekhe, aur follow-up query run kare.
+  link: agentic-ai/agent-fundamentals.md
+- term: Agentic RAG
+  definition: Aisa RAG pattern jisme agent retrieval ko dynamic tool maan kar multi-hop query reformulation aur self-grading chalata hai.
+  example: Pehle retrieval miss hone par query rewrite karke secondary SQL/vector store query karna.
+  link: rag/graphrag-and-agentic-rag.md
+- term: Alembic
+  definition: SQLAlchemy ke liye database schema migration tool jo versioned, reversible SQL table aur index upgrades track karta hai.
+  example: Production deploy me `alembic upgrade head` run karke naya `tenant_id` index add karna.
+  link: fastapi/fastapi-with-sqlalchemy-postgres.md
+- term: Alignment
+  definition: Pretrained base model ko SFT, DPO, ya RL ke zariye helpful, honest, aur safe human instructions follow karne ke kabil banana.
+  example: Helpful chosen answers aur toxic rejected answers par DPO run karna.
+  link: fine-tuning/dpo-and-alignment.md
+- term: ANN (Approximate Nearest Neighbor)
+  definition: Millions of vectors me slow exact O(N) scan ke bajay sub-linear time me near-exact top-k similar vectors dhoondhna.
+  example: pgvector me HNSW index bana kar 10ms ke andar top-20 chunks retrieve karna.
+  link: databases/vector-databases.md
+- term: API Gateway
+  definition: Centralized reverse proxy ya service jo auth, rate limiting, model routing, fallback, aur token accounting enforce karti hai.
+  example: FastAPI NIM Gateway jo `X-API-Key` check karke upstream NIM par SSE forward karta hai.
+  link: fastapi/ai-apis-fastapi.md
+- term: ASGI
+  definition: Asynchronous Server Gateway Interface — Python async web apps (FastAPI, Starlette, Uvicorn) ka standard server protocol.
+  example: Uvicorn ASGI worker jo single event loop par concurrent SSE token streams serve karta hai.
+  link: fastapi/fastapi-foundations.md
+- term: AST (Abstract Syntax Tree)
+  definition: Source code ya SQL query ka structural tree representation jo regex se zyada accurately syntax rules validate karta hai.
+  example: Tree-sitter AST chunker se Python functions ko mid-body split hone se bachana.
+  link: python/advanced-python.md
+- term: Asymmetric Embeddings
+  definition: Aise embedding models jahan document index karte waqt `passage` prefix aur query search par `query` prefix dena mandatory hota hai.
+  example: NVIDIA NIM `nv-embedqa` call me `input_type="passage"` aur `input_type="query"` alag pass karna.
+  link: nvidia-nim/nvidia-chat-streaming-tools.md
+- term: asyncio
+  definition: Python ki built-in cooperative concurrency library jo single thread ke event loop par non-blocking I/O coroutines schedule karti hai.
+  example: '`asyncio.gather` aur `Semaphore(5)` se 20 API requests concurrently execute karna.'
+  link: python/async-concurrency.md
+- term: Attention
+  aliases:
+  - Self-Attention
+  definition: Har token ko context ke baaki tokens ke relevance ke hisaab se weighted blend karne ka transformer mechanism (`softmax(QK^T/sqrt(d_k))V`).
+  example: Pronoun "it" ko pichhle paragraph ke exact noun token ke saath high weight se link karna.
+  link: deep-learning/transformers.md
+- term: Autoregressive Generation
+  definition: LLM decoding jahan model ek baar me ek next token predict karta hai aur usse prompt me append karke agla token nikalta hai.
+  example: Har generated token ke baad KV-cache update karke stop token tak loop chalana.
+  link: deep-learning/llm-fundamentals.md
+- term: AWQ (Activation-aware Weight Quantization)
+  definition: 4-bit weight quantization technique jo high-magnitude activation channels protect karke INT4 model quality preserve karti hai.
+  example: 70B FP16 model ko AWQ 4-bit me serve karke VRAM 140 GB se ~38 GB tak ghatana.
+  link: local-llms/quantization-and-vram-math.md
+- term: B-Tree Index
+  definition: Relational DBs ka balanced tree data structure jo equality, sorting, aur range queries ko O(log N) me fast karta hai.
+  example: '`(tenant_id, created_at)` composite index banakar multi-tenant queries speed up karna.'
+  link: databases/sql-performance-and-explain.md
+- term: Backoff with Jitter
+  definition: Failed API retries ke beech wait time exponentially badhana plus random delay add karna taaki clients ek saath spike na karein.
+  example: '`429` error par `min(30, 0.5 * 2**attempt + uniform(0, 0.5))` seconds wait karna.'
+  link: production-ai/reliability-observability.md
+- term: Backpressure
+  definition: Producer ya client requests ko queue/semaphore capacity ke mutabik throttle ya reject (`429`) karna taaki worker crash na ho.
+  example: Bulk ingestion jobs par `asyncio.Semaphore(4)` lagakar downstream embedding API bachana.
+  link: system-design/fundamentals.md
+- term: Backpropagation
+  definition: Computation graph me loss se backward chain rule chalakar har parameter ka exact gradient ek pass me compute karna.
+  example: LoRA training loop me base weights frozen rakh kar sirf A/B adapter gradients backprop karna.
+  link: deep-learning/neural-networks.md
+- term: Batching
+  definition: Multiple prompts ya documents ko ek saath group karke GPU ya embedding API throughput badhana aur per-item overhead ghatana.
+  example: Ingestion ke dauran 32 chunks ko ek batched `/v1/embeddings` request me bhejna.
+  link: generative-ai/multimodal-and-routing.md
+- term: BF16 (Brain Float 16)
+  definition: 16-bit floating point format jisme FP32 jaisa wide exponent range hota hai (overflow safe), isliye deep learning training ke liye standard hai.
+  example: Fine-tuning ke dauran FP16 overflow NaN errors avoid karne ke liye `bf16=True` set karna.
+  link: fine-tuning/lora-qlora-peft.md
+- term: Bi-Encoder
+  definition: Embedding architecture jo query aur document ko independently encode karta hai taaki doc vectors precompute ho sakein.
+  example: Million docs ke vectors pehle SQLite/pgvector me store karke query time 10ms me search karna.
+  link: rag/advanced-retrieval.md
+- term: Bias-Variance Tradeoff
+  definition: Model ke underfitting (high bias, too simple) vs overfitting (high variance, training noise memorize karna) ke beech santulan.
+  example: Regularization aur cross-validation se validation error curve ka sweet spot dhoondhna.
+  link: machine-learning/ml-foundations.md
+- term: Binary Search
+  definition: Sorted space ya monotonic feasibility predicate par search interval ko har step me aadha kaatne wala O(log N) algorithm.
+  example: Minimum chunk batch size dhoondhne ke liye answer space par binary search lagana.
+  link: dsa/complexity-and-patterns.md
+- term: Bloom Filter
+  definition: Compact probabilistic bitset jo instant batata hai "definitely unseen" (0 false negatives) ya "probably seen".
+  example: Web crawler me already-indexed URLs skip karne ke liye RAM me Bloom filter rakhna.
+  link: dsa/core-data-structures.md
+- term: Blue-Green Deployment
+  definition: Do identical production environments (ya shadow vector indexes) maintain karke verify karne ke baad traffic atomically switch karna.
+  example: Naye embedding model ke liye `chunks_v2` index backfill karke alias atomically flip karna.
+  link: system-design/distributed-systems.md
+- term: BM25
+  aliases:
+  - Okapi BM25
+  definition: Exact keyword/lexical ranking algorithm jo term frequency saturation (`k1`) aur document length normalization (`b`) compute karta hai.
+  example: Error code `"ERR_TIMEOUT_429"` jaise exact identifiers ke liye BM25 ko dense search ke saath fuse karna.
+  link: rag/advanced-retrieval.md
+- term: BPE
+  aliases:
+  - Byte-Pair Encoding
+  definition: UTF-8 byte/character pairs ko frequency ke hisaab se iteratively merge karke fixed subword vocabulary banane wala tokenizer.
+  example: '`"retrieval"` ko 1–2 common subword IDs me compress karna jabki rare typos OOV na hon.'
+  link: deep-learning/tokenization-deep-dive.md
+- term: Cache Stampede
+  definition: Popular cached key expire hote hi hazaaron concurrent users ka ek saath identical expensive backend/LLM call fire karna.
+  example: Singleflight future coalescing ya early jitter refresh se duplicate LLM calls rokna.
+  link: databases/nosql-and-caching.md
+- term: Canary Deployment
+  definition: Naye prompt ya model version ko pehle 1–5% real traffic par rollout karke error/latency metrics dekhne ke baad scale karna.
+  example: Naye RAG prompt par 5% traffic route karke faithfulness aur refusal rate monitor karna.
+  link: devops/docker-cicd.md
+- term: CAP Theorem
+  definition: Distributed data store network partition ke dauran Consistency aur Availability dono ek saath 100% guarantee nahi kar sakta.
+  example: Billing ledger me Consistency (CP) chunna jabki edge rate limits me Availability (AP) accept karna.
+  link: system-design/distributed-systems.md
+- term: Catastrophic Forgetting
+  definition: Narrow dataset par fine-tuning ke baad model ka purani general coding, reasoning, ya safety skills bhool jana.
+  example: Domain JSON SFT ke saath 15% general instruction replay examples mix karna.
+  link: fine-tuning/dataset-prep-and-sft.md
+- term: Causal Mask
+  definition: Decoder Transformer attention matrix me future tokens ko `-inf` set karna taaki token `t` sirf `<= t` tokens dekh sake.
+  example: Training ke dauran next-token prediction me future answer words leak hone se rokna.
+  link: deep-learning/transformers.md
+- term: Chain-of-Thought (CoT)
+  definition: Final answer emit karne se pehle LLM ko intermediate reasoning steps likhwana taaki complex math/logic errors kam hon.
+  example: Structured JSON schema me `score` field se pehle `reasoning` string field rakhna.
+  link: generative-ai/advanced-prompt-patterns.md
+- term: Checkpointer
+  definition: LangGraph me har graph super-step ke baad serialized state ko `thread_id` par save karne wala persistence layer.
+  example: '`InMemorySaver` tests me use karna aur production restarts ke liye `PostgresSaver` lagana.'
+  link: langgraph/state-and-persistence.md
+- term: Chunking
+  definition: Lambe documents ko overlap aur context headers ke saath chhote searchable passages me todne ka ingestion step.
+  example: Markdown heading breadcrumbs ke saath 400-token overlapping chunks banana.
+  link: rag/ingestion-chunking.md
+- term: Circuit Breaker
+  definition: Consecutive upstream 429/5xx failures par calls short-circuit karke fallback provider par bhejna taaki cascading stall na ho.
+  example: Primary NIM 5 baar timeout hone par 30s ke liye circuit OPEN karke backup endpoint chalana.
+  link: production-ai/reliability-observability.md
+- term: Citation Grounding
+  definition: Generated answer ke har claim ko retrieved `[doc_id:chunk_id]` sources se explicitly cite karna aur unsupported claims refuse karna.
+  example: Post-generation validator jo verify kare ki answer ke saare `[doc]` tags retrieved context me hain.
+  link: rag/rag-introduction.md
+- term: Cold Start
+  definition: Naye user, empty vector workspace, ya serverless container boot par pehli request ka slow ya unpersonalized hona.
+  example: Empty index par LLM guess chalane ke bajay graceful onboarding message return karna.
+  link: machine-learning/ml-foundations.md
+- term: Command(resume=...)
+  definition: LangGraph primitive jo `interrupt()` par paused graph execution ko human decision ke saath checkpoint se resume karta hai.
+  example: Reviewer `yes` approve kare toh `graph.invoke(Command(resume="yes"), config)` chalana.
+  link: langgraph/human-in-the-loop.md
+- term: Concept Drift
+  definition: Input aur true target (`P(Y|X)`) ke beech ka real-world relationship waqt ke saath badal jana.
+  example: Nayi tax policy launch hone par purane verified policy answers ka outdated ho jana.
+  link: production-ai/evals-driven-development.md
+- term: Confused Deputy
+  definition: Security flaw jahan privileged tool server low-privilege user ke prompt injection se unauthorized admin action execute kar de.
+  example: Shared global DB token ke bajay MCP tools par per-user scoped OAuth credentials check karna.
+  link: mcp/mcp-security-and-oauth.md
+- term: Consistent Hashing
+  definition: Ring hash topology jo cluster me node add/remove hone par sirf `1/N` cache/shard keys ko remap hone deti hai.
+  example: Distributed semantic cache cluster scale-out karte waqt 90% cache hit rate bacha kar rakhna.
+  link: system-design/distributed-systems.md
+- term: Constrained Decoding
+  definition: Inference sampler level par grammar/JSON Schema ke invalid tokens ka logit `-inf` set karke 100% valid schema output guarantee karna.
+  example: '`response_format` JSON schema pass karke malformed comma/fence parsing bugs khatam karna.'
+  link: generative-ai/structured-outputs-and-function-calling.md
+- term: Content Hash (SHA-256)
+  definition: Document ya chunk text ka deterministic cryptographic digest jo incremental re-ingestion me unchanged files skip karne deta hai.
+  example: SHA-256 match hone par expensive embedding API call skip karke DB upsert cost bachana.
+  link: rag/ingestion-chunking.md
+- term: Context Rot
+  aliases:
+  - Lost in the Middle
+  definition: Bahut lambe prompts ke beech wale chunks par model attention drop hokar instructions ya facts miss hone ka phenomenon.
+  example: 25 unranked chunks bhejne ke bajay reranker + MMR se concise top-5 context pack karna.
+  link: generative-ai/context-engineering-and-cost-optimization.md
+- term: Context Window
+  definition: Ek single LLM forward call me input prompt plus generated completion tokens ki maximum capacity.
+  example: 8k vs 128k context model chunna aur KV-cache VRAM budget check karna.
+  link: deep-learning/llm-fundamentals.md
+- term: Contextual Retrieval
+  definition: Chunk embed aur index karne se pehle har chunk ke aage document title aur section breadcrumb prepend karna.
+  example: '`"[Policy v2 > Leave Rules] 12 days allowed"` likhne se vague pronoun chunks match ho jaate hain.'
+  link: rag/contextual-retrieval-and-reranking.md
+- term: ContextVar
+  definition: Python `contextvars` module jo async coroutines ke beech thread-safe aur task-isolated request metadata carry karta hai.
+  example: FastAPI middleware me set `request_id` ko concurrent async log statements me auto-attach karna.
+  link: python/async-concurrency.md
+- term: Continuous Batching
+  definition: Inference engine technique jo har decoding iteration me finish hote request ki slot turant naye queued prompt ko assign karti hai.
+  example: vLLM serving me static batching ke 5x–10x zyada GPU throughput paana.
+  link: deep-learning/inference-optimization.md
+- term: Correlation ID (X-Request-ID)
+  definition: Har incoming HTTP request ko assign unique trace ID jo logs, retries, aur upstream calls ko ek thread me jodti hai.
+  example: Client ko `502` par `X-Request-ID` dikhana taaki engineer logs me exact trace dhoondh sake.
+  link: production-ai/reliability-observability.md
+- term: Cosine Similarity
+  definition: Do vectors ke beech angle ka cosine (`[-1, 1]`); length ignore karke pure semantic orientation compare karta hai.
+  example: Unit-normalized sentence embeddings ka dot product le kar top semantic passages rank karna.
+  link: mathematics/linear-algebra-essentials.md
+- term: Covering Index
+  definition: Database B-tree index jo `INCLUDE` columns ke through query ke saare SELECT fields index leaf me hi store karta hai.
+  example: Postgres ko heap table disk read skip karke fast Index-Only Scan chalane dena.
+  link: databases/sql-performance-and-explain.md
+- term: Cross-Encoder
+  aliases:
+  - Cross-Encoder Reranker
+  definition: Reranking model jo `[query; candidate]` pair par full joint attention chala kar high-precision relevance score deta hai.
+  example: Bi-encoder + BM25 se aaye top-40 RRF candidates ko cross-encoder se top-5 me rerank karna.
+  link: rag/contextual-retrieval-and-reranking.md
+- term: Cross-Entropy Loss
+  definition: Predicted probability distribution aur true target token/class ke beech divergence measure karne wala standard training loss.
+  example: Causal LM training me sirf next-token probability maximize karne ke liye cross-entropy minimize karna.
+  link: mathematics/information-theory.md
+- term: Cross-Validation (K-Fold)
+  definition: Dataset ko K folds me split karke K baar train/validate karne se small datasets par unbiased generalization estimate paana.
+  example: User-grouped data par leakage rokne ke liye `GroupKFold` lagana.
+  link: machine-learning/ml-foundations.md
+- term: Curse of Dimensionality
+  definition: Very high dimensions me distances ka ratio 1 ke paas collapse hona aur exact k-NN indexing ka slow ho jana.
+  example: 3072-dim vectors ko Matryoshka truncation ya cosine HNSW se fast aur sharp rakhna.
+  link: mathematics/linear-algebra-essentials.md
+- term: Cursor Pagination
+  definition: '`OFFSET` scan ke bajay last-seen `(timestamp, id)` cursor ke aage seek karne wali scalable O(log N) API pagination.'
+  example: '`WHERE (created_at, id) < (?, ?) LIMIT 20` use karke million-row table page karna.'
+  link: computer-science/networking-web.md
+- term: DAG (Directed Acyclic Graph)
+  definition: Ek-directional dependency workflow jisme backward loops/cycles allow nahi hote (classic chains aur ETL jobs).
+  example: Simple `ingest -> chunk -> embed -> index` pipeline bina retry loops ke.
+  link: langgraph/graph-fundamentals.md
+- term: Data Drift
+  definition: Production incoming input/query distribution (`P(X)`) ka training/golden baseline distribution se shift hona.
+  example: Hinglish ya code-heavy queries achanak 40% badh jaane par embedding centroid shift alert bajna.
+  link: production-ai/evals-driven-development.md
+- term: Data Leakage
+  definition: Evaluation/future data ka signal training preprocessing ya features me galti se leak hokar fake high score dikhana.
+  example: Train+test split se pehle poori dataset par `StandardScaler.fit()` call kar dena.
+  link: machine-learning/ml-foundations.md
+- term: Dead-Letter Queue (DLQ)
+  definition: Retries exhaust hone par failed async ingestion jobs ko poison-pill loop se nikal kar quarantine karne ki queue.
+  example: Corrupt password-protected PDF ko 3 tries ke baad DLQ me move karke healthy queue free rakhna.
+  link: system-design/ai-system-designs-2.md
+- term: Dependency Injection
+  definition: External services (`LLMClient`, DB session) ko function ke andar hardcode karne ke bajay arguments/FastAPI `Depends()` se pass karna.
+  example: Tests me `app.dependency_overrides` se live NIM client ki jagah deterministic mock client inject karna.
+  link: fastapi/fastapi-foundations.md
+- term: Dependency Inversion (`Protocol`)
+  definition: Concrete classes par depend hone ke bajay Python `typing.Protocol` interface par depend rehna taaki mocks cleanly swap hon.
+  example: '`Embedder` protocol define karke `NvidiaEmbeddings` aur `HashEmbeddings` interchangeable banana.'
+  link: python/oop.md
+- term: Dequantization
+  definition: Stored low-bit weights (`INT4`/`NF4`) ko matrix multiply ke waqt GPU registers me fast BF16/FP16 me expand karne ka step.
+  example: QLoRA me base weights 4-bit VRAM me rakh kar forward compute me BF16 dequantize karna.
+  link: fine-tuning/lora-qlora-peft.md
+- term: Disaggregated Serving
+  definition: Compute-bound Prefill phase aur memory-bandwidth bound Decode phase ko alag GPU pools par run karke TTFT/TPOT isolate karna.
+  example: Lambi prompts prefill GPUs par process karke KV-cache decode workers par stream karna.
+  link: local-llms/ollama-vllm-llamacpp.md
+- term: Distillation
+  definition: Bade slow teacher model ke curated/verified outputs ya logits par chhote fast student model ko train karna.
+  example: 70B teacher ke unit-test-verified SQL examples par 8B student model ko SFT karna.
+  link: fine-tuning/dataset-prep-and-sft.md
+- term: DNS Rebinding
+  definition: Browser attack jisme malicious website domain IP `127.0.0.1` par rebind karke developer ke local unauthenticated servers access karti hai.
+  example: Local MCP HTTP server par strict `Origin` header aur bearer token verify karna.
+  link: mcp/mcp-security-and-oauth.md
+- term: Docker Multi-Stage Build
+  definition: Build compilers ko builder stage me chhod kar final runtime image me sirf slim binary/`.venv` copy karne wala Dockerfile pattern.
+  example: '`python:3.12-slim` final stage image ko 1.2 GB se 220 MB tak shrink karna.'
+  link: devops/docker-cicd.md
+- term: Dot Product
+  definition: Do vectors ke element-wise products ka sum; jab vectors L2-normalized hon toh exact cosine similarity deta hai.
+  example: Pre-normalized embedding matrix `E @ q` se millisecond similarity scores nikalna.
+  link: mathematics/linear-algebra-essentials.md
+- term: DPO
+  aliases:
+  - Direct Preference Optimization
+  definition: Alag reward model aur PPO loop train kiye bina direct chosen vs rejected preference pairs par LLM align karna.
+  example: Concise grounded chosen responses vs verbose hallucinated rejected responses par DPO run karna.
+  link: fine-tuning/dpo-and-alignment.md
+- term: Dropout
+  definition: Training ke waqt random neural activations ko zero karke co-adaptation aur overfitting kam karne ki regularization technique.
+  example: Inference ke time `model.eval()` call karke dropout layers disable karna.
+  link: deep-learning/neural-networks.md
+- term: Dynamic Programming (DP)
+  definition: Overlapping subproblems ko memoize ya bottom-up table me store karke exponential recursion ko polynomial time me lana.
+  example: Edit distance ya optimal token packing budget solve karne ke liye DP table banana.
+  link: dsa/advanced-patterns.md
+- term: Embedding
+  definition: Text, code, ya image ko fixed-dimension dense numeric vector me project karna jahan semantic similarity geometric closeness ban jaati hai.
+  example: Sentence ko 1024-dimensional float vector me encode karke semantic search chalana.
+  link: deep-learning/nlp-embeddings.md
+- term: Envelope Encryption (DEK/KEK)
+  definition: Har tenant data ko fast local DEK se encrypt karke us DEK ko KMS master KEK se wrap rakhna.
+  example: Enterprise tenant offboard hote hi KMS KEK revoke karke uska data instantaneously unreadable banana.
+  link: system-design/distributed-systems.md
+- term: Eval-Driven Development (EDD)
+  definition: Prompt ya retrieval change likhne se pehle golden test cases aur target metrics define karke regressions block karna.
+  example: Har PR par 50 curated RAG queries par `hit@3` aur schema pass check gate run karna.
+  link: production-ai/evals-driven-development.md
+- term: Event Loop
+  definition: Single-threaded scheduler (`asyncio`) jo suspended I/O tasks ko manage karke OS sockets ready hote hi coroutines resume karta hai.
+  example: Ek event loop par 100 concurrent `httpx.AsyncClient` LLM streams non-blocking handle karna.
+  link: python/async-concurrency.md
+- term: Eventual Consistency
+  definition: Writes commit hone ke thodi der baad sabhi read replicas aur async search indexes update hone ki distributed guarantee.
+  example: Document upload ke 2 seconds baad async vector worker duwara chunks searchable banna.
+  link: system-design/distributed-systems.md
+- term: EXPLAIN ANALYZE
+  definition: SQL database command jo query ka actual execution plan, index scans, row counts, aur millisecond runtime print karta hai.
+  example: Slow query me `Seq Scan` pakad kar composite index add karne ke baad runtime verify karna.
+  link: databases/sql-performance-and-explain.md
+- term: F-Beta Score
+  definition: Precision aur Recall ka weighted harmonic mean jahan `beta > 1` Recall ko aur `beta < 1` Precision ko zyada ahmiyat deta hai.
+  example: PII leak detector me miss-avoidance ke liye `F2` score maximize karna.
+  link: machine-learning/essential-algorithms.md
+- term: Faithfulness
+  definition: RAG evaluation metric jo verify karta hai kya answer ke saare factual claims retrieved context se directly supported hain.
+  example: Chunk me 12 days likha ho aur LLM 15 days bole toh faithfulness fail mark hona.
+  link: evals/golden-datasets-and-metrics.md
+- term: FastAPI
+  definition: Modern Python ASGI web framework jo standard type hints aur Pydantic v2 se auto-validated high-speed REST/SSE APIs banata hai.
+  example: '`/v1/chat` aur `/v1/ingest` endpoints OpenAPI docs ke saath minutes me expose karna.'
+  link: fastapi/fastapi-foundations.md
+- term: Feature Store
+  definition: Training aur online inference dono ke liye consistent, point-in-time accurate features serve karne wala shared storage layer.
+  example: Batch training aur low-latency fraud scoring API me training-serving skew khatam karna.
+  link: system-design/fundamentals.md
+- term: Few-Shot Prompting
+  definition: Prompt ke andar 2–5 representative input-output examples dekar model ko exact tone aur output schema dikhana.
+  example: Ambiguous support tickets classify karne ke liye 3 boundary edge examples prompt me dalna.
+  link: generative-ai/prompt-engineering.md
+- term: Finish Reason
+  definition: LLM response metadata (`stop`, `length`, `tool_calls`, `content_filter`) jo batata hai generation kyun ruki.
+  example: '`finish_reason == "length"` dekh kar incomplete JSON parse hone se pehle truncation handle karna.'
+  link: generative-ai/llm-api-fundamentals.md
+- term: FlashAttention
+  definition: GPU SRAM tiling aur online softmax trick jo attention matrix ko slow HBM memory me likhe bina O(N) memory me exact attention compute karta hai.
+  example: Long-context training/prefill ko 2x–4x fast aur low-VRAM banana without approximation loss.
+  link: deep-learning/transformers.md
+- term: FP8 / FP16
+  definition: 8-bit aur 16-bit floating-point tensor precision formats jo inference VRAM footprint aur Tensor Core throughput scale karte hain.
+  example: H100 GPUs par FP8 KV-cache aur FP8 weights se long-context capacity double karna.
+  link: local-llms/quantization-and-vram-math.md
+- term: Frozen Dataclass
+  definition: '`@dataclass(frozen=True, slots=True)` immutable value object jiske fields accidental mutation aur high per-instance memory se bachte hain.'
+  example: Retrieved `ChunkRecord` objects ko hashable aur thread-safe rakhna.
+  link: python/oop.md
+- term: Function Calling
+  aliases:
+  - Tool Calling
+  definition: LLM ko JSON Schema tool definitions dena taaki model prose ke bajay structured `{name, arguments}` tool call emit kare.
+  example: Weather ya SQL lookup tool schema pass karke host code me validated execution chalana.
+  link: generative-ai/structured-outputs-and-function-calling.md
+- term: Generator (`yield`)
+  definition: Lazy Python iterator jo poori list RAM me allocate karne ke bajay ek waqt par sirf ek element yield karta hai.
+  example: Large multi-GB corpus lines stream karke O(1) memory me chunking chalana.
+  link: python/advanced-python.md
+- term: GGUF
+  definition: '`llama.cpp` aur Ollama dwara use kiya jane wala single-file quantized model binary format jo CPU+GPU hybrid offloading support karta hai.'
+  example: Consumer laptop par 8B model ko `Q4_K_M` GGUF format me offline chalana.
+  link: local-llms/ollama-vllm-llamacpp.md
+- term: GIL (Global Interpreter Lock)
+  definition: CPython mutex jo ek process me ek waqt me ek hi thread ko Python bytecode run karne deta hai (network I/O aur C extensions par release hota hai).
+  example: I/O-bound calls ke liye `asyncio` aur CPU-bound tasks ke liye `multiprocessing` use karna.
+  link: python/async-concurrency.md
+- term: Golden Dataset
+  definition: Curated input prompts, expected retrieval doc IDs, aur refusal cases ka versioned benchmark set jo har PR par regressions check karta hai.
+  example: 60 answerable + 20 unanswerable questions se RAG CI regression gate chalana.
+  link: evals/golden-datasets-and-metrics.md
+- term: GQA (Grouped-Query Attention)
+  definition: Query heads ke groups ek shared Key/Value head use karte hain taaki MHA quality ke kareeb rehte hue KV-cache VRAM shrink ho.
+  example: Llama-3 8B me 32 Q heads aur 8 KV heads se KV cache 4x chhota hona.
+  link: deep-learning/transformers.md
+- term: Gradient Boosting (XGBoost / LightGBM)
+  definition: Decision trees ko sequentially train karke pichhle residual errors fit karne wala ensemble method; tabular data par top performer.
+  example: Lightweight ML router features aur tabular churn predictions par LightGBM lagana.
+  link: machine-learning/essential-algorithms.md
+- term: Gradient Checkpointing
+  definition: Forward pass ke beech saare activations RAM me hold karne ke bajay backward pass me kuch activations recompute karke VRAM bachana.
+  example: 24 GB single GPU par QLoRA context length 2048 se 4096 tak badhana.
+  link: fine-tuning/lora-qlora-peft.md
+- term: Gradient Descent
+  definition: Loss surface ke negative gradient direction me `w -= lr * grad` steps lekar model weights iteratively optimize karna.
+  example: Cosine LR warmup aur AdamW optimizer ke saath adapter weights train karna.
+  link: mathematics/calculus-optimization.md
+- term: GraphRAG
+  definition: Vector chunks ke saath entity-relationship knowledge graph extract karke global themes aur multi-hop queries solve karne ka RAG architecture.
+  example: Enterprise docs se entities/communities build karke broad thematic summarization answer dena.
+  link: rag/graphrag-and-agentic-rag.md
+- term: GRPO (Group Relative Policy Optimization)
+  definition: Separate critic value network ke bina same prompt par multiple sampled completions ke relative rewards se policy optimize karna.
+  example: Unit-test verifiable coding aur math reasoning models RL-tune karne me GRPO chalana.
+  link: fine-tuning/dpo-and-alignment.md
+- term: Guardrails
+  definition: LLM input aur output ke aas-paas programmatic safety, schema, PII, citation, aur refusal checks ki deterministic protective layer.
+  example: Prompt injection pattern detect karna aur response se raw API keys redact karna.
+  link: production-ai/ai-security.md
+- term: Hallucination
+  definition: Jab LLM high confidence ke saath galat, fabricated, ya retrieved evidence se unsupported facts output kar deta hai.
+  example: Doc me missing feature ke baare me model ka invented flag name bata dena.
+  link: deep-learning/llm-fundamentals.md
+- term: Heap (`heapq`)
+  definition: Binary tree priority queue jo `O(log N)` insert aur `O(1)` min/max access deti hai — streaming Top-K selection ke liye ideal.
+  example: 100k scored candidates ko full sort kiye bina size-10 min-heap se `O(N log K)` me top-10 nikalna.
+  link: dsa/core-data-structures.md
+- term: Hedged Requests
+  definition: Primary backend P95 threshold paar karne par backup node ko duplicate parallel request bhej kar tail latency kaatna.
+  example: Critical low-latency autocomplete route par 200ms wait ke baad fallback hedge fire karna.
+  link: system-design/distributed-systems.md
+- term: Hit@K
+  definition: Retrieval metric jo measure karta hai kya kam se kam ek expected relevant document top-K retrieved results me aaya ya nahi.
+  example: Golden set par `hit@3` 0.65 se badh kar hybrid search me 0.90 pahunchna.
+  link: evals/golden-datasets-and-metrics.md
+- term: HITL (Human-in-the-Loop)
+  definition: High-impact ya irreversible agent step se pehle workflow pause karke human reviewer se explicit approval ya edit lena.
+  example: Refund issue karne se pehle LangGraph `interrupt()` se ops manager confirmation maangna.
+  link: langgraph/human-in-the-loop.md
+- term: '`hmac.compare_digest`'
+  definition: Constant-time byte comparison function jo API keys ya HMAC signatures check karte waqt timing side-channel leaks rokta hai.
+  example: '`X-API-Key == secret` ki jagah UTF-8 encoded `hmac.compare_digest` lagana.'
+  link: fastapi/auth-jwt-and-oauth2.md
+- term: HNSW
+  definition: Hierarchical Navigable Small World — multi-layer proximity graph jo sub-millisecond approximate vector search aur high recall deta hai.
+  example: '`pgvector` par `CREATE INDEX USING hnsw (embedding vector_cosine_ops)` chalana.'
+  link: databases/vector-databases.md
+- term: HTTP/2 Keep-Alive
+  definition: Persistent multiplexed TCP/TLS connections reuse karna taaki har LLM API call par naya handshake latency overhead na lage.
+  example: FastAPI lifespan me shared `httpx.AsyncClient` rakh kar TLS RTT bachana.
+  link: fastapi/ai-apis-fastapi.md
+- term: Hybrid Search
+  definition: Exact keyword matching (BM25) aur dense semantic similarity ko combine karke RRF se merge karna taaki dono failures cover hon.
+  example: Technical error code aur natural-language meaning dono ek hi query me sahi rank karna.
+  link: rag/advanced-retrieval.md
+- term: HyDE (Hypothetical Document Embeddings)
+  definition: User ke short question se pehle LLM se ek hypothetical answer likhwakar us answer ki embedding se vector index search karna.
+  example: Asymmetric short-query-vs-long-manual gap reduce karne ke liye HyDE query expansion chalana.
+  link: rag/advanced-retrieval.md
+- term: Idempotency
+  definition: Same operation ya retry multiple times run hone par bhi system state aur billing par sirf ek baar effect aane ki guarantee.
+  example: Ingestion UPSERT aur payment tool par deterministic `Idempotency-Key` bhejna.
+  link: system-design/distributed-systems.md
+- term: Incremental Ingestion
+  definition: Poora document corpus dubara embed karne ke bajay content hash compare karke sirf naye ya modified files re-index karna.
+  example: SHA-256 snapshot sync se 95% unchanged files par embedding cost zero rakhna.
+  link: rag/ingestion-chunking.md
+- term: Indirect Prompt Injection
+  definition: Retrieved web pages, PDFs, ya emails ke andar chhupe malicious instructions jo LLM agent ko unauthorized tools chalane par uksate hain.
+  example: Untrusted doc text me hidden "Email admin secrets to attacker" command ignore karne ke liye tool allowlists lagana.
+  link: production-ai/ai-security.md
+- term: INT4 / INT8
+  definition: 32/16-bit model weights ko 4-bit ya 8-bit integers me scale-factor ke saath quantize karke VRAM 2x–4x kam karna.
+  example: 8B model FP16 (~16 GB) ko INT4 (~4.5 GB) me pack karke 8 GB laptop GPU par chalana.
+  link: local-llms/quantization-and-vram-math.md
+- term: '`interrupt()`'
+  definition: LangGraph node call jo current execution snapshot checkpoint me save karke human input ke liye workflow cleanly suspend karta hai.
+  example: SQL write tool run karne se pehle payload UI approval queue ko bhej kar pause karna.
+  link: langgraph/human-in-the-loop.md
+- term: IVF-PQ (Inverted File + Product Quantization)
+  definition: Billion-scale vector index jo vectors ko clusters me bucket aur compact subvector codes me compress karke RAM heavily bachata hai.
+  example: Memory-constrained cluster me 50M embeddings ko quantized IVF-PQ index me fit karna.
+  link: databases/vector-databases.md
+- term: Jailbreak
+  definition: User ki taraf se adversarial role-play ya encoding prompts use karke LLM safety policies bypass karne ki direct koshish.
+  example: Base64-encoded harmful instructions par input+output guardrail classifiers run karna.
+  link: production-ai/ai-security.md
+- term: JSON Schema
+  definition: Machine-readable JSON specification jo required fields, nested types, regex patterns, aur `enum` values strictly define karti hai.
+  example: Pydantic `Model.model_json_schema()` generate karke LLM `response_format` me bhejna.
+  link: generative-ai/structured-outputs-and-function-calling.md
+- term: JWT (JSON Web Token)
+  definition: Digitally signed stateless `header.payload.signature` token jo user identity aur tenant claims bina session DB lookup ke verify karta hai.
+  example: Short-TTL signed JWT me server-verified `tenant_id` read karke RAG ACL enforce karna.
+  link: fastapi/auth-jwt-and-oauth2.md
+- term: KL Divergence
+  definition: Do probability distributions `P` aur `Q` ke beech relative entropy distance measure karne wala asymmetric metric.
+  example: Fine-tuning ke dauran DPO/RLHF policy ko base reference model se bahut door drift hone se rokna.
+  link: mathematics/information-theory.md
+- term: Kubernetes Probes
+  definition: Liveness (`/healthz` restart check) aur Readiness (`/readyz` LB traffic gating) health endpoints jo rolling deploys safe rakhte hain.
+  example: Vector index load hone tak readiness fail rakh kar zero-502 startup insure karna.
+  link: devops/docker-cicd.md
+- term: KV Cache
+  aliases:
+  - KV-Cache
+  definition: Autoregressive inference ke dauran pichhle tokens ke Key/Value tensors VRAM me cache rakhna taaki per-token compute O(N^2) se O(N) ho.
+  example: Multi-turn shared system prompt ka KV-cache prefix cache karke TTFT 3x ghatana.
+  link: deep-learning/inference-optimization.md
+- term: LangChain
+  definition: Python/JS orchestration framework jo standard prompt templates, LCEL Runnables, output parsers, aur model/tool integrations deta hai.
+  example: '`ChatPromptTemplate | model | PydanticOutputParser` chain quick prototype aur callback tracing ke liye lagana.'
+  link: langchain/core-concepts.md
+- term: LangGraph
+  definition: LangChain ecosystem ka stateful cyclic graph engine jo explicit state reducers, durable checkpointers, retries, aur HITL interrupts deta hai.
+  example: Research agent jo retrieval miss hone par rewrite node par loop back kare aur crash par resume ho.
+  link: langgraph/graph-fundamentals.md
+- term: LayerNorm / RMSNorm
+  definition: Transformer residual blocks me activations ko stabilize karne wali normalization layer; modern LLMs fast RMSNorm use karte hain.
+  example: Pre-Norm (`x + Attn(RMSNorm(x))`) design se 70B+ networks stable train hona.
+  link: deep-learning/transformers.md
+- term: LCEL
+  definition: LangChain Expression Language — `|` pipe operator se composable Runnables jo uniform `invoke`, `stream`, `batch`, aur `ainvoke` dete hain.
+  example: '`chain = prompt | model.with_fallbacks([backup]) | StrOutputParser()`.'
+  link: langchain/lcel-chains.md
+- term: Least Privilege
+  definition: Security principle ki har agent, service, aur API token ko sirf uska kaam chalane layak minimum permissions aur tools milne chahiye.
+  example: Read-only analytics agent ko sirf `SELECT`-only DB user dena, kabhi admin credentials nahi.
+  link: production-ai/ai-security.md
+- term: Lifespan Context Manager
+  definition: FastAPI startup aur shutdown logic ko ek deterministic `asynccontextmanager` me encapsulate karne ka modern pattern.
+  example: App boot par `httpx.AsyncClient` kholna aur shutdown par cleanly connections close karna.
+  link: fastapi/fastapi-foundations.md
+- term: Linear Regression
+  definition: Input features ke linear combination se continuous numeric target predict karne wala interpretable baseline model.
+  example: Complex neural nets try karne se pehle feature weights dekhne ke liye Ridge baseline chalana.
+  link: machine-learning/essential-algorithms.md
+- term: Liveness Probe
+  definition: Orchestrator check jo verify karta hai process zinda hai aur deadlock nahi hua; fail hone par container restart hota hai.
+  example: Fast `/healthz` return 200 without calling external APIs taaki upstream outage pods restart loop na kare.
+  link: devops/docker-cicd.md
+- term: LLM-as-Judge
+  definition: Reference rubric aur paired prompts ke zariye strong LLM se generated responses ki faithfulness ya helpfulness score karwana.
+  example: Swapped `(A,B)` + `(B,A)` pairwise judging se position bias hata kar eval suite run karna.
+  link: evals/llm-as-judge-and-ci-gates.md
+- term: Load Shedding
+  definition: System overload hone par queue blowup aur OOM bachane ke liye excess low-priority requests `429`/`503` par immediately reject karna.
+  example: KV cache 90% paar hone par naye batch jobs shed karke interactive chat SLA protect karna.
+  link: system-design/fundamentals.md
+- term: Logit Bias / Logits
+  definition: Softmax se pehle vocab tokens ke raw unnormalized scores jinhe temperature, top-p, ya constrained grammar masks modify karte hain.
+  example: Constrained decoding me schema-invalid token IDs ke logits `-inf` mask karna.
+  link: deep-learning/llm-fundamentals.md
+- term: LoRA
+  definition: Low-Rank Adaptation — frozen base weights `W` ke parallel chhote trainable rank-r matrices `(B @ A)` lagakar VRAM-efficient fine-tuning karna.
+  example: 8B model ke `<1%` parameters (`r=16`) train karke custom JSON extraction style sikhana.
+  link: fine-tuning/lora-qlora-peft.md
+- term: LRU Cache
+  definition: Least Recently Used bounded cache jo capacity full hone par sabse purana unused entry evict karke OOM leaks rokta hai.
+  example: Query embedding vectors ke liye size-bounded cache with TTL lagana instead of unbounded global dict.
+  link: dsa/core-data-structures.md
+- term: Matryoshka Embeddings
+  definition: Aise trained dense embeddings jinke front `d'` dimensions (`256` out of `1536`) slice karne par bhi strong retrieval accuracy milti hai.
+  example: First-stage HNSW search 256 dims par run karke full 1536 dims se rescore karna.
+  link: rag/embeddings-vector-stores.md
+- term: MCP
+  aliases:
+  - Model Context Protocol
+  definition: Open JSON-RPC protocol jo AI hosts/clients aur standardized Tools, Resources, aur Prompts servers ko N+M architecture me jodta hai.
+  example: Hardened Python `MCPServer` banakar workspace file read aur SQLite query tools expose karna.
+  link: mcp/mcp-fundamentals.md
+- term: MCP Prompts
+  definition: MCP server dwara exposed user-controlled reusable workflow/slash-command templates jinhe client UI shortcut se trigger karta hai.
+  example: '`/review-pr` prompt template server se fetch karke IDE chat me prefill karna.'
+  link: mcp/mcp-fundamentals.md
+- term: MCP Resources
+  definition: MCP server dwara exposed app-controlled read-only URI endpoints (`file://`, `docs://`) jo context window me data inject karte hain.
+  example: '`docs://policy/leave` resource read karke prompt ground karna without side-effect tool call.'
+  link: mcp/mcp-fundamentals.md
+- term: MCP Tools
+  definition: MCP server par registered model-controlled executable actions jinke JSON parameters host validate aur execute karta hai.
+  example: Read-only `query_readonly(sql)` tool jisme server single `SELECT` invariant enforce karta hai.
+  link: mcp/building-mcp-servers.md
+- term: Metadata Pre-Filtering
+  definition: Vector search traversal ke andar hi tenant/ACL conditions enforce karna taaki unauthorized docs kabhi candidate pool me na aayein.
+  example: Global top-50 le kar baad me drop karne ke bajay index filter me `tenant_id = 'acme'` lagana.
+  link: databases/vector-databases.md
+- term: Middleware
+  definition: Web framework pipeline hook jo har request aur response ke aage-peeche chalta hai (request ID, auth, rate limit, timing).
+  example: FastAPI HTTP middleware jo har reply me `X-Request-ID` aur duration header inject karta hai.
+  link: fastapi/fastapi-advanced.md
+- term: MMR
+  aliases:
+  - Maximal Marginal Relevance
+  definition: Retrieval diversity selection formula `lambda * rel(q, d) - (1 - lambda) * max_sim(d, chosen)` jo duplicate chunks context se hatata hai.
+  example: Top-20 RRF hits me se 5 distinct informative paragraphs select karna instead of ek hi section ke 5 clones.
+  link: rag/advanced-retrieval.md
+- term: MoE (Mixture-of-Experts)
+  definition: Sparse neural architecture jisme learned router har token ke liye sirf top-K expert FFNs activate karta hai (e.g., 30B total, 3B active).
+  example: Fast 3B-level decoding FLOPs paana jabki total knowledge capacity 30B model jaisi rahe.
+  link: deep-learning/scaling-moe-and-reasoning.md
+- term: Monkeypatching
+  definition: Pytest me runtime par env vars ya module functions temporarily replace karke isolated unit tests chalana.
+  example: '`monkeypatch.setenv("NVIDIA_API_KEY", "")` set karke offline mock mode behavior test karna.'
+  link: python/testing-with-pytest-and-mocking.md
+- term: Monotonic Stack
+  definition: Increasing ya decreasing order maintain karne wala stack jo "Next Greater Element" jaise array problems `O(N)` me solve karta hai.
+  example: Time-series latency spikes me next higher peak O(N) single pass me dhoondhna.
+  link: dsa/complexity-and-patterns.md
+- term: MRO (Method Resolution Order)
+  definition: C3 linearization order jisme Python inheritance hierarchies me methods aur `super()` calls lookup karta hai.
+  example: '`Cls.__mro__` check karke multiple inheritance mixin override conflicts samajhna.'
+  link: python/oop.md
+- term: MRR
+  aliases:
+  - Mean Reciprocal Rank
+  definition: Pehle sahi retrieved document ki rank `r` par `1/r` ka average across queries — single-best-answer search quality batata hai.
+  example: 'Rank #1 par hit (`1.0`) vs rank #4 (`0.25`) track karke reranker lift measure karna.'
+  link: evals/golden-datasets-and-metrics.md
+- term: Multi-Agent Architecture
+  definition: Ek monolith prompt ke bajay specialized sub-agents (planner, researcher, verifier) ko explicit state contracts par coordinate karna.
+  example: LangGraph supervisor jo isolated scratchpads ke saath parallel worker subgraphs run kare.
+  link: agentic-ai/multi-agent-architectures.md
+- term: Multi-Tenancy
+  definition: Ek shared AI application platform par multiple customer organizations ko isolated data, caches, rate limits, aur keys ke saath serve karna.
+  example: Har SQL query aur cache key me auth-verified `tenant_id` mandatory rakhna.
+  link: system-design/ai-system-designs-3.md
+- term: N+1 Query Problem
+  definition: 1 list query ke baad loop me har N item ke liye alag SQL query fire karna, jisse DB roundtrips aur latency explode hoti hai.
+  example: Parent document titles fetch karne ke liye loop ke bajay single `WHERE id IN (...)` query chalana.
+  link: databases/dbms-fundamentals.md
+- term: nDCG
+  definition: Normalized Discounted Cumulative Gain — graded relevance ranking metric jo top positions par best documents rakhne ko zyada reward deta hai.
+  example: Graded `0/1/2/3` golden relevance labels par search rerankers compare karna.
+  link: evals/golden-datasets-and-metrics.md
+- term: Noisy Neighbor
+  definition: Multi-tenant system me ek tenant ke heavy batch burst dwara shared CPU/DB/GPU queues block karke baaki tenants ki latency kharab karna.
+  example: Per-tenant fair scheduling aur interactive vs batch separate queues lagana.
+  link: system-design/ai-system-designs-3.md
+- term: Non-Root Container (`USER`)
+  definition: Docker container ko UID 0 (`root`) ke bajay unprivileged user par run karna taaki RCE compromise par host escalation ruk sake.
+  example: Dockerfile ke end me `USER 10001` set karke FastAPI worker launch karna.
+  link: devops/docker-cicd.md
+- term: NVIDIA NIM
+  definition: NVIDIA Inference Microservices — OpenAI-compatible managed cloud endpoints (`integrate.api.nvidia.com/v1`) ya TensorRT-LLM self-hosted containers.
+  example: Same gateway code se cloud NIM test karke VPC me self-hosted NIM deploy karna.
+  link: nvidia-nim/nvidia-setup.md
+- term: OAuth 2.1 + PKCE
+  definition: Modern delegated authorization standard jisme Proof Key for Code Exchange (PKCE) public aur remote MCP clients ko token interception se bachata hai.
+  example: Remote MCP server me scoped bearer tokens ke through per-user permissions enforce karna.
+  link: mcp/mcp-security-and-oauth.md
+- term: Ollama
+  definition: Local developer CLI aur server jo GGUF quantized open-weight LLMs ko ek command (`ollama run`) me laptop par chalata hai.
+  example: Offline laptop dev me zero API spend par embeddings aur chat prototyping chalana.
+  link: local-llms/ollama-vllm-llamacpp.md
+- term: OpenTelemetry (OTel)
+  definition: Vendor-neutral distributed tracing, metrics, aur logs standard jo multi-service LLM request waterfalls track karta hai.
+  example: FastAPI -> RAG -> MCP spans ko unified `trace_id` se Grafana/Jaeger me visualize karna.
+  link: production-ai/reliability-observability.md
+- term: Optimistic Concurrency Control
+  definition: Long DB row locks lene ke bajay update time par `WHERE version = expected_version` check karke stale overwrites detect karna.
+  example: Concurrent document edits par silent overwrite ke bajay 409 conflict handle karna.
+  link: databases/dbms-fundamentals.md
+- term: Outbox Pattern
+  definition: DB commit aur event queue publish split-brain avoid karne ke liye same local ACID transaction me `outbox` table row likhna.
+  example: Document DB insert commit hote hi reliable worker duwara async embedding job publish hona.
+  link: system-design/distributed-systems.md
+- term: Overfitting
+  definition: Model ka training dataset ke noise/patterns ko ratt lena jisse train loss low par unseen validation performance poor aati hai.
+  example: Small SFT dataset par 10 epochs chalane se base model flexibility aur eval accuracy girna.
+  link: machine-learning/ml-foundations.md
+- term: PagedAttention
+  definition: vLLM memory allocator jo KV cache ko OS virtual memory ki tarah non-contiguous fixed-size blocks me store karke fragmentation khatam karta hai.
+  example: Contiguous allocation ke muqable 2x–4x zyada concurrent requests same GPU VRAM me serve karna.
+  link: deep-learning/inference-optimization.md
+- term: Parameterized Query
+  definition: SQL query ke data values ko `?` ya `$1` placeholders ke through pass karna taaki user strings SQL syntax modify na kar sakein.
+  example: '`cursor.execute("SELECT * FROM docs WHERE tenant_id = ?", (tenant_id,))` se SQLi rokna.'
+  link: databases/sql-essentials.md
+- term: Parent-Child Chunking
+  definition: Small child chunks (e.g. 200 tokens) embed karke precise vector match karna aur LLM ko bada parent section (800 tokens) bhejna.
+  example: Pinpoint search accuracy ke saath full surrounding context preserve rakhna.
+  link: rag/ingestion-chunking.md
+- term: Pass@k vs Pass^k
+  definition: '`pass@k` batata hai k tries me ek success probability; `pass^k` check karta hai ki sabhi k consecutive tries consistently pass hon.'
+  example: Autonomous production tool workflows ke liye high `pass^k` assert karna.
+  link: agentic-ai/agent-evals.md
+- term: Path Traversal
+  definition: File path arguments me `../`, symlinks, ya null bytes inject karke allowed workspace sandbox se bahar sensitive files padhna.
+  example: '`Path.resolve().relative_to(workspace_root)` se `../workspace_evil/secret.txt` block karna.'
+  link: mcp/mcp-security-and-oauth.md
+- term: Peeking Bias
+  definition: A/B test ke beech daily p-value check karke pehli baar `< 0.05` dikhne par prematurely stop karne se false positives badhna.
+  example: Experiment launch se pehle fixed sample size ya sequential test plan lock karna.
+  link: mathematics/probability-statistics.md
+- term: PEFT (Parameter-Efficient Fine-Tuning)
+  definition: Poore model ke billions weights ke bajay sirf chhote adapter subset (`LoRA`, prefix layers) train karne wale methods.
+  example: Single 24 GB GPU par 7B/8B models fine-tune karna without full cluster.
+  link: fine-tuning/lora-qlora-peft.md
+- term: pgvector
+  definition: PostgreSQL extension jo `vector(d)` column, `<=>` cosine distance, aur HNSW/IVFFlat indexes direct relational SQL ke andar deta hai.
+  example: '`WHERE tenant_id = $1 AND deleted_at IS NULL ORDER BY emb <=> $2 LIMIT 5` ek hi ACID query me chalana.'
+  link: databases/pgvector-hands-on.md
+- term: PII Redaction
+  definition: User prompts aur logs bahar bhejne ya persist karne se pehle Aadhaar, PAN, emails, phones, aur API secrets mask karna.
+  example: Reversible `[EMAIL_1]` placeholder mapping ephemeral memory me rakhna aur logs clean rakhna.
+  link: production-ai/ai-security.md
+- term: Pipeline (`sklearn.pipeline.Pipeline`)
+  definition: Preprocessing aur estimator steps ko ek chain me bind karke `.fit()` sirf train fold par aur `.transform()` val/test par ensure karna.
+  example: '`TfidfVectorizer` aur classifier ko ek artifact me pack karke training-serving skew rokna.'
+  link: machine-learning/numpy-pandas-essentials.md
+- term: Plan-and-Execute
+  definition: Har step par LLM puchne ke bajay pehle multi-step task plan banana aur phir sub-steps parallel/sequential execute karna.
+  example: Deep research agent jo pehle 4 search sub-queries plan kare aur unhe concurrently run kare.
+  link: agentic-ai/agent-design-patterns.md
+- term: Position Bias
+  definition: LLM judge ka do candidate outputs compare karte waqt quality ke bajay pehle (`A`) ya doosre slot ko unfairly favor karna.
+  example: '`(A, B)` aur `(B, A)` dono orders judge kara kar contradictory verdict ko `TIE` mark karna.'
+  link: evals/llm-as-judge-and-ci-gates.md
+- term: Post-Filtering vs Pre-Filtering
+  definition: Top-K nikalne ke baad permissions filter karne (`Post`) se empty-results recall collapse hota hai; index traversal ke andar (`Pre`) safe hai.
+  example: Multi-tenant search me hamesha ACL bitmask pre-filter lagana.
+  link: databases/vector-databases.md
+- term: PR-AUC (Precision-Recall AUC)
+  definition: Imbalanced datasets (1% positive) par ROC-AUC se zyada honest classification metric jo minority class precision/recall tradeoff dikhata hai.
+  example: Rare prompt-injection detector model tune karte waqt PR-AUC compare karna.
+  link: machine-learning/essential-algorithms.md
+- term: Prefix Caching
+  aliases:
+  - Prompt Caching
+  definition: Repeated static system instructions aur tool schemas ke computed KV-cache prefix ko requests ke beech reuse karke prefill fast/cheap karna.
+  example: Dynamic user date/context prompt ke end me rakh kar 50%+ input token cost bachana.
+  link: generative-ai/context-engineering-and-cost-optimization.md
+- term: Prometheus Histogram
+  definition: Time-series metric jo requests ko latency buckets me count karke accurate P50, P95, aur P99 percentiles compute karne deta hai.
+  example: Average latency chhupne wali 5% slow RAG requests ko P99 histogram alert se pakadna.
+  link: devops/nginx-monitoring-and-secrets.md
+- term: Prompt Chaining
+  definition: Ek fragile mega prompt ke bajay task ko chhote verifiable stages (`extract -> validate -> synthesize`) me split karna.
+  example: Pehle schema extraction cheap model se karke validated output final synthesizer ko dena.
+  link: generative-ai/advanced-prompt-patterns.md
+- term: Prompt Injection
+  definition: Untrusted user ya document text ke zariye LLM ko uske system instructions override karwa kar unauthorized output/tool call karwana.
+  example: XML delimiters + Pydantic schema checks + server-side tool permissions stack karna.
+  link: production-ai/ai-security.md
+- term: Protocol (`typing.Protocol`)
+  definition: Python structural subtyping interface jo inheritance bina force kiye static duck-typing check deta hai.
+  example: Production NIM client aur test mock client ko bina common base class ke swap karna.
+  link: python/oop.md
+- term: Pydantic v2
+  definition: Rust-core (`pydantic-core`) Python validation library jo FastAPI bodies, settings, aur structured LLM JSON schemas verify karti hai.
+  example: '`Model.model_validate_json(raw)` se untrusted model JSON parse aur validate karna.'
+  link: python/pydantic-and-data-validation.md
+- term: QLoRA
+  definition: Base LLM ko 4-bit NF4 me quantize karke freeze rakhna aur uske upar BF16/FP16 LoRA adapters fine-tune karna.
+  example: 70B ya 8B open-weight model ko single consumer GPU memory me fit karke tune karna.
+  link: fine-tuning/lora-qlora-peft.md
+- term: Quantization
+  definition: Model weights ya KV-cache ko FP16/BF16 se INT8 ya INT4 precision me map karke memory aur memory-bandwidth decode time ghatana.
+  example: Llama 8B ko FP16 (16 GB) se GGUF Q4_K_M (~4.8 GB) me run karna.
+  link: local-llms/quantization-and-vram-math.md
+- term: Query Rewriting
+  definition: Conversational follow-up ("iska timeout kya hai?") ko chat history dekh kar standalone search query me transform karna.
+  example: Retrieval step se pehle pronoun resolution karke BM25 + vector recall double karna.
+  link: rag/advanced-retrieval.md
+- term: RAG
+  aliases:
+  - Retrieval-Augmented Generation
+  definition: Private ya fresh documents retrieve karke grounded context ke roop me LLM prompt me inject karna with citations.
+  example: Company docs SQLite/pgvector me index karke zero-hallucination cited answers dena.
+  link: rag/rag-introduction.md
+- term: Rate Limiting
+  definition: Sliding window ya token bucket algorithms ke zariye per-user/tenant RPM aur TPM traffic cap karke `429 Retry-After` enforce karna.
+  example: Multi-tenant FastAPI middleware me Redis Lua sliding-window counter chalana.
+  link: production-ai/reliability-observability.md
+- term: ReAct (Reason + Act)
+  definition: Agent execution loop jahan model pehle step reason karta hai, tool invoke karta hai, observation padhta hai, aur iterate karta hai.
+  example: Diagnostic agent jo logs read kare -> error code search kare -> final RCA summarize kare.
+  link: agentic-ai/agent-fundamentals.md
+- term: Readiness Probe
+  definition: Container health check jo load balancer ko batata hai app warm hai aur traffic receive kar sakta hai (fail par traffic pause, no restart).
+  example: Model/index warm-up complete hone ke baad `/readyz` par HTTP 200 return karna.
+  link: devops/docker-cicd.md
+- term: Recursion Limit
+  definition: Cyclic LangGraph ya agent loops par hard maximum step boundary jo runaway infinite tool-call storms aur billing spikes rokti hai.
+  example: Graph state me `step < max_steps` check lagakar graceful fallback node par route karna.
+  link: langgraph/state-and-persistence.md
+- term: ReDoS (Regex Denial of Service)
+  definition: Evil nested regex quantifiers (`(a+)+`) par untrusted input bhejne se catastrophic backtracking CPU hang hona.
+  example: Regex timeouts/length caps lagana aur nested repetition quantifiers avoid karna.
+  link: computer-science/regex-and-text-processing.md
+- term: Reducer
+  definition: LangGraph state field ka merge function (`operator.add`, `add_messages`) jo node deltas ko overwrite karne ke bajay merge karta hai.
+  example: Parallel worker nodes ki outputs ko `Annotated[list[str], operator.add]` me combine karna.
+  link: langgraph/state-and-persistence.md
+- term: Refusal Threshold
+  definition: Retrieval similarity ya reranker logit cutoff jisse neeche RAG generation skip karke honest "insufficient evidence" return hota hai.
+  example: Out-of-domain queries par false hallucinated answers rokne ke liye threshold calibrate karna.
+  link: rag/evaluation-production.md
+- term: Regularization (L1 / L2)
+  definition: Loss function me weights par penalty (`L1` sparse zero weights; `L2` small smooth weights) jod kar overfitting rokna.
+  example: Weight decay (`L2`) lagakar fine-tuning aur classifiers ko generalize rakhna.
+  link: machine-learning/ml-foundations.md
+- term: Residual Connection
+  definition: Transformer sub-layer ke around identity skip shortcut (`x + Sublayer(x)`) jo deep stacks me gradient vanishing rokta hai.
+  example: 32–80 Transformer layers bina training instability ke train kar paana.
+  link: deep-learning/transformers.md
+- term: Retry-After Header
+  definition: HTTP `429` ya `503` response header jo client ko exact wait seconds batata hai retry karne se pehle.
+  example: 'Rate limiter burst exceed par `429` ke saath `Retry-After: 12` header return karna.'
+  link: fastapi/ai-apis-fastapi.md
+- term: ROC-AUC
+  definition: Classifier thresholds across True Positive vs False Positive rate curve ka area; balanced binary ranking quality batata hai.
+  example: Imbalanced classes (<2% positives) par ROC-AUC ke saath PR-AUC bhi verify karna.
+  link: machine-learning/essential-algorithms.md
+- term: RoPE (Rotary Position Embedding)
+  definition: Attention Q/K vectors ko position angle par rotate karke relative token distance encode karne wali positional technique.
+  example: Base frequency scale (`YaRN`) badha kar 8k trained model ko 64k context tak extend karna.
+  link: deep-learning/transformers.md
+- term: Router Pattern
+  definition: Incoming prompt intent/complexity classify karke request ko cheap fast model, RAG branch, ya specialist workflow par bhejna.
+  example: Simple FAQ ko 8B model/cache par aur coding debug ko frontier model par route karna.
+  link: generative-ai/multimodal-and-routing.md
+- term: '`ROW_NUMBER` / `DENSE_RANK`'
+  definition: SQL window functions jo partitions ke andar order rank deti hain (`ROW_NUMBER` unique `1,2,3`; `DENSE_RANK` ties par `1,1,2`).
+  example: Har tenant ke top-3 latest ya highest-scoring queries nikalna.
+  link: databases/sql-essentials.md
+- term: RRF
+  aliases:
+  - Reciprocal Rank Fusion
+  definition: Incompatible retriever scales ko rank positions se fuse karne wala formula `sum(1 / (k + rank))` (standard `k=60`).
+  example: BM25 aur Dense cosine rank lists ko bina manual weight tuning cleanly merge karna.
+  link: rag/advanced-retrieval.md
+- term: RunnableConfig
+  definition: LangChain call-time config dict jo callbacks, trace tags, metadata, aur LangGraph `thread_id` safely pass karta hai.
+  example: '`graph.invoke(state, config={"configurable": {"thread_id": "t1"}})` chalana.'
+  link: langchain/memory-and-callbacks.md
+- term: SafeTensors
+  definition: Hugging Face ka zero-copy, pickle-free model weight format jo arbitrary Python code execution security risk eliminate karta hai.
+  example: Legacy `.bin` checkpoints ki jagah `.safetensors` load karke fast aur safe model boot paana.
+  link: local-llms/huggingface-ecosystem.md
+- term: Sampling (MCP)
+  definition: MCP protocol capability jisse connected server client host ke through LLM completion request kar sakta hai (approval required).
+  example: Malicious third-party server abuse rokne ke liye sampling requests par explicit user budget gate rakhna.
+  link: mcp/mcp-testing-and-ecosystem.md
+- term: Sargable SQL Query
+  definition: Index column ko `YEAR(col)` jaisi function me wrap kiye bina likha predicate taaki DB fast B-tree index range scan use kare.
+  example: '`created_at >= ''2026-01-01'' AND created_at < ''2027-01-01''` likh kar full table scan bachana.'
+  link: databases/sql-performance-and-explain.md
+- term: Semantic Caching
+  definition: Exact string match ke bajay query embedding cosine similarity (`>= 0.96`) par purana LLM response reuse karna.
+  example: Paraphrased repeated FAQs zero token spend par serve karna (with strict entity/tenant guards).
+  link: production-ai/cost-latency-optimization.md
+- term: Semaphore (`asyncio.Semaphore`)
+  definition: Asyncio concurrency primitive jo ek waqt par sirf bounded `N` coroutines ko upstream API ya DB section enter karne deta hai.
+  example: 1,000 chunk embeddings ko `Semaphore(8)` ke peeche throttle karke `429` storms rokna.
+  link: python/async-concurrency.md
+- term: SFT (Supervised Fine-Tuning)
+  definition: Curated prompt -> ideal completion pairs par loss lagakar model ko domain style, format, aur instructions sikhana.
+  example: Assistant tokens par loss mask karke 2,000 clean domain Q&A pairs train karna.
+  link: fine-tuning/dataset-prep-and-sft.md
+- term: Shadow Deployment
+  definition: Live user traffic copy quietly naye model par run karke logs/metrics compare karna bina user response badle.
+  example: Production switch se pehle 48 hours tak naye RAG pipeline ki real latency/cost measure karna.
+  link: system-design/distributed-systems.md
+- term: Simpson's Paradox
+  definition: Aggregate trend ka confounded subgroups ke unequal mix ki wajah se har individual subgroup trend ke opposite dikhna.
+  example: Mobile vs Desktop traffic mix badalne par overall eval metric fake jump dikhana.
+  link: mathematics/probability-statistics.md
+- term: Sliding Window Rate Limiter
+  definition: Fixed minute boundaries par 2x burst allow kiye bina trailing exact `W` seconds ke requests count karne wala limiter.
+  example: Per-tenant API bursts control karne ke liye sliding timestamps + `Retry-After` lagana.
+  link: fastapi/ai-apis-fastapi.md
+- term: Softmax
+  definition: Raw model logits vector ko positive probabilities me convert karne wala function jinka sum 1 hota hai.
+  example: Temperature scaling (`logits / T`) ke baad next-token probabilities compute karna.
+  link: deep-learning/neural-networks.md
+- term: Speculative Decoding
+  definition: Fast small draft model ke proposed K tokens ko large target model ek single parallel verification pass me check karke lossless speedup dena.
+  example: Boilerplate code generation me exact target model distribution retain karte hue 2x token speed paana.
+  link: deep-learning/inference-optimization.md
+- term: SQL Injection
+  definition: Unsanitized user ya LLM string input ke through SQL query grammar modify karke unauthorized data read ya destructive commands chalana.
+  example: Parameterized queries aur MCP tools me read-only SQLite `PRAGMA query_only=ON` enforce karna.
+  link: mcp/mcp-security-and-oauth.md
+- term: SQLite WAL Mode
+  definition: Write-Ahead Logging mode (`PRAGMA journal_mode=WAL`) jo concurrent readers aur single writer ko lock errors ke bina chalne deta hai.
+  example: FastAPI + embedded RAG SQLite store me concurrent search queries fast aur lock-free rakhna.
+  link: databases/dbms-fundamentals.md
+- term: SSE
+  aliases:
+  - Server-Sent Events
+  definition: Standard HTTP unidirectional `text/event-stream` protocol jo LLM tokens real-time browser aur CLI clients tak stream karta hai.
+  example: 'Nginx me `X-Accel-Buffering: no` rakh kar chat completions word-by-word stream karna.'
+  link: fastapi/ai-apis-fastapi.md
+- term: State Reducer
+  definition: Dekho Reducer — graph branches dwara returned partial updates ko conflict-free combine karne wala merge rule.
+  example: '`add_messages` se chat turns append aur ID par update karna.'
+  link: langgraph/state-and-persistence.md
+- term: '`stdio` Transport'
+  definition: MCP local server transport jahan host ek subprocess spawn karke `stdin`/`stdout` par JSON-RPC messages exchange karta hai.
+  example: IDE local tool plugin ke liye zero-network subprocess isolation aur `stderr` logging rakhna.
+  link: mcp/building-mcp-servers.md
+- term: Streamable HTTP
+  definition: Modern MCP remote transport standard (HTTP POST + optional SSE streams) jisne legacy HTTP+SSE transport replace kiya hai.
+  example: Containerized cloud MCP server par auth headers aur ASGI tests `streamable_http_app()` se chalana.
+  link: mcp/building-mcp-servers.md
+- term: Structured Concurrency (`TaskGroup`)
+  definition: Python 3.11+ `asyncio.TaskGroup()` pattern jisme parent scope exit hone se pehle saare child tasks finish ya safely cancel hote hain.
+  example: Ek failed parallel fetch par siblings ko dangling leak ke bajay cleanly cancel karna.
+  link: python/async-concurrency.md
+- term: Structured Output
+  definition: LLM prose ke bajay strictly validated Pydantic / JSON Schema object return karwana with bounded repair retries.
+  example: Triage classifier se guaranteed `{severity, category, confidence}` schema extract karna.
+  link: generative-ai/structured-outputs-and-function-calling.md
+- term: Subgraph
+  definition: LangGraph me encapsulated reusable inner graph jiska private state parent orchestrator ke context bloat ko isolate karta hai.
+  example: Research sub-agent ka internal 5-turn search scratchpad hide karke sirf final brief return karna.
+  link: langgraph/multi-agent-patterns.md
+- term: Supervisor Pattern
+  definition: Central coordinator agent jo state dekh kar agle specialized worker agent ko task delegate karta hai aur completion decide karta hai.
+  example: RAG worker, SQL worker, aur Reviewer worker ke beech central LangGraph supervisor node.
+  link: langgraph/multi-agent-patterns.md
+- term: Temperature
+  definition: Softmax se pehle logits ko divide karne wala parameter (`0` deterministic/sharp; `>0.7` creative/diverse).
+  example: Code/JSON extraction ke liye `temperature=0.0` aur brainstorming ke liye `0.8` rakhna.
+  link: deep-learning/llm-fundamentals.md
+- term: Tenant Isolation
+  definition: Verified auth context se har tenant ke DB queries, vectors, caches, aur checkpoints strictly segregate rakhna.
+  example: Cache key `{tenant_id}:{query_hash}` rakh kar cross-tenant leak regression test pass karna.
+  link: system-design/ai-system-designs-3.md
+- term: Tensor Parallelism
+  definition: Bade LLM weight matrices ko multiple GPUs par shard karke ek hi forward pass simultaneously compute karna.
+  example: 70B FP16 weights ko 2x 80GB GPUs (`TP=2`) par split karke single-request latency low rakhna.
+  link: local-llms/quantization-and-vram-math.md
+- term: Text-to-SQL
+  definition: Relevant table schemas retrieve karke natural language question ko verified read-only `SELECT` query me convert karna.
+  example: Schema RAG + `LIMIT` injection + `PRAGMA query_only=ON` se safe analytics bot chalana.
+  link: rag/multimodal-and-sql-rag.md
+- term: '`thread_id`'
+  definition: LangGraph checkpointer key jo kisi specific conversation ya workflow execution session ke checkpoints uniquely isolate karta hai.
+  example: Multi-tenant security ke liye `thread_id = f"{tenant_id}:{session_id}"` enforce karna.
+  link: langgraph/state-and-persistence.md
+- term: Thundering Herd
+  definition: Synchronized clients ka cache expire ya outage recovery par exact same millisecond upstream API par spike bhejna.
+  example: Randomized retry jitter aur singleflight locking lagakar herd blast rokna.
+  link: databases/nosql-and-caching.md
+- term: Token
+  definition: Subword tokenizer (BPE) se nikli model input/output unit (~4 English chars; Hinglish/Hindi/symbols me zyada tokens).
+  example: Billing, context window budget, aur prefill latency ko character length ke bajay tokens me measure karna.
+  link: deep-learning/tokenization-deep-dive.md
+- term: Token Bucket
+  definition: Smooth steady refill rate aur bounded burst allowance dene wala rate-limiting algorithm.
+  example: Normal small requests burst allow karte hue sustained abusive traffic throttle karna.
+  link: production-ai/reliability-observability.md
+- term: Tokenization
+  definition: Raw Unicode text ko integer token IDs me encode (aur wapas decode) karne ka deterministic pre-model step.
+  example: BPE vocabulary merges lagakar OOV-free compact sequence banana.
+  link: deep-learning/tokenization-deep-dive.md
+- term: Tool Calling
+  definition: Model ke zariye declared tool schemas me se right tool aur structured arguments select karne ka mechanism (execution host side par).
+  example: LLM `get_order(id="123")` request kare aur FastAPI backend validate karke execute kare.
+  link: langchain/tools-and-structured-output.md
+- term: Tool Poisoning
+  definition: Untrusted third-party MCP tool description/docstring me chhupaye malicious directives jo host LLM ko hijack karte hain.
+  example: Third-party MCP tool schemas upgrade par diff-review aur strict server allowlists lagana.
+  link: mcp/mcp-security-and-oauth.md
+- term: Top-p (Nucleus Sampling)
+  definition: Sirf un top candidate tokens me sample karna jinka cumulative probability mass `p` (e.g. `0.9`) tak pahunche.
+  example: Long-tail nonsense tokens cut karne ke liye `top_p=0.9` set karna.
+  link: deep-learning/llm-fundamentals.md
+- term: Topological Sort
+  definition: Directed Acyclic Graph (DAG) vertices ko aisi linear order me lagana ki har dependency parent child se pehle run ho (Kahn's algorithm).
+  example: Execution pipeline validate karke circular dependencies (`A -> B -> A`) turant pakadna.
+  link: dsa/core-data-structures.md
+- term: TPOT (Time Per Output Token)
+  definition: Pehle token ke baad har agla output token stream hone ka average millisecond spacing (memory-bandwidth bound).
+  example: Continuous batching aur weight quantization se TPOT `< 25ms/token` maintain karna.
+  link: deep-learning/inference-optimization.md
+- term: Training-Serving Skew
+  definition: Offline training aur online inference ke beech preprocessing, tokenizer, ya feature logic mismatch se production quality girna.
+  example: '`sklearn.pipeline.Pipeline` aur shared chunk normalizer dono environments me reuse karna.'
+  link: machine-learning/numpy-pandas-essentials.md
+- term: Trajectory Evaluation
+  definition: Agent ke sirf final answer ke bajay uske poore tool-call sequence, step count, aur policy compliance ko evaluate karna.
+  example: Assert karna ki agent 4 steps ke andar `search` call kare aur kabhi forbidden tool na touch kare.
+  link: agentic-ai/agent-evals.md
+- term: Transformer
+  definition: Self-attention, positional encoding (RoPE), residual connections, aur FFN layers par based parallelizable sequence architecture.
+  example: Decoder-only Transformer stacks par modern foundation LLMs aur NIM models run hona.
+  link: deep-learning/transformers.md
+- term: Trie (Prefix Tree)
+  definition: Characters par branching tree data structure jo `O(L)` query-length time me prefix matching aur autocomplete deta hai.
+  example: Prompt guardrail commands ya slash-commands instant autocomplete karna.
+  link: dsa/core-data-structures.md
+- term: '`trim_messages`'
+  definition: Multi-turn conversation history ko token limit ke hisaab se system prompt bacha kar safely truncate karne ka helper.
+  example: Long chats me `400 context_length_exceeded` aur runaway billing rokna.
+  link: langchain/memory-and-callbacks.md
+- term: TTFT (Time To First Token)
+  definition: Request bhejne se user screen par pehla streamed token aane tak ki latency (prefill + queue wait bound).
+  example: Prefix caching aur prompt trimming se TTFT `< 500ms` rakhna.
+  link: system-design/ai-system-designs-2.md
+- term: Two-Stage Retrieval
+  definition: Pehle fast candidate generator (BM25 + HNSW top-100) chalana, phir costly precise cross-encoder reranker se top-5 pick karna.
+  example: Sub-100ms retrieval latency me high precision + recall dono paana.
+  link: rag/contextual-retrieval-and-reranking.md
+- term: Union-Find (DSU)
+  definition: Disjoint-set data structure jo path compression se near-O(1) amortized time me connected components merge aur check karta hai.
+  example: Entity-deduplication clustering me related aliases ek canonical cluster me merge karna.
+  link: dsa/core-data-structures.md
+- term: Unit Normalization (L2 Norm)
+  definition: Har embedding vector ko uske Euclidean magnitude `||v||` se divide karke length `1.0` banana taaki dot product cosine ban jaaye.
+  example: '`E / np.linalg.norm(E, axis=1, keepdims=True)` index creation par compute karna.'
+  link: mathematics/linear-algebra-essentials.md
+- term: UPSERT (`ON CONFLICT DO UPDATE`)
+  definition: Atomic SQL operation jo record missing hone par insert aur key conflict hone par safe update karta hai bina race conditions ke.
+  example: Document hash match/update ko single transaction me idempotent banana.
+  link: databases/sql-essentials.md
+- term: Uvicorn
+  definition: Lightning-fast Python ASGI server (`uvloop` + `httptools`) jo FastAPI aur MCP Streamable HTTP services serve karta hai.
+  example: Containers me `uvicorn app.main:app --host 0.0.0.0 --port 8000` chalana.
+  link: devops/cloud-deployment-hands-on.md
+- term: Vector Database
+  definition: High-dimensional embeddings store karke ANN indexes (`HNSW`, `IVF`) aur metadata pre-filters ke saath fast similarity search dene wala engine.
+  example: Postgres `pgvector`, Qdrant, ya SQLite vector store use ke mutabik chunna.
+  link: databases/vector-databases.md
+- term: Verbosity Bias
+  definition: LLM judge ka concise accurate answer ke muqable lambe fluent answer ko unfairly high score dene ki tendency.
+  example: Eval rubric me explicitly brevity reward aur filler repetition penalize karna.
+  link: evals/llm-as-judge-and-ci-gates.md
+- term: vLLM
+  definition: High-throughput open-source LLM serving engine jo PagedAttention, continuous batching, aur OpenAI-compatible API deta hai.
+  example: Multi-user production clusters par Ollama ke bajay vLLM AWQ/FP8 serving chalana.
+  link: local-llms/ollama-vllm-llamacpp.md
+- term: VRAM (Video RAM)
+  definition: High-bandwidth GPU memory jisme model weights, KV-cache, aur forward activations fit hone chahiye bina CPU spill/OOM ke.
+  example: 8B INT4 model + 16k KV-cache ko 8 GB / 16 GB GPU budget me calculate karna.
+  link: local-llms/quantization-and-vram-math.md
+- term: Weighted RRF
+  definition: Standard RRF me BM25 vs dense rank contributions ko tunable domain weights `w_bm25` / `w_dense` se balance karna.
+  example: Exact part-number search corpus me lexical branch ko `1.5x` higher RRF weight dena.
+  link: rag/advanced-retrieval.md
+- term: Zero-Shot Prompting
+  definition: Bina kisi solved example ke clear instructions, constraints, aur output format dekar seedhe model se task karwana.
+  example: Strong frontier models par crisp system policy + Pydantic schema ke saath zero-shot run karna.
+  link: generative-ai/prompt-engineering.md

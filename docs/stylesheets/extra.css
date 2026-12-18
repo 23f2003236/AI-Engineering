@@ -676,3 +676,42 @@ body,
   white-space: nowrap;
   border: 0;
 }
+
+/* ---------- Site-Wide Glossary Hover Tooltips ---------- */
+abbr.atlas-glossary-term {
+  text-decoration: underline dotted rgba(56, 189, 248, 0.75);
+  text-underline-offset: 3px;
+  cursor: help;
+  border-bottom: 0;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+abbr.atlas-glossary-term:hover,
+abbr.atlas-glossary-term:focus {
+  background: rgba(56, 189, 248, 0.14);
+  outline: none;
+}
+
+.atlas-tooltip-popover {
+  position: fixed;
+  z-index: 95;
+  max-width: 340px;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.atlas-tooltip-popover p {
+  margin: 0.25rem 0;
+}
+
+.atlas-tooltip-popover a {
+  color: #38bdf8;
+  font-weight: 600;
+}

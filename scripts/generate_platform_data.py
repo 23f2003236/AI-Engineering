@@ -195,6 +195,78 @@ def count_parts_in_nav() -> int:
     return sum(1 for k in keys if str(k).startswith("Part "))
 
 
+def build_glossary_artifacts() -> int:
+    """Validate docs/data/glossary.yml (>=200 terms) and emit docs/glossary.md + glossary.json."""
+    yml_path = DOCS / "data" / "glossary.yml"
+    if not yml_path.is_file():
+        return count_glossary_terms()
+    data = yaml.safe_load(yml_path.read_text(encoding="utf-8"))
+    raw_terms = data.get("terms", []) if isinstance(data, dict) else []
+    if len(raw_terms) < 200:
+        raise SystemExit(f"Glossary check failed: {len(raw_terms)} terms (< 200 minimum)")
+
+    entries: list[dict] = []
+    md_rows: list[str] = []
+    for item in sorted(raw_terms, key=lambda x: str(x["term"]).strip("`").lower()):
+        term = str(item["term"]).strip()
+        defn = str(item["definition"]).strip()
+        ex = str(item["example"]).strip()
+        link = str(item["link"]).strip()
+        if not (DOCS / link).is_file():
+            raise SystemExit(f"Glossary link broken for {term!r}: docs/{link} missing")
+        aliases = [str(a).strip() for a in (item.get("aliases") or []) if str(a).strip()]
+        chapter_url = page_url(link)
+        chapter_label = link.rsplit("/", 1)[-1].replace(".md", "").replace("-", " ").title()
+        entries.append(
+            {
+                "term": term,
+                "aliases": aliases,
+                "definition": defn,
+                "example": ex,
+                "link": link,
+                "url": chapter_url,
+                "chapter": chapter_label,
+            }
+        )
+        safe_def = defn.replace("|", "\\|")
+        safe_ex = ex.replace("|", "\\|")
+        md_rows.append(
+            f"| **{term}** | {safe_def}<br>*Example:* {safe_ex} | [{chapter_label}]({link}) |"
+        )
+
+    glossary_md = "\n".join(
+        [
+            "---",
+            "title: A-Z Glossary",
+            "description: Comprehensive Hinglish AI Engineering glossary generated from docs/data/glossary.yml.",
+            "tags: [glossary, platform]",
+            "---",
+            "",
+            "# 📖 A–Z Hinglish AI Engineering Glossary",
+            "",
+            f"Har technical concept (**{len(entries)} terms**) ka crisp Hinglish explanation, practical example, aur direct chapter link. "
+            "Har chapter page par in terms ki pehli occurrence automatically interactive hover tooltip dikhati hai!",
+            "",
+            '<input id="atlas-glossary-filter" type="search" placeholder="Type to filter terms (e.g. RAG, MCP, KV Cache, LoRA, WAL)..." aria-label="Filter glossary terms" style="width:100%;padding:0.6rem 0.9rem;border-radius:10px;border:1px solid rgba(148,163,184,0.4);background:transparent;color:inherit;margin:0.5rem 0 1rem">',
+            "",
+            '<div id="atlas-glossary-list" markdown="1">',
+            "",
+            "| Term | Hinglish Definition & Example | Deep-Dive Chapter |",
+            "|---|---|---|",
+            *md_rows,
+            "",
+            "</div>",
+            "",
+        ]
+    )
+    _write_lf(DOCS / "glossary.md", glossary_md)
+    _write_lf(
+        DATA_DIR / "glossary.json",
+        json.dumps({"count": len(entries), "terms": entries}, indent=2, ensure_ascii=False) + "\n",
+    )
+    return len(entries)
+
+
 def count_glossary_terms() -> int:
     yml_path = DOCS / "data" / "glossary.yml"
     if yml_path.is_file():
@@ -219,6 +291,7 @@ def main() -> None:
     args = parser.parse_args()
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    glossary_count = build_glossary_artifacts()
     pages: dict[str, dict] = {}
     edges: list[dict[str, str]] = []
     backlinks: dict[str, list[dict[str, str]]] = {}
@@ -395,7 +468,7 @@ def main() -> None:
         "projects": len(project_details),
         "tests": tests_ci_mock,
         "tests_total_including_live": tests_total,
-        "glossary_terms": count_glossary_terms(),
+        "glossary_terms": glossary_count,
         "interview_qas": interview_qas,
         "sql_exercises": sql_exercises,
         "cheatsheets": cheatsheets_count,

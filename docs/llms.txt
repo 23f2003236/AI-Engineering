@@ -89,7 +89,7 @@
 - [Multimodal AI, Audio, Routing & Caching](https://23f2003236.github.io/AI-Engineering/generative-ai/multimodal-and-routing/) (6 min read)
 - [Prompt Engineering](https://23f2003236.github.io/AI-Engineering/generative-ai/prompt-engineering/) (11 min read)
 - [Structured Outputs & Function Calling](https://23f2003236.github.io/AI-Engineering/generative-ai/structured-outputs-and-function-calling/) (2 min read)
-- [AI Engineering Glossary (A–Z)](https://23f2003236.github.io/AI-Engineering/glossary/) (8 min read)
+- [A-Z Glossary](https://23f2003236.github.io/AI-Engineering/glossary/) (57 min read)
 - [How to Use This Book](https://23f2003236.github.io/AI-Engineering/how-to-use-this-book/) (10 min read)
 - [AI Engineering Atlas](https://23f2003236.github.io/AI-Engineering/) (3 min read)
 - [AI Engineer Interview Guide](https://23f2003236.github.io/AI-Engineering/interview-preparation/ai-engineer-interview-guide/) (4 min read)

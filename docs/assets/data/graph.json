@@ -1125,13 +1125,13 @@
     {
       "url": "glossary/",
       "path": "glossary.md",
-      "title": "AI Engineering Glossary (A\u2013Z)",
+      "title": "A-Z Glossary",
       "part": "root",
-      "words": 1447,
-      "reading_min": 8,
+      "words": 10304,
+      "reading_min": 57,
       "tags": [
         "glossary",
-        "foundations"
+        "platform"
       ],
       "difficulty": "",
       "status": ""
@@ -3399,7 +3399,15 @@
     },
     {
       "source": "glossary/",
+      "target": "mathematics/probability-statistics/"
+    },
+    {
+      "source": "glossary/",
       "target": "databases/dbms-fundamentals/"
+    },
+    {
+      "source": "glossary/",
+      "target": "rag/rag-introduction/"
     },
     {
       "source": "glossary/",
@@ -3407,7 +3415,23 @@
     },
     {
       "source": "glossary/",
+      "target": "fine-tuning/lora-qlora-peft/"
+    },
+    {
+      "source": "glossary/",
       "target": "agentic-ai/agent-fundamentals/"
+    },
+    {
+      "source": "glossary/",
+      "target": "rag/graphrag-and-agentic-rag/"
+    },
+    {
+      "source": "glossary/",
+      "target": "fastapi/fastapi-with-sqlalchemy-postgres/"
+    },
+    {
+      "source": "glossary/",
+      "target": "fine-tuning/dpo-and-alignment/"
     },
     {
       "source": "glossary/",
@@ -3423,67 +3447,7 @@
     },
     {
       "source": "glossary/",
-      "target": "deep-learning/transformers/"
-    },
-    {
-      "source": "glossary/",
-      "target": "generative-ai/multimodal-and-routing/"
-    },
-    {
-      "source": "glossary/",
-      "target": "machine-learning/ml-foundations/"
-    },
-    {
-      "source": "glossary/",
-      "target": "rag/advanced-retrieval/"
-    },
-    {
-      "source": "glossary/",
-      "target": "deep-learning/nlp-embeddings/"
-    },
-    {
-      "source": "glossary/",
-      "target": "langgraph/graph-fundamentals/"
-    },
-    {
-      "source": "glossary/",
-      "target": "rag/ingestion-chunking/"
-    },
-    {
-      "source": "glossary/",
-      "target": "production-ai/reliability-observability/"
-    },
-    {
-      "source": "glossary/",
-      "target": "rag/rag-introduction/"
-    },
-    {
-      "source": "glossary/",
-      "target": "deep-learning/llm-fundamentals/"
-    },
-    {
-      "source": "glossary/",
-      "target": "mathematics/linear-algebra-essentials/"
-    },
-    {
-      "source": "glossary/",
-      "target": "system-design/ai-system-designs-2/"
-    },
-    {
-      "source": "glossary/",
-      "target": "fine-tuning/"
-    },
-    {
-      "source": "glossary/",
-      "target": "databases/sql-essentials/"
-    },
-    {
-      "source": "glossary/",
-      "target": "rag/evaluation-production/"
-    },
-    {
-      "source": "glossary/",
-      "target": "generative-ai/prompt-engineering/"
+      "target": "python/advanced-python/"
     },
     {
       "source": "glossary/",
@@ -3495,7 +3459,47 @@
     },
     {
       "source": "glossary/",
-      "target": "mathematics/calculus-optimization/"
+      "target": "deep-learning/transformers/"
+    },
+    {
+      "source": "glossary/",
+      "target": "deep-learning/llm-fundamentals/"
+    },
+    {
+      "source": "glossary/",
+      "target": "local-llms/quantization-and-vram-math/"
+    },
+    {
+      "source": "glossary/",
+      "target": "databases/sql-performance-and-explain/"
+    },
+    {
+      "source": "glossary/",
+      "target": "production-ai/reliability-observability/"
+    },
+    {
+      "source": "glossary/",
+      "target": "system-design/fundamentals/"
+    },
+    {
+      "source": "glossary/",
+      "target": "generative-ai/multimodal-and-routing/"
+    },
+    {
+      "source": "glossary/",
+      "target": "rag/advanced-retrieval/"
+    },
+    {
+      "source": "glossary/",
+      "target": "machine-learning/ml-foundations/"
+    },
+    {
+      "source": "glossary/",
+      "target": "dsa/complexity-and-patterns/"
+    },
+    {
+      "source": "glossary/",
+      "target": "dsa/core-data-structures/"
     },
     {
       "source": "glossary/",
@@ -3503,23 +3507,107 @@
     },
     {
       "source": "glossary/",
-      "target": "production-ai/ai-security/"
+      "target": "deep-learning/tokenization-deep-dive/"
     },
     {
       "source": "glossary/",
-      "target": "langchain/core-concepts/"
+      "target": "databases/nosql-and-caching/"
     },
     {
       "source": "glossary/",
-      "target": "mcp/mcp-fundamentals/"
+      "target": "devops/docker-cicd/"
     },
     {
       "source": "glossary/",
-      "target": "nvidia-nim/nvidia-setup/"
+      "target": "fine-tuning/dataset-prep-and-sft/"
     },
     {
       "source": "glossary/",
-      "target": "local-llms/"
+      "target": "generative-ai/advanced-prompt-patterns/"
+    },
+    {
+      "source": "glossary/",
+      "target": "langgraph/state-and-persistence/"
+    },
+    {
+      "source": "glossary/",
+      "target": "rag/ingestion-chunking/"
+    },
+    {
+      "source": "glossary/",
+      "target": "langgraph/human-in-the-loop/"
+    },
+    {
+      "source": "glossary/",
+      "target": "production-ai/evals-driven-development/"
+    },
+    {
+      "source": "glossary/",
+      "target": "mcp/mcp-security-and-oauth/"
+    },
+    {
+      "source": "glossary/",
+      "target": "generative-ai/structured-outputs-and-function-calling/"
+    },
+    {
+      "source": "glossary/",
+      "target": "generative-ai/context-engineering-and-cost-optimization/"
+    },
+    {
+      "source": "glossary/",
+      "target": "rag/contextual-retrieval-and-reranking/"
+    },
+    {
+      "source": "glossary/",
+      "target": "deep-learning/inference-optimization/"
+    },
+    {
+      "source": "glossary/",
+      "target": "mathematics/linear-algebra-essentials/"
+    },
+    {
+      "source": "glossary/",
+      "target": "mathematics/information-theory/"
+    },
+    {
+      "source": "glossary/",
+      "target": "computer-science/networking-web/"
+    },
+    {
+      "source": "glossary/",
+      "target": "langgraph/graph-fundamentals/"
+    },
+    {
+      "source": "glossary/",
+      "target": "system-design/ai-system-designs-2/"
+    },
+    {
+      "source": "glossary/",
+      "target": "python/oop/"
+    },
+    {
+      "source": "glossary/",
+      "target": "local-llms/ollama-vllm-llamacpp/"
+    },
+    {
+      "source": "glossary/",
+      "target": "dsa/advanced-patterns/"
+    },
+    {
+      "source": "glossary/",
+      "target": "deep-learning/nlp-embeddings/"
+    },
+    {
+      "source": "glossary/",
+      "target": "machine-learning/essential-algorithms/"
+    },
+    {
+      "source": "glossary/",
+      "target": "evals/golden-datasets-and-metrics/"
+    },
+    {
+      "source": "glossary/",
+      "target": "generative-ai/prompt-engineering/"
     },
     {
       "source": "glossary/",
@@ -3527,7 +3615,131 @@
     },
     {
       "source": "glossary/",
+      "target": "mathematics/calculus-optimization/"
+    },
+    {
+      "source": "glossary/",
+      "target": "production-ai/ai-security/"
+    },
+    {
+      "source": "glossary/",
+      "target": "fastapi/auth-jwt-and-oauth2/"
+    },
+    {
+      "source": "glossary/",
+      "target": "langchain/core-concepts/"
+    },
+    {
+      "source": "glossary/",
+      "target": "langchain/lcel-chains/"
+    },
+    {
+      "source": "glossary/",
+      "target": "evals/llm-as-judge-and-ci-gates/"
+    },
+    {
+      "source": "glossary/",
+      "target": "rag/embeddings-vector-stores/"
+    },
+    {
+      "source": "glossary/",
+      "target": "mcp/mcp-fundamentals/"
+    },
+    {
+      "source": "glossary/",
+      "target": "mcp/building-mcp-servers/"
+    },
+    {
+      "source": "glossary/",
+      "target": "fastapi/fastapi-advanced/"
+    },
+    {
+      "source": "glossary/",
+      "target": "deep-learning/scaling-moe-and-reasoning/"
+    },
+    {
+      "source": "glossary/",
+      "target": "python/testing-with-pytest-and-mocking/"
+    },
+    {
+      "source": "glossary/",
+      "target": "agentic-ai/multi-agent-architectures/"
+    },
+    {
+      "source": "glossary/",
       "target": "system-design/ai-system-designs-3/"
+    },
+    {
+      "source": "glossary/",
+      "target": "nvidia-nim/nvidia-setup/"
+    },
+    {
+      "source": "glossary/",
+      "target": "databases/sql-essentials/"
+    },
+    {
+      "source": "glossary/",
+      "target": "agentic-ai/agent-evals/"
+    },
+    {
+      "source": "glossary/",
+      "target": "databases/pgvector-hands-on/"
+    },
+    {
+      "source": "glossary/",
+      "target": "machine-learning/numpy-pandas-essentials/"
+    },
+    {
+      "source": "glossary/",
+      "target": "agentic-ai/agent-design-patterns/"
+    },
+    {
+      "source": "glossary/",
+      "target": "devops/nginx-monitoring-and-secrets/"
+    },
+    {
+      "source": "glossary/",
+      "target": "python/pydantic-and-data-validation/"
+    },
+    {
+      "source": "glossary/",
+      "target": "computer-science/regex-and-text-processing/"
+    },
+    {
+      "source": "glossary/",
+      "target": "rag/evaluation-production/"
+    },
+    {
+      "source": "glossary/",
+      "target": "langchain/memory-and-callbacks/"
+    },
+    {
+      "source": "glossary/",
+      "target": "local-llms/huggingface-ecosystem/"
+    },
+    {
+      "source": "glossary/",
+      "target": "mcp/mcp-testing-and-ecosystem/"
+    },
+    {
+      "source": "glossary/",
+      "target": "production-ai/cost-latency-optimization/"
+    },
+    {
+      "source": "glossary/",
+      "target": "langgraph/multi-agent-patterns/"
+    },
+    {
+      "source": "glossary/",
+      "target": "rag/multimodal-and-sql-rag/"
+    },
+    {
+      "source": "glossary/",
+      "target": "langchain/tools-and-structured-output/"
+    },
+    {
+      "source": "glossary/",
+      "target": "devops/cloud-deployment-hands-on/"
     },
     {
       "source": "how-to-use-this-book/",
@@ -6332,7 +6544,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "cheatsheets/",
@@ -6479,16 +6691,40 @@
     ],
     "glossary/": [
       {
+        "url": "mathematics/probability-statistics/",
+        "title": "Probability & Statistics"
+      },
+      {
         "url": "databases/dbms-fundamentals/",
         "title": "DBMS Fundamentals"
+      },
+      {
+        "url": "rag/rag-introduction/",
+        "title": "RAG Introduction"
       },
       {
         "url": "deep-learning/neural-networks/",
         "title": "Neural Networks"
       },
       {
+        "url": "fine-tuning/lora-qlora-peft/",
+        "title": "LoRA & QLoRA Fine-Tuning"
+      },
+      {
         "url": "agentic-ai/agent-fundamentals/",
         "title": "Agent Fundamentals"
+      },
+      {
+        "url": "rag/graphrag-and-agentic-rag/",
+        "title": "GraphRAG & Agentic RAG"
+      },
+      {
+        "url": "fastapi/fastapi-with-sqlalchemy-postgres/",
+        "title": "FastAPI with SQLAlchemy & PostgreSQL"
+      },
+      {
+        "url": "fine-tuning/dpo-and-alignment/",
+        "title": "DPO & Alignment Basics"
       },
       {
         "url": "databases/vector-databases/",
@@ -6503,68 +6739,8 @@
         "title": "FastAPI Foundations"
       },
       {
-        "url": "deep-learning/transformers/",
-        "title": "Transformers"
-      },
-      {
-        "url": "generative-ai/multimodal-and-routing/",
-        "title": "Multimodal AI, Audio, Routing & Caching"
-      },
-      {
-        "url": "machine-learning/ml-foundations/",
-        "title": "ML Foundations"
-      },
-      {
-        "url": "rag/advanced-retrieval/",
-        "title": "Advanced Retrieval"
-      },
-      {
-        "url": "deep-learning/nlp-embeddings/",
-        "title": "NLP & Embeddings"
-      },
-      {
-        "url": "langgraph/graph-fundamentals/",
-        "title": "LangGraph Fundamentals"
-      },
-      {
-        "url": "rag/ingestion-chunking/",
-        "title": "Ingestion & Chunking"
-      },
-      {
-        "url": "production-ai/reliability-observability/",
-        "title": "Reliability & Observability"
-      },
-      {
-        "url": "rag/rag-introduction/",
-        "title": "RAG Introduction"
-      },
-      {
-        "url": "deep-learning/llm-fundamentals/",
-        "title": "LLM Fundamentals"
-      },
-      {
-        "url": "mathematics/linear-algebra-essentials/",
-        "title": "Linear Algebra Essentials"
-      },
-      {
-        "url": "system-design/ai-system-designs-2/",
-        "title": "AI System Designs II \u2014 Streaming API, Ingestion, Research Agent & Multi-Agent Workflow"
-      },
-      {
-        "url": "fine-tuning/",
-        "title": "Part 21 \u2014 Fine-Tuning & Alignment"
-      },
-      {
-        "url": "databases/sql-essentials/",
-        "title": "SQL Essentials"
-      },
-      {
-        "url": "rag/evaluation-production/",
-        "title": "RAG Evaluation & Production"
-      },
-      {
-        "url": "generative-ai/prompt-engineering/",
-        "title": "Prompt Engineering"
+        "url": "python/advanced-python/",
+        "title": "Advanced Python"
       },
       {
         "url": "nvidia-nim/nvidia-chat-streaming-tools/",
@@ -6575,40 +6751,288 @@
         "title": "Async & Concurrency"
       },
       {
-        "url": "mathematics/calculus-optimization/",
-        "title": "Calculus & Optimization"
+        "url": "deep-learning/transformers/",
+        "title": "Transformers"
+      },
+      {
+        "url": "deep-learning/llm-fundamentals/",
+        "title": "LLM Fundamentals"
+      },
+      {
+        "url": "local-llms/quantization-and-vram-math/",
+        "title": "Quantization (GGUF / AWQ / GPTQ) & VRAM Math"
+      },
+      {
+        "url": "databases/sql-performance-and-explain/",
+        "title": "SQL Performance & EXPLAIN Plans"
+      },
+      {
+        "url": "production-ai/reliability-observability/",
+        "title": "Reliability & Observability"
+      },
+      {
+        "url": "system-design/fundamentals/",
+        "title": "System Design Fundamentals"
+      },
+      {
+        "url": "generative-ai/multimodal-and-routing/",
+        "title": "Multimodal AI, Audio, Routing & Caching"
+      },
+      {
+        "url": "rag/advanced-retrieval/",
+        "title": "Advanced Retrieval"
+      },
+      {
+        "url": "machine-learning/ml-foundations/",
+        "title": "ML Foundations"
+      },
+      {
+        "url": "dsa/complexity-and-patterns/",
+        "title": "Complexity & Patterns"
+      },
+      {
+        "url": "dsa/core-data-structures/",
+        "title": "Core Data Structures"
       },
       {
         "url": "system-design/distributed-systems/",
         "title": "Distributed Systems"
       },
       {
-        "url": "production-ai/ai-security/",
-        "title": "AI Security"
+        "url": "deep-learning/tokenization-deep-dive/",
+        "title": "Tokenization Deep Dive (BPE from Scratch)"
       },
       {
-        "url": "langchain/core-concepts/",
-        "title": "LangChain Core Concepts"
+        "url": "databases/nosql-and-caching/",
+        "title": "NoSQL, Redis & Caching Patterns"
       },
       {
-        "url": "mcp/mcp-fundamentals/",
-        "title": "MCP Fundamentals"
+        "url": "devops/docker-cicd/",
+        "title": "Docker & CI/CD"
       },
       {
-        "url": "nvidia-nim/nvidia-setup/",
-        "title": "NVIDIA Setup & First Call"
+        "url": "fine-tuning/dataset-prep-and-sft/",
+        "title": "Dataset Prep & Supervised Fine-Tuning (SFT)"
       },
       {
-        "url": "local-llms/",
-        "title": "Part 20 \u2014 Open-Source LLMs & Local Inference"
+        "url": "generative-ai/advanced-prompt-patterns/",
+        "title": "Advanced Prompt Patterns"
+      },
+      {
+        "url": "langgraph/state-and-persistence/",
+        "title": "LangGraph State, Reducers & Persistence"
+      },
+      {
+        "url": "rag/ingestion-chunking/",
+        "title": "Ingestion & Chunking"
+      },
+      {
+        "url": "langgraph/human-in-the-loop/",
+        "title": "Human-in-the-Loop (HITL) with interrupt()"
+      },
+      {
+        "url": "production-ai/evals-driven-development/",
+        "title": "Evals-Driven Development (EDD)"
+      },
+      {
+        "url": "mcp/mcp-security-and-oauth/",
+        "title": "MCP Security, Permissions & OAuth"
+      },
+      {
+        "url": "generative-ai/structured-outputs-and-function-calling/",
+        "title": "Structured Outputs & Function Calling"
+      },
+      {
+        "url": "generative-ai/context-engineering-and-cost-optimization/",
+        "title": "Context Engineering & Cost Optimization"
+      },
+      {
+        "url": "rag/contextual-retrieval-and-reranking/",
+        "title": "Contextual Retrieval & Reranking Deep Dive"
+      },
+      {
+        "url": "deep-learning/inference-optimization/",
+        "title": "LLM Inference Optimization"
+      },
+      {
+        "url": "mathematics/linear-algebra-essentials/",
+        "title": "Linear Algebra Essentials"
+      },
+      {
+        "url": "mathematics/information-theory/",
+        "title": "Information Theory for LLMs"
+      },
+      {
+        "url": "computer-science/networking-web/",
+        "title": "Networking & Web"
+      },
+      {
+        "url": "langgraph/graph-fundamentals/",
+        "title": "LangGraph Fundamentals"
+      },
+      {
+        "url": "system-design/ai-system-designs-2/",
+        "title": "AI System Designs II \u2014 Streaming API, Ingestion, Research Agent & Multi-Agent Workflow"
+      },
+      {
+        "url": "python/oop/",
+        "title": "Object-Oriented Programming"
+      },
+      {
+        "url": "local-llms/ollama-vllm-llamacpp/",
+        "title": "Ollama, llama.cpp & vLLM Runtimes"
+      },
+      {
+        "url": "dsa/advanced-patterns/",
+        "title": "DSA Advanced Patterns"
+      },
+      {
+        "url": "deep-learning/nlp-embeddings/",
+        "title": "NLP & Embeddings"
+      },
+      {
+        "url": "machine-learning/essential-algorithms/",
+        "title": "Essential Algorithms"
+      },
+      {
+        "url": "evals/golden-datasets-and-metrics/",
+        "title": "Golden Datasets & RAG Metrics"
+      },
+      {
+        "url": "generative-ai/prompt-engineering/",
+        "title": "Prompt Engineering"
       },
       {
         "url": "generative-ai/llm-api-fundamentals/",
         "title": "LLM API Fundamentals"
       },
       {
+        "url": "mathematics/calculus-optimization/",
+        "title": "Calculus & Optimization"
+      },
+      {
+        "url": "production-ai/ai-security/",
+        "title": "AI Security"
+      },
+      {
+        "url": "fastapi/auth-jwt-and-oauth2/",
+        "title": "Authentication \u2014 JWT, API Keys & OAuth2"
+      },
+      {
+        "url": "langchain/core-concepts/",
+        "title": "LangChain Core Concepts"
+      },
+      {
+        "url": "langchain/lcel-chains/",
+        "title": "LCEL Runnables & Chain Composition"
+      },
+      {
+        "url": "evals/llm-as-judge-and-ci-gates/",
+        "title": "LLM-as-Judge & CI Regression Gates"
+      },
+      {
+        "url": "rag/embeddings-vector-stores/",
+        "title": "Embeddings & Vector Stores (RAG)"
+      },
+      {
+        "url": "mcp/mcp-fundamentals/",
+        "title": "MCP Fundamentals"
+      },
+      {
+        "url": "mcp/building-mcp-servers/",
+        "title": "Building Production MCP Servers (SDK 2.x)"
+      },
+      {
+        "url": "fastapi/fastapi-advanced/",
+        "title": "FastAPI Advanced"
+      },
+      {
+        "url": "deep-learning/scaling-moe-and-reasoning/",
+        "title": "Scaling, Mixture-of-Experts (MoE) & Reasoning Models"
+      },
+      {
+        "url": "python/testing-with-pytest-and-mocking/",
+        "title": "Testing with Pytest & Mocking"
+      },
+      {
+        "url": "agentic-ai/multi-agent-architectures/",
+        "title": "Multi-Agent Architectures & Coordination"
+      },
+      {
         "url": "system-design/ai-system-designs-3/",
         "title": "AI System Designs III \u2014 MCP Platform, Gateway, Router, Eval, Search & Multi-Tenant SaaS"
+      },
+      {
+        "url": "nvidia-nim/nvidia-setup/",
+        "title": "NVIDIA Setup & First Call"
+      },
+      {
+        "url": "databases/sql-essentials/",
+        "title": "SQL Essentials"
+      },
+      {
+        "url": "agentic-ai/agent-evals/",
+        "title": "Evaluating AI Agents (Trajectory & Outcome)"
+      },
+      {
+        "url": "databases/pgvector-hands-on/",
+        "title": "pgvector Hands-On for Production RAG"
+      },
+      {
+        "url": "machine-learning/numpy-pandas-essentials/",
+        "title": "NumPy, Pandas, Plotting & Scikit-Learn Toolkit"
+      },
+      {
+        "url": "agentic-ai/agent-design-patterns/",
+        "title": "Agent Design Patterns (ReAct, Plan-Execute, Reflection)"
+      },
+      {
+        "url": "devops/nginx-monitoring-and-secrets/",
+        "title": "Nginx Reverse Proxy, SSE Buffering, Monitoring & Secrets"
+      },
+      {
+        "url": "python/pydantic-and-data-validation/",
+        "title": "Pydantic v2 & Data Validation"
+      },
+      {
+        "url": "computer-science/regex-and-text-processing/",
+        "title": "Regex & Text Processing"
+      },
+      {
+        "url": "rag/evaluation-production/",
+        "title": "RAG Evaluation & Production"
+      },
+      {
+        "url": "langchain/memory-and-callbacks/",
+        "title": "Memory, Callbacks & Tracing in LangChain 1.x"
+      },
+      {
+        "url": "local-llms/huggingface-ecosystem/",
+        "title": "Hugging Face Ecosystem & Model Selection"
+      },
+      {
+        "url": "mcp/mcp-testing-and-ecosystem/",
+        "title": "MCP Testing, Debugging & Ecosystem"
+      },
+      {
+        "url": "production-ai/cost-latency-optimization/",
+        "title": "Cost & Latency Optimization in Production AI"
+      },
+      {
+        "url": "langgraph/multi-agent-patterns/",
+        "title": "Multi-Agent Patterns in LangGraph"
+      },
+      {
+        "url": "rag/multimodal-and-sql-rag/",
+        "title": "Multimodal & Text-to-SQL RAG"
+      },
+      {
+        "url": "langchain/tools-and-structured-output/",
+        "title": "Tools & Structured Output in LangChain 1.x"
+      },
+      {
+        "url": "devops/cloud-deployment-hands-on/",
+        "title": "Cloud Deployment Hands-On (VMs, Containers & PaaS)"
       }
     ],
     "how-to-use-this-book/": [
@@ -6636,7 +7060,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "garden/",
@@ -8513,7 +8937,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "interview-preparation/ai-engineer-interview-guide/",
@@ -8575,7 +8999,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "langchain/core-concepts/",
@@ -8616,6 +9040,10 @@
         "title": "Agent Design Patterns (ReAct, Plan-Execute, Reflection)"
       },
       {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
         "url": "langgraph/multi-agent-patterns/",
         "title": "Multi-Agent Patterns in LangGraph"
       }
@@ -8632,6 +9060,10 @@
       {
         "url": "evals/llm-as-judge-and-ci-gates/",
         "title": "LLM-as-Judge & CI Regression Gates"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       },
       {
         "url": "projects/04-production-rag/",
@@ -8708,6 +9140,10 @@
       {
         "url": "agentic-ai/agent-framework-comparison/",
         "title": "Agent Framework Comparison (2026 Landscape)"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       }
     ],
     "generative-ai/prompt-engineering/": [
@@ -8737,7 +9173,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "langchain/core-concepts/",
@@ -8827,7 +9263,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "interview-preparation/ai-engineer-interview-guide/",
@@ -8941,7 +9377,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "interview-preparation/ai-engineer-interview-guide/",
@@ -9015,7 +9451,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "langchain/core-concepts/",
@@ -9045,7 +9481,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "interview-preparation/ai-engineer-interview-guide/",
@@ -9119,7 +9555,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "interview-preparation/ai-engineer-interview-guide/",
@@ -9196,6 +9632,10 @@
         "title": "Agent Memory Architectures"
       },
       {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
         "url": "langchain/memory-and-callbacks/",
         "title": "Memory, Callbacks & Tracing in LangChain 1.x"
       },
@@ -9210,6 +9650,10 @@
         "title": "Computer-Use & Browser Agents"
       },
       {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
         "url": "projects/06-langgraph-agent/",
         "title": "Project 06 \u2014 LangGraph Research Agent"
       }
@@ -9218,6 +9662,10 @@
       {
         "url": "agentic-ai/multi-agent-architectures/",
         "title": "Multi-Agent Architectures & Coordination"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       }
     ],
     "system-design/ai-system-designs-2/": [
@@ -9231,7 +9679,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "interview-preparation/ml-system-design-questions/",
@@ -9341,7 +9789,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "nvidia-nim/nvidia-chat-streaming-tools/",
@@ -9494,6 +9942,10 @@
         "title": "Prompt Engineering"
       },
       {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
         "url": "production-ai/reliability-observability/",
         "title": "Reliability & Observability"
       },
@@ -9510,6 +9962,10 @@
       {
         "url": "computer-science/bash-scripting-and-linux/",
         "title": "Bash Scripting & Linux Essentials"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       },
       {
         "url": "projects/08-ai-capstone/",
@@ -9535,7 +9991,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "interview-preparation/ai-engineer-interview-guide/",
@@ -9589,7 +10045,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "nvidia-nim/",
@@ -9734,6 +10190,10 @@
         "title": "LLM API Fundamentals"
       },
       {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
         "url": "system-design/fundamentals/",
         "title": "System Design Fundamentals"
       }
@@ -9775,7 +10235,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "interview-preparation/ai-engineer-interview-guide/",
@@ -9822,6 +10282,10 @@
       {
         "url": "fastapi/",
         "title": "Part 08 \u2014 FastAPI & Backend Engineering"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       }
     ],
     "generative-ai/llm-api-fundamentals/": [
@@ -9843,7 +10307,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "interview-preparation/ai-engineer-interview-guide/",
@@ -9889,7 +10353,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "mcp/mcp-fundamentals/",
@@ -9919,7 +10383,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "interview-preparation/ai-engineer-interview-guide/",
@@ -10013,7 +10477,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "rag/multimodal-and-sql-rag/",
@@ -10039,7 +10503,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "machine-learning/essential-algorithms/",
@@ -10105,7 +10569,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "system-design/distributed-systems/",
@@ -10145,7 +10609,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "system-design/ai-system-designs-2/",
@@ -10183,7 +10647,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "interview-preparation/ai-engineer-interview-guide/",
@@ -10241,7 +10705,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "interview-preparation/ml-system-design-questions/",
@@ -10319,7 +10783,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "machine-learning/numpy-pandas-essentials/",
@@ -10369,7 +10833,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "machine-learning/essential-algorithms/",
@@ -10448,6 +10912,10 @@
         "title": "Transformers"
       },
       {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
         "url": "rag/advanced-retrieval/",
         "title": "Advanced Retrieval"
       },
@@ -10479,7 +10947,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "machine-learning/essential-algorithms/",
@@ -10525,7 +10993,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "interview-preparation/ai-engineer-interview-guide/",
@@ -10563,7 +11031,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "interview-preparation/ai-engineer-interview-guide/",
@@ -10604,6 +11072,10 @@
         "title": "LoRA & QLoRA Fine-Tuning"
       },
       {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
         "url": "interview-preparation/ml-system-design-questions/",
         "title": "ML & AI System Design Round Guide (15 Worked Problems)"
       },
@@ -10632,6 +11104,10 @@
       {
         "url": "deep-learning/transformers/",
         "title": "Transformers"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       },
       {
         "url": "interview-preparation/ai-engineer-interview-guide/",
@@ -10665,7 +11141,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "machine-learning/essential-algorithms/",
@@ -10702,6 +11178,10 @@
         "title": "Neural Networks"
       },
       {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
         "url": "machine-learning/",
         "title": "Machine Learning \u2014 Landing Page"
       },
@@ -10729,7 +11209,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "machine-learning/essential-algorithms/",
@@ -10766,6 +11246,10 @@
         "title": "Scaling, Mixture-of-Experts (MoE) & Reasoning Models"
       },
       {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
         "url": "local-llms/ollama-vllm-llamacpp/",
         "title": "Ollama, llama.cpp & vLLM Runtimes"
       },
@@ -10785,7 +11269,7 @@
       },
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "rag/multimodal-and-sql-rag/",
@@ -10796,10 +11280,6 @@
       {
         "url": "deep-learning/tokenization-deep-dive/",
         "title": "Tokenization Deep Dive (BPE from Scratch)"
-      },
-      {
-        "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
       },
       {
         "url": "",
@@ -10818,6 +11298,10 @@
       {
         "url": "devops/cloud-deployment-hands-on/",
         "title": "Cloud Deployment Hands-On (VMs, Containers & PaaS)"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       }
     ],
     "python/python-engineering/": [
@@ -10872,6 +11356,10 @@
         "title": "Practice Problems"
       },
       {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
         "url": "interview-preparation/ai-engineer-interview-guide/",
         "title": "AI Engineer Interview Guide"
       }
@@ -10892,6 +11380,10 @@
       {
         "url": "dsa/practice-problems/",
         "title": "Practice Problems"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       }
     ],
     "python/data-structures/": [
@@ -10952,6 +11444,10 @@
       {
         "url": "dsa/dsa-top-50-for-ai-companies/",
         "title": "Top 50 DSA Problems for AI & Backend Interviews"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       }
     ],
     "projects/04-production-rag/": [
@@ -10988,12 +11484,20 @@
       {
         "url": "evals/llm-as-judge-and-ci-gates/",
         "title": "LLM-as-Judge & CI Regression Gates"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       }
     ],
     "evals/llm-as-judge-and-ci-gates/": [
       {
         "url": "evals/",
         "title": "Part 22 \u2014 LLM Evaluation & Testing"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       }
     ],
     "system-design/fundamentals/": [
@@ -11004,6 +11508,10 @@
       {
         "url": "fastapi/fastapi-advanced/",
         "title": "FastAPI Advanced"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       },
       {
         "url": "system-design/ai-system-designs-2/",
@@ -11036,6 +11544,10 @@
         "title": "FastAPI Foundations"
       },
       {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
         "url": "nvidia-nim/nvidia-chat-streaming-tools/",
         "title": "NVIDIA Chat, Streaming & Tools"
       },
@@ -11064,6 +11576,10 @@
       {
         "url": "fastapi/websockets-and-background-jobs/",
         "title": "WebSockets & Background Jobs"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       }
     ],
     "fine-tuning/lora-qlora-peft/": [
@@ -11078,12 +11594,20 @@
       {
         "url": "fine-tuning/",
         "title": "Part 21 \u2014 Fine-Tuning & Alignment"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       }
     ],
     "mathematics/information-theory/": [
       {
         "url": "fine-tuning/dpo-and-alignment/",
         "title": "DPO & Alignment Basics"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       }
     ],
     "fine-tuning/dataset-prep-and-sft/": [
@@ -11094,6 +11618,10 @@
       {
         "url": "fine-tuning/lora-qlora-peft/",
         "title": "LoRA & QLoRA Fine-Tuning"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       }
     ],
     "fine-tuning/dpo-and-alignment/": [
@@ -11104,6 +11632,10 @@
       {
         "url": "fine-tuning/lora-qlora-peft/",
         "title": "LoRA & QLoRA Fine-Tuning"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       }
     ],
     "contributing/style-guide/": [
@@ -11198,12 +11730,20 @@
       {
         "url": "generative-ai/context-engineering-and-cost-optimization/",
         "title": "Context Engineering & Cost Optimization"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       }
     ],
     "python/advanced-python/": [
       {
         "url": "generative-ai/llm-api-fundamentals/",
         "title": "LLM API Fundamentals"
+      },
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       },
       {
         "url": "nvidia-nim/nvidia-chat-streaming-tools/",
@@ -11238,22 +11778,122 @@
       {
         "url": "generative-ai/structured-outputs-and-function-calling/",
         "title": "Structured Outputs & Function Calling"
-      }
-    ],
-    "fine-tuning/": [
-      {
-        "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
       },
       {
-        "url": "interview-preparation/role-map/",
-        "title": "AI Career Role Map"
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "rag/graphrag-and-agentic-rag/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
+        "url": "langchain/langchain-rag-agents/",
+        "title": "LangChain RAG & Agent Integration"
+      }
+    ],
+    "fastapi/fastapi-with-sqlalchemy-postgres/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "databases/sql-performance-and-explain/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "deep-learning/tokenization-deep-dive/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "generative-ai/advanced-prompt-patterns/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "mcp/mcp-security-and-oauth/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
+        "url": "mcp/building-mcp-servers/",
+        "title": "Building Production MCP Servers (SDK 2.x)"
+      },
+      {
+        "url": "mcp/mcp-testing-and-ecosystem/",
+        "title": "MCP Testing, Debugging & Ecosystem"
+      },
+      {
+        "url": "projects/07-mcp-server/",
+        "title": "Project 07 \u2014 Secure MCP 2.x Server"
+      }
+    ],
+    "generative-ai/structured-outputs-and-function-calling/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
+        "url": "langchain/tools-and-structured-output/",
+        "title": "Tools & Structured Output in LangChain 1.x"
+      },
+      {
+        "url": "python/pydantic-and-data-validation/",
+        "title": "Pydantic v2 & Data Validation"
+      }
+    ],
+    "generative-ai/context-engineering-and-cost-optimization/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
+        "url": "production-ai/cost-latency-optimization/",
+        "title": "Cost & Latency Optimization in Production AI"
+      }
+    ],
+    "rag/contextual-retrieval-and-reranking/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "local-llms/ollama-vllm-llamacpp/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
+        "url": "local-llms/huggingface-ecosystem/",
+        "title": "Hugging Face Ecosystem & Model Selection"
+      },
+      {
+        "url": "local-llms/",
+        "title": "Part 20 \u2014 Open-Source LLMs & Local Inference"
+      },
+      {
+        "url": "local-llms/quantization-and-vram-math/",
+        "title": "Quantization (GGUF / AWQ / GPTQ) & VRAM Math"
+      }
+    ],
+    "fastapi/auth-jwt-and-oauth2/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       }
     ],
     "langchain/core-concepts/": [
       {
         "url": "glossary/",
-        "title": "AI Engineering Glossary (A\u2013Z)"
+        "title": "A-Z Glossary"
       },
       {
         "url": "langchain/",
@@ -11282,6 +11922,104 @@
       {
         "url": "mcp/mcp-fundamentals/",
         "title": "MCP Fundamentals"
+      },
+      {
+        "url": "projects/05-langchain-app/",
+        "title": "Project 05 \u2014 LangChain 1.x Application"
+      }
+    ],
+    "langchain/lcel-chains/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "mcp/building-mcp-servers/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
+        "url": "mcp/mcp-security-and-oauth/",
+        "title": "MCP Security, Permissions & OAuth"
+      },
+      {
+        "url": "mcp/mcp-testing-and-ecosystem/",
+        "title": "MCP Testing, Debugging & Ecosystem"
+      }
+    ],
+    "deep-learning/scaling-moe-and-reasoning/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "python/testing-with-pytest-and-mocking/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
+        "url": "projects/01-python-toolkit/",
+        "title": "Project 01 \u2014 Python Engineering Toolkit"
+      }
+    ],
+    "agentic-ai/agent-evals/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "databases/pgvector-hands-on/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "machine-learning/numpy-pandas-essentials/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "computer-science/regex-and-text-processing/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "langchain/memory-and-callbacks/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "local-llms/huggingface-ecosystem/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      },
+      {
+        "url": "local-llms/",
+        "title": "Part 20 \u2014 Open-Source LLMs & Local Inference"
+      }
+    ],
+    "mcp/mcp-testing-and-ecosystem/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "rag/multimodal-and-sql-rag/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
+      }
+    ],
+    "langchain/tools-and-structured-output/": [
+      {
+        "url": "glossary/",
+        "title": "A-Z Glossary"
       },
       {
         "url": "projects/05-langchain-app/",
@@ -11606,88 +12344,16 @@
         "title": "ML Foundations"
       }
     ],
-    "rag/graphrag-and-agentic-rag/": [
+    "fine-tuning/": [
       {
-        "url": "langchain/langchain-rag-agents/",
-        "title": "LangChain RAG & Agent Integration"
-      }
-    ],
-    "generative-ai/structured-outputs-and-function-calling/": [
-      {
-        "url": "langchain/tools-and-structured-output/",
-        "title": "Tools & Structured Output in LangChain 1.x"
-      },
-      {
-        "url": "python/pydantic-and-data-validation/",
-        "title": "Pydantic v2 & Data Validation"
-      }
-    ],
-    "local-llms/ollama-vllm-llamacpp/": [
-      {
-        "url": "local-llms/huggingface-ecosystem/",
-        "title": "Hugging Face Ecosystem & Model Selection"
-      },
-      {
-        "url": "local-llms/",
-        "title": "Part 20 \u2014 Open-Source LLMs & Local Inference"
-      },
-      {
-        "url": "local-llms/quantization-and-vram-math/",
-        "title": "Quantization (GGUF / AWQ / GPTQ) & VRAM Math"
-      }
-    ],
-    "local-llms/huggingface-ecosystem/": [
-      {
-        "url": "local-llms/",
-        "title": "Part 20 \u2014 Open-Source LLMs & Local Inference"
+        "url": "interview-preparation/role-map/",
+        "title": "AI Career Role Map"
       }
     ],
     "nvidia-nim/provider-agnostic-and-local-models/": [
       {
         "url": "local-llms/ollama-vllm-llamacpp/",
         "title": "Ollama, llama.cpp & vLLM Runtimes"
-      }
-    ],
-    "mcp/mcp-security-and-oauth/": [
-      {
-        "url": "mcp/building-mcp-servers/",
-        "title": "Building Production MCP Servers (SDK 2.x)"
-      },
-      {
-        "url": "mcp/mcp-testing-and-ecosystem/",
-        "title": "MCP Testing, Debugging & Ecosystem"
-      },
-      {
-        "url": "projects/07-mcp-server/",
-        "title": "Project 07 \u2014 Secure MCP 2.x Server"
-      }
-    ],
-    "mcp/building-mcp-servers/": [
-      {
-        "url": "mcp/mcp-security-and-oauth/",
-        "title": "MCP Security, Permissions & OAuth"
-      },
-      {
-        "url": "mcp/mcp-testing-and-ecosystem/",
-        "title": "MCP Testing, Debugging & Ecosystem"
-      }
-    ],
-    "generative-ai/context-engineering-and-cost-optimization/": [
-      {
-        "url": "production-ai/cost-latency-optimization/",
-        "title": "Cost & Latency Optimization in Production AI"
-      }
-    ],
-    "python/testing-with-pytest-and-mocking/": [
-      {
-        "url": "projects/01-python-toolkit/",
-        "title": "Project 01 \u2014 Python Engineering Toolkit"
-      }
-    ],
-    "langchain/tools-and-structured-output/": [
-      {
-        "url": "projects/05-langchain-app/",
-        "title": "Project 05 \u2014 LangChain 1.x Application"
       }
     ],
     "python/python-fundamentals/": [

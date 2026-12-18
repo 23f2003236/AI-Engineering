@@ -1446,5 +1446,172 @@
     syncSnow();
   }
 
+  /* ------------------------------------------------------------------
+     10. Site-Wide Glossary Hover Tooltips (First Occurrence Per Page)
+  ------------------------------------------------------------------ */
+  var _glossaryCache = null;
+  var _glossaryPromise = null;
+  function loadGlossaryData() {
+    if (_glossaryCache) return Promise.resolve(_glossaryCache);
+    if (_glossaryPromise) return _glossaryPromise;
+    _glossaryPromise = fetch(assetUrl("assets/data/glossary.json"))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { _glossaryCache = d; return d; })
+      .catch(function () { return null; });
+    return _glossaryPromise;
+  }
+
+  var _activePopover = null;
+  function hideGlossaryPopover() {
+    if (_activePopover && _activePopover.parentNode) {
+      _activePopover.parentNode.removeChild(_activePopover);
+    }
+    _activePopover = null;
+  }
+
+  function showGlossaryPopover(target) {
+    hideGlossaryPopover();
+    var pop = document.createElement("div");
+    pop.className = "atlas-tooltip-popover";
+    pop.setAttribute("role", "tooltip");
+    var term = target.getAttribute("data-term") || "";
+    var def = target.getAttribute("data-def") || "";
+    var ex = target.getAttribute("data-ex") || "";
+    var url = target.getAttribute("data-url") || "";
+    var titleEl = document.createElement("strong");
+    titleEl.textContent = term;
+    var defEl = document.createElement("p");
+    defEl.textContent = def;
+    pop.appendChild(titleEl);
+    pop.appendChild(defEl);
+    if (ex) {
+      var exEl = document.createElement("p");
+      var em = document.createElement("em");
+      em.textContent = "Example: ";
+      exEl.appendChild(em);
+      exEl.appendChild(document.createTextNode(ex));
+      pop.appendChild(exEl);
+    }
+    if (url) {
+      var linkEl = document.createElement("a");
+      linkEl.href = relSiteUrlFromCurrent(url);
+      linkEl.textContent = "Read chapter ->";
+      pop.appendChild(linkEl);
+    }
+    document.body.appendChild(pop);
+    var rect = target.getBoundingClientRect();
+    var popW = pop.offsetWidth || 320;
+    var popH = pop.offsetHeight || 120;
+    var left = Math.min(Math.max(8, rect.left), window.innerWidth - popW - 12);
+    var top = (rect.bottom + 8 + popH > window.innerHeight && rect.top - popH - 8 > 8)
+      ? (rect.top - popH - 8)
+      : (rect.bottom + 8);
+    pop.style.left = left + "px";
+    pop.style.top = top + "px";
+    _activePopover = pop;
+  }
+
+  function initGlossaryTooltips() {
+    hideGlossaryPopover();
+    var path = window.location.pathname || "";
+    if (path.indexOf("/glossary") !== -1) return;
+    var root = document.querySelector(".md-content__inner");
+    if (!root || root.dataset.glossaryDone) return;
+    root.dataset.glossaryDone = "1";
+
+    loadGlossaryData().then(function (data) {
+      if (!data || !Array.isArray(data.terms)) return;
+      var entries = [];
+      data.terms.forEach(function (t) {
+        var candidates = [t.term].concat(Array.isArray(t.aliases) ? t.aliases : []);
+        candidates.forEach(function (rawPhrase) {
+          var clean = String(rawPhrase || "").replace(/`/g, "").replace(/\s*\([^)]*\)\s*/g, " ").trim();
+          if (clean.length < 3 || clean.indexOf("/") !== -1) return;
+          if (!/^[A-Za-z0-9][A-Za-z0-9 ._-]*$/.test(clean)) return;
+          entries.push({ phrase: clean, entry: t });
+        });
+      });
+      entries.sort(function (a, b) { return b.phrase.length - a.phrase.length; });
+
+      var skipSelector = "pre, code, kbd, samp, script, style, textarea, input, select, " +
+        "h1, h2, h3, h4, h5, h6, a, button, th, .mermaid, .arithmatex, .MathJax, mjx-container, " +
+        ".atlas-quiz, .atlas-flashcard, .atlas-meta-strip, .atlas-stats-bar, #atlas-glossary-list, .atlas-glossary-term";
+
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          var el = node.parentElement;
+          if (!el || el.closest(skipSelector)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      var textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+      var seenCanonical = {};
+      var totalWrapped = 0;
+      textNodes.forEach(function (node) {
+        if (totalWrapped >= 35) return;
+        var text = node.nodeValue;
+        var bestMatch = null;
+        for (var i = 0; i < entries.length; i++) {
+          var item = entries[i];
+          var canon = item.entry.term;
+          if (seenCanonical[canon]) continue;
+          var esc = item.phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          var flags = item.phrase.length <= 3 ? "" : "i";
+          var re = new RegExp("\\b" + esc + "\\b", flags);
+          var m = re.exec(text);
+          if (m && (!bestMatch || m.index < bestMatch.index)) {
+            bestMatch = { index: m.index, length: m[0].length, matched: m[0], entry: item.entry };
+            if (m.index === 0) break;
+          }
+        }
+        if (!bestMatch) return;
+        seenCanonical[bestMatch.entry.term] = true;
+        totalWrapped++;
+        var before = document.createTextNode(text.slice(0, bestMatch.index));
+        var abbr = document.createElement("abbr");
+        abbr.className = "atlas-glossary-term";
+        abbr.tabIndex = 0;
+        abbr.textContent = bestMatch.matched;
+        abbr.setAttribute("data-term", bestMatch.entry.term);
+        abbr.setAttribute("data-def", bestMatch.entry.definition);
+        abbr.setAttribute("data-ex", bestMatch.entry.example || "");
+        abbr.setAttribute("data-url", bestMatch.entry.url || "");
+        abbr.setAttribute("aria-label", bestMatch.entry.term + ": " + bestMatch.entry.definition);
+        var after = document.createTextNode(text.slice(bestMatch.index + bestMatch.length));
+        var frag = document.createDocumentFragment();
+        frag.appendChild(before);
+        frag.appendChild(abbr);
+        frag.appendChild(after);
+        node.parentNode.replaceChild(frag, node);
+      });
+    });
+  }
+
+  document.addEventListener("mouseenter", function (ev) {
+    var abbr = ev.target && ev.target.closest ? ev.target.closest("abbr.atlas-glossary-term") : null;
+    if (abbr) showGlossaryPopover(abbr);
+  }, true);
+  document.addEventListener("focusin", function (ev) {
+    var abbr = ev.target && ev.target.closest ? ev.target.closest("abbr.atlas-glossary-term") : null;
+    if (abbr) showGlossaryPopover(abbr);
+  });
+  document.addEventListener("click", function (ev) {
+    var abbr = ev.target && ev.target.closest ? ev.target.closest("abbr.atlas-glossary-term") : null;
+    if (abbr) {
+      ev.preventDefault();
+      showGlossaryPopover(abbr);
+    } else if (_activePopover && !_activePopover.contains(ev.target)) {
+      hideGlossaryPopover();
+    }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") hideGlossaryPopover();
+  });
+
   document$.subscribe(initThemeAndGlobalUI);
+  document$.subscribe(initGlossaryTooltips);
 })();
